@@ -3,7 +3,7 @@
 
 ## Aktuelle HTML-Demo
 
-Grundlage für die nächste Iteration ist [Demo_V11](../demo/index.html). Die Entwicklung von der ursprünglichen Referenz bis zu diesem Stand ist im [Changelog](../CHANGELOG.md) dokumentiert.
+Grundlage für die nächste Iteration ist [Demo_V12](../demo/index.html). Die Entwicklung von der ursprünglichen Referenz bis zu diesem Stand ist im [Changelog](../CHANGELOG.md) dokumentiert.
 
 - Endlosflug mit drei Startleben. Das Spiel endet bei null Leben. Die Spielrunde hat keinen Timer.
 - Das eigene Schiff folgt dem Finger relativ in X und Y. Ziehen funktioniert überall im Spielfeld. Am Laptop gehen auch die Pfeiltasten. Die Waffe feuert automatisch auf normale Gegner.

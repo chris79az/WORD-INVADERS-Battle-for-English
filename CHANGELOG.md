@@ -4,9 +4,17 @@ Hier stehen die veröffentlichten HTML-Demos, die Entscheidungen zwischen den Ve
 
 [Spielbare Demo auf Cloudflare](https://word-invaders-battle-for-english.sjczg55sg8.workers.dev/) · [Aktuelle HTML-Datei](demo/index.html) · [Archiv](reference/archive/)
 
-## Demo_V11 · 26.12.2026 · Aktuell
+## Demo_V12 · 26.12.2026 · Aktuell
 
-[Aktuelle HTML-Quelldatei](demo/index.html) · [Grafikbibliothek](ASSETS.md)
+[Aktuelle HTML-Quelldatei](demo/index.html)
+
+- Neue Gegner in drei Gruppen, alle mit denselben Regeln: Standard (Stachel, Bollwerk, Vanguard MK4, Shadow Raven, Apex Hunter, Crimson Reaper), Elite (Thunderbolt Gunship, Solaris EX-9, Phoenix PH-3), Boss (Titan Siege, Drake Sentinel, Goliath Dreadnought). Elite und Boss sind größer und haben eine passende Trefferfläche.
+- Nicht eingebaut: die 20 Tafel-Schiffe aus Star Wars und Star Trek (fremde Rechte, AGENTS.md).
+- Geprüft in Headless Chromium (iPhone-14-Profil, simulierter Touch) gegen den Build: alle drei Gruppen geladen und angezeigt, Steuerung und Treffer funktionieren. Kein echtes iPhone.
+
+## Demo_V11 · 26.12.2026
+
+[Aktuelle HTML-Quelldatei](reference/archive/Demo_V11.html) · [Grafikbibliothek](ASSETS.md)
 
 - Spielerschiff auf dem Startbildschirm wählbar: Scout (Standard) oder Kanonenboot. Beide spielen sich gleich.
 - Die Gegner Stachel und Bollwerk wechseln sich ab, mit den bisherigen Gegnerregeln.

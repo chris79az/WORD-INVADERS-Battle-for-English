@@ -77,6 +77,8 @@ Zehn neu visualisierte Schiffe in senkrechter Draufsicht. Die Spiel-Sprites sind
 
 Diese 30 PNGs stammen direkt aus den vom Nutzer bereitgestellten Tafeln. Die Schiffe sind freigestellt. Farbe, Form und Orientierung der Motive wurden aus den Vorlagen übernommen. Die Dateien haben ihre jeweiligen Ausschnittmaße und enthalten einen Alphakanal.
 
+Seit Demo_V12 im Spiel: nur die eigenen Entwürfe (Standard 07–10, Elite 08–10, Boss 08–10). Die übrigen sind Schiffe aus Star Wars und Star Trek und bleiben aus dem Spiel.
+
 - [Standardgegner](assets/ships/boards/01-standard/) · 10 PNGs
 - [Elite-Gegner und Minibosse](assets/ships/boards/02-elite/) · 10 PNGs
 - [Bossgegner](assets/ships/boards/03-bosse/) · 10 PNGs

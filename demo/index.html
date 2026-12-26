@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>WORD INVADERS – Battle for English | Demo_V11</title>
+<title>WORD INVADERS – Battle for English | Demo_V12</title>
 <style>body{box-sizing:border-box;margin:0;height:100vh;height:100dvh;padding:8px;padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(12px,env(safe-area-inset-bottom));padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right));background:#07101f;}</style>
 </head>
 <body>
@@ -42,7 +42,7 @@
     #wi3 .feedback[data-kind=bad]{color:#ffc1ab}
   </style>
   <div class="shell">
-    <div class="top"><span class="brand">WORD INVADERS · Demo_V11</span><button type="button" class="pause" id="w3-pause" disabled>Pause</button></div>
+    <div class="top"><span class="brand">WORD INVADERS · Demo_V12</span><button type="button" class="pause" id="w3-pause" disabled>Pause</button></div>
     <div class="score">
       <div><small>PUNKTE</small><strong id="w3-score">0</strong></div>
       <div><small>LEBEN</small><strong id="w3-life" style="color:#ff829b">♥♥♥</strong></div>
@@ -87,8 +87,17 @@
         damage:[[-18,-4],[-11,-8],[-8,-2],[-13,3]],crack:[[-17,-3],[-13,-4],[-12,1]],
         heavyDamage:[[15,3],[10,0],[7,5],[9,13],[15,11]],sparks:[10,8]}
     };
-    const enemySprites=[sprite('enemy-stinger'),sprite('enemy-bulwark')];
-    let playerShip='scout',spawned=0;
+    const board=path=>{const image=new Image();image.src='../assets/ships/boards/'+path+'.png';return image};
+    // Drei Gruppen mit denselben Regeln (ein Treffer), nur Größe und Trefferfläche unterscheiden sich.
+    // flip: Die Tafel-Schiffe zeigen mit der Nase nach oben und werden als Gegner gedreht.
+    const ENEMY_GROUPS={
+      standard:{size:44,hitX:17,hitY:13,ships:[{image:sprite('enemy-stinger')},{image:sprite('enemy-bulwark')},
+        ...['07-vanguard-mk4','08-shadow-raven','09-apex-hunter','10-crimson-reaper'].map(n=>({image:board('01-standard/'+n),flip:true}))]},
+      elite:{size:52,hitX:21,hitY:17,ships:['08-thunderbolt-gunship','09-solaris-ex-9','10-phoenix-ph-3'].map(n=>({image:board('02-elite/'+n),flip:true}))},
+      boss:{size:66,hitX:25,hitY:24,ships:['08-titan-siege','09-drake-sentinel','10-goliath-dreadnought'].map(n=>({image:board('03-bosse/'+n),flip:true}))}
+    };
+    const GROUP_ORDER=['standard','standard','elite','standard','boss','standard','elite','standard'];
+    let playerShip='scout',spawned=0,picked={standard:0,elite:0,boss:0};
     const ready=sprite=>sprite.complete&&sprite.naturalWidth>0;
     const WAVE_TIME=.65,WEAPON_TIME=6;
     let sky,weaponTime=0,weaponDeploy=0,muzzleTime=0,lean=0,shockwave=null,explosions=[];
@@ -154,7 +163,7 @@
     function resetInput(){drag=null;keys.clear()}
     function start(){
       state='play';clock=0;score=xp=correct=wrong=invul=0;life=3;
-      ship={x:W/2,y:H*.8};spawned=0;enemies=[];shots=[];hazards=[];particles=[];
+      ship={x:W/2,y:H*.8};spawned=0;picked={standard:0,elite:0,boss:0};enemies=[];shots=[];hazards=[];particles=[];
       enemyDelay=.65;fireDelay=0;attackDelay=2.8;pickupDelay=0;
       weaponTime=weaponDeploy=muzzleTime=lean=0;shockwave=null;explosions=[];
       queue=shuffle(words);resetInput();nextQuestion();spawnWord(true);hud();
@@ -329,7 +338,9 @@
       if(enemyDelay<=0&&enemies.length<6){
         const outsideWordLane=pickup&&WORD_LANES.filter(x=>Math.abs(x-pickup.base)>=WORD_CLEARANCE);
         const x=outsideWordLane?.length?outsideWordLane[Math.floor(random(outsideWordLane.length))]:26+random(W-52);
-        enemies.push({x,base:x,y:-14,age:0,speed:45+random(20),dead:false,kind:spawned++%2});
+        const group=GROUP_ORDER[spawned++%GROUP_ORDER.length],type=ENEMY_GROUPS[group];
+        const look=type.ships[picked[group]++%type.ships.length];
+        enemies.push({x,base:x,y:-type.size/2,age:0,speed:45+random(20),dead:false,group,look});
         enemyDelay=.82;
       }
       for(const enemy of enemies){
@@ -339,11 +350,11 @@
       for(const shot of shots){
         const oldY=shot.y;
         shot.y-=415*dt;
-        const target=enemies.find(enemy=>!enemy.dead&&Math.abs(shot.x-enemy.x)<17&&oldY>=enemy.y-13&&shot.y<=enemy.y+13);
+        const target=enemies.find(enemy=>!enemy.dead&&Math.abs(shot.x-enemy.x)<ENEMY_GROUPS[enemy.group].hitX&&oldY>=enemy.y-ENEMY_GROUPS[enemy.group].hitY&&shot.y<=enemy.y+ENEMY_GROUPS[enemy.group].hitY);
         if(target){target.dead=true;shot.dead=true;score+=25;explode(target.x,target.y)}
       }
       shots=shots.filter(shot=>!shot.dead&&shot.y>-10);
-      enemies=enemies.filter(enemy=>!enemy.dead&&enemy.y<H+25);
+      enemies=enemies.filter(enemy=>!enemy.dead&&enemy.y<H+35);
       attackDelay-=dt;
       if(attackDelay<=0){
         const attacker=enemies.find(enemy=>enemy.y<ship.y-45&&enemy.y>12);
@@ -425,7 +436,12 @@
       g.globalAlpha=1;
       for(const e of enemies){
         g.save();g.translate(e.x,e.y);
-        if(ready(enemySprites[e.kind]))g.drawImage(enemySprites[e.kind],-22,-22,44,44);
+        const {image,flip}=e.look,size=ENEMY_GROUPS[e.group].size;
+        if(ready(image)){
+          const scale=size/Math.max(image.naturalWidth,image.naturalHeight),w=image.naturalWidth*scale,h=image.naturalHeight*scale;
+          if(flip)g.rotate(Math.PI);
+          g.drawImage(image,-w/2,-h/2,w,h);
+        }
         else poly([[-18,-2],[-11,-11],[11,-11],[18,-2],[12,10],[0,5],[-12,10]],'#b1f3ab');
         g.restore();
       }

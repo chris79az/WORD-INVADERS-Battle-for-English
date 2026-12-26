@@ -1,6 +1,6 @@
 # Demo-Archiv
 
-Hier liegen die früheren spielbaren Demos `Demo_V1` bis `Demo_V10`, die ursprünglichen V1–V3-Referenzen und deren Tests. Die [aktuelle Demo](../../demo/index.html) und das [Changelog](../../CHANGELOG.md) liegen außerhalb des Archivs.
+Hier liegen die früheren spielbaren Demos `Demo_V1` bis `Demo_V11`, die ursprünglichen V1–V3-Referenzen und deren Tests. Die [aktuelle Demo](../../demo/index.html) und das [Changelog](../../CHANGELOG.md) liegen außerhalb des Archivs.
 
 ## Ursprüngliche Referenzen
 

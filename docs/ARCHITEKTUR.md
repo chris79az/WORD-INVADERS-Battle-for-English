@@ -66,7 +66,7 @@ tests/unit/
 tests/integration/
 tests/e2e/
 public/assets/            # original assets and licenses
-reference/demo/           # preserved chat prototypes, not production
+reference/archive/        # preserved chat prototypes
 docs/
 ```
 Keep initial project single package unless real need for workspace. Shared DTO/schema can be a dependency-free boundary folder. No copy of demo source into production; use reference behavior as acceptance criteria.
@@ -80,7 +80,7 @@ Action simulation can use fixed timestep 60 Hz with bounded accumulator/max catc
 Data shape (design only, not code): MoveIntent(sessionId, normalizedX 0..1, inputSource); SelectAnswer(sessionId, questionId, optionId, gestureId); PauseIntent; ResumeIntent; RestartIntent.
 - Control input x maps from actual content bounding box, clamped. Game ships respect safe margins. Pointer captured when possible, fallback TouchEvent for older input runtime, native range keyboard/input fallback. Coordinate transforms once at adapter.
 - Answer press stores pointer/gesture ID, question ID, target option, start position. Accept only valid same-target release while playing/current question, within target bounds, travel below chosen threshold (demo 16 CSS px). Reject cancel, drag, stale ID, disabled state, duplicate. Pointerdown doesn't submit. Native keyboard/assistive click only once; suppress duplicate synthetic click after pointer/touch.
-- Dedicated slider/drag area and native answer buttons; no click listener on Canvas for answers. Pointer ownership is exclusive: steering can't turn into answer. Clear on pause, change, capture loss; prevent scrolling only within steering surface. No double-tap/longpress requirement. Multi-touch optional but never required; ambiguous second touches ignored safely.
+- Dedicated slider/drag area and native answer buttons; no click listener on Canvas for answers. Pointer ownership is exclusive: steering can't turn into answer. Clear on pause, change, capture loss; prevent scrolling only within steering surface. No double-tap/longpress requirement. Track one steering pointer and one answer pointer independently, in either start order. Starting, releasing or cancelling either gesture leaves the other active. Ignore extra pointers for an occupied role. Single-finger play remains supported.
 - Render answer labels and in-field word labels from same immutable option array/IDs; same order throughout question/feedback. Option targets anchored to layout, not physics positions.
 
 ### Collision and event contracts

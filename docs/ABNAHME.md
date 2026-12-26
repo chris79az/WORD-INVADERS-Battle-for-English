@@ -1,5 +1,5 @@
 # Prüf- und Abnahmeplan
-Stand 26.12.2026. Sollprüfungen für den späteren Engine-Build, keine Behauptung ihrer Durchführung. V3-Referenztests und Grenzen: reference/demo/README.md.
+Stand 26.12.2026. Sollprüfungen für den späteren Engine-Build, keine Behauptung ihrer Durchführung. V3-Referenztests und Grenzen: [Demo-Archiv](../reference/archive/README.md).
 
 ## Grundprinzip
 Fehler, die Lernfortschritt verfälschen, Eingaben falsch interpretieren, Leben/Spielzugang durch Wortfehler beeinflussen oder Bedienelemente abschneiden, sind Release-Blocker. Identische Eingabewege in logischen Tests und Browser-E2E prüfen. Keine Live-Freigabe ohne passende grüne Suite sowie echte iPhone- und Laptop-Abnahme; tatsächliche Resultate je Release mit Commit/Version, Gerät, OS/Browser, Datum, Ergebnis und Abweichung dokumentieren.
@@ -16,7 +16,7 @@ Fehler, die Lernfortschritt verfälschen, Eingaben falsch interpretieren, Leben/
 | A08 | Bewusst auf falsche Antwort tippen | 0 XP, keine direkte Änderung Leben/ActionScore; korrekte Übersetzung sichtbar, Wiederholung | Unit/E2E |
 | A09 | Antwort mehrfach tippen/Keyboard + synthetischer Click/Doppeltap | Pro Frage höchstens ein Versuch/Bonus/XP, keine Antwort der nächsten Frage | Unit/E2E/Gerät |
 | A10 | Finger aufs Wort während eines Wechsels/Pause, erst danach loslassen | Stale Frage/Pointer abweisen | Unit/E2E |
-| A11 | Zwei Finger im Steuer- und Antwortbereich / zweiter Pointer | Kein Zwang zu Mehrfinger, keine versehentliche Auswahl, dokumentierte Priorität | E2E/Gerät |
+| A11 | Mit einem Finger steuern, mit dem zweiten antippen, in beiden Aufsetzreihenfolgen. Danach Abbruch einer Geste und zusätzliche Finger prüfen. | Schiff folgt dem Steuerfinger. Gültiges Antippen zählt genau einmal. Abbruch betrifft nur die jeweilige Geste. Zusätzliche Finger übernehmen keine belegte Rolle. | E2E/echtes iPhone (Safari) |
 | A12 | Frage ignorieren bis Missionsende; keine Vokabel beantwortet | Mission normal beendbar, 0 XP, 0 Falschantworten | Unit/E2E |
 | A13 | Falsche Antwort, zwei andere Fragen, erneut vorlegen | Mindestens zwei andere Versuche wenn möglich, sonst später; keine direkte Endlosschleife | Unit |
 | A14 | Sehr lange/mehrdeutige Wörter, gleiche Schreibvarianten, kleine Unit | Drei eindeutig verschiedene Optionen oder Item auslassen; kein ambiges Grading | Unit/Content |

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <title>WORD INVADERS – Standardgegner</title>
+  <defs>
+    <linearGradient id="armor" x1="0" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#82de58"/>
+      <stop offset="1" stop-color="#27623b"/>
+    </linearGradient>
+    <linearGradient id="core" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#d5ff82"/>
+      <stop offset="1" stop-color="#56ab4e"/>
+    </linearGradient>
+  </defs>
+
+  <path d="M28 34 39 20h50l11 14 17 10v43l-17-4-9-12-10 19-17 18-17-18-10-19-9 12-17 4V44z"
+        fill="url(#armor)" stroke="#102c2d" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M15 46 36 37l5 17-8 15-17 4zm98 0-21-9-5 17 8 15 17 4z" fill="#225f42"/>
+  <path d="M16 48 34 42l2 6-20 10zm96 0-18-6-2 6 20 10z" fill="#a2ed63"/>
+  <path d="m64 29 18 11 5 21-8 24-15 17-15-17-8-24 5-21z"
+        fill="url(#core)" stroke="#204934" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M50 54 64 47l14 7-3 16-11 9-11-9z" fill="#153e37" stroke="#c0f975" stroke-width="2"/>
+  <path d="M53 56h22l-5 6H58z" fill="#c8ff6d"/>
+  <path d="m64 86 8-4-8 12-8-12z" fill="#dbff9b"/>
+  <path d="M41 25h11l-4 7H36zm46 0H76l4 7h12z" fill="#b5ec71"/>
+  <path d="M13 78h12l-4 5-8 2zm102 0h-12l4 5 8 2z" fill="#edce69"/>
+</svg>

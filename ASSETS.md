@@ -1,6 +1,6 @@
 # Grafikbibliothek
 
-Diese Bibliothek sammelt eigene Grafiken für **WORD INVADERS – Battle for English**. Die erste Lieferung richtet sich nach [Demo_V8](../reference/demo/Demo_V8.html) mit freier Schiffssteuerung, Wortboni und dem Räum-Effekt.
+Diese Bibliothek sammelt eigene Grafiken für **WORD INVADERS – Battle for English**. Die erste Lieferung richtet sich nach [Demo_V8](reference/demo/Demo_V8.html) mit freier Schiffssteuerung, Wortboni und dem Räum-Effekt.
 
 ## Grafiken für die nächste Demo
 
@@ -19,7 +19,7 @@ Das **erste Grafikpaket** besteht aus Spielerschiff, Standardgegner und Wortkaps
 - **Schiffe und Effekte:** PNG mit transparentem Hintergrund. Für erste Schiffsentwürfe sind 128 × 128 px eine brauchbare Arbeitsgröße. Die Silhouette im Spiel auf schmaler iPhone-Ansicht prüfen.
 - **Wortkapsel:** PNG mit transparentem Hintergrund und genügend heller Schriftfläche für längere Wörter. Vor der Abnahme mit der längsten vorgesehenen Übersetzung prüfen.
 - **Hintergründe:** WebP im Hochformat, mit genug Spielraum für den Zuschnitt bei verschiedenen Bildschirmhöhen.
-- **Dateinamen:** Kleinbuchstaben und Bindestriche. Die Unterordner werden angelegt, sobald die ersten Dateien da sind.
+- **Dateinamen:** Kleinbuchstaben und Bindestriche. Die Dateien liegen unter `assets/`. Die Unterordner werden angelegt, sobald die ersten Dateien da sind.
 - **Herkunft:** Pro Grafik hier den Dateipfad, die Quelle oder den Ersteller und gegebenenfalls die Lizenz festhalten. Eigene Entwürfe mit eigenständigen Schiffsformen verwenden.
 
 ## Später

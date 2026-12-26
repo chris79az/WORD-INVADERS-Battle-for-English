@@ -5,6 +5,7 @@ Eigenständiges Action-Lernspiel für Kinder von 11–14 Jahren. Weltraumkämpfe
 ## Einstieg
 - [Arbeitsregeln](AGENTS.md)
 - [Changelog und aktuelle HTML-Demo](CHANGELOG.md)
+- [Grafikbibliothek](ASSETS.md)
 - [Spiel- und Lernkonzept](docs/SPIELKONZEPT.md)
 - [Technische Architektur](docs/ARCHITEKTUR.md)
 - [Abnahmekriterien](docs/ABNAHME.md)

@@ -1,0 +1,53 @@
+# Prüf- und Abnahmeplan
+Stand 26.12.2026. Sollprüfungen für den späteren Engine-Build, keine Behauptung ihrer Durchführung. V3-Referenztests und Grenzen: reference/demo/README.md.
+
+## Grundprinzip
+Fehler, die Lernfortschritt verfälschen, Eingaben falsch interpretieren, Leben/Spielzugang durch Wortfehler beeinflussen oder Bedienelemente abschneiden, sind Release-Blocker. Identische Eingabewege in logischen Tests und Browser-E2E prüfen. Keine Live-Freigabe ohne passende grüne Suite sowie echte iPhone- und Laptop-Abnahme; tatsächliche Resultate je Release mit Commit/Version, Gerät, OS/Browser, Datum, Ergebnis und Abweichung dokumentieren.
+
+| ID | Schritt / Szenario | Erwartung | Methode |
+|---|---|---|---|
+| A01 | Start ohne Fingerkontakt, einige Sekunden warten | Auto-Feuer läuft, normale Gegner treffen, kein Wortversuch | Unit/E2E |
+| A02 | Langsam und schnell von ganz links nach ganz rechts, zurück; Auto-Feuer läuft | Schiff folgt bis zu Grenzen; 0 Wortversuche/XP allein durch Bewegung | Unit/E2E/Gerät |
+| A03 | Normale Schüsse durch alle drei Wortdrohnen, Doppellaser/weitere Waffen | Wortziel unverändert, keine Lernbewertung | Unit/E2E |
+| A04 | Steuerfinger über eine Antwortfläche ziehen und dort loslassen | Kein Antwortversuch; Steuerung endet sauber | E2E/Gerät |
+| A05 | Antwort antippen, auf andere Antwort/außerhalb ziehen, zurück, loslassen | Keine Bewertung bei relevantem Drag; keine Doppelantwort | Unit/E2E/Gerät |
+| A06 | Pointercancel, Capture-Loss, App-Hintergrund während Press | Keine Bewertung; erneutes Antippen funktioniert | Unit/E2E/Gerät |
+| A07 | Bewusst auf richtige Antwort tippen; verschiedene Schiffpositionen | Genau ein Spezialstrahl auf gewählte Position, +10 XP unabhängig von Position, Bonus | Unit/E2E |
+| A08 | Bewusst auf falsche Antwort tippen | 0 XP, keine direkte Änderung Leben/ActionScore; korrekte Übersetzung sichtbar, Wiederholung | Unit/E2E |
+| A09 | Antwort mehrfach tippen/Keyboard + synthetischer Click/Doppeltap | Pro Frage höchstens ein Versuch/Bonus/XP, keine Antwort der nächsten Frage | Unit/E2E/Gerät |
+| A10 | Finger aufs Wort während eines Wechsels/Pause, erst danach loslassen | Stale Frage/Pointer abweisen | Unit/E2E |
+| A11 | Zwei Finger im Steuer- und Antwortbereich / zweiter Pointer | Kein Zwang zu Mehrfinger, keine versehentliche Auswahl, dokumentierte Priorität | E2E/Gerät |
+| A12 | Frage ignorieren bis Missionsende; keine Vokabel beantwortet | Mission normal beendbar, 0 XP, 0 Falschantworten | Unit/E2E |
+| A13 | Falsche Antwort, zwei andere Fragen, erneut vorlegen | Mindestens zwei andere Versuche wenn möglich, sonst später; keine direkte Endlosschleife | Unit |
+| A14 | Sehr lange/mehrdeutige Wörter, gleiche Schreibvarianten, kleine Unit | Drei eindeutig verschiedene Optionen oder Item auslassen; kein ambiges Grading | Unit/Content |
+| A15 | 445-Wort-Import und Unit-Zuordnung | Genau 445 eindeutige IDs; Varianten-/Dubletten-/Lückenbericht, keine fremden Inhalte | Datenprüfung |
+| A16 | Freie Eingabe korrekte/akzeptierte/unerlaubte Variante | 20 XP korrekt, 0 falsch; Korrektur; genau ein Versuch | Unit/Integration |
+| A17 | Normaler grüner Gegner zerstört | Nur ActionScore z.B. +25, keine Lern-XP | Unit/E2E |
+| A18 | Roter Treffer mit/ohne Schild, mehrere überlappende Treffer | Schild zuerst, normale Lebensabnahme einmal mit Unverwundbarkeit; Lernen unverändert | Unit |
+| A19 | Feedback/Bonus aktiv während Pause/Appwechsel | Zeit/Physik/Bonus/Feedback eingefroren; Rückkehr explizit, kein Catch-up | Unit/Gerät |
+| A20 | Neustart nach Sieg/Niederlage mehrfach | Kein altes Projektil/Pointer/Frage/Bonus; keine zusätzlichen RAF/Listener; bestätigte Historie bleibt | Unit/E2E |
+| A21 | Rotation, Adressleisten/Safe Areas, 320/375/390/430 px | Kein Clipping/Überlappung; Bedienflächen ≥44 px; natürliche Scroll-Fallback; keine globale Scrollsperre | E2E/Gerät |
+| A22 | Einhandbedienung mit Daumen, ohne Halten/Mehrfinger | Bewegung, Antwort, Pause ohne Abdeckung/gleichzeitige Geste praktikabel | Echtes iPhone/Nutzertest |
+| A23 | Laptop Maus/Keyboard, Tab/Enter, native Fokuszustände | Gleiche Logik; kein Tastaturzwang für Touch | E2E/Laptop |
+| A24 | Wörter, Schaltflächen, Feedback, Spielscore gut lesbar | Auch bei großer Schrift/mehrzeiligem Feedback, Farbe nicht einziges Signal | Visuell/Gerät |
+| A25 | 60 FPS Ziel, mehrere Runden/hohe Entity-Dichte | Framezeit/Long Tasks/Memory messen, keine ungebremsten Listen/Leaks, spielbar | Echtes iPhone/Profiling |
+| A26 | Offline nach initialem Download; offline Antwort, Neustart, Sync | Weiter spielen, pending XP, persistente Outbox, korrekt bestätigter Ledger | Integration/E2E |
+| A27 | Doppelte Requests, Retry, zwei Geräte parallel | Idempotenz pro Attempt/Question, konsistente Summen, keine Doppel-XP | API/D1 |
+| A28 | Fremdes Profil, falsche Session, abgelaufene/gefälschte Tickets | Abweisen, keine Daten-/XP-Änderung, keine Secrets/Stacktraces | API/Security |
+| A29 | Profilwechsel/Reset/Export/Löschung, DB-Migration | Isolierte Lernhistorie; getrennte Resets; korrekte Berechtigungen/Datenintegrität | API/E2E |
+| A30 | Mehrere Missionen mit Kindern und Eltern freiwillig testen | Hinweise zur Motivation, Lesbarkeit, Zeitdruck, Wiederholungen und Frust sammeln; keine erfundene Lernwirksamkeit | Nutzertest |
+| A31 | Angriffsdichte bei Frage gegenüber aktionsreichem Abschnitt | Keine unumgehbare Gefahr; Frage ohne Druck beantwortbar; Boni nicht nötig zum Gewinnen | Unit/Balance/Gerät |
+| A32 | UI/Canvas/Fragewechsel überlagert, reduzierte Bewegung | Word-Lane/Antwort-Reihenfolge konsistent, keine verdeckten Wörter, Cues erkennbar | E2E/Gerät |
+| A33 | Separates Staging, keine Live-Freigabe | Testdaten/Secrets/DB getrennt, kein unbeabsichtigtes Deployment | CI/Review |
+
+## Abnahmestufen
+1. Planungsphase: Links/Dokumente konsistent, Scope-Grenze, Demo-Herkunft + unveränderte Fragmente, reproduzierbarer Referenztest, Remote-Commits nachgewiesen.
+2. Engine-Phase: A01–A13, A17–A24, A31–A32 als Mindestumfang für ersten vertikalen Durchstich. A21/A22/A25 echte Geräteprüfung vor Alpha. E2E und Geräteprüfung getrennt protokollieren.
+3. Lerndaten/Backend: A14–A16, A26–A29, A33, fehlende Profil-/Datenschutzdetails schließen. Vor Live zusätzlich echte Geräteprüfung und freiwilliger Nutzertest (A30).
+4. Ausbau später: separate Multiplayer-/Boss-/Modus-Abnahmekriterien, keine Pflichtlernbarrieren.
+
+## Bekannte Einschränkungen der V3-Referenz
+- Simulierte Canvas-/DOM-/Pointer-/Touch-Events bestätigen Logik, keine echte Safari- oder Layout-Runtime. Keine FPS-/Lesbarkeits-/Ergonomiefreigabe.
+- Wiederholte Gesten und grundlegende Datentrennung geprüft; Browser-spezifische Click-/Pointer-Reihenfolge, Safari-Adressleisten, echte Rotation und Rendering noch offen.
+- 12 Demo-Wörter, lokal berechnete XP, kein Backend/Offline-Sync/PWA, keine echte Unit-Auswahl/Profile/Schreiben. Kein endgültiges Spieldesign/Balancing.
+- Keine Engine-Änderungen in Grundlagenphase. Bei Prüfabweichung keine stillschweigende Änderung der archivierten Demo.

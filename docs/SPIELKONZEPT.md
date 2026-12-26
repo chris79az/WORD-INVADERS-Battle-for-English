@@ -3,7 +3,7 @@
 
 ## Aktuelle HTML-Demo
 
-**V16:** Gegner fliegen in Zweierwellen und versetzten Dreierformationen auf fünf Bahnen ein. Der Einflug wahrt Abstand auf derselben Bahn und berücksichtigt die sichtbare Wortkapsel.
+**V17:** Einzelgegner, Paare und gelegentliche Dreierformationen fliegen auf fünf Bahnen ein. Maximal acht Gegner gleichzeitig. Nach größeren Gruppen folgt eine längere Einflugpause.
 
 **V14:** Drei Startleben, höchstens fünf. Die Wortkapsel wird über ihren kleinen sichtbaren Andockpunkt eingesammelt. Bei einem richtigen Wort erfolgt immer die Druckwelle und es wird aus verfügbaren Zusatzboni gezogen: ein Leben, Doppellaser oder Einmalschild. Aktive Boni und Heilung bei fünf Leben sind aus der Ziehung ausgeschlossen. Für Details gilt der [V14-Changelog](../CHANGELOG.md#demo_v14--aktuell).
 

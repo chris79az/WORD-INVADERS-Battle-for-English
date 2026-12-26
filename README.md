@@ -21,7 +21,8 @@ Cloudflare Workers Builds baut aus diesem Repo (`wrangler.jsonc`, `scripts/build
 
 ## Status
 
-Die eigenständige HTML-Demo verwendet Beispielvokabeln; als Vorschau (Demo_V13) läuft sie auf Phaser 4. Der vollständige Engine-Build, die Anbindung an die gemeinsame Walldorf-Lern-API mit dem vorhandenen Wortbestand (Zielbestand 445), Online-Synchronisierung und Multiplayer sind geplant. Grafiken und Code entstehen für dieses Projekt. Vor öffentlicher Vermarktung steht die Prüfung des Projekttitels aus.
+Die HTML-Demo läuft mit Phaser 4. Ab Demo_V19 kommen die 410 Schulvokabeln aus dem Learning-Backend. Ist die Wortliste nicht erreichbar, verwendet das Spiel seine Beispielwörter.
 
-## Gemeinsames Lernsystem (Schritt 8)
-Walldorf ist die führende Quelle für Profile, Vokabeln, Units, Antworten, Lern-XP, Lernkasten und Elternverwaltung. Word Invaders ergänzt Lernereignisse über eine künftig abgesicherte API; Action-Punkte, Missionen und Spielstände bleiben separat. Die Integration ist geplant, nicht umgesetzt. Keine Änderungen an der Walldorf-Datenbank oder deren Anwendung ohne separate Freigabe.
+## Wortliste aus dem Learning-Backend
+
+Das Spiel lädt die Vokabeln über `GET /api/vocabulary`. Der Word-Invaders-Worker ruft `GET /v1/words` über das Service Binding `LEARNING_BACKEND` auf. Das Binding ist in `wrangler.jsonc` eingetragen. Das Spiel erwartet das Format `{ version, words: [{ en, de, means, unit }] }`. Profile, gemeinsame Lern-XP und Antwortspeicherung folgen später. [API-Vertrag](https://github.com/chris79az/Learning-Backend/blob/main/docs/LB5.md)

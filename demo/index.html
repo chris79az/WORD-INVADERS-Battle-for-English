@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>WORD INVADERS – Battle for English | Demo_V13</title>
+<title>WORD INVADERS – Battle for English | Demo_V14</title>
 <style>body{box-sizing:border-box;margin:0;height:100vh;height:100dvh;padding:8px;padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(12px,env(safe-area-inset-bottom));padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right));background:#07101f;}</style>
 </head>
 <body>
@@ -43,7 +43,7 @@
     #wi3 .feedback[data-kind=bad]{color:#ffc1ab}
   </style>
   <div class="shell">
-    <div class="top"><span class="brand">WORD INVADERS · Demo_V13</span><button type="button" class="pause" id="w3-pause" disabled>Pause</button></div>
+    <div class="top"><span class="brand">WORD INVADERS · Demo_V14</span><button type="button" class="pause" id="w3-pause" disabled>Pause</button></div>
     <div class="score">
       <div><small>PUNKTE</small><strong id="w3-score">0</strong></div>
       <div><small>LEBEN</small><strong id="w3-life" style="color:#ff829b">♥♥♥</strong></div>
@@ -54,7 +54,7 @@
       <canvas id="w3-canvas" width="360" height="282" aria-label="Spielfeld. Ziehe mit dem Finger, um dein Schiff frei zu bewegen."></canvas>
       <div class="overlay" id="w3-overlay">
         <h2 id="w3-title">Endlosflug</h2>
-        <p id="w3-desc">Ziehe irgendwo im Spielfeld. Flieg weiter, solange du noch Leben hast. Sammle das richtige Wort ein: Eine Druckwelle räumt das Feld und aktiviert den Doppellaser. Weiche falschen Wörtern aus.</p>
+        <p id="w3-desc">Ziehe irgendwo im Spielfeld. Flieg weiter, solange du noch Leben hast. Sammle das richtige Wort ein: Eine Druckwelle räumt das Feld und du erhältst einen Bonus. Weiche falschen Wörtern aus.</p>
         <div class="ships" id="w3-ships" role="group" aria-label="Spielerschiff wählen">
           <button type="button" data-ship="scout" aria-pressed="true"><img src="../assets/ships/variants/player-scout.png" alt="">Scout</button>
           <button type="button" data-ship="heavy" aria-pressed="false"><img src="../assets/ships/variants/player-heavy.png" alt="">Kanonenboot</button>
@@ -80,7 +80,7 @@
     const directions={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};
     const stars=Array.from({length:85},(_,i)=>({x:random(W),y:random(1),r:.45+(i%3)*.52,speed:9+(i%3)*23}));
     // Bildschlüssel → Datei; Phaser lädt alle vor dem ersten Start.
-    const IMAGES={};
+    const IMAGES={frame:'../assets/pickups/word-capsule-frame.png',core:'../assets/pickups/word-energy-core.png'};
     const sprite=name=>{IMAGES[name]='../assets/ships/variants/'+name+'.png';return name};
     // Nur die Optik unterscheidet sich: Treffer- und Schussregeln sind für beide Schiffe gleich.
     const PLAYER_SHIPS={
@@ -103,7 +103,7 @@
     const GROUP_ORDER=['standard','standard','elite','standard','boss','standard','elite','standard'];
     let playerShip='scout',spawned=0,picked={standard:0,elite:0,boss:0};
     const WAVE_TIME=.65,WEAPON_TIME=6;
-    let scene,view,weaponTime=0,weaponDeploy=0,muzzleTime=0,lean=0,shockwave=null,explosions=[];
+    let scene,view,shieldActive=false,coreFlight=null,weaponTime=0,weaponDeploy=0,muzzleTime=0,lean=0,shockwave=null,explosions=[];
     let H=540,state='idle',clock=0,score=0,life=3,xp=0,correct=0,wrong=0,invul=0;
     let ship={x:180,y:420},drag=null,keys=new Set(),enemyDelay=.4,fireDelay=0,attackDelay=2.8;
     let enemies=[],shots=[],hazards=[],particles=[],queue=[],current=null,candidates=[],pickup=null,pickupDelay=0;
@@ -122,7 +122,14 @@
     }
     function hud(){
       el('score').textContent=score;
-      el('life').textContent='♥'.repeat(life)+'♡'.repeat(3-life);
+      const hearts=el('life');
+      hearts.textContent='♥'.repeat(Math.min(life,3))+'♡'.repeat(Math.max(0,3-life));
+      if(life>3){
+        const bonus=document.createElement('span');bonus.style.color='#7cf4d7';
+        bonus.textContent='♥'.repeat(life-3);hearts.append(bonus);
+      }
+      hearts.setAttribute('aria-label',life+' von 5 Leben'+(shieldActive?', Schild aktiv':''));
+      if(shieldActive){const shield=document.createElement('span');shield.style.color='#91deff';shield.textContent=' ◈';hearts.append(shield);}
       el('xp').textContent=xp;
     }
     function overlay(title,description,button){
@@ -167,7 +174,7 @@
       state='play';clock=0;score=xp=correct=wrong=invul=0;life=3;
       ship={x:W/2,y:H*.8};spawned=0;picked={standard:0,elite:0,boss:0};enemies=[];shots=[];hazards=[];particles=[];
       enemyDelay=.65;fireDelay=0;attackDelay=2.8;pickupDelay=0;
-      weaponTime=weaponDeploy=muzzleTime=lean=0;shockwave=null;explosions=[];
+      weaponTime=weaponDeploy=muzzleTime=lean=0;shieldActive=false;coreFlight=null;shockwave=null;explosions=[];
       queue=shuffle(words);resetInput();nextQuestion();spawnWord(true);hud();
       feedback('Flieg über die richtige Übersetzung.');
       el('pause').disabled=false;el('pause').textContent='Pause';el('overlay').hidden=true;
@@ -199,6 +206,7 @@
     function takeHit(){
       if(invul>0)return;
       invul=1.1;
+      if(shieldActive){shieldActive=false;burst(ship.x,ship.y,'#91deff');hud();return}
       life--;
       burst(ship.x,ship.y,'#ffb49a');
       if(life===0){hud();finish()}
@@ -211,11 +219,20 @@
         burst(x,y,'#73f8cc');
         for(const enemy of enemies)explode(enemy.x,enemy.y);
         shockwave={x,y,time:WAVE_TIME};
-        weaponTime=WEAPON_TIME;
+        coreFlight={x:view.word.x,y,age:0,width:view.frame.displayWidth};
+        const choices=[];
+        if(life<5)choices.push('life');
+        if(weaponTime<=0&&weaponDeploy<=.03)choices.push('laser');
+        if(!shieldActive)choices.push('shield');
+        const reward=choices[Math.floor(random(choices.length))];
+        let bonus='';
+        if(reward==='life'){life++;bonus=' · +1 Leben'}
+        if(reward==='laser'){weaponTime=WEAPON_TIME;bonus=' · Doppellaser'}
+        if(reward==='shield'){shieldActive=true;bonus=' · Schild'}
         enemies=[];hazards=[];
         enemyDelay=Math.max(enemyDelay,1);
         attackDelay=Math.max(attackDelay,1.3);
-        feedback(current[0]+' = '+label+' · +50 Punkte · Doppellaser','good');
+        feedback(current[0]+' = '+label+' · +50 Punkte'+bonus,'good');
         nextQuestion();
       }else{
         wrong++;
@@ -232,7 +249,7 @@
       for(let step=1;step<=steps;step++){
         const x=fromX+(ship.x-fromX)*step/steps;
         const y=fromY+(ship.y-fromY)*step/steps;
-        if(Math.abs(x-pickup.x)<=WORD_WIDTH/2+10&&Math.abs(y-pickup.y)<=WORD_HEIGHT/2+10){
+        if(Math.hypot(x-view.word.x,y-pickup.y-19)<=13){
           collectWord();
           return;
         }
@@ -303,6 +320,7 @@
 
     function update(dt){
       clock+=dt;invul=Math.max(0,invul-dt);
+      if(coreFlight){coreFlight.age+=dt;if(coreFlight.age>=.2)coreFlight=null;}
       weaponTime=Math.max(0,weaponTime-dt);
       muzzleTime=Math.max(0,muzzleTime-dt);
       lean*=Math.exp(-dt*7);
@@ -342,7 +360,9 @@
         const x=outsideWordLane?.length?outsideWordLane[Math.floor(random(outsideWordLane.length))]:26+random(W-52);
         const group=GROUP_ORDER[spawned++%GROUP_ORDER.length],type=ENEMY_GROUPS[group];
         const look=type.ships[picked[group]++%type.ships.length];
-        enemies.push({x,base:x,y:-type.size/2,age:0,speed:45+random(20),dead:false,group,look});
+        const formation=spawned%8===0&&enemies.length<=4&&outsideWordLane?.length>=2;
+        const lanes=formation?[outsideWordLane[0],outsideWordLane.at(-1)]:[x];
+        for(const lane of lanes)enemies.push({x:lane,base:lane,y:-type.size/2,age:0,speed:formation?52:45+random(20),dead:false,group,look});
         enemyDelay=.82;
       }
       for(const enemy of enemies){
@@ -389,16 +409,18 @@
     function createView(){
       const add=scene.add;
       const back=add.graphics().setDepth(0),mid=add.graphics().setDepth(2),fx=add.graphics().setDepth(4);
-      const capsule=add.graphics();
+      const capsule=add.graphics(),frame=add.image(0,0,'frame'),dock=add.graphics();
+      const opening=[0,1].map(()=>add.image(0,0,'frame').setDepth(4).setVisible(false));
+      const core=add.image(0,0,'core').setDisplaySize(16,16).setDepth(4).setVisible(false);
       const label=add.text(0,0,'',{fontFamily:'system-ui',fontSize:'16px',fontStyle:'700',color:'#ffffff'}).setOrigin(.5);
       capsule.fillStyle(0x252145,.65).fillRoundedRect(-WORD_WIDTH/2,-WORD_HEIGHT/2,WORD_WIDTH,WORD_HEIGHT,10);
       capsule.lineStyle(1.5,0xc1a8ff,1).strokeRoundedRect(-WORD_WIDTH/2,-WORD_HEIGHT/2,WORD_WIDTH,WORD_HEIGHT,10);
-      const word=add.container(0,0,[capsule,label]).setDepth(3).setVisible(false);
+      const word=add.container(0,0,[capsule,frame,label,dock]).setDepth(3).setVisible(false);
       // Schiff aus getrennten Ebenen: Triebwerke, Waffen, Rumpf, Schäden.
       const flames=add.graphics(),cannons=[-1,1].map(()=>add.graphics());
       const hull=add.image(0,0,PLAYER_SHIPS[playerShip].sprite),damage=add.graphics();
       const player=add.container(ship.x,ship.y,[flames,...cannons,hull,damage]).setDepth(5);
-      return {back,mid,fx,word,label,flames,cannons,hull,damage,player,enemies:[]};
+      return {back,mid,fx,word,label,capsule,frame,dock,core,opening,flames,cannons,hull,damage,player,enemies:[]};
     }
     function drawPlayer(){
       const hull=PLAYER_SHIPS[playerShip],{flames,cannons,damage,player}=view;
@@ -422,6 +444,7 @@
         }
       });
       damage.clear();
+      if(shieldActive)damage.lineStyle(1.5,0x91deff,.85).strokeCircle(0,0,24);
       if(life<3){
         poly(damage,hull.damage,life===1?'#152030df':'#17283697');
         damage.lineStyle(1.15,0xff9f61,1).beginPath();
@@ -462,8 +485,25 @@
         word.setPosition(pickup.x,pickup.y);
         if(label.text!==pickup.label){
           label.setScale(1).setText(pickup.label);
-          label.setScale(Math.min(1,(WORD_WIDTH-12)/label.width),1);
         }
+        const width=Math.max(WORD_WIDTH,Math.min(W-24,label.width+34));
+        label.setScale(Math.min(1,(width-34)/label.width),1);
+        word.x=clamp(pickup.x,width/2,W-width/2);
+        frame.setDisplaySize(width,WORD_HEIGHT+4).setAlpha(.88+.12*Math.sin(clock*5));
+        capsule.clear().fillStyle(0x171427,.88).fillRoundedRect(-width/2+6,-WORD_HEIGHT/2+4,width-12,WORD_HEIGHT-8,5);
+        dock.clear().fillStyle(0xc9a8ff,1).fillCircle(0,19,4).lineStyle(1,0xc9a8ff,.8).strokeCircle(0,19,8);
+      }
+      view.core.setVisible(!!coreFlight);
+      view.opening.forEach((part,i)=>{
+        part.setVisible(!!coreFlight);
+        if(!coreFlight)return;
+        const t=coreFlight.age/.2,half=part.width/2;
+        part.setDisplaySize(coreFlight.width,WORD_HEIGHT+4).setCrop(i*half,0,half,part.height)
+          .setPosition(coreFlight.x+(i?1:-1)*t*12,coreFlight.y).setAlpha(1-t);
+      });
+      if(coreFlight){
+        const t=coreFlight.age/.2;
+        view.core.setPosition(Phaser.Math.Linear(coreFlight.x,ship.x,t),Phaser.Math.Linear(coreFlight.y,ship.y,t));
       }
       fx.clear();
       if(shockwave){

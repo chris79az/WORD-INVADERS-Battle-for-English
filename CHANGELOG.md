@@ -4,9 +4,19 @@ Hier stehen die veröffentlichten HTML-Demos, die Entscheidungen zwischen den Ve
 
 [Spielbare Demo auf Cloudflare](https://word-invaders-battle-for-english.sjczg55sg8.workers.dev/) · [Aktuelle HTML-Datei](demo/index.html) · [Archiv](reference/archive/)
 
-## Demo_V13 · 26.12.2026 · Vorschau (noch nicht live)
+## Demo_V14 · Aktuell
 
 [HTML-Quelldatei](demo/index.html)
+
+- Die Druckwelle räumt bei jedem richtigen Wort Gegner und Schüsse ab. Danach wird aus den verfügbaren Boni gezogen: +1 Leben, sechs Sekunden Doppellaser oder ein Schild für einen Treffer. Aktive Boni werden nicht erneut vergeben. Bei fünf Leben entfällt Heilung. Sind alle drei gesperrt, bleibt es bei der Druckwelle und den üblichen Punkten.
+- Drei Startleben, maximal fünf. Bonusleben erscheinen in Türkis.
+- Gemalter Kapselrahmen passt sich der Wortbreite an. Nur der kleine sichtbare Andockpunkt zählt. Beim richtigen Einsammeln gehen die Rahmenhälften auseinander und der Kern fliegt zum Schiff.
+- Gelegentlich erscheinen zwei Gegner paarweise außerhalb der Wortbahn.
+- Kurzer mobiler Phaser-Browsertest: Druckwelle und Bonusvergabe geprüft, inklusive Fünf-Leben-Grenze.
+
+## Demo_V13 · 26.12.2026
+
+[HTML-Quelldatei](reference/archive/Demo_V13.html)
 
 - Unterbau von eigenem Canvas-Code auf Phaser 4.3.0 (WebGL) umgestellt, auf Nutzerentscheidung. Spielregeln, Werte, Grafiken, Wörter und Steuerung sind unverändert.
 - Phaser liegt als Datei unter `demo/vendor/` (MIT-Lizenz liegt bei), kein externer Dienst.

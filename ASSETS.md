@@ -84,3 +84,10 @@ Seit Demo_V12 im Spiel: nur die eigenen Entwürfe (Standard 07–10, Elite 08–
 - [Bossgegner](assets/ships/boards/03-bosse/) · 10 PNGs
 
 Die Tafeln enthalten eigene Arcade-Entwürfe und benannte Franchise-Motive. Für die spätere Auswahl und Verwendung gelten die Herkunfts- und Rechtevorgaben in [AGENTS.md](AGENTS.md).
+
+## Wortkapsel seit Demo_V14
+
+- [Metallrahmen, transparentes PNG, 240 × 90 px](assets/pickups/word-capsule-frame.png)
+- [Energiekern, transparentes PNG, 64 × 64 px](assets/pickups/word-energy-core.png)
+
+Aus den vom Nutzer gelieferten Gemini-Vorlagen exportiert.

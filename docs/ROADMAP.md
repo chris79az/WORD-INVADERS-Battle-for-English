@@ -16,7 +16,7 @@ Stand: 26.12.2026. Abgeschlossen gilt erst nach Speicherung und Nachweis. Die Re
 
 ## Aktuelle HTML-Demo und nächste Schritte
 
-Wir iterieren an [Demo_V12](../demo/index.html), dem Endlos-Shooter mit freier Bewegung und Wortboni. Die verwendeten Raumschiff-Varianten liegen in der [Grafikbibliothek](../ASSETS.md). Für Demo-Iterationen gilt ein kurzer Browser-Test, ein Changelog-Eintrag und die bestehende Cloudflare-Adresse für die freigegebene neueste Version. Schritt 5 und der Engine-Aufbau folgen bei gesondertem Auftrag.
+Wir iterieren an [Demo_V13](../demo/index.html) (Phaser 4, Vorschau; live ist noch Demo_V12), dem Endlos-Shooter mit freier Bewegung und Wortboni. Die verwendeten Raumschiff-Varianten liegen in der [Grafikbibliothek](../ASSETS.md). Für Demo-Iterationen gilt ein kurzer Browser-Test, ein Changelog-Eintrag und die bestehende Cloudflare-Adresse für die freigegebene neueste Version. Schritt 5 und der Engine-Aufbau folgen bei gesondertem Auftrag.
 
 ## Freigabepolitik
 - Entwicklungsmodus seit 26.12.2026: HTML-Demo nach kurzem Browser-Test direkt mergen und live schalten (siehe AGENTS.md).
@@ -33,7 +33,7 @@ Wir iterieren an [Demo_V12](../demo/index.html), dem Endlos-Shooter mit freier B
 | D02 | Normales Auto-Feuer unabhängig von Wortzielen | Nutzerkritik und überarbeitetes Konzept |
 | D03 | Feste Wortoptionen, separater Steuerbereich; keine unbeabsichtigte Antwort | Historischer Entwurf, für die aktuelle HTML-Demo durch D14 ersetzt |
 | D04 | iPhone zuerst, Laptop ebenfalls | Aktuell HTML-Demo, Engine später |
-| D05 | TypeScript, Phaser 3, Vite, Cloudflare Workers/D1, später Durable Objects | Architekturvorschlag aus Gespräch; Versionswahl in Schritt 5 |
+| D05 | TypeScript, Phaser 4, Vite, Cloudflare Workers/D1, später Durable Objects | Architekturvorschlag aus Gespräch; Versionswahl in Schritt 5 |
 | D06 | 445 Schulvokabeln, keine Zwangsbarrieren, falsche Antworten 0 XP | Gemeinsamen Walldorf-Bestand prüfen, kein eigener Import |
 | D07 | 60 s / 3 Leben / 10 Startwörter / 10 Lern-XP / 25 Action-Punkte | Historische V3-Referenz, heutige Runde ohne Limit |
 | D08 | Schreibaufgaben zwischen Missionen; gemeinsame Walldorf-Lernstufen und XP-Regel (Üben bis 10 je Wort/Tag) | 20 Schreib-XP zurückgestellt; keine abweichende Lernlogik |

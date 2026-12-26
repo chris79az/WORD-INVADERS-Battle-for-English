@@ -40,3 +40,16 @@ Weitere Gegnertypen, bessere Triebwerksanimation, ein eigener Impuls für den R�
 ## Animation in der HTML-Demo
 
 Rumpf-Sprites haben einen gleichen Bildmittelpunkt. Triebwerk, Neigung, Schadensmarkierungen und Waffen sind eigene Canvas-Ebenen, die sich mit dem Schiff bewegen. Bei zwei Leben sind erste Spuren am Rumpf zu sehen. Bei einem Leben kommen eine dunkle Schadensfläche und Funken hinzu. Der Doppellaser fährt seitlich aus und hat eigene Mündungsblitze. Explosion und Druckwelle laufen als kurze Effekte im Spiel.
+
+## Gemalte Schiffsvarianten
+
+Die Varianten sind transparent freigestellte PNGs mit 128 × 128 px, identischem Bildmittelpunkt und einheitlichem Rand. Die Flugrichtung ist in der Grafik festgelegt. Alle vier wurden auf dunklem Hintergrund bei 36 px betrachtet.
+
+| Variante | Rolle und Silhouette | Datei |
+| --- | --- | --- |
+| Scout | Wendiges Spielerschiff mit schlanker Spitze und geschwungenen Flügeln, Nase nach oben | [player-scout.png](assets/ships/variants/player-scout.png) |
+| Kanonenboot | Schwereres Spielerschiff mit zwei breiten Seitengondeln, Nase nach oben | [player-heavy.png](assets/ships/variants/player-heavy.png) |
+| Stachel | Flacher olivgrüner Gegner mit gegabelter Spitze, Nase nach unten | [enemy-stinger.png](assets/ships/variants/enemy-stinger.png) |
+| Bollwerk | Kompakter gepanzerter Gegner mit breiten Schultern und stumpfem Bug nach unten | [enemy-bulwark.png](assets/ships/variants/enemy-bulwark.png) |
+
+Die PNGs wurden mit dem eingebauten ImageGen ausgehend vom vorhandenen gemalten Stilentwurf erstellt. Gemeinsame Vorgaben waren senkrechte orthografische Draufsicht, geschichtete Metallplatten, starke Silhouetten und transparenter Hintergrund. Diese Varianten stehen für spätere Spieltests und Schadens- oder Waffenebenen zur Auswahl.

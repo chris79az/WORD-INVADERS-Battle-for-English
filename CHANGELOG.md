@@ -9,6 +9,7 @@ Hier stehen die veröffentlichten HTML-Demos, die Entscheidungen zwischen den Ve
 - Lädt Schulvokabeln über den eigenen Worker und die Wortlisten-API des Learning-Backends. Bei Ausfall oder fehlendem Service Binding startet das Spiel mit den Beispielwörtern.
 - Aus der Wortliste entstehen Fragen mit einer richtigen und zwei unterschiedlichen falschen Optionen. Wörter mit übereinstimmenden deutschen Bedeutungen dienen nicht als falsche Optionen.
 - Kurzer Browser-Test mit erfundenem Katalog und mit fehlendem Service Binding. In beiden Fällen ließ sich eine Runde starten.
+- LB7 lokal geprüft: Beide Worker waren über ein Service Binding verbunden. Die isolierte D1 lieferte sechs synthetische Wörter und der Browser startete mit einer Frage aus diesem Katalog.
 
 ## Demo_V18
 

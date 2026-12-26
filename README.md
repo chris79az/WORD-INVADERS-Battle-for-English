@@ -21,8 +21,8 @@ Cloudflare Workers Builds baut aus diesem Repo (`wrangler.jsonc`, `scripts/build
 
 ## Status
 
-Die HTML-Demo läuft mit Phaser 4. Demo_V19 bereitet die 410 vorhandenen Schulvokabeln als erste Anbindung an das Learning-Backend vor. Bis die Wortliste erreichbar ist, verwendet das Spiel seine Beispielwörter.
+Die HTML-Demo läuft mit Phaser 4. Ab Demo_V19 kommen die 410 Schulvokabeln aus dem Learning-Backend. Ist die Wortliste nicht erreichbar, verwendet das Spiel seine Beispielwörter.
 
 ## Wortliste aus dem Learning-Backend
 
-Das Spiel lädt die Vokabeln über `GET /api/vocabulary`. Der Word-Invaders-Worker ruft dafür `GET /v1/words` über das Service Binding `LEARNING_BACKEND` auf. Sobald der Ziel-Worker bereitsteht und die Anbindung freigegeben ist, lässt sich das Binding unter `services` in `wrangler.jsonc` mit `{"binding":"LEARNING_BACKEND","service":"learning-backend"}` eintragen. Das Spiel erwartet das Format `{ version, words: [{ en, de, means, unit }] }`. Profile, gemeinsame Lern-XP und Antwortspeicherung folgen später. [API-Vertrag](https://github.com/chris79az/Learning-Backend/blob/main/docs/LB5.md)
+Das Spiel lädt die Vokabeln über `GET /api/vocabulary`. Der Word-Invaders-Worker ruft `GET /v1/words` über das Service Binding `LEARNING_BACKEND` auf. Das Binding ist in `wrangler.jsonc` eingetragen. Das Spiel erwartet das Format `{ version, words: [{ en, de, means, unit }] }`. Profile, gemeinsame Lern-XP und Antwortspeicherung folgen später. [API-Vertrag](https://github.com/chris79az/Learning-Backend/blob/main/docs/LB5.md)

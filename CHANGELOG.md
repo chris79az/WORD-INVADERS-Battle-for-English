@@ -4,7 +4,13 @@ Hier stehen die veröffentlichten HTML-Demos, die Entscheidungen zwischen den Ve
 
 [Spielbare Demo auf Cloudflare](https://word-invaders-battle-for-english.sjczg55sg8.workers.dev/) · [Aktuelle HTML-Datei](demo/index.html) · [Archiv](reference/archive/)
 
-## Demo_V18 · Aktuell
+## Demo_V19 · Wortliste
+
+- Lädt Schulvokabeln über den eigenen Worker und die Wortlisten-API des Learning-Backends. Bei Ausfall oder fehlendem Service Binding startet das Spiel mit den Beispielwörtern.
+- Aus der Wortliste entstehen Fragen mit einer richtigen und zwei unterschiedlichen falschen Optionen. Wörter mit übereinstimmenden deutschen Bedeutungen dienen nicht als falsche Optionen.
+- Kurzer Browser-Test mit erfundenem Katalog und mit fehlendem Service Binding. In beiden Fällen ließ sich eine Runde starten.
+
+## Demo_V18
 
 [HTML-Quelldatei](demo/index.html)
 

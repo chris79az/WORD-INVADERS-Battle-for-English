@@ -1,9 +1,10 @@
 {
   "name": "word-invaders-battle-for-english",
+  "main": "src/worker.mjs",
   "compatibility_date": "2026-12-26",
   "workers_dev": true,
   "preview_urls": true,
   "previews": {},
   "build": { "command": "node scripts/build.mjs" },
-  "assets": { "directory": "./dist" }
+  "assets": { "directory": "./dist", "binding": "ASSETS" }
 }

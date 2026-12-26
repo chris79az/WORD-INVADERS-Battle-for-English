@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>WORD INVADERS – Battle for English | Demo_V18</title>
+<title>WORD INVADERS – Battle for English | Demo_V19</title>
 <style>body{box-sizing:border-box;margin:0;height:100vh;height:100dvh;padding:8px;padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(12px,env(safe-area-inset-bottom));padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right));background:#07101f;}</style>
 </head>
 <body>
@@ -43,7 +43,7 @@
     #wi3 .feedback[data-kind=bad]{color:#ffc1ab}
   </style>
   <div class="shell">
-    <div class="top"><span class="brand">WORD INVADERS · Demo_V18</span><button type="button" class="pause" id="w3-pause" disabled>Pause</button></div>
+    <div class="top"><span class="brand">WORD INVADERS · Demo_V19</span><button type="button" class="pause" id="w3-pause" disabled>Pause</button></div>
     <div class="score">
       <div><small>PUNKTE</small><strong id="w3-score">0</strong></div>
       <div><small>LEBEN</small><strong id="w3-life" style="color:#ff829b">♥♥♥</strong></div>
@@ -78,7 +78,8 @@
     const ENEMY_WAVES=[[0,4],[2],[1,3],[4],[0,2,4],[1],[2,4],[0]];
     const clamp=(n,min,max)=>Math.max(min,Math.min(max,n));
     const random=n=>Math.random()*n;
-    const words=[['Fenster','window','wall','door'],['Schule','school','street','station'],['Tasche','bag','box','book'],['Apfel','apple','orange','bread'],['Bleistift','pencil','paper','ruler'],['Garten','garden','kitchen','bedroom'],['Vogel','bird','fish','horse'],['Schlüssel','key','clock','phone'],['Wasser','water','milk','juice'],['Sonne','sun','moon','star'],['Stuhl','chair','table','bed'],['Freund','friend','teacher','brother']];
+    const exampleWords=[['Fenster','window','wall','door'],['Schule','school','street','station'],['Tasche','bag','box','book'],['Apfel','apple','orange','bread'],['Bleistift','pencil','paper','ruler'],['Garten','garden','kitchen','bedroom'],['Vogel','bird','fish','horse'],['Schlüssel','key','clock','phone'],['Wasser','water','milk','juice'],['Sonne','sun','moon','star'],['Stuhl','chair','table','bed'],['Freund','friend','teacher','brother']];
+    let words=exampleWords;
     const directions={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};
     const stars=Array.from({length:85},(_,i)=>({x:random(W),y:random(1),r:.45+(i%3)*.52,speed:9+(i%3)*23}));
     // Bildschlüssel → Datei; Phaser lädt alle vor dem ersten Start.
@@ -117,6 +118,41 @@
         [result[i],result[j]]=[result[j],result[i]];
       }
       return result;
+    }
+    async function loadWords(){
+      feedback('Wortliste wird geladen …');
+      try{
+        const response=await fetch('/api/vocabulary',{signal:AbortSignal.timeout(3000)});
+        if(!response.ok)throw new Error('Wortliste nicht verfügbar');
+        const catalog=await response.json();
+        const unique=new Map();
+        for(const word of catalog.words){
+          if(typeof word?.en!=='string'||typeof word.de!=='string')continue;
+          const en=word.en.trim(),de=word.de.trim();
+          if(!en||!de)continue;
+          const key=en.toLowerCase();
+          const translations=[de,...(Array.isArray(word.means)?word.means:[])];
+          const meanings=new Set(translations.filter(value=>typeof value==='string')
+            .flatMap(value=>value.split(/[,;/]/)).map(value=>value.trim().toLowerCase()).filter(Boolean));
+          unique.set(key,{en,de,key,meanings});
+        }
+        const entries=[...unique.values()];
+        const questions=entries.flatMap(word=>{
+          const wrong=entries.filter(other=>other!==word&&
+            !(' '+other.key+' ').includes(' '+word.key+' ')&&
+            !(' '+word.key+' ').includes(' '+other.key+' ')&&
+            ![...other.meanings].some(meaning=>word.meanings.has(meaning)));
+          if(wrong.length<2)return [];
+          return [[word.de,word.en,...shuffle(wrong).slice(0,2).map(other=>other.en)]];
+        });
+        if(questions.length<3)throw new Error('Zu wenige eindeutige Fragen');
+        words=questions;
+        feedback('Schulvokabeln geladen');
+      }catch{
+        feedback('Wortliste nicht verfügbar · Beispielwörter aktiv');
+      }finally{
+        el('start').disabled=false;
+      }
     }
     function feedback(text,kind=''){
       el('feedback').textContent=text;
@@ -565,7 +601,7 @@
           for(const [key,url] of Object.entries(IMAGES))this.load.image(key,url);
         },
         create(){
-          scene=this;view=createView();fitField();el('start').disabled=false;
+          scene=this;view=createView();fitField();void loadWords();
         },
         update(time,delta){
           if(state==='play')update(Math.min(.05,Math.max(0,delta/1000)));

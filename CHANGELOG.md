@@ -4,7 +4,24 @@ Hier stehen die veröffentlichten HTML-Demos, die Entscheidungen zwischen den Ve
 
 [Spielbare Demo auf Cloudflare](https://word-invaders-battle-for-english.sjczg55sg8.workers.dev/) · [Demo-Dateien im Repo](reference/demo/)
 
-## Demo_V6 · 26.12.2026 · Aktuell
+## Demo_V7 · 26.12.2026 · Aktuell
+
+[HTML-Quelldatei](reference/demo/Demo_V7.html)
+
+### Besprochen
+
+Das Schildschiff war als Idee interessant, machte in der Demo aber keinen Spaß. Der Schieber band die Bewegung an den unteren Rand. Gewünscht ist freies Fliegen in einem größeren Spielfeld im iPhone-14-Format. Übersetzungen werden zu Boni, die auf dem Flugweg liegen. Nach der Idee mit mehreren Wörtern wurde eine einzelne sichtbare Übersetzung vereinbart. So bleiben Flugweg und Ausweichmöglichkeiten klarer.
+
+### Enthalten
+
+- Ziehen im Spielfeld bewegt das Schiff frei in beide Richtungen. Der Finger kann überall ansetzen. Das Schiff fliegt relativ zur Fingerbewegung, und das Auto-Feuer läuft weiter. Am Rechner steuern auch die Pfeiltasten.
+- Das Spielfeld nutzt die verfügbare Höhe. Oben bleiben das gesuchte deutsche Wort und die Spielanzeigen. Gegner und Wortbonus können gleichzeitig erscheinen.
+- Jeweils ein englisches Wort treibt durch das Spielfeld. Das richtige Wort gibt beim Einsammeln 50 Spielpunkte und 10 Lern-XP. Danach erscheint das nächste deutsche Wort.
+- Berühren eines falschen Wortes löst einen Treffer aus und zeigt die richtige Übersetzung. Das gesuchte Wort bleibt stehen. Ein Wort darf vorbeifliegen. Danach erscheint die nächste Option zur selben Frage.
+
+Kurzer Browser-Test mit simulierter Touch-Steuerung im iPhone-14-Format: vertikale und horizontale Bewegung, ein sichtbares Wort, Punkte für einen richtigen Kontakt und Lebensverlust für einen falschen Kontakt.
+
+## Demo_V6 · 26.12.2026
 
 [HTML-Quelldatei](reference/demo/Demo_V6.html) · [Implementierung](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/commit/a496471f1469dcbb704c66e83eed15a27ed8689e)
 

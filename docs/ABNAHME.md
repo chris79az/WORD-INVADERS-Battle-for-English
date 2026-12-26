@@ -1,5 +1,11 @@
 # Prüf- und Abnahmeplan
-Stand 26.12.2026. Sollprüfungen für den späteren Engine-Build, keine Behauptung ihrer Durchführung. V3-Referenztests und Grenzen: [Demo-Archiv](../reference/archive/README.md).
+## Kurztest für die aktuelle HTML-Demo
+
+Prüfe bei einer neuen Demo einmal kurz im mobilen Browser, was geändert wurde. Der aktuelle Referenzstand ist [Demo_V10](../demo/index.html) mit freier X/Y-Steuerung, Wortboni und Endlosflug. Die konkrete Prüfung und das Ergebnis gehören ins [Changelog](../CHANGELOG.md). Ein simulierter Touch-Test und eine echte iPhone-Safari-Abnahme werden getrennt ausgewiesen.
+
+## Historische Referenz und spätere Engine-Abnahme
+
+Die folgenden V3-Szenarien halten frühere Spielregeln und geplante Engine-Prüfungen fest. Die aktuelle Demo folgt dem [aktuellen Spielkonzept](SPIELKONZEPT.md#aktuelle-html-demo). Die historischen Prüfnachweise liegen im [Demo-Archiv](../reference/archive/README.md).
 
 ## Grundprinzip
 Fehler, die Lernfortschritt verfälschen, Eingaben falsch interpretieren, Leben/Spielzugang durch Wortfehler beeinflussen oder Bedienelemente abschneiden, sind Release-Blocker. Identische Eingabewege in logischen Tests und Browser-E2E prüfen. Keine Live-Freigabe ohne passende grüne Suite sowie echte iPhone- und Laptop-Abnahme; tatsächliche Resultate je Release mit Commit/Version, Gerät, OS/Browser, Datum, Ergebnis und Abweichung dokumentieren.

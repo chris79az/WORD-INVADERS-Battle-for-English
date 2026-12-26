@@ -1,5 +1,20 @@
 # Spiel- und Lernkonzept
-**WORD INVADERS – Battle for English** · Grundlagenfassung 26.12.2026
+**WORD INVADERS – Battle for English**
+
+## Aktuelle HTML-Demo
+
+Grundlage für die nächste Iteration ist [Demo_V10](../demo/index.html). Die Entwicklung von der ursprünglichen Referenz bis zu diesem Stand ist im [Changelog](../CHANGELOG.md) dokumentiert.
+
+- Endlosflug mit drei Startleben. Das Spiel endet bei null Leben. Die Spielrunde hat keinen Timer.
+- Das eigene Schiff folgt dem Finger relativ in X und Y. Ziehen funktioniert überall im Spielfeld. Am Laptop gehen auch die Pfeiltasten. Die Waffe feuert automatisch auf normale Gegner.
+- Oben steht ein deutsches Wort. Im Feld erscheint ein englischer Kandidat nach dem anderen, möglichst mit freier Flugbahn. Man sammelt ihn durch Überfliegen ein oder lässt ihn vorbeiziehen.
+- Richtig: 50 Spielpunkte und 10 lokale Demo-Lern-XP. Die Druckwelle räumt Gegner und ihre Schüsse ab, neue Gegner setzen kurz aus und der Doppellaser feuert sechs Sekunden lang. Danach wechselt das gesuchte Wort.
+- Falsch: ein Treffer im Spiel, solange das Schiff nicht gerade kurz unverwundbar ist. Die richtige Übersetzung erscheint, das gesuchte Wort bleibt stehen. Vorbeigeflogene Wörter zählen als unbeantwortet.
+- Schiffe werden in senkrechter Draufsicht gezeigt. Triebwerk, Waffen, Schadensstufen und Explosionen sind getrennte Grafikebenen bzw. animierte Canvas-Effekte. Die [Grafikbibliothek](../ASSETS.md) enthält weitere Schiffsvarianten für die nächste Iteration.
+
+## Produktziel und ursprüngliche Grundlagen
+
+Die folgenden Abschnitte halten den früheren Entwurf und die weiterführende Produktplanung fest. Für Steuerung, Treffer und Zeitlimit der aktuellen Demo gilt der Abschnitt oben.
 
 ## 1. Produktziel, Zielgruppe, Grenzen
 Ein eigenständiges, motivierendes Arcade-Weltraumspiel für 11–14-Jährige, das englische Einzelwörter trainiert. Primär iPhone/Safari, sekundär Laptop. Ein Spieler soll freiwillig kurze Missionen wiederholen und nebenbei seinen Schulwortschatz aufbauen. 20 Minuten freiwilliges Spielen und 50–100 Wortversuche sind langfristige Motivations-/Durchsatzhypothesen, keine Pflicht, kein bewiesener Lernerfolg. Kinder müssen jederzeit aufhören können.
@@ -9,7 +24,7 @@ Ein eigenständiges, motivierendes Arcade-Weltraumspiel für 11–14-Jährige, d
 - Kein Sprach-/Mikrofonzwang, keine Satzübersetzung im Release 1. Die Referenzdemo ist stumm; Musik und Geräusche sind nicht verbindlich entschieden und nicht Teil der Engine-Grundlage.
 - Keine Werbung, Käufe, offene Chats oder manipulative Streak-Strafen im geplanten ersten Release. Multiplayer erst später, niemals als funktionsloser Button.
 
-## 2. Spielschleife
+## 2. Historische Spielschleife der V3-Referenz
 1. Profil/Unit (später) und Mission wählen. Kurzstart ohne Wiederholungszwang.
 2. Raumschiff unten, Auto-Feuer läuft selbständig. Normale Gegner und rote Geschosse; Bewegung horizontal, Treffen und Ausweichen.
 3. Eine deutsche Vokabel erscheint in einer festen Fragezeile. Drei eindeutige englische Optionen in festen Schaltflächen; violette Wortdrohnen spiegeln sie positionsgleich.
@@ -21,8 +36,8 @@ Ein eigenständiges, motivierendes Arcade-Weltraumspiel für 11–14-Jährige, d
 ### Beispiel
 Frage „Fenster“; links door, Mitte window, rechts wall. Schiff steht links. Spieler zieht nach rechts; normale grüne Gegner können getroffen werden, Wortdrohnen bleiben unbeschädigt. Tippt bewusst auf window, Spezialstrahl trifft die Wortdrohne Mitte (unabhängig von Schiffsposition). Bei bestehender XP-Berechtigung 10 Lern-XP; Doppellaser unabhängig davon. Tippt bewusst auf wall: 0 Lern-XP, „Fenster = window“, keine direkte Auswirkung auf Leben. Dieselbe Vokabel erscheint nach anderen Wörtern erneut.
 
-## 3. Steuerung und Anzeige
-### Hochformat iPhone – verbindliche Struktur
+## 3. Historische Steuerung und Anzeige
+### Hochformat iPhone in der V3-Referenz
 - Kopf: kurze Titelkennung, Pause; Spielpunkte, Leben, Lern-XP, Missionsfortschritt.
 - Dominantes Spielfeld: normale Gegner, rote Gefahren, drei fest positionierte/lesbare violette Ziele. Keine Auswahl durch Antippen der Spielwelt im Kernkonzept.
 - Feste Fragezeile, direkt darunter drei gleich große native Antwortflächen (Zielgröße mindestens 44×44 CSS-Pixel, im Prototyp mindestens 48 px hoch). Eindeutige Wortbeschriftung unabhängig von Farbe.
@@ -38,7 +53,7 @@ Frage „Fenster“; links door, Mitte window, rechts wall. Schiff steht links. 
 ### Lesbarkeit/Barrierearmut
 Keine blinkenden Zwangseffekte, keine alleinige Rot/Grün-Codierung (Formen, Wörter und Texte unterscheiden). Kontrast, Systemschrift, native Fokuszustände, größere Texte ohne Überlappungen, reduzierte Effekte bei systemseitiger Bewegungseinstellung als Soll. Kein Sound für Bedienbarkeit erforderlich. Ergebnis nicht ausschließlich über Animation/Farbe vermittelt.
 
-## 4. Regeln für Action
+## 4. Historische Regeln für Action
 | Objekt | Verhalten | Treffer/Folge |
 |---|---|---|
 | Normale Gegner | Eigene Form, beweglich, Angriffsmuster | Laser treffen, Spielpunkte; keine Lern-XP |
@@ -60,6 +75,8 @@ Walldorf-D1 ist die einzige führende Quelle für Kinderprofile, Schulwörter, U
 Walldorf nutzt derzeit englische Wortschlüssel in Kleinschreibung für den Lernkasten sowie en/de/means/unit und Katalogmarke. Dieselben Identitäten und Versionen in beiden Spielen verwenden; keine parallelen IDs für dieselben Wörter. Varianten derselben Bedeutung sind keine falschen Distraktoren.
 
 ### Bewertung
+Die folgende Tabelle beschreibt die frühere Action-Kopplung und die geplanten gemeinsamen XP-Regeln. In Demo_V10 richtet sich die Wirkung einer Wortkollision nach der aktuellen Spielbeschreibung oben.
+
 | Ereignis | Gemeinsame Lern-XP | Action-Auswirkung |
 |---|---:|---|
 | Richtige Auswahl (ein Versuch) | bis 10 nach Tagesregel | Bonuswaffe auch ohne XP |
@@ -81,7 +98,7 @@ Aktuell vergibt Walldorf 10 XP fürs Üben (kind=practice), 30 XP für Abenteuer
 - Report: beantwortet, korrekt, falsch, Lern-XP (bestätigt/ausstehend), fällige/unsichere Wörter. Wörterbuch, Lernfortschritt und freies Training als separate Funktionen.
 
 ## 6. Progression und Modi
-Release-1-Ziel: ein Einzelspieler-Arcade-Modus, eine Mission als vertikaler Durchstich, mehrere kurze Missionen erst nach erfolgreicher Abnahme. Eine 60-Sekunden-Mission dient als Demo; spätere Werte 2–5 Minuten sind Hypothesen und per Test festzulegen.
+Der aktuelle Einzelspieler-Prototyp ist ein Endlos-Shooter. Kampagne, Challenges und zusätzliche Modi bleiben spätere Ausbauideen.
 - Kampagne: Erde, Asteroidenraum, Alien-Galaxie, Mutterschiff als eigene Themen; Originaldesigns. Boss-/Wellenlogik später.
 - Survival, Challenge, Koop, kompetitiver Multiplayer, Tagesaufgabe, Ranglisten: spätere Ausbaustufen, nicht versteckt in Release 1.
 - Schwierigkeitsgrade beeinflussen Gegnerzahl/-geschwindigkeit/Attacken, nicht Wortkenntnisse. Kein höherer XP-Ertrag nur durch schnelle Reaktion; Eltern/Spieler wählen in getrennten Einstellungen Lern-Unit und Action-Level.
@@ -91,5 +108,5 @@ Release-1-Ziel: ein Einzelspieler-Arcade-Modus, eine Mission als vertikaler Durc
 Vorhandenes Walldorf-Kinderprofil bewusst verknüpfen; identische Spieler-ID, kein zweites Kinderkonto, keine Zuordnung allein anhand des Namens. Gemeinsamer Lernfortschritt und Elternbereich. Gespeicherte Unit übernehmen, temporäre Missionsauswahl ändert sie nicht ohne bewusste Auswahl. Eltern-Lernreset gilt in beiden Spielen und verwirft veraltete Offline-Antworten. Spielreset in Word Invaders berührt weder Walldorf-Abenteuerstand noch Lernhistorie und umgekehrt. Zugriff über künftig profilgebundene autorisierte Session (kein bloßes Übermitteln einer Spieler-ID). Der aktuelle Zugang muss für die gemeinsame API gesondert abgesichert werden. Kein öffentliches Leaderboard mit Klarnamen, minimale Daten, kein Werbetracking; Löschung/Export zentral, rechtliche Prüfung vor Release. Ohne Netz bzw. ohne verknüpftes Profil darf lokal gespielt werden, aber kein unbestätigter Lernstand als globaler Fortschritt gelten.
 
 ## 8. Referenz und offene Entscheidungen
-Version 3 zeigt: 60 Sekunden, drei Leben, 10 Startwörter aus zwölf, Wiederholung, lokal 10 XP je richtiger Antwort (ohne Tagesgrenze; nicht maßgeblich für die spätere Synchronisierung), 25 Punkte pro normalem Gegner, 8 s Doppellaser, Schild nach jeder dritten richtigen Auswahl. Diese Zahlen sind Prototyp-Baseline für erste Engine-Tests, keine endgültige Balance.
+Version 3 zeigt: 60 Sekunden, drei Leben, 10 Startwörter aus zwölf, Wiederholung, lokal 10 XP je richtiger Antwort (ohne Tagesgrenze; nicht maßgeblich für die spätere Synchronisierung), 25 Punkte pro normalem Gegner, 8 s Doppellaser, Schild nach jeder dritten richtigen Auswahl. Das sind historische Referenzwerte. Die aktuelle Demo verwendet die Regeln aus dem Abschnitt oben.
 Offen: tatsächlicher iPhone-Gerätetest und Einhand-Ergonomie, gemeinsame fachliche Freigabe eventuell geänderter Lernregeln, Endbalance, Prüfung des gemeinsamen Walldorf-Wortbestands und API-Freigabe, endgültige Grafik/Sound, Querformat, Profile/Offline-Sync-Freigabe, Namens-/Rechteprüfung. Änderungen erst in den dafür vorgesehenen Schritten, keine Engine im Grundlagenauftrag.

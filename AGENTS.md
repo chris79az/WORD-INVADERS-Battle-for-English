@@ -6,28 +6,27 @@ Diese Regeln gelten für alle Agenten und Mitwirkenden im Repository chris79az/W
 - Eigenständiger, originaler Arcade-Weltraum-Shooter mit integriertem Englischtraining für Kinder von 11–14 Jahren. Kein Nachbau fremder Spiele, keine fremden Grafiken, Musik, Level oder Quelltexte ohne nachgewiesene Rechte.
 - Vollständiger Projekttitel: **WORD INVADERS – Battle for English**.
 - Walldorf Adventure bleibt eigenständig. Ab Schritt 8 nutzen beide Spiele das gemeinsame Walldorf-Lernsystem (Profile, Wortbestand, Historie, XP, Lernkasten, Elternbereich). Walldorf bleibt Datenhoheit; kein zweiter autoritativer Lernbestand und kein direkter D1-Zugriff durch Word Invaders. Bis zur separaten Freigabe weder Walldorf-Repository noch Datenbank, Worker, API oder Deployment ändern. Zunächst mit Mock und isolierten Testdaten testen.
-- Im aktuellen Auftrag ausschließlich Schritte 1–4: Regeln, Konzept, Architektur, Referenzdemo. Kein Engine-Code, keine Abhängigkeiten installieren, keine Cloudflare-Einrichtung.
-- Verbindliche Produktregeln in docs/SPIELKONZEPT.md, technische Ziele in docs/ARCHITEKTUR.md, Prüfkriterien in docs/ABNAHME.md. docs/ROADMAP.md definiert die Reihenfolge. Die Referenzdemo dokumentiert einen Prototyp, nicht die endgültige Implementierung. Bei Widerspruch gelten zuerst ausdrückliche Nutzerentscheidungen, dann diese Dokumente. Abweichungen dokumentieren.
+- Aktuell iterieren wir an der eigenständigen HTML-Demo unter [`demo/index.html`](demo/index.html). Der Aufbau der Phaser-Engine und die produktive Walldorf-Anbindung sind spätere Schritte mit eigenem Auftrag.
+- Für Arbeit an der Demo gelten die ausdrücklichen Nutzerentscheidungen und der Abschnitt [Aktuelle HTML-Demo](docs/SPIELKONZEPT.md#aktuelle-html-demo). Architektur, Abnahmeplan und Roadmap unterscheiden den Prototyp vom späteren Engine-Build. Frühere Spielvarianten stehen im Changelog und im Archiv.
 
 ## 2. Arbeitsablauf
-- Engine zuerst, Grafik und Zusatzfunktionen später. Kleine, logisch abgeschlossene Arbeitspakete; keine ungefragten Nebenbaustellen.
+- Die HTML-Demo in kleinen, nachvollziehbaren Schritten weiterentwickeln. Den späteren Engine-Build getrennt planen.
 - Vor Änderungen: aktuellen Branch, Arbeitsstand und betroffene Anforderungen lesen; bestehendes nicht blind überschreiben. AGENTS.md und die unmittelbar relevanten Dokumente lesen, keine unnötigen Vollscans.
 - Für Implementierung ab Schritt 5 eigene Branches (codex/<thema>, claude/<thema>), Pull Requests, keine parallelen Änderungen derselben Dateien ohne Abstimmung. Zentrale Arbeitsreservierung über ein GitHub-Issue (anzulegen, wenn Entwicklung startet).
 - Commit je abgeschlossenem Arbeitspaket; Zwischenergebnisse auf GitHub sichern. Commit-Nachricht benennt Umfang, Prüfergebnis und bekannte Einschränkungen in der Übergabe. Keine Force-Pushes, keine destruktiven Resets, keine verdeckten Änderungen.
 - main ist die freigegebene Basis. Erstinitialisierung der Dokumentation ist ausdrücklich erlaubt; später kein Merge/Live-Deployment ohne Freigabe. Staging getrennt; keine automatische Live-Veröffentlichung.
-- Dokumentation, Tests und Implementierung derselben Änderung in einem PR aktuell halten. Relevante Sicherheits- und Datenschutzrisiken sofort transparent machen.
+- Jede Demo-Iteration im selben PR dokumentieren: Demo-Version und Entscheidung in [CHANGELOG.md](CHANGELOG.md) ergänzen, bei Regeländerungen das [Spielkonzept](docs/SPIELKONZEPT.md#aktuelle-html-demo) mitziehen, bei Grafikänderungen [ASSETS.md](ASSETS.md) aktualisieren und betroffene Links prüfen. Im Übergabetext den Stand auf main, den Arbeitsbranch und die Live-Version eindeutig nennen.
 - Rückfragen nur wenn ein erheblicher Konflikt oder irreversible Entscheidung nicht verantwortbar auflösbar ist; sonst sinnvolle Annahmen dokumentieren. Keine unnötigen Bestätigungen verlangen.
-- Effizient arbeiten: nur betroffene Tests während der Umsetzung; einmal passende Gesamtsuite vor Freigabe. Kein dauerndes Wiederholen identischer Tests oder unnötige Screenshots.
+- Für HTML-Demos die geänderte Mechanik einmal kurz im Browser testen. Bei einer freigegebenen Veröffentlichung liefert dieselbe Cloudflare-Adresse nur die neueste Demo aus. Die umfangreiche Geräte- und Release-Abnahme ist Teil des späteren Engine-Builds.
 - Abschlussmeldung kurz: erledigt, Commit/PR, Testergebnis, offene Einschränkungen, nächster Schritt. Nie einen Test, echte Geräteprüfung oder Deployment behaupten, der nicht durchgeführt wurde.
 
-## 3. Unverhandelbare Spielregeln
-- Normales Auto-Feuer trifft ausschließlich normale Gegner. Wortziele können nur durch eine bewusst gewählte Antwort ausgelöst werden. Ein Wechsel der Schiffsposition darf keinen Wortversuch erzeugen.
-- Nur eindeutiges Loslassen derselben Antwortfläche zählt; Ziehen, Abbruch, Überkreuzen, Mehrfachtaps, Steuerung und normale Geschosse dürfen keine Antworten auslösen. Pro Frage genau ein Versuch.
-- Falsche Antwort: 0 Lern-XP, sofort sichtbare richtige Übersetzung, später erneut vorlegen; kein Lebensverlust/kein Zurücksetzen als Folge der falschen Antwort. Keine Verwechslung von Spielpunkten und Lern-XP.
-- Lernsystem nicht als Zwangssperre für Spielfortschritt. Nicht beantwortete Wörter sind keine Fehler. Bonuswaffen belohnen richtige Antworten, Basiswaffen bleiben stets nutzbar.
-- iPhone zuerst: getrennte Steuer- und Antwortbereiche, Einhandbedienung ohne Pflicht zur gleichzeitigen Bedienung; große Touch-Ziele, lesbare Einzelwörter, ausreichend Platz für Safari-Leisten und Safe Areas. Desktop ebenfalls unterstützen.
-- Lern-XP serverseitig verbindlich über die künftig abgesicherte gemeinsame Walldorf-Lern-API; lokale Offline-Werte vor Bestätigung als ausstehend kennzeichnen. Identische Profil-/Wortidentität, Bewertungs- und Wiederholungsregeln, Reset-Grenzen, keine Doppelverbuchung. Richtige Antwort gewährt Spielbonus auch wenn nach Walldorfs Tagesregel keine Lern-XP mehr anfallen. Keine dauerhaften KI-Abfragen im Spiel, keine Mikrofon-/Spracherkennungspflicht.
-- Vor jeder GUI-Änderung die zuletzt freigegebene Referenz prüfen. Neue GUI-Abnahme auf iPhone (echtes Safari-Gerät) und Laptop; Emulation ist keine Gerätefreigabe. Vor Live-Freigabe automatisierte Tests grün.
+## 3. Aktuelle Spielregeln und Lernsystem
+
+- Endlosflug ohne Rundentimer mit freier Bewegung in X/Y. Die Runde endet beim letzten verlorenen Leben.
+- Auto-Feuer trifft normale Gegner. Jeweils ein englischer Wortbonus treibt durchs Feld. Die Übersetzung wird durch Berührung mit dem eigenen Schiff ausgewählt.
+- Richtiges Wort: 50 Spielpunkte, 10 lokale Demo-Lern-XP, Druckwelle mit Räumung von Gegnern und Schüssen sowie sechs Sekunden Doppellaser. Falsches Wort: Treffer nach den Schutzregeln des Spiels, richtige Übersetzung anzeigen, keine Lern-XP. Vorbeifliegen zählt als unbeantwortet.
+- iPhone zuerst. Steuerung durch Ziehen im Spielfeld, mit Einhandbedienung und lesbaren Wörtern. Desktop unterstützt die Pfeiltasten.
+- Lern-XP werden später serverseitig über die abgesicherte gemeinsame Walldorf-Lern-API bestätigt. Lokale Demo-Werte sind davon getrennt. Richtige Antworten belohnen das Spiel auch bei ausgeschöpfter Tagesgrenze für gemeinsame XP. Keine dauerhaften KI-Abfragen im Spiel, keine Mikrofonpflicht.
 
 ## 4. Sicherheit und Verantwortung
 - Keine Secrets, Zugangsdaten, echten Kinderprofile oder privaten Schuldaten committen. Kein öffentliches Leaderboard mit Klarnamen. Minimale Datenerhebung, Elternkontrolle, keine manipulative Kauf-/Belohnungsmechanik.
@@ -35,4 +34,4 @@ Diese Regeln gelten für alle Agenten und Mitwirkenden im Repository chris79az/W
 - Bereits vorhandenen Code nur übernehmen, wenn Herkunft und Rechte klar sind. Keine fremden Levels, Sprites oder Soundtracks nachbauen.
 
 ## 5. Aktuelle Grenze
-Schritte 1–4 sind Grundlagen. Die HTML-Referenzen bleiben unverändert im Archiv; spätere Engine unabhängig entwickeln. Freigabepflicht und Roadmap gelten auch für Claude/Codex und weitere Mitwirkende.
+Jede neue Iteration baut auf der aktuellen HTML-Demo auf. Das Archiv dokumentiert frühere Mechaniken. Claude und Codex verwenden die beschriebenen PR-, Dokumentations- und Freigaberegeln gemeinsam.

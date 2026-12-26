@@ -6,8 +6,8 @@ Diese Bibliothek sammelt eigene Grafiken für **WORD INVADERS – Battle for Eng
 
 | Grafik | Wofür sie da ist | Vorgeschlagene Datei |
 | --- | --- | --- |
-| Spielerschiff | Helle, nach oben gerichtete Silhouette, die auch unter dem Daumen schnell wiederzufinden ist | [player.svg](assets/ships/player.svg) |
-| Standardgegner | Klar unterscheidbare Silhouette und Farbe. Ein Gegnertyp reicht für den ersten Satz. | [enemy-standard.svg](assets/ships/enemy-standard.svg) |
+| Spielerschiff | Helle, nach oben gerichtete Silhouette, die auch unter dem Daumen schnell wiederzufinden ist | [player-painted.png](assets/ships/player-painted.png) |
+| Standardgegner | Klar unterscheidbare Silhouette und Farbe. Ein Gegnertyp reicht für den ersten Satz. | [enemy-standard-painted.png](assets/ships/enemy-standard-painted.png) |
 | Wortkapsel | Durchscheinender Rahmen mit einer ruhigen Fläche für die englische Übersetzung. Derselbe Rahmen für richtige und falsche Wörter. | `pickups/word-capsule.png` |
 | Weltraum-Hintergrund | Dunkles Sternenfeld fürs Hochformat. Kleine Geschosse und Wortbeschriftungen bleiben gut erkennbar. | `backgrounds/starfield.webp` |
 | Treffer und Explosion | Kurzer Trefferblitz und kleine Explosion, wiederverwendbar für einzelne Treffer und gleichzeitig zerstörte Gegner | `effects/hit.png`, `effects/explosion.png` |
@@ -20,14 +20,14 @@ Die Exportgrößen sind Startwerte. Die Anzeigegrößen beziehen sich auf das lo
 
 | Grafik | Exportgröße | Anzeige im Spiel | Format |
 | --- | --- | --- | --- |
-| Spielerschiff | 128 × 128 SVG-Koordinaten | ca. 32 × 36 px | SVG mit Transparenz |
-| Standardgegner | 128 × 128 SVG-Koordinaten | ca. 36 × 22 px | SVG mit Transparenz |
+| Spielerschiff | 128 × 128 px | ca. 36 px sichtbares Motiv | PNG mit Transparenz |
+| Standardgegner | 128 × 128 px | ca. 36 px sichtbares Motiv | PNG mit Transparenz |
 | Wortkapsel | 240 × 90 px | ca. 78 × 29 px | PNG mit Transparenz |
 | Sternenhintergrund | 1200 × 2400 px | füllt das Spielfeld im Hochformat | WebP |
 | Trefferblitz | 64 × 64 px | ca. 20 × 20 px | PNG mit Transparenz |
 | Explosion | 128 × 128 px pro Einzelbild | ca. 40–60 px | PNG mit Transparenz |
 
-- **Schiffe:** Orthografische Draufsicht. Das Spielerschiff zeigt nach oben, der Gegner nach unten. Beide SVGs wurden für dieses Projekt entworfen und im Browser auf dunklem Hintergrund bei 36 px geprüft.
+- **Schiffe:** Orthografische Draufsicht. Das Spielerschiff zeigt nach oben, der Gegner nach unten. Die gemalten Sprites wurden mit ImageGen nach einer eigenen Stilvorlage für dieses Projekt erstellt. Die früheren SVG-Entwürfe liegen daneben in der Bibliothek.
 - **Wortkapsel:** Die englische Beschriftung setzt die Demo selbst. Die Form mit der längsten vorgesehenen Übersetzung prüfen.
 - **Hintergrund:** Motiv und wichtige Details mit Abstand zum Rand platzieren, damit der Zuschnitt auf verschiedenen Bildschirmhöhen funktioniert.
 - **Dateinamen:** Kleinbuchstaben und Bindestriche. Die Dateien liegen unter `assets/`. Die Unterordner werden angelegt, sobald die ersten Dateien da sind.
@@ -36,3 +36,7 @@ Die Exportgrößen sind Startwerte. Die Anzeigegrößen beziehen sich auf das lo
 ## Später
 
 Weitere Gegnertypen, bessere Triebwerksanimation, ein eigener Impuls für den Räum-Effekt, Titelbild und App-Icon. Die Wortkapsel und die Formen von Spieler- und Gegnerschiff sollten zuerst in der Demo ausprobiert werden.
+
+## Animation in der HTML-Demo
+
+Rumpf-Sprites haben einen gleichen Bildmittelpunkt. Triebwerk, Neigung, Schadensmarkierungen und Waffen sind eigene Canvas-Ebenen, die sich mit dem Schiff bewegen. Bei zwei Leben sind erste Spuren am Rumpf zu sehen. Bei einem Leben kommen eine dunkle Schadensfläche und Funken hinzu. Der Doppellaser fährt seitlich aus und hat eigene Mündungsblitze. Explosion und Druckwelle laufen als kurze Effekte im Spiel.

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>WORD INVADERS – Battle for English | Demo_V8</title>
+<title>WORD INVADERS – Battle for English | Demo_V9</title>
 <style>body{box-sizing:border-box;margin:0;height:100vh;height:100dvh;padding:8px;padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(12px,env(safe-area-inset-bottom));padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right));background:#07101f;}</style>
 </head>
 <body>
@@ -37,7 +37,7 @@
     #wi3 .feedback[data-kind=bad]{color:#ffc1ab}
   </style>
   <div class="shell">
-    <div class="top"><span class="brand">WORD INVADERS · Demo_V8</span><button type="button" class="pause" id="w3-pause" disabled>Pause</button></div>
+    <div class="top"><span class="brand">WORD INVADERS · Demo_V9</span><button type="button" class="pause" id="w3-pause" disabled>Pause</button></div>
     <div class="score">
       <div><small>PUNKTE</small><strong id="w3-score">0</strong></div>
       <div><small>LEBEN</small><strong id="w3-life" style="color:#ff829b">♥♥♥</strong></div>
@@ -49,7 +49,7 @@
       <canvas id="w3-canvas" width="360" height="282" aria-label="Spielfeld. Ziehe mit dem Finger, um dein Schiff frei zu bewegen."></canvas>
       <div class="overlay" id="w3-overlay">
         <h2 id="w3-title">Mission 01</h2>
-        <p id="w3-desc">Ziehe irgendwo im Spielfeld, um dein Schiff zu steuern. Sammle das richtige Wort ein, um alle Gegner im Bild zu zerstören. Weiche falschen Wörtern aus.</p>
+        <p id="w3-desc">Ziehe irgendwo im Spielfeld, um dein Schiff zu steuern. Sammle das richtige Wort ein: Eine Druckwelle räumt das Feld und aktiviert den Doppellaser. Weiche falschen Wörtern aus.</p>
         <button type="button" class="primary" id="w3-start">Spiel starten</button>
       </div>
     </div>
@@ -68,7 +68,13 @@
     const random=n=>Math.random()*n;
     const words=[['Fenster','window','wall','door'],['Schule','school','street','station'],['Tasche','bag','box','book'],['Apfel','apple','orange','bread'],['Bleistift','pencil','paper','ruler'],['Garten','garden','kitchen','bedroom'],['Vogel','bird','fish','horse'],['Schlüssel','key','clock','phone'],['Wasser','water','milk','juice'],['Sonne','sun','moon','star'],['Stuhl','chair','table','bed'],['Freund','friend','teacher','brother']];
     const directions={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};
-    const stars=Array.from({length:85},()=>({x:random(W),y:random(1),r:.4+random(1.2)}));
+    const stars=Array.from({length:85},(_,i)=>({x:random(W),y:random(1),r:.45+(i%3)*.52,speed:9+(i%3)*23}));
+    const playerSprite=new Image(),enemySprite=new Image();
+    playerSprite.src='../assets/ships/player-painted.png';
+    enemySprite.src='../assets/ships/enemy-standard-painted.png';
+    const ready=sprite=>sprite.complete&&sprite.naturalWidth>0;
+    const WAVE_TIME=.65,WEAPON_TIME=6;
+    let sky,weaponTime=0,weaponDeploy=0,muzzleTime=0,lean=0,shockwave=null,explosions=[];
     let H=540,state='idle',clock=0,remaining=60,score=0,life=3,xp=0,correct=0,wrong=0,invul=0;
     let ship={x:180,y:420},drag=null,keys=new Set(),enemyDelay=.4,fireDelay=0,attackDelay=2.8;
     let enemies=[],shots=[],hazards=[],particles=[],queue=[],current=null,candidates=[],pickup=null,pickupDelay=0;
@@ -107,6 +113,8 @@
       canvas.height=Math.round(rect.height*ratio);
       g.setTransform(canvas.width/W,0,0,canvas.height/H,0,0);
       ship.y=clamp(ship.y*H/previousHeight,SHIP_RADIUS,H-SHIP_RADIUS);
+      sky=g.createLinearGradient(0,0,W,H);
+      sky.addColorStop(0,'#14283e');sky.addColorStop(.52,'#080e20');sky.addColorStop(1,'#111d36');
     }
     function nextQuestion(){
       if(queue.length===0)queue=shuffle(words).filter(word=>word!==current);
@@ -131,6 +139,7 @@
       state='play';clock=0;remaining=60;score=xp=correct=wrong=invul=0;life=3;
       ship={x:W/2,y:H*.8};enemies=[];shots=[];hazards=[];particles=[];
       enemyDelay=.65;fireDelay=0;attackDelay=2.8;pickupDelay=0;
+      weaponTime=weaponDeploy=muzzleTime=lean=0;shockwave=null;explosions=[];
       queue=shuffle(words);resetInput();nextQuestion();spawnWord(true);hud();
       feedback('Flieg über die richtige Übersetzung.');
       el('pause').disabled=false;el('pause').textContent='Pause';el('overlay').hidden=true;
@@ -154,6 +163,11 @@
         particles.push({x,y,vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed,color,life:.45});
       }
     }
+    function explode(x,y){
+      burst(x,y,'#b4e987',12);
+      burst(x,y,'#ffb25d',8);
+      explosions.push({x,y,time:.36});
+    }
     function takeHit(){
       if(invul>0)return;
       invul=1.1;
@@ -167,11 +181,13 @@
       if(label===current[1]){
         score+=50;xp+=10;correct++;
         burst(x,y,'#73f8cc');
-        for(const enemy of enemies)burst(enemy.x,enemy.y,'#a4f5ae');
+        for(const enemy of enemies)explode(enemy.x,enemy.y);
+        shockwave={x,y,time:WAVE_TIME};
+        weaponTime=WEAPON_TIME;
         enemies=[];hazards=[];
         enemyDelay=Math.max(enemyDelay,1);
         attackDelay=Math.max(attackDelay,1.3);
-        feedback(current[0]+' = '+label+' · +50 Punkte · Gegner zerstört','good');
+        feedback(current[0]+' = '+label+' · +50 Punkte · Doppellaser','good');
         nextQuestion();
       }else{
         wrong++;
@@ -196,6 +212,7 @@
     }
     function moveShip(dx,dy){
       const {x,y}=ship;
+      lean=clamp(lean+dx*.012,-.32,.32);
       ship.x=clamp(x+dx,SHIP_RADIUS,W-SHIP_RADIUS);
       ship.y=clamp(y+dy,SHIP_RADIUS,H-SHIP_RADIUS);
       checkWord(x,y);
@@ -252,6 +269,13 @@
 
     function update(dt){
       clock+=dt;remaining=Math.max(0,remaining-dt);invul=Math.max(0,invul-dt);
+      weaponTime=Math.max(0,weaponTime-dt);
+      muzzleTime=Math.max(0,muzzleTime-dt);
+      lean*=Math.exp(-dt*7);
+      weaponDeploy+=((weaponTime>0?1:0)-weaponDeploy)*Math.min(1,dt*11);
+      if(shockwave){shockwave.time-=dt;if(shockwave.time<=0)shockwave=null}
+      for(const explosion of explosions)explosion.time-=dt;
+      explosions=explosions.filter(explosion=>explosion.time>0);
       if(remaining===0){hud();finish();return}
       let dx=0,dy=0;
       for(const key of keys){dx+=directions[key][0];dy+=directions[key][1]}
@@ -272,7 +296,13 @@
         if(pickupDelay<=0)spawnWord();
       }
       fireDelay-=dt;
-      if(fireDelay<=0){shots.push({x:ship.x,y:ship.y-17});fireDelay=.23}
+      if(fireDelay<=0){
+        const powered=weaponTime>0&&weaponDeploy>.65;
+        for(const offset of powered?[-19,19]:[0]){
+          shots.push({x:ship.x+offset,y:ship.y-(powered?7:17),powered});
+        }
+        fireDelay=powered?.17:.23;muzzleTime=.07;
+      }
       enemyDelay-=dt;
       if(enemyDelay<=0&&enemies.length<6){
         const outsideWordLane=pickup&&WORD_LANES.filter(x=>Math.abs(x-pickup.base)>=WORD_CLEARANCE);
@@ -288,7 +318,7 @@
         const oldY=shot.y;
         shot.y-=415*dt;
         const target=enemies.find(enemy=>!enemy.dead&&Math.abs(shot.x-enemy.x)<17&&oldY>=enemy.y-13&&shot.y<=enemy.y+13);
-        if(target){target.dead=true;shot.dead=true;score+=25;burst(target.x,target.y,'#a4f5ae')}
+        if(target){target.dead=true;shot.dead=true;score+=25;explode(target.x,target.y)}
       }
       shots=shots.filter(shot=>!shot.dead&&shot.y>-10);
       enemies=enemies.filter(enemy=>!enemy.dead&&enemy.y<H+25);
@@ -315,21 +345,72 @@
       points.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));
       g.closePath();g.fill();
     }
+    function drawPlayer(){
+      g.save();g.translate(ship.x,ship.y);g.rotate(lean*.24);g.scale(1-Math.abs(lean)*.5,1);
+      const flicker=.78+.22*Math.sin(clock*54);
+      for(const x of [-5,5]){
+        g.save();g.translate(x,12);g.scale(1,flicker);
+        poly([[-3,0],[0,18],[3,0]],'#1c86e477');
+        poly([[-2,0],[0,12],[2,0]],'#52d7ff');
+        poly([[-1,0],[0,8],[1,0]],'#e3ffff');g.restore();
+      }
+      if(weaponDeploy>.03){
+        for(const side of [-1,1]){
+          g.save();g.translate(side*(8+11*weaponDeploy),2);g.globalAlpha=weaponDeploy;
+          poly([[-4,9],[-4,-3],[-2,-10],[2,-10],[4,-3],[4,9]],'#426078');
+          g.fillStyle='#91f9ef';g.fillRect(-2,-9,4,3);
+          if(muzzleTime>0&&weaponTime>0&&weaponDeploy>.65){
+            poly([[-4,-9],[0,-19],[4,-9]],'#6ef7dc88');
+            poly([[-2,-9],[0,-15],[2,-9]],'#f2ffdc');
+          }
+          g.restore();
+        }
+      }
+      if(ready(playerSprite))g.drawImage(playerSprite,-21,-21,42,42);
+      else{
+        poly([[-16,10],[-7,-8],[0,-17],[7,-8],[16,10],[5,5],[0,11],[-5,5]],'#79e4e6');
+        poly([[0,-10],[4,1],[-4,1]],'#203e69');
+      }
+      if(life<3){
+        poly([[-13,4],[-7,-3],[-4,2],[-7,10]],life===1?'#152030df':'#17283697');
+        g.strokeStyle='#ff9f61';g.lineWidth=1.15;
+        g.beginPath();g.moveTo(-12,4);g.lineTo(-8,2);g.lineTo(-7,7);g.stroke();
+      }
+      if(life===1){
+        poly([[13,3],[8,-1],[5,5],[9,12],[14,9]],'#1c2936e8');
+        g.fillStyle='#ffab67';
+        for(let i=0;i<3;i++){
+          const phase=(clock*3+i/3)%1;
+          g.globalAlpha=1-phase;
+          g.fillRect(8+phase*6,7+phase*17,2,2);
+        }
+        g.globalAlpha=1;
+      }
+      if(invul>.86){
+        g.strokeStyle='#ffc279b0';g.lineWidth=2;g.beginPath();g.arc(0,0,20,0,Math.PI*2);g.stroke();
+      }
+      g.restore();
+    }
     function draw(){
-      g.fillStyle='#07101f';g.fillRect(0,0,W,H);
-      g.fillStyle='#b8d7f0';
+      g.fillStyle=sky||'#07101f';g.fillRect(0,0,W,H);
       for(const star of stars){
-        g.globalAlpha=.35+star.r*.25;
-        g.fillRect(star.x,(star.y*H+clock*20)%H,star.r,star.r*1.6);
+        g.fillStyle=star.speed>40?'#d8efff':'#8fafcb';
+        g.globalAlpha=.3+star.r*.35;
+        g.fillRect(star.x,(star.y*H+clock*star.speed)%H,star.r,star.r*1.65);
       }
       g.globalAlpha=1;
       for(const e of enemies){
         g.save();g.translate(e.x,e.y);
-        poly([[-18,-2],[-11,-11],[11,-11],[18,-2],[12,10],[0,5],[-12,10]],'#b1f3ab');
-        g.fillStyle='#263f48';g.fillRect(-9,-4,6,4);g.fillRect(3,-4,6,4);g.restore();
+        if(ready(enemySprite))g.drawImage(enemySprite,-21,-21,42,42);
+        else poly([[-18,-2],[-11,-11],[11,-11],[18,-2],[12,10],[0,5],[-12,10]],'#b1f3ab');
+        g.restore();
       }
-      g.fillStyle='#6ef7dc';
-      for(const shot of shots)g.fillRect(shot.x-1.6,shot.y-7,3.2,12);
+      for(const shot of shots){
+        g.fillStyle=shot.powered?'#63ffe777':'#41dfe54d';
+        g.fillRect(shot.x-3,shot.y-9,6,18);
+        g.fillStyle='#d9fff0';
+        g.fillRect(shot.x-1,shot.y-7,2,12);
+      }
       g.fillStyle='#ff7796';
       for(const h of hazards){g.beginPath();g.arc(h.x,h.y,4.7,0,Math.PI*2);g.fill()}
       if(pickup){
@@ -339,14 +420,25 @@
         g.font='700 16px system-ui';g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';
         g.fillText(pickup.label,0,0,WORD_WIDTH-12);g.restore();
       }
+      if(shockwave){
+        const progress=1-shockwave.time/WAVE_TIME;
+        const radius=12+progress*Math.hypot(W,H);
+        g.save();g.globalAlpha=(1-progress)*.9;
+        for(const [width,color] of [[11,'#57efd449'],[3,'#b5ffe9']]){
+          g.strokeStyle=color;g.lineWidth=width;g.beginPath();
+          g.arc(shockwave.x,shockwave.y,radius,0,Math.PI*2);g.stroke();
+        }
+        g.restore();
+      }
+      for(const explosion of explosions){
+        const p=1-explosion.time/.36;
+        g.globalAlpha=(1-p)*.85;
+        g.fillStyle=p<.28?'#fff5ce':'#f4a052';
+        g.beginPath();g.arc(explosion.x,explosion.y,4+p*15,0,Math.PI*2);g.fill();
+      }
       for(const p of particles){g.globalAlpha=p.life/.45;g.fillStyle=p.color;g.fillRect(p.x,p.y,3,3)}
       g.globalAlpha=1;
-      g.save();g.translate(ship.x,ship.y);
-      if(invul>0&&Math.floor(clock*12)%2)g.globalAlpha=.38;
-      poly([[-16,10],[-7,-8],[0,-17],[7,-8],[16,10],[5,5],[0,11],[-5,5]],'#79e4e6');
-      poly([[0,-10],[4,1],[-4,1]],'#203e69');
-      poly([[-4,10],[0,17+Math.sin(clock*32)*3],[4,10]],'#ffbb72');
-      g.restore();
+      drawPlayer();
     }
 
     let previous=performance.now();

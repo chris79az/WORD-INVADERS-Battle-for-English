@@ -4,9 +4,26 @@ Hier stehen die veröffentlichten HTML-Demos, die Entscheidungen zwischen den Ve
 
 [Spielbare Demo auf Cloudflare](https://word-invaders-battle-for-english.sjczg55sg8.workers.dev/) · [Aktuelle HTML-Datei](demo/index.html) · [Archiv](reference/archive/)
 
-## Demo_V8 · 26.12.2026 · Aktuell
+## Demo_V9 · 26.12.2026 · Aktuell
 
-[Aktuelle HTML-Quelldatei](demo/index.html)
+[Aktuelle HTML-Quelldatei](demo/index.html) · [Grafikbibliothek](ASSETS.md)
+
+### Besprochen
+
+Die einfachen SVG-Schiffe wirkten zu schematisch. Ein gemalter Entwurf mit metallischen Oberflächen und strenger Draufsicht gab die neue Richtung vor. Schäden, Triebwerke und Zusatzwaffen sollen getrennt animierbar sein. Das Spiel bleibt 2D. Tiefe entsteht durch Darstellung, Licht und Bewegung. Phaser bleibt die geplante Open-Source-Option für einen späteren Engine-Build.
+
+### Enthalten
+
+- Zwei freigestellte, gemalte Schiffe als transparente PNGs. Das eigene Schiff kippt beim Lenken leicht. Die Triebwerke pulsieren und der Sternenhintergrund enthält unterschiedlich schnelle Ebenen.
+- Trefferblitz und sichtbare Schadensstufen am eigenen Schiff. Bei zwei Leben ist der Rumpf beschädigt. Bei einem Leben kommen eine größere dunkle Schadensfläche und Funken hinzu.
+- Ein richtiges Wort bringt weiterhin 50 Punkte und 10 Lern-XP. Eine Druckwelle zeigt den Räum-Effekt, Gegner explodieren und ihre Schüsse verschwinden. Zusätzlich fahren für sechs Sekunden zwei Kanonen für den Doppellaser aus. Gegner setzen nach dem Bonus weiterhin kurz aus.
+- Freie Touch-Steuerung, eine Wortkapsel zur Zeit und Trefferschaden bei falschen Wörtern bleiben Teil der HTML-Demo.
+
+Kurzer Browser-Test mit simulierter Touch-Steuerung im iPhone-14-Format: beide PNG-Sprites geladen, Druckwelle und Doppellaser nach richtigem Wort sichtbar, Lebensverlust und sichtbarer Schaden nach einem falschen Wort.
+
+## Demo_V8 · 26.12.2026
+
+[HTML-Quelldatei](reference/archive/Demo_V8.html)
 
 ### Repo-Struktur
 

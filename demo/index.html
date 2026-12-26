@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>WORD INVADERS – Battle for English | Demo_V14</title>
+<title>WORD INVADERS – Battle for English | Demo_V15</title>
 <style>body{box-sizing:border-box;margin:0;height:100vh;height:100dvh;padding:8px;padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(12px,env(safe-area-inset-bottom));padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right));background:#07101f;}</style>
 </head>
 <body>
@@ -43,7 +43,7 @@
     #wi3 .feedback[data-kind=bad]{color:#ffc1ab}
   </style>
   <div class="shell">
-    <div class="top"><span class="brand">WORD INVADERS · Demo_V14</span><button type="button" class="pause" id="w3-pause" disabled>Pause</button></div>
+    <div class="top"><span class="brand">WORD INVADERS · Demo_V15</span><button type="button" class="pause" id="w3-pause" disabled>Pause</button></div>
     <div class="score">
       <div><small>PUNKTE</small><strong id="w3-score">0</strong></div>
       <div><small>LEBEN</small><strong id="w3-life" style="color:#ff829b">♥♥♥</strong></div>
@@ -356,18 +356,25 @@
       }
       enemyDelay-=dt;
       if(enemyDelay<=0&&enemies.length<6){
-        const outsideWordLane=pickup&&WORD_LANES.filter(x=>Math.abs(x-pickup.base)>=WORD_CLEARANCE);
-        const x=outsideWordLane?.length?outsideWordLane[Math.floor(random(outsideWordLane.length))]:26+random(W-52);
-        const group=GROUP_ORDER[spawned++%GROUP_ORDER.length],type=ENEMY_GROUPS[group];
-        const look=type.ships[picked[group]++%type.ships.length];
-        const formation=spawned%8===0&&enemies.length<=4&&outsideWordLane?.length>=2;
-        const lanes=formation?[outsideWordLane[0],outsideWordLane.at(-1)]:[x];
-        for(const lane of lanes)enemies.push({x:lane,base:lane,y:-type.size/2,age:0,speed:formation?52:45+random(20),dead:false,group,look});
-        enemyDelay=.82;
+        const paths=[65,180,295];
+        const safe=lane=>(!pickup||Math.abs(lane-pickup.base)>=WORD_CLEARANCE)
+          && !enemies.some(enemy=>Math.abs(enemy.base-lane)<70&&enemy.y<105);
+        const order=[paths[spawned%3],paths[(spawned+1)%3],paths[(spawned+2)%3]];
+        const wanted=order.find(safe);
+        const formation=spawned%6===5&&enemies.length<=4&&safe(paths[0])&&safe(paths[2]);
+        const lanes=formation?[paths[0],paths[2]]:wanted===undefined?[]:[wanted];
+        if(lanes.length){
+          const group=GROUP_ORDER[spawned++%GROUP_ORDER.length],type=ENEMY_GROUPS[group];
+          for(const lane of lanes){
+            const look=type.ships[picked[group]++%type.ships.length];
+            enemies.push({x:lane,base:lane,y:-type.size/2,age:0,speed:52,dead:false,group,look});
+          }
+          enemyDelay=formation?1.55:1.15;
+        }else enemyDelay=.2;
       }
       for(const enemy of enemies){
         enemy.age+=dt;enemy.y+=enemy.speed*dt;
-        enemy.x=clamp(enemy.base+Math.sin(enemy.age*2)*22,18,W-18);
+        enemy.x=clamp(enemy.base+Math.sin(enemy.age*2)*10,18,W-18);
       }
       for(const shot of shots){
         const oldY=shot.y;

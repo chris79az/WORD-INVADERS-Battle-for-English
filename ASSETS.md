@@ -52,4 +52,4 @@ Die Varianten sind transparent freigestellte PNGs mit 128 × 128 px, identischem
 | Stachel | Flacher olivgrüner Gegner mit gegabelter Spitze, Nase nach unten | [enemy-stinger.png](assets/ships/variants/enemy-stinger.png) |
 | Bollwerk | Kompakter gepanzerter Gegner mit breiten Schultern und stumpfem Bug nach unten | [enemy-bulwark.png](assets/ships/variants/enemy-bulwark.png) |
 
-Die PNGs wurden mit dem eingebauten ImageGen ausgehend vom vorhandenen gemalten Stilentwurf erstellt. Gemeinsame Vorgaben waren senkrechte orthografische Draufsicht, geschichtete Metallplatten, starke Silhouetten und transparenter Hintergrund. Diese Varianten stehen für spätere Spieltests und Schadens- oder Waffenebenen zur Auswahl.
+Die PNGs wurden mit dem eingebauten ImageGen ausgehend vom vorhandenen gemalten Stilentwurf erstellt. Gemeinsame Vorgaben waren senkrechte orthografische Draufsicht, geschichtete Metallplatten, starke Silhouetten und transparenter Hintergrund. Alle vier sind seit Demo_V11 im Spiel; die älteren `-painted`-Sprites nutzt nur noch das Archiv.

@@ -10,6 +10,7 @@ Diese Regeln gelten für alle Agenten und Mitwirkenden im Repository chris79az/W
 - Für Arbeit an der Demo gelten die ausdrücklichen Nutzerentscheidungen und der Abschnitt [Aktuelle HTML-Demo](docs/SPIELKONZEPT.md#aktuelle-html-demo). Architektur, Abnahmeplan und Roadmap unterscheiden den Prototyp vom späteren Engine-Build. Frühere Spielvarianten stehen im Changelog und im Archiv.
 
 ## 2. Arbeitsablauf
+- **Entwicklungsmodus (Nutzerentscheidung 26.12.2026, ersetzt für die HTML-Demo abweichende Freigaberegeln unten):** Nach kurzem, bestandenem Browser-Test darf der Agent den PR selbst nach main mergen. Jeder Merge geht über Workers Builds automatisch live; die feste Adresse zeigt immer den neuesten Stand. Freigaben gelten wieder, sobald andere Kinder das Spiel nutzen.
 - Die HTML-Demo in kleinen, nachvollziehbaren Schritten weiterentwickeln. Den späteren Engine-Build getrennt planen.
 - Vor Änderungen: aktuellen Branch, Arbeitsstand und betroffene Anforderungen lesen; bestehendes nicht blind überschreiben. AGENTS.md und die unmittelbar relevanten Dokumente lesen, keine unnötigen Vollscans.
 - Für Implementierung ab Schritt 5 eigene Branches (codex/<thema>, claude/<thema>), Pull Requests, keine parallelen Änderungen derselben Dateien ohne Abstimmung. Zentrale Arbeitsreservierung über ein GitHub-Issue (anzulegen, wenn Entwicklung startet).

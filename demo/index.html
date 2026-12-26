@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>WORD INVADERS – Battle for English | Demo_V10</title>
+<title>WORD INVADERS – Battle for English | Demo_V11</title>
 <style>body{box-sizing:border-box;margin:0;height:100vh;height:100dvh;padding:8px;padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(12px,env(safe-area-inset-bottom));padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right));background:#07101f;}</style>
 </head>
 <body>
@@ -31,13 +31,18 @@
     #wi3 .question{margin:8px 0 5px;min-height:42px;text-align:center;background:#142b41;border-radius:8px;padding:4px 6px}
     #wi3 .question small{display:block;font-size:11px;color:#b6c8da;line-height:1.2}
     #wi3 .question strong{font-size:20px;line-height:1.25;color:#fff}
-    #wi3 .overlay{z-index:2}
+    #wi3 .overlay{z-index:2;overflow-y:auto;justify-content:safe center}
+    #wi3 .ships{display:flex;gap:10px}
+    #wi3 .ships[hidden]{display:none}
+    #wi3 .ships button{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:104px;font-size:12px}
+    #wi3 .ships button[aria-pressed=true]{border:2px solid #77e9d2;background:#1d4a56}
+    #wi3 .ships img{width:48px;height:48px;pointer-events:none}
     #wi3 .feedback{height:28px;flex-shrink:0;font-size:12px;line-height:1.2;display:flex;align-items:center;justify-content:center;text-align:center;color:#abc0d5;padding:3px 0}
     #wi3 .feedback[data-kind=good]{color:#86efac}
     #wi3 .feedback[data-kind=bad]{color:#ffc1ab}
   </style>
   <div class="shell">
-    <div class="top"><span class="brand">WORD INVADERS · Demo_V10</span><button type="button" class="pause" id="w3-pause" disabled>Pause</button></div>
+    <div class="top"><span class="brand">WORD INVADERS · Demo_V11</span><button type="button" class="pause" id="w3-pause" disabled>Pause</button></div>
     <div class="score">
       <div><small>PUNKTE</small><strong id="w3-score">0</strong></div>
       <div><small>LEBEN</small><strong id="w3-life" style="color:#ff829b">♥♥♥</strong></div>
@@ -49,6 +54,10 @@
       <div class="overlay" id="w3-overlay">
         <h2 id="w3-title">Endlosflug</h2>
         <p id="w3-desc">Ziehe irgendwo im Spielfeld. Flieg weiter, solange du noch Leben hast. Sammle das richtige Wort ein: Eine Druckwelle räumt das Feld und aktiviert den Doppellaser. Weiche falschen Wörtern aus.</p>
+        <div class="ships" id="w3-ships" role="group" aria-label="Spielerschiff wählen">
+          <button type="button" data-ship="scout" aria-pressed="true"><img src="../assets/ships/variants/player-scout.png" alt="">Scout</button>
+          <button type="button" data-ship="heavy" aria-pressed="false"><img src="../assets/ships/variants/player-heavy.png" alt="">Kanonenboot</button>
+        </div>
         <button type="button" class="primary" id="w3-start">Spiel starten</button>
       </div>
     </div>
@@ -68,9 +77,18 @@
     const words=[['Fenster','window','wall','door'],['Schule','school','street','station'],['Tasche','bag','box','book'],['Apfel','apple','orange','bread'],['Bleistift','pencil','paper','ruler'],['Garten','garden','kitchen','bedroom'],['Vogel','bird','fish','horse'],['Schlüssel','key','clock','phone'],['Wasser','water','milk','juice'],['Sonne','sun','moon','star'],['Stuhl','chair','table','bed'],['Freund','friend','teacher','brother']];
     const directions={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};
     const stars=Array.from({length:85},(_,i)=>({x:random(W),y:random(1),r:.45+(i%3)*.52,speed:9+(i%3)*23}));
-    const playerSprite=new Image(),enemySprite=new Image();
-    playerSprite.src='../assets/ships/player-painted.png';
-    enemySprite.src='../assets/ships/enemy-standard-painted.png';
+    const sprite=name=>{const image=new Image();image.src='../assets/ships/variants/'+name+'.png';return image};
+    // Nur die Optik unterscheidet sich: Treffer- und Schussregeln sind für beide Schiffe gleich.
+    const PLAYER_SHIPS={
+      scout:{sprite:sprite('player-scout'),engines:[-3.3,3.3],engineY:13,cannonY:8,
+        damage:[[-11,8],[-5,0],[-3,6],[-7,10]],crack:[[-9,7],[-6,5],[-5,9]],
+        heavyDamage:[[11,9],[6,3],[3,8],[6,13],[13,12]],sparks:[6,7]},
+      heavy:{sprite:sprite('player-heavy'),engines:[-11,11],engineY:16,cannonY:-1,
+        damage:[[-18,-4],[-11,-8],[-8,-2],[-13,3]],crack:[[-17,-3],[-13,-4],[-12,1]],
+        heavyDamage:[[15,3],[10,0],[7,5],[9,13],[15,11]],sparks:[10,8]}
+    };
+    const enemySprites=[sprite('enemy-stinger'),sprite('enemy-bulwark')];
+    let playerShip='scout',spawned=0;
     const ready=sprite=>sprite.complete&&sprite.naturalWidth>0;
     const WAVE_TIME=.65,WEAPON_TIME=6;
     let sky,weaponTime=0,weaponDeploy=0,muzzleTime=0,lean=0,shockwave=null,explosions=[];
@@ -99,6 +117,7 @@
       el('title').textContent=title;
       el('desc').textContent=description;
       el('start').textContent=button;
+      el('ships').hidden=state==='paused';
       el('overlay').hidden=false;
     }
     function fitField(){
@@ -135,7 +154,7 @@
     function resetInput(){drag=null;keys.clear()}
     function start(){
       state='play';clock=0;score=xp=correct=wrong=invul=0;life=3;
-      ship={x:W/2,y:H*.8};enemies=[];shots=[];hazards=[];particles=[];
+      ship={x:W/2,y:H*.8};spawned=0;enemies=[];shots=[];hazards=[];particles=[];
       enemyDelay=.65;fireDelay=0;attackDelay=2.8;pickupDelay=0;
       weaponTime=weaponDeploy=muzzleTime=lean=0;shockwave=null;explosions=[];
       queue=shuffle(words);resetInput();nextQuestion();spawnWord(true);hud();
@@ -262,6 +281,12 @@
     window.addEventListener('pagehide',pause);
     window.addEventListener('resize',fitField);
     document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+    for(const button of el('ships').querySelectorAll('button')){
+      button.onclick=()=>{
+        playerShip=button.dataset.ship;
+        for(const other of el('ships').querySelectorAll('button'))other.setAttribute('aria-pressed',String(other===button));
+      };
+    }
     el('start').onclick=()=>state==='paused'?resume():start();
     el('pause').onclick=()=>state==='paused'?resume():pause();
 
@@ -304,7 +329,7 @@
       if(enemyDelay<=0&&enemies.length<6){
         const outsideWordLane=pickup&&WORD_LANES.filter(x=>Math.abs(x-pickup.base)>=WORD_CLEARANCE);
         const x=outsideWordLane?.length?outsideWordLane[Math.floor(random(outsideWordLane.length))]:26+random(W-52);
-        enemies.push({x,base:x,y:-14,age:0,speed:45+random(20),dead:false});
+        enemies.push({x,base:x,y:-14,age:0,speed:45+random(20),dead:false,kind:spawned++%2});
         enemyDelay=.82;
       }
       for(const enemy of enemies){
@@ -343,17 +368,19 @@
       g.closePath();g.fill();
     }
     function drawPlayer(){
+      const hull=PLAYER_SHIPS[playerShip];
       g.save();g.translate(ship.x,ship.y);g.rotate(lean*.24);g.scale(1-Math.abs(lean)*.5,1);
       const flicker=.78+.22*Math.sin(clock*54);
-      for(const x of [-5,5]){
-        g.save();g.translate(x,12);g.scale(1,flicker);
+      for(const x of hull.engines){
+        g.save();g.translate(x,hull.engineY);g.scale(1,flicker);
         poly([[-3,0],[0,18],[3,0]],'#1c86e477');
         poly([[-2,0],[0,12],[2,0]],'#52d7ff');
         poly([[-1,0],[0,8],[1,0]],'#e3ffff');g.restore();
       }
       if(weaponDeploy>.03){
         for(const side of [-1,1]){
-          g.save();g.translate(side*(8+11*weaponDeploy),2);g.globalAlpha=weaponDeploy;
+          g.save();g.translate(side*(8+11*weaponDeploy),hull.cannonY);g.globalAlpha=weaponDeploy;
+          g.fillStyle='#8fa9b8';g.fillRect(side>0?-10:2,1,8,3);
           poly([[-4,9],[-4,-3],[-2,-10],[2,-10],[4,-3],[4,9]],'#426078');
           g.fillStyle='#91f9ef';g.fillRect(-2,-9,4,3);
           if(muzzleTime>0&&weaponTime>0&&weaponDeploy>.65){
@@ -363,28 +390,28 @@
           g.restore();
         }
       }
-      if(ready(playerSprite))g.drawImage(playerSprite,-21,-21,42,42);
+      if(ready(hull.sprite))g.drawImage(hull.sprite,-23,-23,46,46);
       else{
         poly([[-16,10],[-7,-8],[0,-17],[7,-8],[16,10],[5,5],[0,11],[-5,5]],'#79e4e6');
         poly([[0,-10],[4,1],[-4,1]],'#203e69');
       }
       if(life<3){
-        poly([[-13,4],[-7,-3],[-4,2],[-7,10]],life===1?'#152030df':'#17283697');
+        poly(hull.damage,life===1?'#152030df':'#17283697');
         g.strokeStyle='#ff9f61';g.lineWidth=1.15;
-        g.beginPath();g.moveTo(-12,4);g.lineTo(-8,2);g.lineTo(-7,7);g.stroke();
+        g.beginPath();hull.crack.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.stroke();
       }
       if(life===1){
-        poly([[13,3],[8,-1],[5,5],[9,12],[14,9]],'#1c2936e8');
+        poly(hull.heavyDamage,'#1c2936e8');
         g.fillStyle='#ffab67';
         for(let i=0;i<3;i++){
           const phase=(clock*3+i/3)%1;
           g.globalAlpha=1-phase;
-          g.fillRect(8+phase*6,7+phase*17,2,2);
+          g.fillRect(hull.sparks[0]+phase*6,hull.sparks[1]+phase*17,2,2);
         }
         g.globalAlpha=1;
       }
       if(invul>.86){
-        g.strokeStyle='#ffc279b0';g.lineWidth=2;g.beginPath();g.arc(0,0,20,0,Math.PI*2);g.stroke();
+        g.strokeStyle='#ffc279b0';g.lineWidth=2;g.beginPath();g.arc(0,0,24,0,Math.PI*2);g.stroke();
       }
       g.restore();
     }
@@ -398,7 +425,7 @@
       g.globalAlpha=1;
       for(const e of enemies){
         g.save();g.translate(e.x,e.y);
-        if(ready(enemySprite))g.drawImage(enemySprite,-21,-21,42,42);
+        if(ready(enemySprites[e.kind]))g.drawImage(enemySprites[e.kind],-22,-22,44,44);
         else poly([[-18,-2],[-11,-11],[11,-11],[18,-2],[12,10],[0,5],[-12,10]],'#b1f3ab');
         g.restore();
       }

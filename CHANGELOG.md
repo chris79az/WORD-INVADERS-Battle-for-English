@@ -4,7 +4,23 @@ Hier stehen die veröffentlichten HTML-Demos, die Entscheidungen zwischen den Ve
 
 [Spielbare Demo auf Cloudflare](https://word-invaders-battle-for-english.sjczg55sg8.workers.dev/) · [Demo-Dateien im Repo](reference/demo/)
 
-## Demo_V7 · 26.12.2026 · Aktuell
+## Demo_V8 · 26.12.2026 · Aktuell
+
+[HTML-Quelldatei](reference/demo/Demo_V8.html)
+
+### Besprochen
+
+Das freie Fliegen funktioniert grundsätzlich besser. Wenn sich Gegner um das Wort sammeln, verdeckt die Wortanzeige einen Teil des Gefechts und die Anflugbahn wird eng. Wörter sollen in freien Lücken erscheinen. Ein richtig eingesammeltes Wort soll alle sichtbaren Gegner zerstören, damit der Bonus direkt Luft verschafft.
+
+### Enthalten
+
+- Die Wortkapsel ist kleiner und durchscheinend. Die Demo sucht beim Einflug eine möglichst freie Bahn und wartet kurz, wenn sie keine findet. Neue Gegner kommen nach Möglichkeit außerhalb der Wortbahn ins Feld.
+- Ein richtiges Wort bringt weiterhin 50 Spielpunkte und 10 Lern-XP. Zusätzlich zerstört es alle Gegner im Bild und räumt ihre Schüsse ab. Neue Gegner setzen etwa eine Sekunde aus.
+- Ein falsches Wort verursacht weiterhin einen Treffer und zeigt die richtige Übersetzung.
+
+Kurzer Browser-Test mit simulierter Touch-Steuerung im iPhone-14-Format: Beim Einsammeln eines richtigen Worts verschwinden die sichtbaren Gegner, der Bonus zählt einmal und ein falsches Wort kostet weiterhin ein Leben.
+
+## Demo_V7 · 26.12.2026
 
 [HTML-Quelldatei](reference/demo/Demo_V7.html)
 

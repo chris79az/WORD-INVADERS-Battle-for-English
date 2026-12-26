@@ -1,0 +1,93 @@
+<div id="wi-demo">
+  <style>
+    #wi-demo{max-width:440px;margin:auto;font-family:system-ui,sans-serif;user-select:none;-webkit-user-select:none}
+    #wi-demo .wi-shell{background:#0b1528;color:#edf5ff;border:1px solid #273c56;border-radius:16px;overflow:hidden;padding:12px}
+    #wi-demo .wi-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;gap:8px}
+    #wi-demo .wi-title{font-size:16px;font-weight:800;letter-spacing:1px;color:#75e7dc}
+    #wi-demo .wi-round{font-size:12px;color:#a8bed2;white-space:nowrap}
+    #wi-demo .wi-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;margin-bottom:10px}
+    #wi-demo .wi-stats span{display:block;color:#9eb4c9;font-size:11px}
+    #wi-demo .wi-stats strong{font-size:18px;line-height:1.3;font-variant-numeric:tabular-nums}
+    #wi-demo .wi-question{text-align:center;background:#142b41;border-radius:10px;padding:8px;margin-bottom:8px;min-height:43px}
+    #wi-demo .wi-question small{display:block;font-size:11px;color:#b6c8da}
+    #wi-demo .wi-question strong{font-size:21px;color:#fff;line-height:1.2}
+    #wi-demo .wi-stage{position:relative;overflow:hidden;border-radius:10px;border:1px solid #30445e}
+    #wi-demo canvas{display:block;width:100%;height:auto;aspect-ratio:360/390;background:#07101f;touch-action:none}
+    #wi-demo .wi-overlay{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;background:rgba(5,13,28,.88);padding:22px;text-align:center;gap:12px}
+    #wi-demo .wi-overlay[hidden]{display:none}
+    #wi-demo .wi-overlay h2{color:#8bf4e4;font-size:25px;line-height:1.15;margin:0;font-weight:800}
+    #wi-demo .wi-overlay p{font-size:14px;line-height:1.5;color:#d0dfec;margin:0;max-width:250px}
+    #wi-demo .wi-button{appearance:none;border:0;border-radius:9px;min-height:44px;padding:10px 24px;font:700 15px system-ui;background:#7de8d1;color:#071b28}
+    #wi-demo .wi-footer{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:8px}
+    #wi-demo .wi-footer button{appearance:none;border:1px solid #3b5068;background:#182b40;color:#e8f4ff;border-radius:8px;padding:7px 12px;min-height:44px;font:600 13px system-ui;flex-shrink:0}
+    #wi-demo .wi-feedback{color:#b6c8da;font-size:12px;line-height:1.3;min-height:32px;display:flex;align-items:center}
+    #wi-demo .wi-feedback[data-kind=good]{color:#86efac}
+    #wi-demo .wi-feedback[data-kind=bad]{color:#ffb2a1}
+  </style>
+  <div class="wi-shell">
+    <div class="wi-head"><span class="wi-title">WORD INVADERS</span><span id="wi-round" class="wi-round">0 / 10 Wörter</span></div>
+    <div class="wi-stats"><div><span>PUNKTE</span><strong id="wi-score">0</strong></div><div><span>ENERGIE</span><strong id="wi-life" style="color:#ff829b">♥♥♥</strong></div><div><span>COMBO</span><strong id="wi-combo">0×</strong></div></div>
+    <div class="wi-question"><small>Finde die englische Übersetzung</small><strong id="wi-word">Bereit?</strong></div>
+    <div class="wi-stage">
+      <canvas id="wi-canvas" width="360" height="390" aria-label="Weltraumspiel: Raumschiff bewegen und Gegner mit der passenden Übersetzung treffen."></canvas>
+      <div id="wi-overlay" class="wi-overlay">
+        <h2 id="wi-overlay-title">Mission 01</h2>
+        <p id="wi-overlay-text">Finger auf die Spielfläche legen, nach links oder rechts ziehen und kurz auf das richtige Wort zielen. Dein Schiff feuert automatisch. Weiche roten Geschossen aus!</p>
+        <button id="wi-start" class="wi-button">Spiel starten</button>
+      </div>
+    </div>
+    <div class="wi-footer"><div id="wi-feedback" class="wi-feedback" aria-live="polite">Touch: ziehen &amp; halten · PC: Maus oder Pfeiltasten + Leertaste</div><button id="wi-pause" type="button" disabled>Pause</button></div>
+  </div>
+  <script>
+  (()=>{
+    const root=document.getElementById('wi-demo'), q=id=>root.querySelector('#wi-'+id), c=q('canvas'), g=c.getContext('2d');
+    const W=360,H=390, words=[['Fenster','window','wall','door'],['Schule','school','street','station'],['Tasche','bag','box','book'],['Apfel','apple','orange','bread'],['Bleistift','pencil','paper','ruler'],['Garten','garden','kitchen','bedroom'],['Vogel','bird','fish','horse'],['Schlüssel','key','clock','phone'],['Wasser','water','milk','juice'],['Sonne','sun','moon','star'],['Stuhl','chair','table','bed'],['Freund','friend','teacher','brother']];
+    const random=n=>Math.random()*n, shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(random(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+    const stars=Array.from({length:64},()=>({x:random(W),y:random(H),r:.4+random(1.2)}));
+    let state='idle', ship=180,target=180, held=false,pointer=null,keys={}, score=0,life=3,combo=0,shield=0,asked=0,correct=0,deck=[],current=null,enemies=[],shots=[],hazards=[],particles=[],clock=0,shotDelay=0,enemyDelay=0,transition=0,invul=0,aimDelay=0;
+    function feedback(s,k=''){q('feedback').textContent=s;q('feedback').dataset.kind=k}
+    function hud(){q('score').textContent=score;q('life').textContent='♥'.repeat(Math.max(0,life))+'♡'.repeat(3-Math.max(0,life));q('combo').textContent=combo+'×';q('round').textContent=asked+' / 10 Wörter'}
+    function overlay(title,desc,button){q('overlay-title').textContent=title;q('overlay-text').textContent=desc;q('start').textContent=button;q('overlay').hidden=false}
+    function next(){current=deck[asked];if(!current){finish();return}asked++;q('word').textContent=current[0];enemies=shuffle(current.slice(1)).map((word,i)=>({word,lane:60+i*120,x:60+i*120,y:73+i%2*20,phase:i*2.1}));shots=[];transition=0;enemyDelay=1.6;shotDelay=.2;aimDelay=.35;hud()}
+    function start(){state='play';ship=target=180;held=false;pointer=null;keys={};score=combo=shield=asked=correct=0;life=3;clock=invul=0;hazards=[];particles=[];deck=shuffle(words).slice(0,10);q('overlay').hidden=true;q('pause').disabled=false;q('pause').textContent='Pause';feedback('Ziele auf die richtige Übersetzung.');next()}
+    function finish(){state='end';held=false;keys={};q('pause').disabled=true;q('word').textContent='Mission beendet';overlay(life?'Mission geschafft!':'Mission beendet',correct+' von '+asked+' Wörtern richtig · '+score+' Punkte','Nochmal spielen')}
+    function pause(){if(state==='play'){state='paused';held=false;pointer=null;keys={};q('pause').textContent='Weiter';overlay('Pause','Bereit für die nächste Runde?','Weiter spielen')}else if(state==='paused'){state='play';q('overlay').hidden=true;q('pause').textContent='Pause'}}
+    function burst(x,y,color){for(let i=0;i<16;i++){const a=random(Math.PI*2),v=35+random(100);particles.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,t:.55,color})}}
+    function answer(e){if(transition>0)return;const ok=e.word===current[1];burst(e.x,e.y,ok?'#73f8cc':'#ff9678');if(ok){correct++;combo++;score+=100+Math.min(combo-1,4)*25;if(combo%3===0){shield=1;feedback('Richtig! '+current[0]+' = '+current[1]+' · Schild aktiv!','good')}else feedback('Richtig! '+current[0]+' = '+current[1],'good')}else{combo=0;feedback('Nicht ganz: '+current[0]+' = '+current[1],'bad')}enemies=[];shots=[];transition=1.1;hud()}
+    function move(e){const r=c.getBoundingClientRect();const nx=Math.max(22,Math.min(W-22,(e.clientX-r.left)*W/r.width));if(Math.abs(nx-target)>6)aimDelay=.18;target=nx}
+    c.addEventListener('pointerdown',e=>{if(state!=='play')return;e.preventDefault();pointer=e.pointerId;held=true;aimDelay=.25;move(e);try{c.setPointerCapture(pointer)}catch{}});
+    c.addEventListener('pointermove',e=>{if(state==='play'&&(e.pointerId===pointer||e.pointerType==='mouse'))move(e)});
+    function release(e){if(e.pointerId===pointer){held=false;pointer=null}}
+    c.addEventListener('pointerup',release);c.addEventListener('pointercancel',release);c.addEventListener('lostpointercapture',release);
+    window.addEventListener('keydown',e=>{if(state==='play'&&['ArrowLeft','ArrowRight',' '].includes(e.key)){e.preventDefault();keys[e.key]=true}});
+    window.addEventListener('keyup',e=>{delete keys[e.key]});window.addEventListener('blur',()=>{held=false;keys={}});document.addEventListener('visibilitychange',()=>{if(document.hidden&&state==='play')pause()});
+    q('start').onclick=()=>state==='paused'?pause():start();q('pause').onclick=pause;
+    function update(dt){clock+=dt;invul=Math.max(0,invul-dt);aimDelay=Math.max(0,aimDelay-dt);shotDelay-=dt;
+      if(keys.ArrowLeft)target-=260*dt;if(keys.ArrowRight)target+=260*dt;target=Math.max(22,Math.min(W-22,target));ship+=(target-ship)*Math.min(1,dt*22);
+      if(transition>0){transition-=dt;if(transition<=0)next()}else{
+        enemies.forEach(e=>{e.x=e.lane+Math.sin(clock*1.6+e.phase)*15;e.y=76+(e.lane===180?20:0)+Math.sin(clock*2+e.phase)*8});
+        if((held||keys[' '])&&aimDelay<=0&&shotDelay<=0&&Math.abs(ship-target)<10){shots.push({x:ship,y:326});shotDelay=.32}
+        enemyDelay-=dt;if(enemyDelay<=0&&enemies.length){const e=enemies[Math.floor(random(enemies.length))];hazards.push({x:e.x,y:e.y+29});enemyDelay=Math.max(.95,1.8-asked*.055)}
+        for(const s of shots){s.y-=430*dt;const e=enemies.find(e=>Math.abs(s.x-e.x)<43&&Math.abs(s.y-e.y)<19);if(e){answer(e);break}}
+        shots=shots.filter(s=>s.y>0)
+      }
+      for(const h of hazards){h.y+=160*dt;if(invul<=0&&Math.abs(h.x-ship)<17&&Math.abs(h.y-350)<18){h.dead=true;invul=1.2;burst(ship,350,'#ffb49a');if(shield){shield=0;feedback('Schild hat dich geschützt.','good')}else{life--;feedback('Getroffen! Weiche den roten Schüssen aus.','bad');hud();if(life<=0){finish();break}}}}
+      hazards=hazards.filter(h=>!h.dead&&h.y<410);particles.forEach(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;p.t-=dt});particles=particles.filter(p=>p.t>0)
+    }
+    function poly(points,fill){g.fillStyle=fill;g.beginPath();points.forEach((p,i)=>i?g.lineTo(...p):g.moveTo(...p));g.closePath();g.fill()}
+    function rounded(x,y,w,h,r,fill){g.fillStyle=fill;g.beginPath();g.roundRect(x,y,w,h,r);g.fill()}
+    function draw(){g.fillStyle='#07101f';g.fillRect(0,0,W,H);const grad=g.createLinearGradient(0,0,W,H);grad.addColorStop(0,'#102b46');grad.addColorStop(.6,'#07101f');grad.addColorStop(1,'#17243e');g.fillStyle=grad;g.fillRect(0,0,W,H);
+      for(const s of stars){g.globalAlpha=.4+s.r*.25;g.fillStyle='#b8d7f0';g.fillRect(s.x,(s.y+clock*20)%H,s.r,s.r*1.7)}g.globalAlpha=1;
+      g.strokeStyle='#1b3c55';g.setLineDash([3,8]);g.beginPath();g.moveTo(0,315);g.lineTo(W,315);g.stroke();g.setLineDash([]);
+      for(const e of enemies){g.save();g.translate(e.x,e.y);poly([[-28,-5],[-15,-16],[15,-16],[28,-5],[21,12],[11,8],[0,16],[-11,8],[-21,12]],'#b990f3');poly([[-18,-5],[-10,-11],[10,-11],[18,-5],[13,3],[-13,3]],'#483b87');g.fillStyle='#e7e2ff';g.fillRect(-12,-4,8,4);g.fillRect(4,-4,8,4);rounded(-48,20,96,26,6,'#263450');g.font='600 15px system-ui';g.fillStyle='#fff';g.textAlign='center';g.fillText(e.word,0,38);g.restore()}
+      for(const s of shots){g.fillStyle='#7bf4db';g.fillRect(s.x-2,s.y-10,4,14)}
+      for(const h of hazards){g.fillStyle='#ff7896';g.beginPath();g.arc(h.x,h.y,5,0,Math.PI*2);g.fill();g.fillStyle='#ffd2d8';g.fillRect(h.x-1,h.y-8,2,7)}
+      for(const p of particles){g.globalAlpha=p.t/.55;g.fillStyle=p.color;g.fillRect(p.x,p.y,3,3)}g.globalAlpha=1;
+      g.save();g.translate(ship,350);if(invul>0&&Math.floor(clock*12)%2)g.globalAlpha=.32;
+      if(shield){g.strokeStyle='#73f8cc';g.lineWidth=2;g.beginPath();g.arc(0,0,28,0,Math.PI*2);g.stroke()}
+      poly([[-22,13],[-9,-13],[0,-25],[9,-13],[22,13],[7,7],[0,14],[-7,7]],'#79e4e6');poly([[0,-16],[6,2],[-6,2]],'#203e69');poly([[-6,14],[0,24+Math.sin(clock*32)*4],[6,14]],'#ffbb72');g.restore();
+    }
+    let previous=performance.now();function loop(now){const dt=Math.min(.04,(now-previous)/1000);previous=now;if(state==='play')update(dt);draw();requestAnimationFrame(loop)}requestAnimationFrame(loop);
+  })();
+  </script>
+</div>

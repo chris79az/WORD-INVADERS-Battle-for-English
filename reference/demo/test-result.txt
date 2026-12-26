@@ -1,0 +1,13 @@
+PASS autofire without touch and ordinary enemy score independent of learning
+PASS all three screen lanes crossed while auto-fire active, no word answer
+PASS drag from steering onto answer does not select
+PASS down/up outside answer, drag across another answer, cancelled gesture rejected
+PASS explicit correct tap, one award only, power-up, no action score from word
+PASS wrong word zero XP, zero life loss, correction, retry after two questions
+PASS pause via visibility freezes game, cancels armed press, resume works
+PASS only red enemy shot takes life; protection blocks a hit
+PASS round may finish without answering; reset replay ignores old state
+PASS all 10 words completed, action keeps running and next word disabled
+PASS touch-event fallback: drag and intentional tap independently
+PASS keyboard and assistive synthetic click
+12 tests passed

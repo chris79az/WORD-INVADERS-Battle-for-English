@@ -4,9 +4,17 @@ Hier stehen die veröffentlichten HTML-Demos, die Entscheidungen zwischen den Ve
 
 [Spielbare Demo auf Cloudflare](https://word-invaders-battle-for-english.sjczg55sg8.workers.dev/) · [Aktuelle HTML-Datei](demo/index.html) · [Archiv](reference/archive/)
 
-## Demo_V15 · Aktuell
+## Demo_V16 · Aktuell
 
 [HTML-Quelldatei](demo/index.html)
+
+- Mehr Gegner durch klassische Zweierwellen und versetzte Dreierformationen auf fünf Anflugbahnen. Die Gegner fliegen schneller ein, die Obergrenze steigt von sechs auf zwölf.
+- Der Einflug wahrt Abstand auf derselben Bahn und berücksichtigt die sichtbare Wortkapsel. Wortboni und Steuerung bleiben gleich.
+- Kurzer mobiler Browser-Test: Spielstart und Gegnerabstände in 40 simulierten Spielsekunden geprüft.
+
+## Demo_V15
+
+[HTML-Quelldatei](reference/archive/Demo_V15.html)
 
 - Einzelne Gegner fliegen in drei abwechselnden Bahnen ein. Eine Bahn bleibt gesperrt, solange der vorherige Gegner noch in der Einflugzone ist. Wenn keine Bahn frei ist, wartet der nächste Gegner.
 - Gelegentliche Zweierformationen kommen gleichzeitig auf den äußeren Bahnen. Die Wortbahn bleibt frei. Alle Gegner haben dieselbe Grundgeschwindigkeit und driften weniger seitlich.

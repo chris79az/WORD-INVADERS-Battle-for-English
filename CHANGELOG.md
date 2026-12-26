@@ -2,11 +2,15 @@
 
 Hier stehen die veröffentlichten HTML-Demos, die Entscheidungen zwischen den Versionen und das jeweils geprüfte Verhalten. Bei jeder neuen Demo ergänzen wir oben, was besprochen, ausprobiert und umgesetzt wurde. Vorschläge ohne Umsetzung halten wir als solche fest.
 
-[Spielbare Demo auf Cloudflare](https://word-invaders-battle-for-english.sjczg55sg8.workers.dev/) · [Demo-Dateien im Repo](reference/demo/)
+[Spielbare Demo auf Cloudflare](https://word-invaders-battle-for-english.sjczg55sg8.workers.dev/) · [Aktuelle HTML-Datei](demo/index.html) · [Archiv](reference/archive/)
 
 ## Demo_V8 · 26.12.2026 · Aktuell
 
-[HTML-Quelldatei](reference/demo/Demo_V8.html)
+[Aktuelle HTML-Quelldatei](demo/index.html)
+
+### Repo-Struktur
+
+Die aktuelle HTML-Demo liegt unter `demo/index.html`. Frühere Fassungen und die Referenztests liegen in `reference/archive/`. Die öffentliche Spieladresse bleibt gleich.
 
 ### Besprochen
 
@@ -22,7 +26,7 @@ Kurzer Browser-Test mit simulierter Touch-Steuerung im iPhone-14-Format: Beim Ei
 
 ## Demo_V7 · 26.12.2026
 
-[HTML-Quelldatei](reference/demo/Demo_V7.html)
+[HTML-Quelldatei](reference/archive/Demo_V7.html)
 
 ### Besprochen
 
@@ -39,7 +43,7 @@ Kurzer Browser-Test mit simulierter Touch-Steuerung im iPhone-14-Format: vertika
 
 ## Demo_V6 · 26.12.2026
 
-[HTML-Quelldatei](reference/demo/Demo_V6.html) · [Implementierung](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/commit/a496471f1469dcbb704c66e83eed15a27ed8689e)
+[HTML-Quelldatei](reference/archive/Demo_V6.html) · [Implementierung](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/commit/a496471f1469dcbb704c66e83eed15a27ed8689e)
 
 ### Besprochen
 
@@ -58,7 +62,7 @@ Kurzprüfung im mobilen Chrome-Browser mit simuliertem Touch: Ein Generatortreff
 
 ## Demo_V5 · 26.12.2026
 
-[HTML-Quelldatei](reference/demo/Demo_V5.html)
+[HTML-Quelldatei](reference/archive/Demo_V5.html)
 
 - Die gleichzeitig sichtbaren normalen Gegner in Demo_V4 konnten Schüsse abfangen. Deshalb wurden Gegner- und Wortwellen getrennt. Je ein Wortschiff fliegt von links, oben und rechts ein. Erst in der Formation beginnt die Antwortzeit. Während der Wortwelle gibt es keine normalen Gegner im Spielfeld.
 - Fünf Treffer zählten weiterhin als Antwort. Bei einer richtigen Antwort wichen die anderen Schiffe seitlich aus. Danach schloss sich eine normale Gegnerwelle an.
@@ -67,7 +71,7 @@ Kurzprüfung im mobilen Chrome-Browser mit simuliertem Touch: Ein Generatortreff
 
 ## Demo_V4 · 26.12.2026
 
-[HTML-Quelldatei](reference/demo/Demo_V4.html)
+[HTML-Quelldatei](reference/archive/Demo_V4.html)
 
 - Wechsel vom Antippen zum Abschießen. Bei einer senkrechten Anordnung hätte das untere Schiff die anderen beiden abgeschirmt. Deshalb starteten drei Übersetzungen nebeneinander mit jeweils freier Schussbahn und sanken langsam ab.
 - Die Antwort zählte beim fünften Treffer. Nach einem richtigen Abschuss flogen die beiden falschen Optionen seitlich weg. Die nächste Gruppe rückte von oben nach. Normale Gegner und Wortschiffe konnten gleichzeitig im Spielfeld sein.
@@ -76,14 +80,14 @@ Kurzprüfung im mobilen Chrome-Browser mit simuliertem Touch: Ein Generatortreff
 
 ## Demo_V3 · 26.12.2026
 
-[HTML-Quelldatei](reference/demo/Demo_V3.html)
+[HTML-Quelldatei](reference/archive/Demo_V3.html)
 
 - Die nebeneinander angeordneten Wortschiffe in Demo_V2 verlangten beim Antippen teilweise ein Überkreuzgreifen. Drei Wortschiffe wurden links untereinander angeordnet. Der linke Daumen konnte auswählen, während der rechte am Steuerschieber blieb.
 - Die Antworten blieben direkt auf den Raumschiffen antippbar. Die Trefferflächen und gleichzeitiges Steuern wurden im mobilen Browser bei 320 und 390 Pixeln Breite geprüft.
 
 ## Demo_V2 · 26.12.2026
 
-[HTML-Quelldatei](reference/demo/Demo_V2.html)
+[HTML-Quelldatei](reference/archive/Demo_V2.html)
 
 - Die Frage wanderte über das Spielfeld. Die drei Übersetzungen standen auf nebeneinanderliegenden Wortschiffen. Die Antwort wurde direkt am Schiff angetippt.
 - Multitouch blieb verfügbar. Diese Version wurde als damalige Live-Demo auf dem vorhandenen Cloudflare-Worker vorgefunden.
@@ -91,7 +95,7 @@ Kurzprüfung im mobilen Chrome-Browser mit simuliertem Touch: Ein Generatortreff
 
 ## Demo_V1 · 26.12.2026
 
-[HTML-Quelldatei](reference/demo/Demo_V1.html)
+[HTML-Quelldatei](reference/archive/Demo_V1.html)
 
 - Die archivierte V3 verlangte, den Steuerfinger vor dem Antippen einer Antwort anzuheben. Demo_V1 trennte beide Berührungen. Steuern und Antippen mit zwei Fingern wurden gleichzeitig möglich. Einhandbedienung blieb verfügbar. Ein Wischen vom Schieber auf eine Antwort löste keine Auswahl aus.
 - Vorher besprochen: Eine unbeantwortete Frage soll nach Ablauf einen Laser auslösen. Eine Verlangsamung des Gefechts während der Frage wurde wegen des Spielflusses verworfen. Demo_V1 setzte zunächst Multitouch um. Der Laser bei Zeitablauf kam in Demo_V4 hinzu.
@@ -99,7 +103,7 @@ Kurzprüfung im mobilen Chrome-Browser mit simuliertem Touch: Ein Generatortreff
 
 ## Grundlagen und archivierte Prototypen · 26.12.2026
 
-[Archivierte V1–V3](reference/demo/README.md) · [Spielkonzept](docs/SPIELKONZEPT.md) · [Roadmap](docs/ROADMAP.md)
+[Archivierte V1–V3](reference/archive/README.md) · [Spielkonzept](docs/SPIELKONZEPT.md) · [Roadmap](docs/ROADMAP.md)
 
 - Eigenständiges Englisch-Lernspiel für 11- bis 14-Jährige, mit iPhone/Safari als Hauptplattform und Laptop-Unterstützung. Die ursprüngliche V1 feuerte nur bei gehaltenem Finger. In der ursprünglichen V2 konnten Spurwechsel versehentlich als Wortantwort wirken. Die archivierte V3 trennte Auto-Feuer und bewusste Wortauswahl. Diese Archivversionen stammen aus der Zeit vor den Dateien `Demo_V1` bis `Demo_V6`.
 - Lern- und Spielpunkte wurden getrennt. Bei falscher Übersetzung erscheint die Lösung, und das Wort wird später erneut vorgelegt. Die V3-Referenz gab Bonuswaffen für richtige Antworten.

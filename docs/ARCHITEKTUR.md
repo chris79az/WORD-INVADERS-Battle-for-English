@@ -64,7 +64,7 @@ tests/unit/
 tests/integration/
 tests/e2e/
 public/assets/            # original assets and licenses
-reference/demo/           # preserved chat prototypes, not production
+reference/archive/        # preserved chat prototypes
 docs/
 ```
 Keep initial project single package unless real need for workspace. Shared DTO/schema can be a dependency-free boundary folder. No copy of demo source into production; use reference behavior as acceptance criteria.

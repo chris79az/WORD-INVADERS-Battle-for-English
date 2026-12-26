@@ -1,23 +1,20 @@
 # WORD INVADERS – Battle for English
 
-Eigenständiges Action-Lernspiel für Kinder von 11–14 Jahren. Weltraumkämpfe mit kontinuierlichem Auto-Feuer, klar getrennten Wortzielen und einem gezielten Englisch-Lernsystem. Primär iPhone/Safari, zusätzlich Laptop.
+Eigenständiges Action-Lernspiel für Kinder von 11–14 Jahren. Du fliegst frei durch das Spielfeld, weichst Gegnern aus und sammelst die richtige englische Übersetzung ein. Die Demo ist für iPhone/Safari und Laptop gedacht.
 
-## Einstieg
-- [Arbeitsregeln](AGENTS.md)
-- [Changelog und aktuelle HTML-Demo](CHANGELOG.md)
-- [Grafikbibliothek](ASSETS.md)
-- [Spiel- und Lernkonzept](docs/SPIELKONZEPT.md)
-- [Technische Architektur](docs/ARCHITEKTUR.md)
-- [Abnahmekriterien](docs/ABNAHME.md)
-- [Roadmap und Entscheidungen](docs/ROADMAP.md)
-- [Referenzprototypen und Reproduktion](reference/demo/README.md)
+**[Aktuelle Demo spielen](https://word-invaders-battle-for-english.sjczg55sg8.workers.dev/)**
+
+Die aktuelle HTML-Datei liegt unter [`demo/index.html`](demo/index.html). Bearbeite diese Datei für die nächste Iteration und halte die Änderung im [Changelog](CHANGELOG.md) fest. Cloudflare liefert die jeweils neueste Fassung unter derselben Adresse aus.
+
+## Repo-Übersicht
+
+- [Changelog](CHANGELOG.md) · Änderungen und Entscheidungen pro Version
+- [Grafikbibliothek](ASSETS.md) · Grafikliste, Formate und Pixelmaße
+- [Grafikdateien](assets/) · Ablage für fertige Spielgrafiken
+- [Archiv](reference/archive/README.md) · Frühere Demos, Referenzprototypen und Tests
+- [Arbeitsregeln](AGENTS.md) · Projektregeln und Arbeitsablauf
+- [Spiel- und Lernkonzept](docs/SPIELKONZEPT.md), [Architektur](docs/ARCHITEKTUR.md), [Abnahmekriterien](docs/ABNAHME.md) und [Roadmap](docs/ROADMAP.md)
 
 ## Status
-Grundlagenphase, Stand 26.12.2026: Die in ChatGPT entwickelte Version 3 ist ein eigenständiger HTML-Prototyp mit Demo-Wortliste, keine Phaser-Engine. Die veröffentlichungsfähige Anwendung, 445 Schulvokabeln, Datenbank, Online-Synchronisierung, Multiplayer, Cloudflare-Staging und reale iPhone-Abnahme sind noch nicht umgesetzt.
 
-Der Titel ist als Projektname festgelegt. Gleichnamige öffentlich bekannte Spiele existieren; Marken-/Titelschutz und Verfügbarkeit vor öffentlicher Vermarktung gesondert klären. Der Code und die Grafiken sollen eigenständig entstehen.
-
-## Archivierte Spielreferenz
-[Version 3, lokal im Browser öffnen](reference/demo/word-invaders-v3-standalone.html). Kein Hosting nötig; das GitHub-Webinterface zeigt HTML grundsätzlich als Quelltext. Für einen Spieltest Datei herunterladen und lokal öffnen. Keine Registrierung und keine Datenübertragung.
-
-Keine Engine-Entwicklung vor Abschluss und Freigabe der Planungsphase.
+Die eigenständige HTML-Demo verwendet Beispielvokabeln. Phaser-Engine, Import der 445 Schulvokabeln, Datenbank, Online-Synchronisierung und Multiplayer sind weitere Ausbauschritte. Grafiken und Code entstehen für dieses Projekt. Vor öffentlicher Vermarktung steht die Prüfung des Projekttitels aus.

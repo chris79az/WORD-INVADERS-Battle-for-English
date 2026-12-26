@@ -1,5 +1,5 @@
 # Prüf- und Abnahmeplan
-Stand 26.12.2026. Sollprüfungen für den späteren Engine-Build, keine Behauptung ihrer Durchführung. V3-Referenztests und Grenzen: reference/demo/README.md.
+Stand 26.12.2026. Sollprüfungen für den späteren Engine-Build, keine Behauptung ihrer Durchführung. V3-Referenztests und Grenzen: [Demo-Archiv](../reference/archive/README.md).
 
 ## Grundprinzip
 Fehler, die Lernfortschritt verfälschen, Eingaben falsch interpretieren, Leben/Spielzugang durch Wortfehler beeinflussen oder Bedienelemente abschneiden, sind Release-Blocker. Identische Eingabewege in logischen Tests und Browser-E2E prüfen. Keine Live-Freigabe ohne passende grüne Suite sowie echte iPhone- und Laptop-Abnahme; tatsächliche Resultate je Release mit Commit/Version, Gerät, OS/Browser, Datum, Ergebnis und Abweichung dokumentieren.

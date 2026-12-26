@@ -53,3 +53,32 @@ Die Varianten sind transparent freigestellte PNGs mit 128 × 128 px, identischem
 | Bollwerk | Kompakter gepanzerter Gegner mit breiten Schultern und stumpfem Bug nach unten | [enemy-bulwark.png](assets/ships/variants/enemy-bulwark.png) |
 
 Die PNGs wurden mit dem eingebauten ImageGen ausgehend vom vorhandenen gemalten Stilentwurf erstellt. Gemeinsame Vorgaben waren senkrechte orthografische Draufsicht, geschichtete Metallplatten, starke Silhouetten und transparenter Hintergrund. Alle vier sind seit Demo_V11 im Spiel; die älteren `-painted`-Sprites nutzt nur noch das Archiv.
+
+## Flotte nach der bereitgestellten Konzeptgrafik
+
+Zehn neu visualisierte Schiffe in senkrechter Draufsicht. Die Spiel-Sprites sind transparente PNGs mit 128 × 128 px, gemeinsamem Mittelpunkt und Nase nach oben. Für einen Gegner, der nach unten fliegt, kann die Spiellogik das Sprite um 180° drehen. Die Rollen dienen der Gestaltung und legen noch keine Spielwerte fest.
+
+| Schiff | Rolle | Datei |
+| --- | --- | --- |
+| Viper-X | Abfangjäger | [01-viper-x.png](assets/ships/fleet/01-viper-x.png) |
+| Shadow Raven | Stealth-Aufklärer | [02-shadow-raven.png](assets/ships/fleet/02-shadow-raven.png) |
+| Vanguard-MK4 | Schwerer Jäger | [03-vanguard-mk4.png](assets/ships/fleet/03-vanguard-mk4.png) |
+| Thunderbolt | Kanonenboot | [04-thunderbolt.png](assets/ships/fleet/04-thunderbolt.png) |
+| Solaris EX-9 | Erkundungsjäger | [05-solaris-ex-9.png](assets/ships/fleet/05-solaris-ex-9.png) |
+| Crimson Reaper | Plasma-Bomber | [06-crimson-reaper.png](assets/ships/fleet/06-crimson-reaper.png) |
+| Titan Siege | Belagerungsschiff | [07-titan-siege.png](assets/ships/fleet/07-titan-siege.png) |
+| Phoenix PH-3 | Unterstützung / ECM | [08-phoenix-ph-3.png](assets/ships/fleet/08-phoenix-ph-3.png) |
+| Apex Hunter | Agiler Skirmisher | [09-apex-hunter.png](assets/ships/fleet/09-apex-hunter.png) |
+| Drake Sentinel | Schwerer Verteidiger | [10-drake-sentinel.png](assets/ships/fleet/10-drake-sentinel.png) |
+
+**Herkunft:** Mit ImageGen anhand der vom Nutzer bereitgestellten Flottenübersicht neu gezeichnet. Das Downloadpaket enthält zusätzlich transparente Master mit 1024 × 1024 px für weitere Grafikarbeit. Die Sprites wurden bei 36 px auf dunklem Hintergrund verglichen.
+
+## Motive aus den drei bereitgestellten Übersichtstafeln
+
+Diese 30 PNGs stammen direkt aus den vom Nutzer bereitgestellten Tafeln. Die Schiffe sind freigestellt. Farbe, Form und Orientierung der Motive wurden aus den Vorlagen übernommen. Die Dateien haben ihre jeweiligen Ausschnittmaße und enthalten einen Alphakanal.
+
+- [Standardgegner](assets/ships/boards/01-standard/) · 10 PNGs
+- [Elite-Gegner und Minibosse](assets/ships/boards/02-elite/) · 10 PNGs
+- [Bossgegner](assets/ships/boards/03-bosse/) · 10 PNGs
+
+Die Tafeln enthalten eigene Arcade-Entwürfe und benannte Franchise-Motive. Für die spätere Auswahl und Verwendung gelten die Herkunfts- und Rechtevorgaben in [AGENTS.md](AGENTS.md).

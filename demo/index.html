@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>WORD INVADERS – Battle for English | Demo_V17</title>
+<title>WORD INVADERS – Battle for English | Demo_V18</title>
 <style>body{box-sizing:border-box;margin:0;height:100vh;height:100dvh;padding:8px;padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(12px,env(safe-area-inset-bottom));padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right));background:#07101f;}</style>
 </head>
 <body>
@@ -43,7 +43,7 @@
     #wi3 .feedback[data-kind=bad]{color:#ffc1ab}
   </style>
   <div class="shell">
-    <div class="top"><span class="brand">WORD INVADERS · Demo_V17</span><button type="button" class="pause" id="w3-pause" disabled>Pause</button></div>
+    <div class="top"><span class="brand">WORD INVADERS · Demo_V18</span><button type="button" class="pause" id="w3-pause" disabled>Pause</button></div>
     <div class="score">
       <div><small>PUNKTE</small><strong id="w3-score">0</strong></div>
       <div><small>LEBEN</small><strong id="w3-life" style="color:#ff829b">♥♥♥</strong></div>
@@ -366,7 +366,10 @@
           lanes.forEach((lane,i)=>{
             const look=type.ships[picked[group]++%type.ships.length];
             const stagger=lanes.length===3&&i===1?20:0;
-            enemies.push({x:lane,base:lane,y:-type.size/2-stagger,age:0,speed:68,dead:false,group,look});
+            const flank=wave%3===0&&(lane===ENEMY_LANES[0]||lane===ENEMY_LANES.at(-1));
+            const origin=lane<W/2?-type.size:W+type.size;
+            enemies.push({x:flank?origin:lane,base:lane,y:flank?63+i*34:-type.size/2-stagger,
+              age:0,speed:68,dead:false,group,look,flank,origin,aim:null,fired:false});
           });
           wave++;
           enemyDelay=lanes.length===3?2.2:lanes.length===2?1.6:1.05;
@@ -377,7 +380,19 @@
       }
       for(const enemy of enemies){
         enemy.age+=dt;enemy.y+=enemy.speed*dt;
-        enemy.x=clamp(enemy.base+Math.sin(enemy.age*2)*10,18,W-18);
+        const drift=Math.sin(enemy.age*2)*10;
+        if(enemy.flank){
+          const t=Math.min(1,enemy.age/.65);
+          enemy.x=Phaser.Math.Linear(enemy.origin,enemy.base,t)+drift*t;
+          if(!enemy.fired&&enemy.age>=.65){
+            if(!enemy.aim)enemy.aim={x:ship.x,y:ship.y,time:.45};
+            else if((enemy.aim.time-=dt)<=0){
+              const {x,y}=enemy.aim,dx=x-enemy.x,dy=y-enemy.y,distance=Math.max(1,Math.hypot(dx,dy));
+              hazards.push({x:enemy.x,y:enemy.y,vx:dx/distance*195,vy:dy/distance*195});
+              enemy.fired=true;enemy.aim=null;
+            }
+          }
+        }else enemy.x=clamp(enemy.base+drift,18,W-18);
       }
       for(const shot of shots){
         const oldY=shot.y;
@@ -389,18 +404,19 @@
       enemies=enemies.filter(enemy=>!enemy.dead&&enemy.y<H+35);
       attackDelay-=dt;
       if(attackDelay<=0){
-        const attacker=enemies.find(enemy=>enemy.y<ship.y-45&&enemy.y>12);
+        const attacker=enemies.find(enemy=>!enemy.flank&&enemy.y<ship.y-45&&enemy.y>12);
         if(attacker){hazards.push({x:attacker.x,y:attacker.y+12});attackDelay=1.2}
         else attackDelay=.25;
       }
       for(const hazard of hazards){
-        hazard.y+=155*dt;
+        hazard.x+=(hazard.vx??0)*dt;
+        hazard.y+=(hazard.vy??155)*dt;
         if(Math.hypot(hazard.x-ship.x,hazard.y-ship.y)<17){
           hazard.dead=true;takeHit();
           if(state!=='play')return;
         }
       }
-      hazards=hazards.filter(hazard=>!hazard.dead&&hazard.y<H+10);
+      hazards=hazards.filter(hazard=>!hazard.dead&&hazard.y<H+10&&hazard.y>-10&&hazard.x>-10&&hazard.x<W+10);
       for(const p of particles){p.x+=p.vx*dt;p.y+=p.vy*dt;p.life-=dt}
       particles=particles.filter(p=>p.life>0);
       hud();
@@ -487,6 +503,11 @@
       for(const shot of shots){
         rect(mid,shot.x-3,shot.y-9,6,18,shot.powered?'#63ffe777':'#41dfe54d');
         rect(mid,shot.x-1,shot.y-7,2,12,'#d9fff0');
+      }
+      for(const enemy of enemies){
+        if(!enemy.aim)continue;
+        mid.lineStyle(1.5,0xff7796,.55).beginPath().moveTo(enemy.x,enemy.y)
+          .lineTo(enemy.aim.x,enemy.aim.y).strokePath();
       }
       mid.fillStyle(0xff7796,1);
       for(const h of hazards)mid.fillCircle(h.x,h.y,4.7);

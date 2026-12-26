@@ -4,9 +4,17 @@ Hier stehen die veröffentlichten HTML-Demos, die Entscheidungen zwischen den Ve
 
 [Spielbare Demo auf Cloudflare](https://word-invaders-battle-for-english.sjczg55sg8.workers.dev/) · [Aktuelle HTML-Datei](demo/index.html) · [Archiv](reference/archive/)
 
-## Demo_V17 · Aktuell
+## Demo_V18 · Vorschau
 
 [HTML-Quelldatei](demo/index.html)
+
+- Flankenjäger kommen versetzt von den Seiten, damit das Auto-Feuer in der Mitte nicht die ganze Welle abfängt.
+- Eine Linie kündigt den ersten gezielten Schuss des Flankenjägers an. Nach der Vorwarnung fliegt der Schuss in die festgelegte Richtung. Treffer oder die Druckwelle können den Jäger vorher abfangen.
+- Die Obergrenze von acht Gegnern und die Wortboni bleiben gleich.
+
+## Demo_V17
+
+[HTML-Quelldatei](reference/archive/Demo_V17.html)
 
 - Gegnerdichte zwischen V15 und V16 abgestimmt. Maximal acht Gegner gleichzeitig. Einzelgegner wechseln mit Paaren und gelegentlichen Dreierformationen. Nach größeren Gruppen folgt eine längere Einflugpause. Geschwindigkeit, Flugbahnen und Wortboni bleiben gleich.
 - Kurzer mobiler Browser-Test: 32 Einflüge in 40 simulierten Spielsekunden, gegenüber 17 bei V15 und 47 bei V16. Spielgefühl und Schwierigkeit auf dem iPhone sind gesondert zu beurteilen.

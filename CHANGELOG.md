@@ -12,7 +12,7 @@ Hier stehen die veröffentlichten HTML-Demos, die Entscheidungen zwischen den Ve
 - Drei Startleben, maximal fünf. Bonusleben erscheinen in Türkis.
 - Gemalter Kapselrahmen passt sich der Wortbreite an. Nur der kleine sichtbare Andockpunkt zählt. Beim richtigen Einsammeln gehen die Rahmenhälften auseinander und der Kern fliegt zum Schiff.
 - Gelegentlich erscheinen zwei Gegner paarweise außerhalb der Wortbahn.
-- Kurzer mobiler Phaser-Browsertest: Druckwelle und Bonusvergabe geprüft, inklusive Fünf-Leben-Grenze.
+- Startfehler behoben: Die Darstellung greift auf die Wortkapsel-Grafiken aus der Phaser-Szene zu. Kurz im mobilen Browser geprüft: Start per Button, sichtbare Kapsel, Druckwelle und Bonusvergabe inklusive Fünf-Leben-Grenze.
 
 ## Demo_V13 · 26.12.2026
 

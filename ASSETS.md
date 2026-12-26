@@ -1,13 +1,13 @@
 # Grafikbibliothek
 
-Diese Bibliothek sammelt eigene Grafiken für **WORD INVADERS – Battle for English**. Die erste Lieferung richtet sich nach [aktuellen HTML-Demo](demo/index.html) mit freier Schiffssteuerung, Wortboni und dem Räum-Effekt.
+Diese Bibliothek sammelt eigene Grafiken für **WORD INVADERS – Battle for English**. Die erste Lieferung richtet sich nach der [aktuellen HTML-Demo](demo/index.html) mit freier Schiffssteuerung, Wortboni und dem Räum-Effekt.
 
 ## Grafiken für die nächste Demo
 
 | Grafik | Wofür sie da ist | Vorgeschlagene Datei |
 | --- | --- | --- |
-| Spielerschiff | Helle, nach oben gerichtete Silhouette, die auch unter dem Daumen schnell wiederzufinden ist | `ships/player.png` |
-| Standardgegner | Klar unterscheidbare Silhouette und Farbe. Ein Gegnertyp reicht für den ersten Satz. | `ships/enemy-standard.png` |
+| Spielerschiff | Helle, nach oben gerichtete Silhouette, die auch unter dem Daumen schnell wiederzufinden ist | [player.svg](assets/ships/player.svg) |
+| Standardgegner | Klar unterscheidbare Silhouette und Farbe. Ein Gegnertyp reicht für den ersten Satz. | [enemy-standard.svg](assets/ships/enemy-standard.svg) |
 | Wortkapsel | Durchscheinender Rahmen mit einer ruhigen Fläche für die englische Übersetzung. Derselbe Rahmen für richtige und falsche Wörter. | `pickups/word-capsule.png` |
 | Weltraum-Hintergrund | Dunkles Sternenfeld fürs Hochformat. Kleine Geschosse und Wortbeschriftungen bleiben gut erkennbar. | `backgrounds/starfield.webp` |
 | Treffer und Explosion | Kurzer Trefferblitz und kleine Explosion, wiederverwendbar für einzelne Treffer und gleichzeitig zerstörte Gegner | `effects/hit.png`, `effects/explosion.png` |
@@ -20,14 +20,14 @@ Die Exportgrößen sind Startwerte. Die Anzeigegrößen beziehen sich auf das lo
 
 | Grafik | Exportgröße | Anzeige im Spiel | Format |
 | --- | --- | --- | --- |
-| Spielerschiff | 128 × 128 px | ca. 32 × 36 px | PNG mit Transparenz |
-| Standardgegner | 128 × 128 px | ca. 36 × 22 px | PNG mit Transparenz |
+| Spielerschiff | 128 × 128 SVG-Koordinaten | ca. 32 × 36 px | SVG mit Transparenz |
+| Standardgegner | 128 × 128 SVG-Koordinaten | ca. 36 × 22 px | SVG mit Transparenz |
 | Wortkapsel | 240 × 90 px | ca. 78 × 29 px | PNG mit Transparenz |
 | Sternenhintergrund | 1200 × 2400 px | füllt das Spielfeld im Hochformat | WebP |
 | Trefferblitz | 64 × 64 px | ca. 20 × 20 px | PNG mit Transparenz |
 | Explosion | 128 × 128 px pro Einzelbild | ca. 40–60 px | PNG mit Transparenz |
 
-- **Schiffe:** Nach oben ausrichten und mittig auf der transparenten Fläche platzieren. Die Silhouette im kleinen Maßstab auf dem iPhone prüfen.
+- **Schiffe:** Orthografische Draufsicht. Das Spielerschiff zeigt nach oben, der Gegner nach unten. Beide SVGs wurden für dieses Projekt entworfen und im Browser auf dunklem Hintergrund bei 36 px geprüft.
 - **Wortkapsel:** Die englische Beschriftung setzt die Demo selbst. Die Form mit der längsten vorgesehenen Übersetzung prüfen.
 - **Hintergrund:** Motiv und wichtige Details mit Abstand zum Rand platzieren, damit der Zuschnitt auf verschiedenen Bildschirmhöhen funktioniert.
 - **Dateinamen:** Kleinbuchstaben und Bindestriche. Die Dateien liegen unter `assets/`. Die Unterordner werden angelegt, sobald die ersten Dateien da sind.

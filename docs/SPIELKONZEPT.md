@@ -3,7 +3,7 @@
 
 ## Aktuelle HTML-Demo
 
-**V18-Vorschau:** Gelegentliche Flankenjäger kommen versetzt von links und rechts. Eine Linie kündigt ihren ersten gezielten Schuss an. Weiterhin höchstens acht Gegner gleichzeitig.
+**V18:** Gelegentliche Flankenjäger kommen versetzt von links und rechts. Eine Linie kündigt ihren ersten gezielten Schuss an. Weiterhin höchstens acht Gegner gleichzeitig.
 
 **V14:** Drei Startleben, höchstens fünf. Die Wortkapsel wird über ihren kleinen sichtbaren Andockpunkt eingesammelt. Bei einem richtigen Wort erfolgt immer die Druckwelle und es wird aus verfügbaren Zusatzboni gezogen: ein Leben, Doppellaser oder Einmalschild. Aktive Boni und Heilung bei fünf Leben sind aus der Ziehung ausgeschlossen. Für Details gilt der [V14-Changelog](../CHANGELOG.md#demo_v14--aktuell).
 

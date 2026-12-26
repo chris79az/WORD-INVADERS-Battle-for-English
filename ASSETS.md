@@ -72,3 +72,13 @@ Zehn neu visualisierte Schiffe in senkrechter Draufsicht. Die Spiel-Sprites sind
 | Drake Sentinel | Schwerer Verteidiger | [10-drake-sentinel.png](assets/ships/fleet/10-drake-sentinel.png) |
 
 **Herkunft:** Mit ImageGen anhand der vom Nutzer bereitgestellten Flottenübersicht neu gezeichnet. Das Downloadpaket enthält zusätzlich transparente Master mit 1024 × 1024 px für weitere Grafikarbeit. Die Sprites wurden bei 36 px auf dunklem Hintergrund verglichen.
+
+## Motive aus den drei bereitgestellten Übersichtstafeln
+
+Diese 30 PNGs stammen direkt aus den vom Nutzer bereitgestellten Tafeln. Die Schiffe sind freigestellt. Farbe, Form und Orientierung der Motive wurden aus den Vorlagen übernommen. Die Dateien haben ihre jeweiligen Ausschnittmaße und enthalten einen Alphakanal.
+
+- [Standardgegner](assets/ships/boards/01-standard/) · 10 PNGs
+- [Elite-Gegner und Minibosse](assets/ships/boards/02-elite/) · 10 PNGs
+- [Bossgegner](assets/ships/boards/03-bosse/) · 10 PNGs
+
+Die Tafeln enthalten eigene Arcade-Entwürfe und benannte Franchise-Motive. Für die spätere Auswahl und Verwendung gelten die Herkunfts- und Rechtevorgaben in [AGENTS.md](AGENTS.md).

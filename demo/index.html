@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>WORD INVADERS – Battle for English | Demo_V16</title>
+<title>WORD INVADERS – Battle for English | Demo_V17</title>
 <style>body{box-sizing:border-box;margin:0;height:100vh;height:100dvh;padding:8px;padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(12px,env(safe-area-inset-bottom));padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right));background:#07101f;}</style>
 </head>
 <body>
@@ -43,7 +43,7 @@
     #wi3 .feedback[data-kind=bad]{color:#ffc1ab}
   </style>
   <div class="shell">
-    <div class="top"><span class="brand">WORD INVADERS · Demo_V16</span><button type="button" class="pause" id="w3-pause" disabled>Pause</button></div>
+    <div class="top"><span class="brand">WORD INVADERS · Demo_V17</span><button type="button" class="pause" id="w3-pause" disabled>Pause</button></div>
     <div class="score">
       <div><small>PUNKTE</small><strong id="w3-score">0</strong></div>
       <div><small>LEBEN</small><strong id="w3-life" style="color:#ff829b">♥♥♥</strong></div>
@@ -75,7 +75,7 @@
     const W=360,SHIP_RADIUS=14,WORD_WIDTH=78,WORD_HEIGHT=29,WORD_SPEED=92;
     const WORD_LANES=[56,118,180,242,304],WORD_CLEARANCE=86;
     const ENEMY_LANES=[38,109,180,251,322];
-    const ENEMY_WAVES=[[0,4],[1,3],[0,2,4],[4,2],[0,2],[1,3]];
+    const ENEMY_WAVES=[[0,4],[2],[1,3],[4],[0,2,4],[1],[2,4],[0]];
     const clamp=(n,min,max)=>Math.max(min,Math.min(max,n));
     const random=n=>Math.random()*n;
     const words=[['Fenster','window','wall','door'],['Schule','school','street','station'],['Tasche','bag','box','book'],['Apfel','apple','orange','bread'],['Bleistift','pencil','paper','ruler'],['Garten','garden','kitchen','bedroom'],['Vogel','bird','fish','horse'],['Schlüssel','key','clock','phone'],['Wasser','water','milk','juice'],['Sonne','sun','moon','star'],['Stuhl','chair','table','bed'],['Freund','friend','teacher','brother']];
@@ -357,10 +357,10 @@
         fireDelay=powered?.17:.23;muzzleTime=.07;
       }
       enemyDelay-=dt;
-      if(enemyDelay<=0&&enemies.length<12){
+      if(enemyDelay<=0&&enemies.length<8){
         const safe=lane=>(!pickup||Math.abs(lane-pickup.x)>=62)
           && !enemies.some(enemy=>enemy.base===lane&&enemy.y<80);
-        const lanes=ENEMY_WAVES[wave%ENEMY_WAVES.length].map(i=>ENEMY_LANES[i]).filter(safe).slice(0,12-enemies.length);
+        const lanes=ENEMY_WAVES[wave%ENEMY_WAVES.length].map(i=>ENEMY_LANES[i]).filter(safe).slice(0,8-enemies.length);
         if(lanes.length){
           const group=GROUP_ORDER[spawned++%GROUP_ORDER.length],type=ENEMY_GROUPS[group];
           lanes.forEach((lane,i)=>{
@@ -369,7 +369,7 @@
             enemies.push({x:lane,base:lane,y:-type.size/2-stagger,age:0,speed:68,dead:false,group,look});
           });
           wave++;
-          enemyDelay=lanes.length===3?.9:.7;
+          enemyDelay=lanes.length===3?2.2:lanes.length===2?1.6:1.05;
         }else{
           wave++;
           enemyDelay=.15;

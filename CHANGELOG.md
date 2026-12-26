@@ -4,9 +4,17 @@ Hier stehen die veröffentlichten HTML-Demos, die Entscheidungen zwischen den Ve
 
 [Spielbare Demo auf Cloudflare](https://word-invaders-battle-for-english.sjczg55sg8.workers.dev/) · [Aktuelle HTML-Datei](demo/index.html) · [Archiv](reference/archive/)
 
-## Demo_V16 · Aktuell
+## Demo_V17 · Aktuell
 
 [HTML-Quelldatei](demo/index.html)
+
+- Gegnerdichte zwischen V15 und V16 abgestimmt. Maximal acht Gegner gleichzeitig. Einzelgegner wechseln mit Paaren und gelegentlichen Dreierformationen. Nach größeren Gruppen folgt eine längere Einflugpause. Geschwindigkeit, Flugbahnen und Wortboni bleiben gleich.
+- Kurzer mobiler Browser-Test: 32 Einflüge in 40 simulierten Spielsekunden, gegenüber 17 bei V15 und 47 bei V16. Spielgefühl und Schwierigkeit auf dem iPhone sind gesondert zu beurteilen.
+- Orientierung für die Rhythmik: [Valves Vortrag über Aufbau, Höhepunkte und Ruhephasen](https://steamcdn-a.akamaihd.net/apps/valve/2009/ai_systems_of_l4d_mike_booth.pdf) und [Johan Steens Shoot-'em-up-Entwicklungsbericht über feste Spawnpunkte und Wege](https://blog.bitbebop.com/game-devlog-02-spawning-points-movements/). Die Zahlen sind unsere eigenen Testwerte.
+
+## Demo_V16
+
+[HTML-Quelldatei](reference/archive/Demo_V16.html)
 
 - Mehr Gegner durch klassische Zweierwellen und versetzte Dreierformationen auf fünf Anflugbahnen. Die Gegner fliegen schneller ein, die Obergrenze steigt von sechs auf zwölf.
 - Der Einflug wahrt Abstand auf derselben Bahn und berücksichtigt die sichtbare Wortkapsel. Wortboni und Steuerung bleiben gleich.

@@ -3,6 +3,8 @@
 
 ## Aktuelle HTML-Demo
 
+**V15:** Gegner fliegen auf drei Bahnen mit Abstand ein. Zweierformationen benutzen die äußeren Bahnen. Die Wortbahn wird bei der Planung des nächsten Einflugs berücksichtigt.
+
 **V14:** Drei Startleben, höchstens fünf. Die Wortkapsel wird über ihren kleinen sichtbaren Andockpunkt eingesammelt. Bei einem richtigen Wort erfolgt immer die Druckwelle und es wird aus verfügbaren Zusatzboni gezogen: ein Leben, Doppellaser oder Einmalschild. Aktive Boni und Heilung bei fünf Leben sind aus der Ziehung ausgeschlossen. Für Details gilt der [V14-Changelog](../CHANGELOG.md#demo_v14--aktuell).
 
 Grundlage für die nächste Iteration ist [Demo_V13](../demo/index.html) auf Phaser 4 (Vorschau, live ist noch Demo_V12). Die Entwicklung von der ursprünglichen Referenz bis zu diesem Stand ist im [Changelog](../CHANGELOG.md) dokumentiert.

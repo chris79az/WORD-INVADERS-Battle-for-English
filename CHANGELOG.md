@@ -4,9 +4,17 @@ Hier stehen die veröffentlichten HTML-Demos, die Entscheidungen zwischen den Ve
 
 [Spielbare Demo auf Cloudflare](https://word-invaders-battle-for-english.sjczg55sg8.workers.dev/) · [Aktuelle HTML-Datei](demo/index.html) · [Archiv](reference/archive/)
 
-## Demo_V14 · Aktuell
+## Demo_V15 · Aktuell
 
 [HTML-Quelldatei](demo/index.html)
+
+- Einzelne Gegner fliegen in drei abwechselnden Bahnen ein. Eine Bahn bleibt gesperrt, solange der vorherige Gegner noch in der Einflugzone ist. Wenn keine Bahn frei ist, wartet der nächste Gegner.
+- Gelegentliche Zweierformationen kommen gleichzeitig auf den äußeren Bahnen. Die Wortbahn bleibt frei. Alle Gegner haben dieselbe Grundgeschwindigkeit und driften weniger seitlich.
+- Kurzer mobiler Browser-Test: Spielstart und Abstand der Gegner über 40 simulierte Spielsekunden geprüft.
+
+## Demo_V14
+
+[HTML-Quelldatei](reference/archive/Demo_V14.html)
 
 - Die Druckwelle räumt bei jedem richtigen Wort Gegner und Schüsse ab. Danach wird aus den verfügbaren Boni gezogen: +1 Leben, sechs Sekunden Doppellaser oder ein Schild für einen Treffer. Aktive Boni werden nicht erneut vergeben. Bei fünf Leben entfällt Heilung. Sind alle drei gesperrt, bleibt es bei der Druckwelle und den üblichen Punkten.
 - Drei Startleben, maximal fünf. Bonusleben erscheinen in Türkis.

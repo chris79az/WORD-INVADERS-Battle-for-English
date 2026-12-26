@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>WORD INVADERS – Battle for English | Demo_V9</title>
+<title>WORD INVADERS – Battle for English | Demo_V10</title>
 <style>body{box-sizing:border-box;margin:0;height:100vh;height:100dvh;padding:8px;padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(12px,env(safe-area-inset-bottom));padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right));background:#07101f;}</style>
 </head>
 <body>
@@ -18,7 +18,7 @@
     #wi3 button:disabled{opacity:.6}
     #wi3 button:focus-visible,#wi3 input:focus-visible{outline:2px solid #fff;outline-offset:2px}
     #wi3 .pause{min-width:55px;flex-shrink:0}
-    #wi3 .score{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;text-align:center;margin-bottom:8px}
+    #wi3 .score{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;text-align:center;margin-bottom:8px}
     #wi3 .score small{display:block;color:#a8bed2;font-size:10px;line-height:1.3}
     #wi3 .score strong{display:block;font-size:17px;font-variant-numeric:tabular-nums;line-height:1.3}
     #wi3 .field{position:relative;flex:1;min-height:0;background:#07101f;border:1px solid #30445e;border-radius:9px;overflow:hidden}
@@ -37,19 +37,18 @@
     #wi3 .feedback[data-kind=bad]{color:#ffc1ab}
   </style>
   <div class="shell">
-    <div class="top"><span class="brand">WORD INVADERS · Demo_V9</span><button type="button" class="pause" id="w3-pause" disabled>Pause</button></div>
+    <div class="top"><span class="brand">WORD INVADERS · Demo_V10</span><button type="button" class="pause" id="w3-pause" disabled>Pause</button></div>
     <div class="score">
       <div><small>PUNKTE</small><strong id="w3-score">0</strong></div>
       <div><small>LEBEN</small><strong id="w3-life" style="color:#ff829b">♥♥♥</strong></div>
       <div><small>LERN-XP</small><strong id="w3-xp" style="color:#86efac">0</strong></div>
-      <div><small>ZEIT</small><strong id="w3-time">60</strong></div>
     </div>
     <div class="question"><small>Sammle die englische Übersetzung für</small><strong id="w3-word">Bereit?</strong></div>
     <div class="field">
       <canvas id="w3-canvas" width="360" height="282" aria-label="Spielfeld. Ziehe mit dem Finger, um dein Schiff frei zu bewegen."></canvas>
       <div class="overlay" id="w3-overlay">
-        <h2 id="w3-title">Mission 01</h2>
-        <p id="w3-desc">Ziehe irgendwo im Spielfeld, um dein Schiff zu steuern. Sammle das richtige Wort ein: Eine Druckwelle räumt das Feld und aktiviert den Doppellaser. Weiche falschen Wörtern aus.</p>
+        <h2 id="w3-title">Endlosflug</h2>
+        <p id="w3-desc">Ziehe irgendwo im Spielfeld. Flieg weiter, solange du noch Leben hast. Sammle das richtige Wort ein: Eine Druckwelle räumt das Feld und aktiviert den Doppellaser. Weiche falschen Wörtern aus.</p>
         <button type="button" class="primary" id="w3-start">Spiel starten</button>
       </div>
     </div>
@@ -75,7 +74,7 @@
     const ready=sprite=>sprite.complete&&sprite.naturalWidth>0;
     const WAVE_TIME=.65,WEAPON_TIME=6;
     let sky,weaponTime=0,weaponDeploy=0,muzzleTime=0,lean=0,shockwave=null,explosions=[];
-    let H=540,state='idle',clock=0,remaining=60,score=0,life=3,xp=0,correct=0,wrong=0,invul=0;
+    let H=540,state='idle',clock=0,score=0,life=3,xp=0,correct=0,wrong=0,invul=0;
     let ship={x:180,y:420},drag=null,keys=new Set(),enemyDelay=.4,fireDelay=0,attackDelay=2.8;
     let enemies=[],shots=[],hazards=[],particles=[],queue=[],current=null,candidates=[],pickup=null,pickupDelay=0;
 
@@ -95,7 +94,6 @@
       el('score').textContent=score;
       el('life').textContent='♥'.repeat(life)+'♡'.repeat(3-life);
       el('xp').textContent=xp;
-      el('time').textContent=Math.ceil(remaining);
     }
     function overlay(title,description,button){
       el('title').textContent=title;
@@ -136,7 +134,7 @@
     }
     function resetInput(){drag=null;keys.clear()}
     function start(){
-      state='play';clock=0;remaining=60;score=xp=correct=wrong=invul=0;life=3;
+      state='play';clock=0;score=xp=correct=wrong=invul=0;life=3;
       ship={x:W/2,y:H*.8};enemies=[];shots=[];hazards=[];particles=[];
       enemyDelay=.65;fireDelay=0;attackDelay=2.8;pickupDelay=0;
       weaponTime=weaponDeploy=muzzleTime=lean=0;shockwave=null;explosions=[];
@@ -146,13 +144,13 @@
     }
     function finish(){
       state='end';resetInput();el('pause').disabled=true;
-      overlay(life>0?'Mission geschafft!':'Mission beendet',
+      overlay('Schiff zerstört',
         score+' Spielpunkte · '+xp+' Lern-XP · '+correct+' richtig · '+wrong+' falsch','Nochmal spielen');
     }
     function pause(){
       if(state!=='play')return;
       state='paused';resetInput();el('pause').textContent='Weiter';
-      overlay('Pause','Die Mission ist angehalten.','Weiter spielen');
+      overlay('Pause','Der Flug ist angehalten.','Weiter spielen');
     }
     function resume(){
       state='play';el('pause').textContent='Pause';el('overlay').hidden=true;
@@ -268,7 +266,7 @@
     el('pause').onclick=()=>state==='paused'?resume():pause();
 
     function update(dt){
-      clock+=dt;remaining=Math.max(0,remaining-dt);invul=Math.max(0,invul-dt);
+      clock+=dt;invul=Math.max(0,invul-dt);
       weaponTime=Math.max(0,weaponTime-dt);
       muzzleTime=Math.max(0,muzzleTime-dt);
       lean*=Math.exp(-dt*7);
@@ -276,7 +274,6 @@
       if(shockwave){shockwave.time-=dt;if(shockwave.time<=0)shockwave=null}
       for(const explosion of explosions)explosion.time-=dt;
       explosions=explosions.filter(explosion=>explosion.time>0);
-      if(remaining===0){hud();finish();return}
       let dx=0,dy=0;
       for(const key of keys){dx+=directions[key][0];dy+=directions[key][1]}
       if(dx||dy){

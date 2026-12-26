@@ -4,9 +4,17 @@ Hier stehen die veröffentlichten HTML-Demos, die Entscheidungen zwischen den Ve
 
 [Spielbare Demo auf Cloudflare](https://word-invaders-battle-for-english.sjczg55sg8.workers.dev/) · [Aktuelle HTML-Datei](demo/index.html) · [Archiv](reference/archive/)
 
-## Demo_V9 · 26.12.2026 · Aktuell
+## Demo_V10 · 26.12.2026 · Aktuell
 
-[Aktuelle HTML-Quelldatei](demo/index.html) · [Grafikbibliothek](ASSETS.md)
+[Aktuelle HTML-Quelldatei](demo/index.html)
+
+- **Endlosflug.** Das 60-Sekunden-Limit stammte aus dem ursprünglichen Missionsprototyp. Die Demo zeigt jetzt Spielpunkte, Leben und Lern-XP. Die Runde endet, sobald alle Leben verloren sind.
+- Der Doppellaser bleibt ein Bonus mit sechs Sekunden Laufzeit. Wortboni und Gegner erscheinen weiter, solange die Runde läuft.
+- Kurz im mobilen Browser geprüft: Nach 125 simulierten Spielsekunden läuft die Runde weiter. Sie endet erst beim letzten verlorenen Leben.
+
+## Demo_V9 · 26.12.2026
+
+[HTML-Quelldatei](reference/archive/Demo_V9.html) · [Grafikbibliothek](ASSETS.md)
 
 ### Besprochen
 

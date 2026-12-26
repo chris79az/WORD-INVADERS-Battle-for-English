@@ -1,6 +1,6 @@
 # WORD INVADERS – Battle for English
 
-Eigenständiges Action-Lernspiel für Kinder von 11–14 Jahren. Du fliegst frei durch das Spielfeld, weichst Gegnern aus und sammelst die richtige englische Übersetzung ein. Die Demo ist für iPhone/Safari und Laptop gedacht.
+Eigenständiges Action-Lernspiel für Kinder von 11–14 Jahren. Du fliegst frei durch das Spielfeld, weichst Gegnern aus und sammelst die richtige englische Übersetzung ein. Der Endlosflug dauert, bis alle Leben verloren sind. Die Demo ist für iPhone/Safari und Laptop gedacht.
 
 **[Aktuelle Demo spielen](https://word-invaders-battle-for-english.sjczg55sg8.workers.dev/)**
 

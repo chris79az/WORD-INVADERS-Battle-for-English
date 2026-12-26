@@ -19,6 +19,7 @@ Stand: 26.12.2026. Abgeschlossen gilt erst nach Speicherung und Nachweis. Die Re
 Wir iterieren an [Demo_V11](../demo/index.html), dem Endlos-Shooter mit freier Bewegung und Wortboni. Die verwendeten Raumschiff-Varianten liegen in der [Grafikbibliothek](../ASSETS.md). Für Demo-Iterationen gilt ein kurzer Browser-Test, ein Changelog-Eintrag und die bestehende Cloudflare-Adresse für die freigegebene neueste Version. Schritt 5 und der Engine-Aufbau folgen bei gesondertem Auftrag.
 
 ## Freigabepolitik
+- Entwicklungsmodus seit 26.12.2026: HTML-Demo nach kurzem Browser-Test direkt mergen und live schalten (siehe AGENTS.md).
 - Die Schritte 1–4 beschreiben die ursprüngliche Grundlagenphase. Der aktuelle Demo-Auftrag steht im Abschnitt oben.
 - Änderungen über eigene Branches und Pull Requests vorbereiten. Merge nach main und Live-Veröffentlichung benötigen die entsprechende Freigabe. Die Walldorf-Anbindung und ihre Testumgebung bleiben ein eigener Auftrag.
 - Vor Schritt 5 Anforderungen bestätigen bzw. Abweichungen sammeln. Erst Toolchain aufbauen, danach Testumgebung, danach Entwicklung.

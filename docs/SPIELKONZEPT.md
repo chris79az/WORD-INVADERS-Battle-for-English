@@ -1,0 +1,94 @@
+# Spiel- und Lernkonzept
+**WORD INVADERS – Battle for English** · Grundlagenfassung 26.12.2026
+
+## 1. Produktziel, Zielgruppe, Grenzen
+Ein eigenständiges, motivierendes Arcade-Weltraumspiel für 11–14-Jährige, das englische Einzelwörter trainiert. Primär iPhone/Safari, sekundär Laptop. Ein Spieler soll freiwillig kurze Missionen wiederholen und nebenbei seinen Schulwortschatz aufbauen. 20 Minuten freiwilliges Spielen und 50–100 Wortversuche sind langfristige Motivations-/Durchsatzhypothesen, keine Pflicht, kein bewiesener Lernerfolg. Kinder müssen jederzeit aufhören können.
+- Eigene Welt, Schiffe, Gegner, Levels und Grafik. Genre: vertikaler Weltraum-Shooter.
+- Lernen und Handlung nicht vermischen: Reaktionsgeschwindigkeit oder ungeübte Finger dürfen nicht als Vokabelfehler zählen.
+- Kern: kurze Einzelspielermissionen, deutsch → englisch und später englisch → deutsch; Auswahl einzelner Schul-Units. Schreiben als eigener Ergänzungsmodus zwischen Missionen/kurz üben, nie im laufenden Ausweichkampf.
+- Kein Sprach-/Mikrofonzwang, keine Satzübersetzung im Release 1. Die Referenzdemo ist stumm; Musik und Geräusche sind nicht verbindlich entschieden und nicht Teil der Engine-Grundlage.
+- Keine Werbung, Käufe, offene Chats oder manipulative Streak-Strafen im geplanten ersten Release. Multiplayer erst später, niemals als funktionsloser Button.
+
+## 2. Spielschleife
+1. Profil/Unit (später) und Mission wählen. Kurzstart ohne Wiederholungszwang.
+2. Raumschiff unten, Auto-Feuer läuft selbständig. Normale Gegner und rote Geschosse; Bewegung horizontal, Treffen und Ausweichen.
+3. Eine deutsche Vokabel erscheint in einer festen Fragezeile. Drei eindeutige englische Optionen in festen Schaltflächen; violette Wortdrohnen spiegeln sie positionsgleich.
+4. Normale Geschosse passieren Wortdrohnen. Nur bewusste Auswahl einer der drei Antworten startet einen Spezialschuss genau auf die gewählte Wortdrohne (keine physische Zielberechnung nötig). Das normale Spiel bleibt aktiv.
+5. Richtige Antwort: sichtbare Bestätigung, Lern-XP und zeitlich begrenzte Waffenbelohnung. Falsche Antwort: korrekte Übersetzung sichtbar, keine XP, kein direkter Lebensverlust, später Wiederholung.
+6. Bei Feedback bleibt die Anordnung unverändert, Optionen gesperrt. Danach neue Frage; keine Frage-Automatik durch Schiffsbewegung. Ohne Antwort keine Bewertung; Mission endet unabhängig von beantworteten Fragen.
+7. Mission endet regulär bei Ziel/Timer oder wenn Leben durch normale Treffer aufgebraucht sind. Ergebnis getrennt nach Action und Lernen; freiwillige Wiederholung, keine künstliche Wartezeit.
+
+### Beispiel
+Frage „Fenster“; links door, Mitte window, rechts wall. Schiff steht links. Spieler zieht nach rechts; normale grüne Gegner können getroffen werden, Wortdrohnen bleiben unbeschädigt. Tippt bewusst auf window, Spezialstrahl trifft die Wortdrohne Mitte (unabhängig von Schiffsposition). 10 Lern-XP, Doppellaser. Tippt bewusst auf wall: 0 Lern-XP, „Fenster = window“, keine direkte Auswirkung auf Leben. Dieselbe Vokabel erscheint nach anderen Wörtern erneut.
+
+## 3. Steuerung und Anzeige
+### Hochformat iPhone – verbindliche Struktur
+- Kopf: kurze Titelkennung, Pause; Spielpunkte, Leben, Lern-XP, Missionsfortschritt.
+- Dominantes Spielfeld: normale Gegner, rote Gefahren, drei fest positionierte/lesbare violette Ziele. Keine Auswahl durch Antippen der Spielwelt im Kernkonzept.
+- Feste Fragezeile, direkt darunter drei gleich große native Antwortflächen (Zielgröße mindestens 44×44 CSS-Pixel, im Prototyp mindestens 48 px hoch). Eindeutige Wortbeschriftung unabhängig von Farbe.
+- Permanente Feedback-Zeile mit ausreichend Platz für längstes Wort; richtige Antwort und Fehler textlich unterscheiden.
+- Separater horizontaler Steuerstreifen am unteren Rand: Finger aufsetzen/ziehen/loslassen; das Schiff bleibt an der letzten Zielposition, Auto-Feuer läuft weiter. Keine Eingabe in oberen Bereichen nötig. Keine feste Fingerhaltepflicht und keine gleichzeitigen Gesten bei Einhandbedienung.
+- Beim Ziehen Pointer dem Steuerbereich zuordnen und Bewegung bis Ende/Abbruch verfolgen; keine Antwort bei Drag über Antwortfelder. Antworten nur bei Down/Up im selben Feld, gleicher Frage-ID, ohne relevante Ziehbewegung oder Abbruch. Keyboard-/Assistenz-Aktivierung über native Buttons zählt ebenfalls genau einmal. Während Feedback gesperrt; Gesten beim Pause-/Fragewechsel bereinigen.
+- Scrollen außerhalb des Steuerstreifens zulassen; keine globale Scrollsperre. Safe Areas, dynamische Browserleisten, große Schrift, Orientierung und 320–430 CSS-px prüfen. Bei zu kleiner Höhe scrollbare Gesamtansicht statt abgeschnittener Bedienelemente.
+- Pause jederzeit; beim Verlassen, Tabwechsel oder Hintergrund automatisch pausieren. Uhr/Physik/Power-ups stoppen; bei Rückkehr explizit fortsetzen, keine Zeitsprünge.
+- Desktop: Pfeile bzw. Maus/Steuerstreifen, Tab/Enter für Antworten, Pause. Keine Tastaturpflicht auf iPhone.
+- Querformat ist Ziel, Layout in eigener UI-Abnahme spezifizieren (Gameplay links, Antwort/Steuerung rechts oder unten; Reihenfolge konsistent). Keine Behauptung, dass Querformat schon abgenommen ist.
+
+### Lesbarkeit/Barrierearmut
+Keine blinkenden Zwangseffekte, keine alleinige Rot/Grün-Codierung (Formen, Wörter und Texte unterscheiden). Kontrast, Systemschrift, native Fokuszustände, größere Texte ohne Überlappungen, reduzierte Effekte bei systemseitiger Bewegungseinstellung als Soll. Kein Sound für Bedienbarkeit erforderlich. Ergebnis nicht ausschließlich über Animation/Farbe vermittelt.
+
+## 4. Regeln für Action
+| Objekt | Verhalten | Treffer/Folge |
+|---|---|---|
+| Normale Gegner | Eigene Form, beweglich, Angriffsmuster | Laser treffen, Spielpunkte; keine Lern-XP |
+| Wortdrohne | Feste Lanes, geschützte Form, Optionstext | Nur Spezialschuss durch gültige Antwort |
+| Rote Gefahren | Sichtbare Projektile | Bei Kollision Leben -1 oder Schild verbrauchen; kurze Unverwundbarkeit |
+| Schiff | Horizontale Bewegung, Auto-Feuer | Kein Schießen nötig; normale Geschosse unabhängig vom Lernen |
+| Power-ups | Durch richtiger Wortantwort ausgelöst | Befristeter Doppellaser, optional Schild; keine automatische Wortwahl |
+
+- Keine unumgehbaren Angriffe. Bei offenen Wortfragen geringere Angriffsdichte, deutliche Geschosse, genug Ausweichraum. Normale Gefahren können weiterhin treffen, aber ein falsches Wort darf niemals einen Schaden auslösen. Schwierigkeit unabhängig vom Lernniveau konfigurierbar.
+- Keine Schleife, die ohne Eingabe automatisch eine Antwort erzeugt; auch eine volle Bildschirmlaser-Attacke oder ein Boss darf keine Wortfrage lösen.
+- Ein Spezialtreffer dient als visuelle Rückmeldung, Sprache wird nicht durch physische Kollision bewertet. Bei falscher Antwort kann die gewählte Drohne einen neutralen/negativen Effekt zeigen; die richtige wird markiert.
+- Keine erzwungenen Lernstopps, kein Zeitdruck auf eine einzelne Wortfrage. Missionstimer ist Spielparameter; ignorierte/bei Ende offene Frage ist unbeantwortet, nicht falsch. Bei Feedback mit letzter Mission endet die Aktion, die Korrektur bleibt im Ergebnis verfügbar.
+- Levelziele: zunächst Überleben/Punkte, später Wellen/Bossgegner. Ein Boss ist ohne Lernbonus besiegbar; richtig beantwortete Wörter können Alternativangriffe/Schutz freischalten. Keine Pflichtlernbarriere.
+- Replay darf neue Gegner-/Wortreihenfolge haben. Neustart setzt Aktion/Power-ups/temporäre Fragen sauber zurück, bestätigte langfristige Lernhistorie bleibt.
+
+## 5. Lernsystem
+### Datenbasis
+445 eindeutige schulische Wörter als Zielbestand. Import erst mit autorisierter Quelle und nachvollziehbarem Importbericht (Anzahl, Dubletten, Unit-Zuordnung, Varianten, Lücken). Demo enthält nur zwölf selbst ausgewählte Beispielwörter, kein Nachweis des Schulwortbestands. Keine lehrwerkspezifischen Inhalte aus externen Quellen rekonstruieren.
+Wort-ID stabil; Unit; Lemma de/en; Wortart optional; akzeptierte Schreibvarianten; Bedeutungskontext bei Mehrdeutigkeit; Herkunft/Version. Varianten derselben Bedeutung sind keine falschen Distraktoren.
+
+### Bewertung
+| Ereignis | Lern-XP | Action-Auswirkung |
+|---|---:|---|
+| Richtige Auswahl (ein Versuch) | 10 | Bonuswaffe |
+| Falsche Auswahl | 0 | Kein Verlust von Leben/Spielpunkten; Korrektur |
+| Richtige freie Worteingabe (später) | 20 | Lernmodus, keine Pflicht fürs Weiterkommen |
+| Falsche freie Worteingabe | 0 | Richtige Schreibweise zeigen |
+| Nicht beantwortet / Mission endet / Pause | 0 | Keine Fehlerbuchung |
+| Normaler Gegner zerstört | 0 | Action-Score |
+| Wiederholtes Event/Mehrfachtap | 0 zusätzlich | Idempotent |
+
+Schreibbewertung: Whitespace trimmen, Unicode normalisieren, Groß-/Kleinschreibung für gewöhnliche Einzelwörter flexibel; akzeptierte Varianten explizit, kein unscharfes KI-Raten. Wortbedeutung eindeutig, sonst Item redaktionell bereinigen. Spiel-Score nicht mit XP verrechnen. Langfristige XP nur nach serverseitiger Bestätigung; lokal offline als ausstehend.
+
+### Wortplanung und Wiederholung
+- Kandidaten aus aktiver Unit/gewähltem Bestand. Priorität auf fällige, unsichere, falsch beantwortete und dann neue Wörter; zufällige Reihenfolge innerhalb einer Priorität.
+- Eine richtige Option und zwei verschiedene, plausible falsche Optionen; keine doppelten Optionen oder Übersetzungsvarianten, die ebenfalls richtig wären. Bei nicht ausreichend sicheren Optionen anderes Wort wählen, nicht raten.
+- Stabile Frage-ID und Richtungs-/Wort-ID; jede Auswahl genau einmal bewerten. Falsche Antworten nach mindestens zwei anderen beantworteten Fragen erneut anbieten, falls möglich; sonst nächste Mission/Übungsrunde. Nicht sofort identisch wiederholen.
+- Stufen Neu/Bekannt/Sicher/Beherrscht. Vorschlag für spätere verbindliche Implementierung: Neu bis zum ersten Versuch, Bekannt nach erster korrekter Antwort, Sicher nach drei korrekten zeitlich getrennten Versuchen, Beherrscht nach fünf korrekten zeitlich getrennten Versuchen einschließlich mindestens einer freien Eingabe. Fehler reduziert Sicherheit; mindestens eine Stufe zurück, fällig setzen. Zeitabstände konfigurierbar; genaue Schwellen/Retention später fachlich freigeben.
+- Auswahlmodus und freie Eingabe getrennt auswerten. Kurz üben (5 Wörter), freies Üben (Unit auswählen), Abenteuer-/Arcade-Modus. Kein doppeltes Item in einer Kurzrunde; Wiederholung nur in späterer Runde. Der Prototyp darf nach zwei anderen Items erneut abfragen.
+- Report: beantwortet, korrekt, falsch, unbeantwortet optional, Lern-XP, fällige/unsichere Wörter. Wörterbuch/Lernfortschritt und freies Training als separate Funktionen.
+
+## 6. Progression und Modi
+Release-1-Ziel: ein Einzelspieler-Arcade-Modus, eine Mission als vertikaler Durchstich, mehrere kurze Missionen erst nach erfolgreicher Abnahme. Eine 60-Sekunden-Mission dient als Demo; spätere Werte 2–5 Minuten sind Hypothesen und per Test festzulegen.
+- Kampagne: Erde, Asteroidenraum, Alien-Galaxie, Mutterschiff als eigene Themen; Originaldesigns. Boss-/Wellenlogik später.
+- Survival, Challenge, Koop, kompetitiver Multiplayer, Tagesaufgabe, Ranglisten: spätere Ausbaustufen, nicht versteckt in Release 1.
+- Schwierigkeitsgrade beeinflussen Gegnerzahl/-geschwindigkeit/Attacken, nicht Wortkenntnisse. Kein höherer XP-Ertrag nur durch schnelle Reaktion; Eltern/Spieler wählen in getrennten Einstellungen Lern-Unit und Action-Level.
+- Kosmetik, Punkte und Waffen nur als spielerische Belohnungen. Keine Lootboxen, Echtgeldkäufe oder Pay-to-Learn.
+
+## 7. Profile, Datenschutz und Eltern
+Plan: freiwilliges Kinderprofil mit Anzeigename, kein öffentlich sichtbarer Klarname, elterlicher Zugriff über abgesicherten PIN/Session-Mechanismus; keine Kinderpasswörter nötig für lokalen Einzelspieler. Profiltrennung, Speicherung nach bestätigten Lernereignissen, Reset von Spiel und Lernhistorie separat. Kein öffentliches Leaderboard vor separater Datenschutzfreigabe. Datenexport/Löschung, minimaler Datensatz und keine Werbetracker. Konkrete rechtliche Prüfung (einschl. Kindernutzung) vor Release.
+
+## 8. Referenz und offene Entscheidungen
+Version 3 zeigt: 60 Sekunden, drei Leben, 10 Startwörter aus zwölf, Wiederholung, 10 XP, 25 Punkte pro normalem Gegner, 8 s Doppellaser, Schild nach jeder dritten richtigen Auswahl. Diese Zahlen sind Prototyp-Baseline für erste Engine-Tests, keine endgültige Balance.
+Offen: tatsächlicher iPhone-Gerätetest und Einhand-Ergonomie, Lernstufen-Schwellen, Endbalance, Schulwortquelle, endgültige Grafik/Sound, Querformat, Profile/Offline-Sync-Freigabe, Namens-/Rechteprüfung. Änderungen erst in den dafür vorgesehenen Schritten, keine Engine im Grundlagenauftrag.

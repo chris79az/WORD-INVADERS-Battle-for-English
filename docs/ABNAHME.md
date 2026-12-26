@@ -12,7 +12,7 @@ Fehler, die Lernfortschritt verfälschen, Eingaben falsch interpretieren, Leben/
 | A04 | Steuerfinger über eine Antwortfläche ziehen und dort loslassen | Kein Antwortversuch; Steuerung endet sauber | E2E/Gerät |
 | A05 | Antwort antippen, auf andere Antwort/außerhalb ziehen, zurück, loslassen | Keine Bewertung bei relevantem Drag; keine Doppelantwort | Unit/E2E/Gerät |
 | A06 | Pointercancel, Capture-Loss, App-Hintergrund während Press | Keine Bewertung; erneutes Antippen funktioniert | Unit/E2E/Gerät |
-| A07 | Bewusst auf richtige Antwort tippen; verschiedene Schiffpositionen | Genau ein Spezialstrahl auf gewählte Position, +10 XP unabhängig von Position, Bonus | Unit/E2E |
+| A07 | Bewusst auf richtige Antwort tippen; verschiedene Schiffpositionen | Genau ein Spezialstrahl auf gewählte Position, bis 10 gemeinsame XP bei Tagesberechtigung, Bonus unabhängig von XP/Position | Unit/E2E |
 | A08 | Bewusst auf falsche Antwort tippen | 0 XP, keine direkte Änderung Leben/ActionScore; korrekte Übersetzung sichtbar, Wiederholung | Unit/E2E |
 | A09 | Antwort mehrfach tippen/Keyboard + synthetischer Click/Doppeltap | Pro Frage höchstens ein Versuch/Bonus/XP, keine Antwort der nächsten Frage | Unit/E2E/Gerät |
 | A10 | Finger aufs Wort während eines Wechsels/Pause, erst danach loslassen | Stale Frage/Pointer abweisen | Unit/E2E |
@@ -20,8 +20,8 @@ Fehler, die Lernfortschritt verfälschen, Eingaben falsch interpretieren, Leben/
 | A12 | Frage ignorieren bis Missionsende; keine Vokabel beantwortet | Mission normal beendbar, 0 XP, 0 Falschantworten | Unit/E2E |
 | A13 | Falsche Antwort, zwei andere Fragen, erneut vorlegen | Mindestens zwei andere Versuche wenn möglich, sonst später; keine direkte Endlosschleife | Unit |
 | A14 | Sehr lange/mehrdeutige Wörter, gleiche Schreibvarianten, kleine Unit | Drei eindeutig verschiedene Optionen oder Item auslassen; kein ambiges Grading | Unit/Content |
-| A15 | 445-Wort-Import und Unit-Zuordnung | Genau 445 eindeutige IDs; Varianten-/Dubletten-/Lückenbericht, keine fremden Inhalte | Datenprüfung |
-| A16 | Freie Eingabe korrekte/akzeptierte/unerlaubte Variante | 20 XP korrekt, 0 falsch; Korrektur; genau ein Versuch | Unit/Integration |
+| A15 | Gemeinsamer Wortbestand und Unit-Zuordnung | Gemeinsamen Walldorf-Bestand validieren (Ziel 445 aktive Schulwörter); gleiche Schlüssel/Units/Varianten, keine zweite Datenbank | Datenprüfung |
+| A16 | Freie Eingabe korrekte/akzeptierte/unerlaubte Variante | Gemeinsame Walldorf-Bewertung (Üben bis 10 bei Tagesberechtigung), 0 falsch; Korrektur; genau ein Versuch | Unit/Integration |
 | A17 | Normaler grüner Gegner zerstört | Nur ActionScore z.B. +25, keine Lern-XP | Unit/E2E |
 | A18 | Roter Treffer mit/ohne Schild, mehrere überlappende Treffer | Schild zuerst, normale Lebensabnahme einmal mit Unverwundbarkeit; Lernen unverändert | Unit |
 | A19 | Feedback/Bonus aktiv während Pause/Appwechsel | Zeit/Physik/Bonus/Feedback eingefroren; Rückkehr explizit, kein Catch-up | Unit/Gerät |
@@ -34,16 +34,30 @@ Fehler, die Lernfortschritt verfälschen, Eingaben falsch interpretieren, Leben/
 | A26 | Offline nach initialem Download; offline Antwort, Neustart, Sync | Weiter spielen, pending XP, persistente Outbox, korrekt bestätigter Ledger | Integration/E2E |
 | A27 | Doppelte Requests, Retry, zwei Geräte parallel | Idempotenz pro Attempt/Question, konsistente Summen, keine Doppel-XP | API/D1 |
 | A28 | Fremdes Profil, falsche Session, abgelaufene/gefälschte Tickets | Abweisen, keine Daten-/XP-Änderung, keine Secrets/Stacktraces | API/Security |
-| A29 | Profilwechsel/Reset/Export/Löschung, DB-Migration | Isolierte Lernhistorie; getrennte Resets; korrekte Berechtigungen/Datenintegrität | API/E2E |
+| A29 | Profilwechsel/Reset/Export/Löschung, DB-Migration | Gemeinsame Lernhistorie pro autorisiertem Profil; getrennte Spielresets; korrekte Berechtigungen/Datenintegrität | API/E2E |
 | A30 | Mehrere Missionen mit Kindern und Eltern freiwillig testen | Hinweise zur Motivation, Lesbarkeit, Zeitdruck, Wiederholungen und Frust sammeln; keine erfundene Lernwirksamkeit | Nutzertest |
 | A31 | Angriffsdichte bei Frage gegenüber aktionsreichem Abschnitt | Keine unumgehbare Gefahr; Frage ohne Druck beantwortbar; Boni nicht nötig zum Gewinnen | Unit/Balance/Gerät |
 | A32 | UI/Canvas/Fragewechsel überlagert, reduzierte Bewegung | Word-Lane/Antwort-Reihenfolge konsistent, keine verdeckten Wörter, Cues erkennbar | E2E/Gerät |
 | A33 | Separates Staging, keine Live-Freigabe | Testdaten/Secrets/DB getrennt, kein unbeabsichtigtes Deployment | CI/Review |
 
+## Gemeinsames Lernsystem – zusätzliche Freigabekriterien (Schritt 8)
+| ID | Szenario | Erwartung |
+|---|---|---|
+| A34 | Dasselbe verknüpfte Profil beantwortet Wort in Word Invaders, anschließend Walldorf laden; umgekehrt | Gemeinsame Versuchshistorie, XP, Lernkasten und Fälligkeit; kein separater Lernstand |
+| A35 | Dasselbe Wort als Übung in beiden Spielen am selben Tag, inkl. zuerst falsch und danach richtig | Erste Übungsantwort verbraucht Tagesberechtigung, maximal 10 XP; falsche 0; Spielbonus korrekt auch ohne XP; Abenteuer-Kategorie unverändert |
+| A36 | Parallele Antworten und Retry bei Netzverlust, abgelaufene oder fremde Frage-ID | Keine Doppelbuchung, eindeutige kanonische Revision, fremden Zugriff ablehnen |
+| A37 | Eltern-Lernreset während Word Invaders offline ist | Alte Generation wird abgelehnt, kein Wiederaufleben des Lernstands; neuer Versuch nach Sync möglich |
+| A38 | Word-Invaders-Spielreset, Walldorf-Abenteuerreset | Je nur eigener Spielstand; gemeinsamer Lernfortschritt unberührt |
+| A39 | Profilwechsel, gleichnamige Kinder, andere Geräte, unautorisierte Spieler-ID oder offener Walldorf-Link | Verknüpfung anhand autorisierter Spieler-ID, keine fremden Daten, kein stilles Gast-Upload |
+| A40 | Katalogänderung, entfernte Wörter, unterschiedliche Versionen/Units | Gemeinsame Version/Identität, keine zweite Wortliste, alte Versuche explizit behandeln |
+| A41 | Staging-Integration / Rollback / fortbestehender Walldorf-Client | Nur isolierte Mock-/Testdaten; Walldorf-Regression, bestehende Historie erhalten; produktive Bindings, Änderungen oder Deployment erst separat genehmigen |
+| A42 | Alter Client übermittelt frei ok/day oder manipulierte XP | Bestehende Schwachstelle vor gemeinsamer Live-Freigabe absichern; Server validiert selbst |
+| A43 | Elternbereich liest Fortschritt beider Spiele, Export/Löschung | Gemeinsame Daten/Autorisierung; keine doppelte Elternverwaltung, keine Action-Stand-Vermischung |
+
 ## Abnahmestufen
 1. Planungsphase: Links/Dokumente konsistent, Scope-Grenze, Demo-Herkunft + unveränderte Fragmente, reproduzierbarer Referenztest, Remote-Commits nachgewiesen.
 2. Engine-Phase: A01–A13, A17–A24, A31–A32 als Mindestumfang für ersten vertikalen Durchstich. A21/A22/A25 echte Geräteprüfung vor Alpha. E2E und Geräteprüfung getrennt protokollieren.
-3. Lerndaten/Backend: A14–A16, A26–A29, A33, fehlende Profil-/Datenschutzdetails schließen. Vor Live zusätzlich echte Geräteprüfung und freiwilliger Nutzertest (A30).
+3. Lerndaten/Backend: A14–A16, A26–A29, A33–A43, gemeinsame API- und Walldorf-Regressionsprüfung, fehlende Profil-/Datenschutzdetails schließen. Vor Live zusätzlich echte Geräteprüfung und freiwilliger Nutzertest (A30).
 4. Ausbau später: separate Multiplayer-/Boss-/Modus-Abnahmekriterien, keine Pflichtlernbarrieren.
 
 ## Bekannte Einschränkungen der V3-Referenz

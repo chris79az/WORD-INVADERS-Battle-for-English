@@ -14,12 +14,12 @@ Ein eigenständiges, motivierendes Arcade-Weltraumspiel für 11–14-Jährige, d
 2. Raumschiff unten, Auto-Feuer läuft selbständig. Normale Gegner und rote Geschosse; Bewegung horizontal, Treffen und Ausweichen.
 3. Eine deutsche Vokabel erscheint in einer festen Fragezeile. Drei eindeutige englische Optionen in festen Schaltflächen; violette Wortdrohnen spiegeln sie positionsgleich.
 4. Normale Geschosse passieren Wortdrohnen. Nur bewusste Auswahl einer der drei Antworten startet einen Spezialschuss genau auf die gewählte Wortdrohne (keine physische Zielberechnung nötig). Das normale Spiel bleibt aktiv.
-5. Richtige Antwort: sichtbare Bestätigung, Lern-XP und zeitlich begrenzte Waffenbelohnung. Falsche Antwort: korrekte Übersetzung sichtbar, keine XP, kein direkter Lebensverlust, später Wiederholung.
+5. Richtige Antwort: sichtbare Bestätigung, Lern-XP falls nach gemeinsamer Tagesregel berechtigt und zeitlich begrenzte Waffenbelohnung. Falsche Antwort: korrekte Übersetzung sichtbar, keine XP, kein direkter Lebensverlust, später Wiederholung.
 6. Bei Feedback bleibt die Anordnung unverändert, Optionen gesperrt. Danach neue Frage; keine Frage-Automatik durch Schiffsbewegung. Ohne Antwort keine Bewertung; Mission endet unabhängig von beantworteten Fragen.
 7. Mission endet regulär bei Ziel/Timer oder wenn Leben durch normale Treffer aufgebraucht sind. Ergebnis getrennt nach Action und Lernen; freiwillige Wiederholung, keine künstliche Wartezeit.
 
 ### Beispiel
-Frage „Fenster“; links door, Mitte window, rechts wall. Schiff steht links. Spieler zieht nach rechts; normale grüne Gegner können getroffen werden, Wortdrohnen bleiben unbeschädigt. Tippt bewusst auf window, Spezialstrahl trifft die Wortdrohne Mitte (unabhängig von Schiffsposition). 10 Lern-XP, Doppellaser. Tippt bewusst auf wall: 0 Lern-XP, „Fenster = window“, keine direkte Auswirkung auf Leben. Dieselbe Vokabel erscheint nach anderen Wörtern erneut.
+Frage „Fenster“; links door, Mitte window, rechts wall. Schiff steht links. Spieler zieht nach rechts; normale grüne Gegner können getroffen werden, Wortdrohnen bleiben unbeschädigt. Tippt bewusst auf window, Spezialstrahl trifft die Wortdrohne Mitte (unabhängig von Schiffsposition). Bei bestehender XP-Berechtigung 10 Lern-XP; Doppellaser unabhängig davon. Tippt bewusst auf wall: 0 Lern-XP, „Fenster = window“, keine direkte Auswirkung auf Leben. Dieselbe Vokabel erscheint nach anderen Wörtern erneut.
 
 ## 3. Steuerung und Anzeige
 ### Hochformat iPhone – verbindliche Struktur
@@ -55,30 +55,30 @@ Keine blinkenden Zwangseffekte, keine alleinige Rot/Grün-Codierung (Formen, Wö
 - Replay darf neue Gegner-/Wortreihenfolge haben. Neustart setzt Aktion/Power-ups/temporäre Fragen sauber zurück, bestätigte langfristige Lernhistorie bleibt.
 
 ## 5. Lernsystem
-### Datenbasis
-445 eindeutige schulische Wörter als Zielbestand. Import erst mit autorisierter Quelle und nachvollziehbarem Importbericht (Anzahl, Dubletten, Unit-Zuordnung, Varianten, Lücken). Demo enthält nur zwölf selbst ausgewählte Beispielwörter, kein Nachweis des Schulwortbestands. Keine lehrwerkspezifischen Inhalte aus externen Quellen rekonstruieren.
-Wort-ID stabil; Unit; Lemma de/en; Wortart optional; akzeptierte Schreibvarianten; Bedeutungskontext bei Mehrdeutigkeit; Herkunft/Version. Varianten derselben Bedeutung sind keine falschen Distraktoren.
+### Gemeinsame Datenbasis
+Walldorf-D1 ist die einzige führende Quelle für Kinderprofile, Schulwörter, Units, Antworten, Lern-XP, Lernkasten und Elternverwaltung. Word Invaders bekommt einen versionierten Lesecache und sendet ausschließlich validierte Lernversuche über die gemeinsame, noch zu implementierende und freizugebende Lern-API. Keine zweite autoritative Vokabel- oder Lerndatenbank, kein direkter D1-Zugriff. Zielbestand 445 eindeutige aktive Schulwörter; tatsächliche Anzahl, Units, Varianten und Dubletten erst in Schritt 8 in einer isolierten Testumgebung bzw. nach gesonderter Freigabe prüfen. Die Demo enthält 12 Beispielwörter.
+Walldorf nutzt derzeit englische Wortschlüssel in Kleinschreibung für den Lernkasten sowie en/de/means/unit und Katalogmarke. Dieselben Identitäten und Versionen in beiden Spielen verwenden; keine parallelen IDs für dieselben Wörter. Varianten derselben Bedeutung sind keine falschen Distraktoren.
 
 ### Bewertung
-| Ereignis | Lern-XP | Action-Auswirkung |
+| Ereignis | Gemeinsame Lern-XP | Action-Auswirkung |
 |---|---:|---|
-| Richtige Auswahl (ein Versuch) | 10 | Bonuswaffe |
+| Richtige Auswahl (ein Versuch) | bis 10 nach Tagesregel | Bonuswaffe auch ohne XP |
 | Falsche Auswahl | 0 | Kein Verlust von Leben/Spielpunkten; Korrektur |
-| Richtige freie Worteingabe (später) | 20 | Lernmodus, keine Pflicht fürs Weiterkommen |
+| Richtige freie Worteingabe (später) | nach gemeinsamer Regel (derzeit Üben bis 10) | Lernmodus, keine Pflicht |
 | Falsche freie Worteingabe | 0 | Richtige Schreibweise zeigen |
 | Nicht beantwortet / Mission endet / Pause | 0 | Keine Fehlerbuchung |
 | Normaler Gegner zerstört | 0 | Action-Score |
 | Wiederholtes Event/Mehrfachtap | 0 zusätzlich | Idempotent |
 
-Schreibbewertung: Whitespace trimmen, Unicode normalisieren, Groß-/Kleinschreibung für gewöhnliche Einzelwörter flexibel; akzeptierte Varianten explizit, kein unscharfes KI-Raten. Wortbedeutung eindeutig, sonst Item redaktionell bereinigen. Spiel-Score nicht mit XP verrechnen. Langfristige XP nur nach serverseitiger Bestätigung; lokal offline als ausstehend.
+Aktuell vergibt Walldorf 10 XP fürs Üben (kind=practice), 30 XP für Abenteuer-Wortfragen (kind=word), jeweils höchstens einmal pro Wort, Art und Tag. Der erste Versuch des Tages verbraucht die XP-Berechtigung dieser Art auch bei einem Fehler. Word Invaders zählt als Üben; Wechsel zwischen Spielen, Wiederholungen und Neustarts setzen die Berechtigung nicht zurück. Die frühere Idee 20 XP fürs Schreiben ist zurückgestellt; eine andere Bewertung benötigt gemeinsame Freigabe. Der Action-Bonus bleibt unabhängig von der Lern-XP-Berechtigung. Schreibbewertung und Varianten müssen nach gemeinsamer freigegebener Regel bewertet werden, keine unscharfe KI. Lern-XP nur gemeinsam serverseitig bestätigt; Offline-Anzeige ausstehend, keine doppelten Summen.
 
 ### Wortplanung und Wiederholung
 - Kandidaten aus aktiver Unit/gewähltem Bestand. Priorität auf fällige, unsichere, falsch beantwortete und dann neue Wörter; zufällige Reihenfolge innerhalb einer Priorität.
-- Eine richtige Option und zwei verschiedene, plausible falsche Optionen; keine doppelten Optionen oder Übersetzungsvarianten, die ebenfalls richtig wären. Bei nicht ausreichend sicheren Optionen anderes Wort wählen, nicht raten.
-- Stabile Frage-ID und Richtungs-/Wort-ID; jede Auswahl genau einmal bewerten. Falsche Antworten nach mindestens zwei anderen beantworteten Fragen erneut anbieten, falls möglich; sonst nächste Mission/Übungsrunde. Nicht sofort identisch wiederholen.
-- Stufen Neu/Bekannt/Sicher/Beherrscht. Vorschlag für spätere verbindliche Implementierung: Neu bis zum ersten Versuch, Bekannt nach erster korrekter Antwort, Sicher nach drei korrekten zeitlich getrennten Versuchen, Beherrscht nach fünf korrekten zeitlich getrennten Versuchen einschließlich mindestens einer freien Eingabe. Fehler reduziert Sicherheit; mindestens eine Stufe zurück, fällig setzen. Zeitabstände konfigurierbar; genaue Schwellen/Retention später fachlich freigeben.
-- Auswahlmodus und freie Eingabe getrennt auswerten. Kurz üben (5 Wörter), freies Üben (Unit auswählen), Abenteuer-/Arcade-Modus. Kein doppeltes Item in einer Kurzrunde; Wiederholung nur in späterer Runde. Der Prototyp darf nach zwei anderen Items erneut abfragen.
-- Report: beantwortet, korrekt, falsch, unbeantwortet optional, Lern-XP, fällige/unsichere Wörter. Wörterbuch/Lernfortschritt und freies Training als separate Funktionen.
+- Eine richtige und zwei verschiedene plausible falsche Optionen; keine doppelten Optionen oder ebenfalls richtigen Varianten. Bei nicht ausreichend sicheren Optionen anderes Wort wählen.
+- Stabile Frage-ID und Wortschlüssel; jeder Versuch genau einmal. Falsche Antworten nach mindestens zwei anderen beantworteten Fragen erneut anbieten, falls möglich, sonst nächste Mission/Übungsrunde.
+- Gemeinsamer Walldorf-Lernkasten, keine eigenen Schwellen: aktuell Box 1–5, Anzeige neu/falsch/richtig/sicher und Fälligkeiten nach 0/1/3/8/30 Tagen für Box 1–5. Falsche Antwort setzt auf Box 1; frühe richtige Wiederholung vor Fälligkeit erhöht die Box nicht. Identische Berechnung über sämtliche Antworten beider Spiele. Änderungen nur gemeinsam freigeben.
+- Auswahlmodus und freie Eingabe getrennt auswerten. Kurz üben (5 Wörter), freies Üben (Unit auswählen), Arcade-Modus. Kein doppeltes Item in einer Kurzrunde; Wiederholung erst später.
+- Report: beantwortet, korrekt, falsch, Lern-XP (bestätigt/ausstehend), fällige/unsichere Wörter. Wörterbuch, Lernfortschritt und freies Training als separate Funktionen.
 
 ## 6. Progression und Modi
 Release-1-Ziel: ein Einzelspieler-Arcade-Modus, eine Mission als vertikaler Durchstich, mehrere kurze Missionen erst nach erfolgreicher Abnahme. Eine 60-Sekunden-Mission dient als Demo; spätere Werte 2–5 Minuten sind Hypothesen und per Test festzulegen.
@@ -88,8 +88,8 @@ Release-1-Ziel: ein Einzelspieler-Arcade-Modus, eine Mission als vertikaler Durc
 - Kosmetik, Punkte und Waffen nur als spielerische Belohnungen. Keine Lootboxen, Echtgeldkäufe oder Pay-to-Learn.
 
 ## 7. Profile, Datenschutz und Eltern
-Plan: freiwilliges Kinderprofil mit Anzeigename, kein öffentlich sichtbarer Klarname, elterlicher Zugriff über abgesicherten PIN/Session-Mechanismus; keine Kinderpasswörter nötig für lokalen Einzelspieler. Profiltrennung, Speicherung nach bestätigten Lernereignissen, Reset von Spiel und Lernhistorie separat. Kein öffentliches Leaderboard vor separater Datenschutzfreigabe. Datenexport/Löschung, minimaler Datensatz und keine Werbetracker. Konkrete rechtliche Prüfung (einschl. Kindernutzung) vor Release.
+Vorhandenes Walldorf-Kinderprofil bewusst verknüpfen; identische Spieler-ID, kein zweites Kinderkonto, keine Zuordnung allein anhand des Namens. Gemeinsamer Lernfortschritt und Elternbereich. Gespeicherte Unit übernehmen, temporäre Missionsauswahl ändert sie nicht ohne bewusste Auswahl. Eltern-Lernreset gilt in beiden Spielen und verwirft veraltete Offline-Antworten. Spielreset in Word Invaders berührt weder Walldorf-Abenteuerstand noch Lernhistorie und umgekehrt. Zugriff über künftig profilgebundene autorisierte Session (kein bloßes Übermitteln einer Spieler-ID). Der aktuelle Zugang muss für die gemeinsame API gesondert abgesichert werden. Kein öffentliches Leaderboard mit Klarnamen, minimale Daten, kein Werbetracking; Löschung/Export zentral, rechtliche Prüfung vor Release. Ohne Netz bzw. ohne verknüpftes Profil darf lokal gespielt werden, aber kein unbestätigter Lernstand als globaler Fortschritt gelten.
 
 ## 8. Referenz und offene Entscheidungen
-Version 3 zeigt: 60 Sekunden, drei Leben, 10 Startwörter aus zwölf, Wiederholung, 10 XP, 25 Punkte pro normalem Gegner, 8 s Doppellaser, Schild nach jeder dritten richtigen Auswahl. Diese Zahlen sind Prototyp-Baseline für erste Engine-Tests, keine endgültige Balance.
-Offen: tatsächlicher iPhone-Gerätetest und Einhand-Ergonomie, Lernstufen-Schwellen, Endbalance, Schulwortquelle, endgültige Grafik/Sound, Querformat, Profile/Offline-Sync-Freigabe, Namens-/Rechteprüfung. Änderungen erst in den dafür vorgesehenen Schritten, keine Engine im Grundlagenauftrag.
+Version 3 zeigt: 60 Sekunden, drei Leben, 10 Startwörter aus zwölf, Wiederholung, lokal 10 XP je richtiger Antwort (ohne Tagesgrenze; nicht maßgeblich für die spätere Synchronisierung), 25 Punkte pro normalem Gegner, 8 s Doppellaser, Schild nach jeder dritten richtigen Auswahl. Diese Zahlen sind Prototyp-Baseline für erste Engine-Tests, keine endgültige Balance.
+Offen: tatsächlicher iPhone-Gerätetest und Einhand-Ergonomie, gemeinsame fachliche Freigabe eventuell geänderter Lernregeln, Endbalance, Prüfung des gemeinsamen Walldorf-Wortbestands und API-Freigabe, endgültige Grafik/Sound, Querformat, Profile/Offline-Sync-Freigabe, Namens-/Rechteprüfung. Änderungen erst in den dafür vorgesehenen Schritten, keine Engine im Grundlagenauftrag.

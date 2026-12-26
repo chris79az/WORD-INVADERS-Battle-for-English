@@ -7,7 +7,7 @@ Stand: 26.12.2026 · Entwurf für den geplanten Neustart, keine Engine-Implement
 | Client | TypeScript strict, Phaser 3, Vite, HTML/CSS für native UI |
 | Rendering | Phaser WebGL, Canvas-Fallback wenn tragfähig; Originalgrafik und später Asset-Atlas |
 | Hosting | Cloudflare statische Assets + Workers API, getrennte Staging-/Live-Konfiguration |
-| Datenbank | Cloudflare D1 (SQL) für Profile, Wortbestand, Lernfortschritt, bestätigte Events |
+| Datenbank | Vorhandene Walldorf-D1 als einzige Lern-Datenhoheit; separate Word-Invaders-Action-Daten nur bei Bedarf |
 | Offline | IndexedDB für Wort-/Asset-Version und Event-Outbox, Service Worker/PWA nach Freigabe |
 | Tests | Vitest für reine Logik; Playwright für Browser/Viewport-Emulation; echter Safari-iPhone-Test manuell |
 | Multiplayer später | Durable Objects + WebSockets, serverautoritativ; noch keine Ressourcen |
@@ -27,8 +27,10 @@ flowchart TD
   A --> R[Phaser Renderer]
   C --> UI
   C --> S[Persistence Port / Outbox]
-  S --> API[Worker API]
-  API --> D[(D1)]
+  S --> API[Word Invaders Worker / API-Adapter]
+  API --> W[Abgesicherte gemeinsame Walldorf Lern-API]
+  W --> D[(Walldorf D1)]
+  API --> G[(Optionale separate Action-Speicherung)]
 ```
 | Modul | Zuständigkeit / Ausschluss |
 |---|---|
@@ -41,7 +43,7 @@ flowchart TD
 | UI / Renderer | Anzeigen, Aktionen weiterreichen, Spezialstrahl animieren. Keine Autorität über Punkte, Leben, XP. |
 | Asset Manager | Assets zentral laden, Version und Fallback; keine externen fremden Assets ohne Rechte. |
 | Persistence Port | Persistieren, Laden, Offline-Outbox, Rückmeldung; Speicheradapter austauschbar. |
-| Worker / Learning API | Autoritative Lernbewertung und Profilzugriff, Schema- und Versionsprüfung, Idempotenz. |
+| Word Invaders Worker / gemeinsamer Lern-API-Adapter | Authentifizierter Zugriff auf die künftig abgesicherte Walldorf-API; kein eigenes Lernledger und kein direktes D1-Binding. |
 | Multiplayer Adapter (später) | Server-Zustandsreplikation/Verbindungsstatus; keine direkte UI-Kopplung. |
 
 Abhängigkeit: reine TS-Domäne kennt weder Phaser noch DOM noch Cloudflare. Adapter hängen von Ports der Domäne ab. Keine gegenseitigen Kreisimporte zwischen Action und Learning. Session Controller ist einzige Brücke. Event-Daten sind unveränderlich; Renderer projiziert State, darf ihn nicht heimlich mutieren.
@@ -58,8 +60,8 @@ src/
   adapters/storage/       # IndexedDB, API adapter, outbox
   config/                 # typed mission / difficulty / enemy configs
   ui/                     # native controls, responsive shell
-worker/                   # API, auth, D1 repositories
-migrations/               # schema versions, test data separate
+worker/                   # Action-API, auth und Adapter zur gemeinsamen Lern-API
+migrations/               # nur eigene Action-Daten falls erforderlich; kein Walldorf-Schema
 tests/unit/
 tests/integration/
 tests/e2e/
@@ -90,44 +92,71 @@ Data shape (design only, not code): MoveIntent(sessionId, normalizedX 0..1, inpu
 | SpecialBeam (visual) | selected option ID only; no physics | animation after AnswerResolved |
 | Player / motion | defined bounds | PositionChanged; no learning event |
 
-Answer command flow: UI valid press → Controller verifies session/question/phase and unique gesture → Learning Core computes evaluation → emits AnswerResolved(attemptId, wordId, optionId, correct, correctText, xpDelta) → Controller optionally applies BonusGranted → renderer shows text and beam to target → persistence queue. No damage event on AnswerResolved. Normal scoring and Action Core cannot call the learning evaluation API. XP and ActionScore are separate integer counters; normal collision never changes XP.
+Answer command flow: UI valid press → Controller verifies session/question/phase and unique gesture → Learning Core computes evaluation → emits AnswerResolved(attemptId, wordId, optionId, correct, correctText, xpDelta) → Controller optionally applies BonusGranted → renderer shows text and beam to target → persistence queue (gemeinsame API; lokale XP nur vorläufig). No damage event on AnswerResolved. Normal scoring and Action Core cannot call the learning evaluation API. XP and ActionScore are separate integer counters; normal collision never changes XP.
 
 ### Demo baseline parameters and configuration
-MissionConfig { id, durationSec, initialLives, waves, actionDifficulty, attackSlowFactor }; EnemyConfig { id, health, movement, firePattern, score }; WeaponConfig { id, rate, speed, duration }; LearningConfig { itemCount, choices, feedbackSec, repeatGap, mode, rewardPolicy }. Values from V3 reference (60 s, 3 lives, 25 normal points, 10 XP, 8 s Doppellaser, 2.15 s feedback) initial test fixtures, not production balancing. No dynamically evaluated remote code. Validate finite ranges and references before starting a mission.
+MissionConfig { id, durationSec, initialLives, waves, actionDifficulty, attackSlowFactor }; EnemyConfig { id, health, movement, firePattern, score }; WeaponConfig { id, rate, speed, duration }; LearningConfig { itemCount, choices, feedbackSec, repeatGap, mode, rewardPolicy }. Values from V3 reference (60 s, 3 lives, 25 normal points, 10 Demo-XP (ohne Tagesgrenze; produktiv Walldorf-Regel), 8 s Doppellaser, 2.15 s feedback) initial test fixtures, not production balancing. No dynamically evaluated remote code. Validate finite ranges and references before starting a mission.
 
-## 5. Data model (logical; migrations later)
-- vocabulary(word_id PK, dataset_version, unit_id, de, en, part_of_speech, active, provenance); word_variant(word_id, language, normalized, variant_id), word_unit(unit_id, display, order). Stable IDs across corrections; publish explicit version and mapping. Multiple units per word if needed via junction, unique word identity separate.
-- profile(profile_id PK, parent_account_id nullable/local device scope, nickname, created_at, settings); parent account/device authentication and PIN separate secret hash, session via HttpOnly Secure SameSite cookie when web auth applies. Never store real name unnecessarily.
-- learning_attempt(attempt_id PK, profile_id, session_id, question_id, word_id, dataset_version, direction, mode, selected_option_id or typed normalized answer, evaluated_correct, xp, client_seq, server_time, unique(profile_id,session_id,question_id)).
-- progress(profile_id, word_id, attempts, correct, last_seen, next_due, stage, write_success, version, PK(profile_id,word_id)). Derivable from confirmed attempt ledger. Aggregate transactionally with attempt write; no duplicate increments.
-- question_ticket(question_id PK, profile_id, session_id, word_id, dataset_version, immutable option_ids, mode, direction, expiry, version); server-issued for online canonical assessment. Offline flow below.
-- session_summary(session_id PK, profile_id, start/finish, mode, action_score, status, schema_version). Local ActionScore is not proof of competitive score; server-verified multiplayer only later.
-- sync metadata: client event IDs, status queued/confirmed/rejected, schema version. Store timestamps UTC; timezones only display.
-- Foreign key constraints, indexes on (profile_id,next_due), (profile_id,server_time), unit, unique attempt keys. Retention and deletion with dependent records; no personal test data committed.
+## 5. Gemeinsames Lernsystem / Datenhoheit (Schritt 8)
+**Entscheidung 26.12.2026:** Die vorhandene Walldorf-D1 bleibt die einzige Quelle der Wahrheit für Profile, Schulwörter, Units, Antworten, Lern-XP und Lernkasten. Word Invaders ist ein zweiter Lernclient. Keine separate Produktiv-Lerndatenbank, keine laufende Datenbankreplikation zwischen Spielen und kein direkter SQL-Zugriff aus dem Word-Invaders-Worker. Spielstände, Missionen, Action-Punkte, Ranglisten und Aktionsresets bleiben getrennt. Elternverwaltung und Lernreset bleiben zentral in Walldorf. Bis zur separaten Freigabe weder Walldorf-Code noch Datenbank, Worker, API, Bindings oder Deployment ändern.
 
-## 6. API contracts (proposed endpoints, not implemented)
-JSON HTTPS, /api/v1; authenticated profile scope per request, bounded payload, schema validate, rate limits; stable IDs; standard errors with code, no stack traces.
-| Endpoint | Purpose / fields | Authority |
-|---|---|---|
-| GET /vocabulary?version=&unit= | datasetVersion, word records/variants, units, checksum; cache policy | versioned word catalog |
-| GET /profiles | authorized profile list | server |
-| POST /profiles | nickname/settings, parental/session context | server |
-| POST /sessions | profileId, missionId, datasetVersion, clientSessionId | server validates/returns session ID |
-| POST /questions/batch | sessionId, unit/mode, limit | server issues immutable question tickets and option IDs; correctness not trusted from client |
-| POST /attempts | attemptId, sessionId, questionId, optionId or typedWord, clientSeq, datasetVersion | server resolves item, evaluates, writes once, returns canonical correctText/xp/updated stage |
-| POST /sync | device/clientSessionId, bounded ordered offline event batch | validates each event, returns confirmed/rejected/pending IDs and progress version |
-| GET /progress | profile scope, revision, unit | confirmed learning totals |
-| POST /sessions/{id}/finish | session summary/status, no trusted competitive score | server records action summary (unverified) |
-| DELETE /profiles/{id} | parental authorization / data deletion | server only |
+```mermaid
+flowchart TD
+  WA[Walldorf Adventure] --> LA[Gemeinsame abgesicherte Lern-API]
+  WI[Word Invaders] --> W[Word Invaders Worker / Adapter]
+  W --> LA
+  LA --> DB[(Vorhandene Walldorf D1)]
+  W --> A[(Optionale eigene Action-Daten)]
+  LA --> P[Gemeinsamer Elternbereich]
+```
 
-Canonical evaluation: do not accept client-supplied correct/xp as authoritative. Server looks up ticket/item, option and selected ID; for offline-generated options validate known word/version/candidate set, selected ID and eligibility, then score independently. Unique attempt identity and question identity protect against duplicate delivery; conflicting duplicate payload rejected, exact replay returns original result. D1 batch/transaction semantics and race/concurrent devices tested in step 8. Unauthorized or stale version rejects explicit error; no silent XP increase. Use retry/backoff only for transient failures; validation errors visible and pending status resolved.
+### 5.1 Geprüfter Quellcode, nicht Produktionsdaten
+Grundlage: chris79az/walldorf-adventure auf GitHub, main, gelesen am 26.12.2026:
+- [packages/backend/db.ts](https://github.com/chris79az/walldorf-adventure/blob/main/packages/backend/db.ts) (Blob 8230a2bf): players(id, name, unit), words(en PRIMARY KEY COLLATE NOCASE, de, means, unit, source, pos, removed), answers(n, id UNIQUE, player, word, kind, ok, chapter, at, day), saves, resets(game, learn) und meta.
+- [packages/backend/api.ts](https://github.com/chris79az/walldorf-adventure/blob/main/packages/backend/api.ts) (Blob 8f324cc9): GET /api/spieler, POST /api/stand; letzterer nimmt heute clientseitig geliefertes ok, kind, word und day an, dedupliziert per id, liefert Wortliste/Katalogmarke, Antworten und Abenteuerstände. Kein sicherer unveränderter Integrationspfad für zusätzliche Anwendungen.
+- [packages/vocab-core/index.ts](https://github.com/chris79az/walldorf-adventure/blob/main/packages/vocab-core/index.ts) (Blob a4bf7367): id(en)=en.toLowerCase(), replay rekonstruiert Lern-XP, Lernkasten/Boxen und tägliche Berechtigung aus Antworten; kind=word 30 XP, practice 10 XP, erste Antwort je Wort/Art/Tag verbraucht Berechtigung unabhängig von Korrektheit. Früh vor Fälligkeit korrekt erhöht die Box nicht. Fehler setzt Box 1. Keine separate XP-Tabelle erforderlich.
+- [packages/backend/gate.ts](https://github.com/chris79az/walldorf-adventure/blob/main/packages/backend/gate.ts) (Blob e6fe2c80): vorhandener gemeinsamer Gerätezugang/cookie, kein nachgewiesener profilgebundener App-übergreifender Zugriff. Offene Links dürfen niemals automatisch Zugriff auf Kinderprofile der Lern-API gewähren.
 
-## 7. Offline, security and children
-Offline singleplayer/word cache: first download authorized vocabulary version/assets. When offline, play local deterministic question selection; local immediate feedback and bonus, local XP shown as pending. Queue only genuine explicit attempts with unique IDs, immutable question data and catalog version; server recalculates during sync. Offline events cannot prove an honest player; cap/validate as educational low-stakes data, never use as competitive ranking evidence. Reject unknown versions or mark pending upgrade; do not silently re-score against current catalog. No network needed for movement or shots; app remains playable when API unavailable. Cross-device conflicts resolve with immutable event ledger and versioned aggregate; no last-write-wins on XP totals. Clear/rebuild cache safely on reset.
-- Minimize data, no telemetry by default, avoid collecting device fingerprints. Parental access scoped; salted strong PIN hashing/rate limiting, cookie flags, origin/CSRF checks, authZ every profile endpoint, TLS, secure headers/CSP, no plaintext secrets. Public static assets contain no secret.
-- Separate local test/staging/live D1, service endpoints, secrets. No production data in staging. Database migration tested on disposable DB, backup/rollback strategy before live. Logging pseudonymous/no raw child-entered text where unnecessary. Rights/privacy review before launch.
-- No AI API in runtime. No external asset downloads at runtime unless expressly approved. Offline pack license/provenance tracked.
-- Service worker versioning: don't hot-swap app mid-mission, update when safe; cache separate versions, invalidate safely. If offline first install not complete, clear localized error and retry.
+Quelle der Analyse ist ausschließlich das Repository, nicht die laufende D1. Reale Datenbankanzahl, Deployment-Version, tatsächliche Profile, Auth-Konfiguration und 445-Wortbestand sind nicht verifiziert. Keine Datenbankmigration oder Verbindung eingerichtet.
+
+### 5.2 Identität und Verantwortlichkeit
+| Daten | Führende Quelle und Nutzung |
+|---|---|
+| Profil | Walldorf players.id; bewusste profilgebundene Verknüpfung, niemals Name allein oder frei vom Client gewählte ID |
+| Wort/Unit | vorhandenes words.en, kanonischer Schlüssel en.toLowerCase(), Katalogmarke meta.woerter; nur aktive zugelassene Schulwörter; read-only Cache |
+| Antworten | bestehender Walldorf-Antwortledger; eindeutig namespaced Versuch-ID, servervalidiert, kind=practice für Word Invaders |
+| Lern-XP/Lernkasten | gemeinsame replay-Regel über alle bestätigten Antworten, keine lokalen autoritativen Summen; gemeinsame tägliche XP-Berechtigung |
+| Reset | Walldorf resets.learn als Generation der Lerndaten; jeweils prüfen, veraltete Offline-Versuche verwerfen |
+| Abenteuerstände | nur Walldorf saves, Word Invaders liest/schreibt sie nicht |
+| Action-Stand | lokal bzw. eigene Word-Invaders-Persistenz, niemals Walldorf saves; keine gemeinsamen Action-Resets |
+| Eltern | bestehender zentraler Elternbereich, neue gemeinsame API muss dieselben autorisierten Zugriffs-/Lösch-/Reset-Regeln respektieren |
+
+Word Invaders benutzt bei der späteren Integration semantisch kind=practice und einen reservierten Herkunftswert chapter=word-invaders für Kompatibilität mit dem vorhandenen Ledger (genauer Vertrag und mögliche Nebenwirkungen auf Statistiken erst im Integrationstest prüfen). IDs z.B. wi:<UUID>, innerhalb der vorhandenen Längenbegrenzung. Keine de-facto-PK-Änderung, keine neuen Tabellen oder Migration ohne separate Genehmigung. Falls die sichere Integration zusätzliche serverseitige Tickets oder eine eindeutige Fragebindung erfordert, zunächst isoliertes Testschema und kompatiblen Übergang entwerfen; Produktivschema erst nach ausdrücklicher Freigabe.
+
+## 6. Geplante gemeinsame API und Synchronisierung
+Neue, separat freizugebende, versionierte Schnittstelle auf Walldorf-Seite; keine Nutzung des ungeprüften bestehenden /api/stand als allgemeine Schreib-API. Word Invaders nutzt einen austauschbaren LearningPort und zunächst Mock/Fixture; spätere authentifizierte Server-zu-Server-Anbindung mit minimalem Zugriff (z.B. Service Binding nach technischer Prüfung), keine Datenbankzugangsdaten im Browser. Der bestehende Walldorf-Client muss über einen kompatiblen Übergang denselben autoritativen Bewertungs- und Synchronisierungsweg nutzen; andernfalls ist die gemeinsame Lern-API nicht sicher produktionsreif. Bestehende Historie bleibt erhalten und wird nicht nachträglich umbewertet.
+
+Vorgeschlagene Verträge, keine implementierten Endpunkte:
+| API-Vertrag | Inhalt |
+|---|---|
+| GET /api/learning/v1/catalog | aktive Schulwörter, Units, Varianten, Katalogmarke; bedingtes Laden |
+| GET /api/learning/v1/profile | autorisierte verknüpfte Spieler-ID, Unit, Reset-Generation |
+| GET /api/learning/v1/progress | kanonischer Lernstand, bestätigte XP, Lernkasten, Cursor/Revision, Reset-Generation |
+| POST /api/learning/v1/questions | profilgebundene Frage-ID, Version, Wortschlüssel, Richtung, erlaubte Optionen und Gültigkeit; Auswahl nach gemeinsamem Lernkasten |
+| POST /api/learning/v1/attempts | Versuch-ID, Frage-ID, ausgewählte Option oder Eingabe, Katalogversion, Reset-Generation; Server bestimmt korrekt/falsch, Tagesberechtigung, XP und Revision |
+| POST /api/learning/v1/sync | geordnete Offline-Outbox, Cursor, Katalogmarke, Generation; bestätigte/abgelehnte IDs, kanonischer Fortschritt |
+
+Kein vom Client behauptetes ok/xp/day als Autorität. Server validiert Identität, Profilbindung, immutable Frage/Ticket, Kandidatenmenge, Wortversion, Zeit und Generation, wertet selbst aus; keine Entscheidung aus physischer Kollision. Tagesgrenze und Zeitstempel gemeinsam festlegen und kompatibel mit bestehenden Antworten halten, z.B. definierte Zeitzone statt beliebiger Client-Uhr; keine rückwirkende Umwertung. Atomare Speicherung und Deduplizierung je Versuch UND Frage; exakte Retries geben dieselbe Bestätigung zurück, Konflikte werden abgelehnt. Gleichzeitige korrekte Versuche aus beiden Apps ergeben für denselben Wort-/Übetag höchstens eine XP-Zuteilung. Gemeinsame deterministische Sortierung/Rekonstruktion einschließlich zeitgleicher Antworten sicherstellen. Bestehende XP-Regeln gem. vocab-core: Üben bis 10, Abenteuer-Wortfrage bis 30 pro Wort/Art/Tag beim ersten Versuch; keine zusätzlichen 20 Schreib-XP ohne gemeinsam freigegebene Änderung. Spielbonus unabhängig von XP.
+
+### Beispiel
+Carlos beantwortet in Word Invaders window korrekt. Das Spiel gewährt sofort Doppellaser; API bestätigt die Antwort in Walldorf und gegebenenfalls +10 Lern-XP. Beim nächsten Sync zeigt Walldorf denselben neuen Stand. Übt Carlos danach dasselbe Wort am selben Tag in Walldorf freiwillig, wird der Versuch protokolliert, aber keine zweite Übungs-XP-Zuteilung erzeugt. Abenteuer-XP-Kategorie bleibt nach vorhandener Regel getrennt. Wird Lernreset ausgelöst, synchronisieren beide Apps die neue Generation und alte ausstehende Versuche werden nicht wieder eingespielt.
+
+## 7. Offline, Sicherheit und stufenweise Einführung
+- Offline-Caches sind ausschließlich abgeleitet und profil-/katalogversionsgebunden. Lokales Spiel bleibt möglich; Lernversuche in IndexedDB-Outbox mit eindeutiger ID, Fragebeleg, Wortversion, Reset-Generation. Sofortige lokale Korrektur/Spielbonus, XP nur ausstehend; nach Serverbestätigung gemeinsame Revision übernehmen. Ohne autorisierte Verknüpfung kein Upload; lokale Gastversuche nicht still einem anderen Kind zuordnen. Offline-Versuche sind trotz Validierung kein Beweis ehrlichen Spielens; nur für Lernzwecke, keine kompetitiven Ranglisten. Offline-Ticket-/Katalogstrategie und zulässiges Alter/Datum vor Freigabe gemeinsam festlegen.
+- Reconnect, App-Start/-Rückkehr, nach Antwort und nach Missionsende: synchronisieren; bei Netzfehler begrenztes Backoff, keine doppelten Buchungen. Kein Network im Action-Loop. Konflikte/katalogveraltete Versuche explizit behandeln; Lernreset verwirft veraltete Daten, kein Wiederaufleben durch Offline-Gerät. Nicht bestätigte XP nicht mit globaler Summe addieren. Zwei Geräte parallel müssen dieselbe Autorität und denselben Lernstand rekonstruieren.
+- Gemeinsamer Gerätecookie allein reicht nicht: sichere profilgebundene Autorisierung, legitime Profilverknüpfung, nur notwendige Zugriffsrechte, kurze Sitzungs-/Tokenlebensdauer, Schutz vor CSRF/Origin-Angriffen, Replay, Rate-Limits, keine exportierten Daten anderer Kinder. Keine Übernahme eines bestehenden Walldorf-Cookies über Origins. Eltern-PIN/Reset/Export/Löschung bleiben in Walldorf; keine zweite Eltern-Datenhaltung.
+- Tests ausschließlich mit Mock und separater Test-Walldorf-D1/Kopie ohne echte Kinderprofile sowie isolierten Word-Invaders-Testdaten. Keine Produktivverbindung, keine produktiven Bindings, keine Live-Migration in Schritt 8 ohne separate explizite Freigabe. Erst Vertrag/Kompatibilität, dann autorisierte Staging-Integration, Regressionsprüfung von Walldorf sowie Rückfallplan; erst danach Entscheidung über Live-Anbindung. Bei Backend-Ausfall bleibt Arcade spielbar; Lernstatus ausstehend oder Gastmodus.
+- Minimale Daten, keine Werbetracker, keine Secrets/realen Profile im Repository, keine fremden Asset-/KI-APIs. Offline-/PWA-Versionen bei sicherem Zeitpunkt aktualisieren, nie mitten in Mission. Kosten/Berechtigungen und Datenschutz vor Release prüfen.
 
 ## 8. Rendering and performance
 Logical game coordinates independent of CSS viewport; fit contained responsive canvas without distortion, DPR cap for GPU/memory, fixed native UI layout. Aim stable 60 FPS on target iPhone (goal, not proven); measure frame duration, dropped frames, long tasks and memory after multiple restarts. Object pooling for shots/particles, bounded entity counts and repeated listener cleanup. No per-frame network/DOM layout writes; update HUD on changed values or bounded rate. Pause RAF/simulation when hidden; dispose on unmount. No sound requirement; reduced motion setting still preserve collision telegraphing.
@@ -137,4 +166,4 @@ Test physical iPhone Safari portrait/landscape, 320/375/390/430 CSS widths via e
 Authoritative fixed-tick simulation in one Durable Object per room; WebSocket join/leave/reconnect with session IDs and sequence numbers, clients send MoveIntent/SelectAnswer, server validates timings and collisions, snapshots/interpolation. Separate action match score and profile learning XP. Room limits/backpressure, timeout/disconnect fairness, simple co-op first; no public free-text chat or child identifiers. No client-authoritative scores. Prototype only after stable singleplayer and separate privacy/security design. No match/room schema or code now.
 
 ## 10. Phase limits
-No npm install, no src/, worker/, migrations, workflows, environment or Cloudflare deployment in steps 1–4. Integration choices are proposed architecture, verify official current behavior/tool versions and service costs before implementing. See ABNAHME.md for criteria and roadmap for gate order.
+No npm install, no src/, worker/, migrations, workflows, environment or Cloudflare deployment in steps 1–4. Die Architekturänderung zum gemeinsamen Lernsystem ist ausschließlich Dokumentation; keine Änderung an Walldorf. Integration choices are proposed architecture, verify official current behavior/tool versions and service costs before implementing. See ABNAHME.md for criteria and roadmap for gate order.

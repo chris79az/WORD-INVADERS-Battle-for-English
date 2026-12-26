@@ -17,4 +17,7 @@ Die aktuelle HTML-Datei liegt unter [`demo/index.html`](demo/index.html). Bearbe
 
 ## Status
 
-Die eigenständige HTML-Demo verwendet Beispielvokabeln. Phaser-Engine, Import der 445 Schulvokabeln, Datenbank, Online-Synchronisierung und Multiplayer sind weitere Ausbauschritte. Grafiken und Code entstehen für dieses Projekt. Vor öffentlicher Vermarktung steht die Prüfung des Projekttitels aus.
+Die eigenständige HTML-Demo verwendet Beispielvokabeln. Die Phaser-Engine, die Anbindung an die gemeinsame Walldorf-Lern-API mit dem vorhandenen Wortbestand (Zielbestand 445), Online-Synchronisierung und Multiplayer sind geplant. Grafiken und Code entstehen für dieses Projekt. Vor öffentlicher Vermarktung steht die Prüfung des Projekttitels aus.
+
+## Gemeinsames Lernsystem (Schritt 8)
+Walldorf ist die führende Quelle für Profile, Vokabeln, Units, Antworten, Lern-XP, Lernkasten und Elternverwaltung. Word Invaders ergänzt Lernereignisse über eine künftig abgesicherte API; Action-Punkte, Missionen und Spielstände bleiben separat. Die Integration ist geplant, nicht umgesetzt. Keine Änderungen an der Walldorf-Datenbank oder deren Anwendung ohne separate Freigabe.

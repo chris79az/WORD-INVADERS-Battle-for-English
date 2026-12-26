@@ -4,11 +4,21 @@ Hier stehen die veröffentlichten HTML-Demos, die Entscheidungen zwischen den Ve
 
 [Spielbare Demo auf Cloudflare](https://word-invaders-battle-for-english.sjczg55sg8.workers.dev/) · [Aktuelle HTML-Datei](demo/index.html) · [Archiv](reference/archive/)
 
-## Demo_V10 · 26.12.2026 · Aktuell
+## Demo_V11 · 26.12.2026 · Aktuell
+
+[Aktuelle HTML-Quelldatei](demo/index.html) · [Grafikbibliothek](ASSETS.md)
+
+- Spielerschiff auf dem Startbildschirm wählbar: Scout (Standard) oder Kanonenboot. Beide spielen sich gleich.
+- Die Gegner Stachel und Bollwerk wechseln sich ab, mit den bisherigen Gegnerregeln.
+- Triebwerke, Schadensmarkierungen und Doppellaser-Kanonen sind an die neuen Rümpfe angepasst. Die Schiffe werden etwas größer gezeichnet (46 bzw. 44 statt 42 Einheiten).
+- Getestet in Headless Chromium 159.0.8154.112 (Playwright, iPhone-14-Profil, simulierter Touch): beide Spielerschiffe wählbar, beide Gegner erscheinen, freie Steuerung und Wortbonus mit Doppellaser funktionieren, keine Ladefehler; die archivierte V10 findet ihre Grafiken. Kein echtes iPhone und kein Safari.
+- Noch nicht auf Cloudflare veröffentlicht; dort läuft Demo_V10.
+
+## Demo_V10 · 26.12.2026
 
 Die Arbeitsregeln und Planungsdateien unterscheiden jetzt zwischen der aktuellen HTML-Demo und den historischen V3-Mechaniken. Die vier zusätzlichen Raumschiffe stehen in der [Grafikbibliothek](ASSETS.md) als Auswahl für die nächste Demo.
 
-[Aktuelle HTML-Quelldatei](demo/index.html)
+[HTML-Quelldatei](reference/archive/Demo_V10.html)
 
 - **Endlosflug.** Das 60-Sekunden-Limit stammte aus dem ursprünglichen Missionsprototyp. Die Demo zeigt jetzt Spielpunkte, Leben und Lern-XP. Die Runde endet, sobald alle Leben verloren sind.
 - Der Doppellaser bleibt ein Bonus mit sechs Sekunden Laufzeit. Wortboni und Gegner erscheinen weiter, solange die Runde läuft.

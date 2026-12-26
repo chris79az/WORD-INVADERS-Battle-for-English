@@ -6,6 +6,10 @@ Eigenständiges Action-Lernspiel für Kinder von 11–14 Jahren. Du fliegst frei
 
 Die aktuelle HTML-Datei liegt unter [`demo/index.html`](demo/index.html). Bearbeite diese Datei für die nächste Iteration und halte die Änderung im [Changelog](CHANGELOG.md) fest. Cloudflare liefert die jeweils neueste freigegebene Fassung unter derselben Adresse aus. Für neue Aufgaben zuerst [die aktuellen Spielregeln](docs/SPIELKONZEPT.md#aktuelle-html-demo) und den obersten Changelog-Eintrag lesen.
 
+## Veröffentlichung
+
+Cloudflare Workers Builds baut aus diesem Repo (`wrangler.jsonc`, `scripts/build.mjs`): Ein Merge nach `main` geht live, andere Branches erhalten nur eine Vorschau-Version. Die Verbindung ist seit dem 26.12.2026 eingerichtet.
+
 ## Repo-Übersicht
 
 - [Changelog](CHANGELOG.md) · Änderungen und Entscheidungen pro Version

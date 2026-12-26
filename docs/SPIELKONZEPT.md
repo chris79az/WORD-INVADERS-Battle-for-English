@@ -3,14 +3,14 @@
 
 ## Aktuelle HTML-Demo
 
-Grundlage für die nächste Iteration ist [Demo_V10](../demo/index.html). Die Entwicklung von der ursprünglichen Referenz bis zu diesem Stand ist im [Changelog](../CHANGELOG.md) dokumentiert.
+Grundlage für die nächste Iteration ist [Demo_V11](../demo/index.html). Die Entwicklung von der ursprünglichen Referenz bis zu diesem Stand ist im [Changelog](../CHANGELOG.md) dokumentiert.
 
 - Endlosflug mit drei Startleben. Das Spiel endet bei null Leben. Die Spielrunde hat keinen Timer.
 - Das eigene Schiff folgt dem Finger relativ in X und Y. Ziehen funktioniert überall im Spielfeld. Am Laptop gehen auch die Pfeiltasten. Die Waffe feuert automatisch auf normale Gegner.
 - Oben steht ein deutsches Wort. Im Feld erscheint ein englischer Kandidat nach dem anderen, möglichst mit freier Flugbahn. Man sammelt ihn durch Überfliegen ein oder lässt ihn vorbeiziehen.
 - Richtig: 50 Spielpunkte und 10 lokale Demo-Lern-XP. Die Druckwelle räumt Gegner und ihre Schüsse ab, neue Gegner setzen kurz aus und der Doppellaser feuert sechs Sekunden lang. Danach wechselt das gesuchte Wort.
 - Falsch: ein Treffer im Spiel, solange das Schiff nicht gerade kurz unverwundbar ist. Die richtige Übersetzung erscheint, das gesuchte Wort bleibt stehen. Vorbeigeflogene Wörter zählen als unbeantwortet.
-- Schiffe werden in senkrechter Draufsicht gezeigt. Triebwerk, Waffen, Schadensstufen und Explosionen sind getrennte Grafikebenen bzw. animierte Canvas-Effekte. Die [Grafikbibliothek](../ASSETS.md) enthält weitere Schiffsvarianten für die nächste Iteration.
+- Schiffe werden in senkrechter Draufsicht gezeigt. Triebwerk, Waffen, Schadensstufen und Explosionen sind getrennte Grafikebenen bzw. animierte Canvas-Effekte. Die [Grafikbibliothek](../ASSETS.md) enthält die vier in Demo_V11 verwendeten Schiffe: zwei wählbare Spielerschiffe mit gleichen Regeln und zwei abwechselnde Gegner.
 
 ## Produktziel und ursprüngliche Grundlagen
 
@@ -75,7 +75,7 @@ Walldorf-D1 ist die einzige führende Quelle für Kinderprofile, Schulwörter, U
 Walldorf nutzt derzeit englische Wortschlüssel in Kleinschreibung für den Lernkasten sowie en/de/means/unit und Katalogmarke. Dieselben Identitäten und Versionen in beiden Spielen verwenden; keine parallelen IDs für dieselben Wörter. Varianten derselben Bedeutung sind keine falschen Distraktoren.
 
 ### Bewertung
-Die folgende Tabelle beschreibt die frühere Action-Kopplung und die geplanten gemeinsamen XP-Regeln. In Demo_V10 richtet sich die Wirkung einer Wortkollision nach der aktuellen Spielbeschreibung oben.
+Die folgende Tabelle beschreibt die frühere Action-Kopplung und die geplanten gemeinsamen XP-Regeln. In Demo_V11 richtet sich die Wirkung einer Wortkollision nach der aktuellen Spielbeschreibung oben.
 
 | Ereignis | Gemeinsame Lern-XP | Action-Auswirkung |
 |---|---:|---|

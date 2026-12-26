@@ -16,7 +16,7 @@ Fehler, die Lernfortschritt verfälschen, Eingaben falsch interpretieren, Leben/
 | A08 | Bewusst auf falsche Antwort tippen | 0 XP, keine direkte Änderung Leben/ActionScore; korrekte Übersetzung sichtbar, Wiederholung | Unit/E2E |
 | A09 | Antwort mehrfach tippen/Keyboard + synthetischer Click/Doppeltap | Pro Frage höchstens ein Versuch/Bonus/XP, keine Antwort der nächsten Frage | Unit/E2E/Gerät |
 | A10 | Finger aufs Wort während eines Wechsels/Pause, erst danach loslassen | Stale Frage/Pointer abweisen | Unit/E2E |
-| A11 | Zwei Finger im Steuer- und Antwortbereich / zweiter Pointer | Kein Zwang zu Mehrfinger, keine versehentliche Auswahl, dokumentierte Priorität | E2E/Gerät |
+| A11 | Mit einem Finger steuern, mit dem zweiten antippen, in beiden Aufsetzreihenfolgen. Danach Abbruch einer Geste und zusätzliche Finger prüfen. | Schiff folgt dem Steuerfinger. Gültiges Antippen zählt genau einmal. Abbruch betrifft nur die jeweilige Geste. Zusätzliche Finger übernehmen keine belegte Rolle. | E2E/echtes iPhone (Safari) |
 | A12 | Frage ignorieren bis Missionsende; keine Vokabel beantwortet | Mission normal beendbar, 0 XP, 0 Falschantworten | Unit/E2E |
 | A13 | Falsche Antwort, zwei andere Fragen, erneut vorlegen | Mindestens zwei andere Versuche wenn möglich, sonst später; keine direkte Endlosschleife | Unit |
 | A14 | Sehr lange/mehrdeutige Wörter, gleiche Schreibvarianten, kleine Unit | Drei eindeutig verschiedene Optionen oder Item auslassen; kein ambiges Grading | Unit/Content |

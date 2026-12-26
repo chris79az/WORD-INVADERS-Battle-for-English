@@ -17,3 +17,5 @@ for(const file of [
   '02-elite/08-thunderbolt-gunship','02-elite/09-solaris-ex-9','02-elite/10-phoenix-ph-3',
   '03-bosse/08-titan-siege','03-bosse/09-drake-sentinel','03-bosse/10-goliath-dreadnought'
 ])cpSync(`assets/ships/boards/${file}.png`,`dist/assets/ships/boards/${file}.png`);
+
+cpSync('assets/pickups','dist/assets/pickups',{recursive:true});

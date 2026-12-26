@@ -3,6 +3,8 @@
 
 ## Aktuelle HTML-Demo
 
+**V14:** Drei Startleben, höchstens fünf. Die Wortkapsel wird über ihren kleinen sichtbaren Andockpunkt eingesammelt. Bei einem richtigen Wort erfolgt immer die Druckwelle und es wird aus verfügbaren Zusatzboni gezogen: ein Leben, Doppellaser oder Einmalschild. Aktive Boni und Heilung bei fünf Leben sind aus der Ziehung ausgeschlossen. Für Details gilt der [V14-Changelog](../CHANGELOG.md#demo_v14--aktuell).
+
 Grundlage für die nächste Iteration ist [Demo_V13](../demo/index.html) auf Phaser 4 (Vorschau, live ist noch Demo_V12). Die Entwicklung von der ursprünglichen Referenz bis zu diesem Stand ist im [Changelog](../CHANGELOG.md) dokumentiert.
 
 - Endlosflug mit drei Startleben. Das Spiel endet bei null Leben. Die Spielrunde hat keinen Timer.

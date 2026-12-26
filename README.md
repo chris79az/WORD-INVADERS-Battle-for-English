@@ -8,7 +8,7 @@ Die aktuelle HTML-Datei liegt unter [`demo/index.html`](demo/index.html). Bearbe
 
 ## Veröffentlichung
 
-Cloudflare Workers Builds baut aus diesem Repo (`wrangler.jsonc`, `scripts/build.mjs`): Ein Merge nach `main` geht live, andere Branches erhalten nur eine Vorschau-Version. Die Verbindung im Cloudflare-Dashboard wird gerade eingerichtet.
+Cloudflare Workers Builds baut aus diesem Repo (`wrangler.jsonc`, `scripts/build.mjs`): Ein Merge nach `main` geht live, andere Branches erhalten nur eine Vorschau-Version. Die Verbindung ist seit dem 26.12.2026 eingerichtet.
 
 ## Repo-Übersicht
 

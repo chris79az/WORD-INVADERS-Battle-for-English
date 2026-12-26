@@ -4,13 +4,14 @@ Hier stehen die veröffentlichten HTML-Demos, die Entscheidungen zwischen den Ve
 
 [Spielbare Demo auf Cloudflare](https://word-invaders-battle-for-english.sjczg55sg8.workers.dev/) · [Aktuelle HTML-Datei](demo/index.html) · [Archiv](reference/archive/)
 
-## Demo_V18 · Vorschau
+## Demo_V18 · Aktuell
 
 [HTML-Quelldatei](demo/index.html)
 
 - Flankenjäger kommen versetzt von den Seiten, damit das Auto-Feuer in der Mitte nicht die ganze Welle abfängt.
 - Eine Linie kündigt den ersten gezielten Schuss des Flankenjägers an. Nach der Vorwarnung fliegt der Schuss in die festgelegte Richtung. Treffer oder die Druckwelle können den Jäger vorher abfangen.
 - Die Obergrenze von acht Gegnern und die Wortboni bleiben gleich.
+- Im Browser von Hand gestartet und angespielt.
 
 ## Demo_V17
 

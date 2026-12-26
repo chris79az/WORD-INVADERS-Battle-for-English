@@ -6,6 +6,8 @@ Hier stehen die veröffentlichten HTML-Demos, die Entscheidungen zwischen den Ve
 
 ## Demo_V10 · 26.12.2026 · Aktuell
 
+Die Arbeitsregeln und Planungsdateien unterscheiden jetzt zwischen der aktuellen HTML-Demo und den historischen V3-Mechaniken. Die vier zusätzlichen Raumschiffe stehen in der [Grafikbibliothek](ASSETS.md) als Auswahl für die nächste Demo.
+
 [Aktuelle HTML-Quelldatei](demo/index.html)
 
 - **Endlosflug.** Das 60-Sekunden-Limit stammte aus dem ursprünglichen Missionsprototyp. Die Demo zeigt jetzt Spielpunkte, Leben und Lern-XP. Die Runde endet, sobald alle Leben verloren sind.

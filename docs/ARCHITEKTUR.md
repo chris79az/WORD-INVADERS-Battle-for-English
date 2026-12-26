@@ -1,5 +1,5 @@
 # Technische Architektur und Schnittstellen
-Stand: 26.12.2026 · Entwurf für den geplanten Neustart, keine Engine-Implementierung
+Entwurf für den späteren Engine-Build. Die aktuelle HTML-Demo, freie X/Y-Steuerung und Wortkollisionen sind im [Spielkonzept](SPIELKONZEPT.md#aktuelle-html-demo) beschrieben. Die Interaktionsverträge und Testparameter der V3-Referenz in Abschnitt 4 bleiben als historische Entwurfsgrundlage erhalten. Die geplante Walldorf-Integration in den Abschnitten 5–7 bleibt separat.
 
 ## 1. Technologiestack und Laufzeit
 | Bereich | Ziel |
@@ -76,14 +76,14 @@ Session: idle → running → paused → running → ended → idle/start; termi
 Question: none → awaiting_answer → feedback → none/awaiting_answer; no transition from movement/normal hit. One active question ID per session, one accepted attempt ID per question. Question feedback exists even if mission ends; unattempted question discarded or persisted as pending without counting wrong.
 Action simulation can use fixed timestep 60 Hz with bounded accumulator/max catch-up, render at device refresh separately; no frame-dependent speeds. Interpolation only for render. All durations use game clock, wall timestamps only for persistence/scheduling. Random generator injectable with seed for reproducible tests; production uses suitable random seed. Pause on blur/visibility/pagehide; on resume never auto-fire or advance offline clock retroactively.
 
-### Input contract
+### Input contract der V3-Referenz
 Data shape (design only, not code): MoveIntent(sessionId, normalizedX 0..1, inputSource); SelectAnswer(sessionId, questionId, optionId, gestureId); PauseIntent; ResumeIntent; RestartIntent.
 - Control input x maps from actual content bounding box, clamped. Game ships respect safe margins. Pointer captured when possible, fallback TouchEvent for older input runtime, native range keyboard/input fallback. Coordinate transforms once at adapter.
 - Answer press stores pointer/gesture ID, question ID, target option, start position. Accept only valid same-target release while playing/current question, within target bounds, travel below chosen threshold (demo 16 CSS px). Reject cancel, drag, stale ID, disabled state, duplicate. Pointerdown doesn't submit. Native keyboard/assistive click only once; suppress duplicate synthetic click after pointer/touch.
 - Dedicated slider/drag area and native answer buttons; no click listener on Canvas for answers. Pointer ownership is exclusive: steering can't turn into answer. Clear on pause, change, capture loss; prevent scrolling only within steering surface. No double-tap/longpress requirement. Track one steering pointer and one answer pointer independently, in either start order. Starting, releasing or cancelling either gesture leaves the other active. Ignore extra pointers for an occupied role. Single-finger play remains supported.
 - Render answer labels and in-field word labels from same immutable option array/IDs; same order throughout question/feedback. Option targets anchored to layout, not physics positions.
 
-### Collision and event contracts
+### Collision and event contracts der V3-Referenz
 | Layer | Intersects | Emits |
 |---|---|---|
 | NormalShot | ActionEnemy only | EnemyDestroyed(enemyId, scoreDelta) once |
@@ -94,7 +94,7 @@ Data shape (design only, not code): MoveIntent(sessionId, normalizedX 0..1, inpu
 
 Answer command flow: UI valid press → Controller verifies session/question/phase and unique gesture → Learning Core computes evaluation → emits AnswerResolved(attemptId, wordId, optionId, correct, correctText, xpDelta) → Controller optionally applies BonusGranted → renderer shows text and beam to target → persistence queue (gemeinsame API; lokale XP nur vorläufig). No damage event on AnswerResolved. Normal scoring and Action Core cannot call the learning evaluation API. XP and ActionScore are separate integer counters; normal collision never changes XP.
 
-### Demo baseline parameters and configuration
+### Historische Testparameter der V3-Referenz
 MissionConfig { id, durationSec, initialLives, waves, actionDifficulty, attackSlowFactor }; EnemyConfig { id, health, movement, firePattern, score }; WeaponConfig { id, rate, speed, duration }; LearningConfig { itemCount, choices, feedbackSec, repeatGap, mode, rewardPolicy }. Values from V3 reference (60 s, 3 lives, 25 normal points, 10 Demo-XP (ohne Tagesgrenze; produktiv Walldorf-Regel), 8 s Doppellaser, 2.15 s feedback) initial test fixtures, not production balancing. No dynamically evaluated remote code. Validate finite ranges and references before starting a mission.
 
 ## 5. Gemeinsames Lernsystem / Datenhoheit (Schritt 8)

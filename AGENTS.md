@@ -5,7 +5,7 @@ Diese Regeln gelten für alle Agenten und Mitwirkenden im Repository chris79az/W
 ## 1. Auftrag und Grenzen
 - Eigenständiger, originaler Arcade-Weltraum-Shooter mit integriertem Englischtraining für Kinder von 11–14 Jahren. Kein Nachbau fremder Spiele, keine fremden Grafiken, Musik, Level oder Quelltexte ohne nachgewiesene Rechte.
 - Vollständiger Projekttitel: **WORD INVADERS – Battle for English**.
-- Walldorf Adventure bleibt ein anderes Projekt; dort nichts verändern. Schulvokabeln und verwendbare Lernkonzepte dürfen nach Prüfung separat übernommen werden.
+- Walldorf Adventure bleibt eigenständig. Ab Schritt 8 nutzen beide Spiele das gemeinsame Walldorf-Lernsystem (Profile, Wortbestand, Historie, XP, Lernkasten, Elternbereich). Walldorf bleibt Datenhoheit; kein zweiter autoritativer Lernbestand und kein direkter D1-Zugriff durch Word Invaders. Bis zur separaten Freigabe weder Walldorf-Repository noch Datenbank, Worker, API oder Deployment ändern. Zunächst mit Mock und isolierten Testdaten testen.
 - Im aktuellen Auftrag ausschließlich Schritte 1–4: Regeln, Konzept, Architektur, Referenzdemo. Kein Engine-Code, keine Abhängigkeiten installieren, keine Cloudflare-Einrichtung.
 - Verbindliche Produktregeln in docs/SPIELKONZEPT.md, technische Ziele in docs/ARCHITEKTUR.md, Prüfkriterien in docs/ABNAHME.md. docs/ROADMAP.md definiert die Reihenfolge. Die Referenzdemo dokumentiert einen Prototyp, nicht die endgültige Implementierung. Bei Widerspruch gelten zuerst ausdrückliche Nutzerentscheidungen, dann diese Dokumente. Abweichungen dokumentieren.
 
@@ -26,7 +26,7 @@ Diese Regeln gelten für alle Agenten und Mitwirkenden im Repository chris79az/W
 - Falsche Antwort: 0 Lern-XP, sofort sichtbare richtige Übersetzung, später erneut vorlegen; kein Lebensverlust/kein Zurücksetzen als Folge der falschen Antwort. Keine Verwechslung von Spielpunkten und Lern-XP.
 - Lernsystem nicht als Zwangssperre für Spielfortschritt. Nicht beantwortete Wörter sind keine Fehler. Bonuswaffen belohnen richtige Antworten, Basiswaffen bleiben stets nutzbar.
 - iPhone zuerst: getrennte Steuer- und Antwortbereiche, Einhandbedienung ohne Pflicht zur gleichzeitigen Bedienung; große Touch-Ziele, lesbare Einzelwörter, ausreichend Platz für Safari-Leisten und Safe Areas. Desktop ebenfalls unterstützen.
-- Lern-XP serverseitig verbindlich für synchronisierte Profile; lokale Offline-Werte vor Bestätigung als ausstehend kennzeichnen. Keine dauerhaften KI-Abfragen im Spiel, keine Mikrofon-/Spracherkennungspflicht.
+- Lern-XP serverseitig verbindlich über die künftig abgesicherte gemeinsame Walldorf-Lern-API; lokale Offline-Werte vor Bestätigung als ausstehend kennzeichnen. Identische Profil-/Wortidentität, Bewertungs- und Wiederholungsregeln, Reset-Grenzen, keine Doppelverbuchung. Richtige Antwort gewährt Spielbonus auch wenn nach Walldorfs Tagesregel keine Lern-XP mehr anfallen. Keine dauerhaften KI-Abfragen im Spiel, keine Mikrofon-/Spracherkennungspflicht.
 - Vor jeder GUI-Änderung die zuletzt freigegebene Referenz prüfen. Neue GUI-Abnahme auf iPhone (echtes Safari-Gerät) und Laptop; Emulation ist keine Gerätefreigabe. Vor Live-Freigabe automatisierte Tests grün.
 
 ## 4. Sicherheit und Verantwortung

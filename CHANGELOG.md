@@ -12,7 +12,7 @@ Hier stehen die veröffentlichten HTML-Demos, die Entscheidungen zwischen den Ve
 - Die Gegner Stachel und Bollwerk wechseln sich ab, mit den bisherigen Gegnerregeln.
 - Triebwerke, Schadensmarkierungen und Doppellaser-Kanonen sind an die neuen Rümpfe angepasst. Die Schiffe werden etwas größer gezeichnet (46 bzw. 44 statt 42 Einheiten).
 - Getestet in Headless Chromium 159.0.8154.112 (Playwright, iPhone-14-Profil, simulierter Touch): beide Spielerschiffe wählbar, beide Gegner erscheinen, freie Steuerung und Wortbonus mit Doppellaser funktionieren, keine Ladefehler; die archivierte V10 findet ihre Grafiken. Kein echtes iPhone und kein Safari.
-- Noch nicht auf Cloudflare veröffentlicht; dort läuft Demo_V10.
+- Cloudflare-Vorschau über Workers Builds erstellt; Seite und alle vier PNGs laden dort. Live läuft bis zum Merge weiter Demo_V10.
 
 ## Demo_V10 · 26.12.2026
 

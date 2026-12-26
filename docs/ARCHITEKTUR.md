@@ -4,7 +4,7 @@ Entwurf für den späteren Engine-Build. Die aktuelle HTML-Demo, freie X/Y-Steue
 ## 1. Technologiestack und Laufzeit
 | Bereich | Ziel |
 |---|---|
-| Client | TypeScript strict, Phaser 3, Vite, HTML/CSS für native UI |
+| Client | TypeScript strict, Phaser 4, Vite, HTML/CSS für native UI |
 | Rendering | Phaser WebGL, Canvas-Fallback wenn tragfähig; Originalgrafik und später Asset-Atlas |
 | Hosting | Cloudflare statische Assets + Workers API, getrennte Staging-/Live-Konfiguration |
 | Datenbank | Vorhandene Walldorf-D1 als einzige Lern-Datenhoheit; separate Word-Invaders-Action-Daten nur bei Bedarf |

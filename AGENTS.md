@@ -6,7 +6,7 @@ Diese Regeln gelten für alle Agenten und Mitwirkenden im Repository chris79az/W
 - Eigenständiger, originaler Arcade-Weltraum-Shooter mit integriertem Englischtraining für Kinder von 11–14 Jahren. Kein Nachbau fremder Spiele, keine fremden Grafiken, Musik, Level oder Quelltexte ohne nachgewiesene Rechte.
 - Vollständiger Projekttitel: **WORD INVADERS – Battle for English**.
 - Walldorf Adventure bleibt eigenständig. Ab Schritt 8 nutzen beide Spiele das gemeinsame Walldorf-Lernsystem (Profile, Wortbestand, Historie, XP, Lernkasten, Elternbereich). Walldorf bleibt Datenhoheit; kein zweiter autoritativer Lernbestand und kein direkter D1-Zugriff durch Word Invaders. Bis zur separaten Freigabe weder Walldorf-Repository noch Datenbank, Worker, API oder Deployment ändern. Zunächst mit Mock und isolierten Testdaten testen.
-- Aktuell iterieren wir an der eigenständigen HTML-Demo unter [`demo/index.html`](demo/index.html). Der Aufbau der Phaser-Engine und die produktive Walldorf-Anbindung sind spätere Schritte mit eigenem Auftrag.
+- Aktuell iterieren wir an der eigenständigen HTML-Demo unter [`demo/index.html`](demo/index.html). Seit Demo_V13 zeichnet sie mit Phaser 4 (Nutzerentscheidung 26.12.2026, zunächst als Vorschau). Der vollständige Engine-Build laut Architektur und die produktive Walldorf-Anbindung sind spätere Schritte mit eigenem Auftrag.
 - Für Arbeit an der Demo gelten die ausdrücklichen Nutzerentscheidungen und der Abschnitt [Aktuelle HTML-Demo](docs/SPIELKONZEPT.md#aktuelle-html-demo). Architektur, Abnahmeplan und Roadmap unterscheiden den Prototyp vom späteren Engine-Build. Frühere Spielvarianten stehen im Changelog und im Archiv.
 
 ## 2. Arbeitsablauf

@@ -4,6 +4,7 @@ import {resolve} from 'node:path';
 rmSync('dist',{recursive:true,force:true});
 mkdirSync('dist');
 cpSync('demo/index.html','dist/index.html');
+cpSync('demo/vendor','dist/vendor',{recursive:true});
 // Keep the privately supplied reference boards' sprites in the repository library.
 const referenceSprites = resolve('assets/ships/boards');
 cpSync('assets/ships','dist/assets/ships',{

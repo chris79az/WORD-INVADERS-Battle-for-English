@@ -39,7 +39,7 @@ Weitere Gegnertypen, bessere Triebwerksanimation, ein eigener Impuls f체r den R�
 
 ## Animation in der HTML-Demo
 
-Rumpf-Sprites haben einen gleichen Bildmittelpunkt. Triebwerk, Neigung, Schadensmarkierungen und Waffen sind eigene Canvas-Ebenen, die sich mit dem Schiff bewegen. Bei zwei Leben sind erste Spuren am Rumpf zu sehen. Bei einem Leben kommen eine dunkle Schadensfl채che und Funken hinzu. Der Doppellaser f채hrt seitlich aus und hat eigene M체ndungsblitze. Explosion und Druckwelle laufen als kurze Effekte im Spiel.
+Rumpf-Sprites haben einen gleichen Bildmittelpunkt. Triebwerk, Neigung, Schadensmarkierungen und Waffen sind eigene Grafikebenen, die sich mit dem Schiff bewegen. Bei zwei Leben sind erste Spuren am Rumpf zu sehen. Bei einem Leben kommen eine dunkle Schadensfl채che und Funken hinzu. Der Doppellaser f채hrt seitlich aus und hat eigene M체ndungsblitze. Explosion und Druckwelle laufen als kurze Effekte im Spiel.
 
 ## Gemalte Schiffsvarianten
 

@@ -16,9 +16,20 @@ Das **erste Grafikpaket** besteht aus Spielerschiff, Standardgegner und Wortkaps
 
 ## Vorgaben für die Dateien
 
-- **Schiffe und Effekte:** PNG mit transparentem Hintergrund. Für erste Schiffsentwürfe sind 128 × 128 px eine brauchbare Arbeitsgröße. Die Silhouette im Spiel auf schmaler iPhone-Ansicht prüfen.
-- **Wortkapsel:** PNG mit transparentem Hintergrund und genügend heller Schriftfläche für längere Wörter. Vor der Abnahme mit der längsten vorgesehenen Übersetzung prüfen.
-- **Hintergründe:** WebP im Hochformat, mit genug Spielraum für den Zuschnitt bei verschiedenen Bildschirmhöhen.
+Die Exportgrößen sind Startwerte. Die Anzeigegrößen beziehen sich auf das logische Spielfeld der HTML-Demo.
+
+| Grafik | Exportgröße | Anzeige im Spiel | Format |
+| --- | --- | --- | --- |
+| Spielerschiff | 128 × 128 px | ca. 32 × 36 px | PNG mit Transparenz |
+| Standardgegner | 128 × 128 px | ca. 36 × 22 px | PNG mit Transparenz |
+| Wortkapsel | 240 × 90 px | ca. 78 × 29 px | PNG mit Transparenz |
+| Sternenhintergrund | 1200 × 2400 px | füllt das Spielfeld im Hochformat | WebP |
+| Trefferblitz | 64 × 64 px | ca. 20 × 20 px | PNG mit Transparenz |
+| Explosion | 128 × 128 px pro Einzelbild | ca. 40–60 px | PNG mit Transparenz |
+
+- **Schiffe:** Nach oben ausrichten und mittig auf der transparenten Fläche platzieren. Die Silhouette im kleinen Maßstab auf dem iPhone prüfen.
+- **Wortkapsel:** Die englische Beschriftung setzt die Demo selbst. Die Form mit der längsten vorgesehenen Übersetzung prüfen.
+- **Hintergrund:** Motiv und wichtige Details mit Abstand zum Rand platzieren, damit der Zuschnitt auf verschiedenen Bildschirmhöhen funktioniert.
 - **Dateinamen:** Kleinbuchstaben und Bindestriche. Die Dateien liegen unter `assets/`. Die Unterordner werden angelegt, sobald die ersten Dateien da sind.
 - **Herkunft:** Pro Grafik hier den Dateipfad, die Quelle oder den Ersteller und gegebenenfalls die Lizenz festhalten. Eigene Entwürfe mit eigenständigen Schiffsformen verwenden.
 

@@ -460,7 +460,7 @@
       if(invul>.86)damage.lineStyle(2,0xffc279,.69).strokeCircle(0,0,24);
     }
     function draw(){
-      const {back,mid,fx,word,label}=view;
+      const {back,mid,fx,word,label,capsule,frame,dock}=view;
       back.clear().fillGradientStyle(0x14283e,0x080e20,0x080e20,0x111d36,1).fillRect(0,0,W,H);
       for(const star of stars){
         rect(back,star.x,(star.y*H+clock*star.speed)%H,star.r,star.r*1.65,star.speed>40?'#d8efff':'#8fafcb',.3+star.r*.35);

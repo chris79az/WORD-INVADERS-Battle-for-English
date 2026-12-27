@@ -80,3 +80,14 @@ Vergleich mit [Cockpit-Vorlage](Artwork/flight.png):
 **Empfehlung:** Die jetzt funktionierende Ebenenarchitektur behalten; in einem nächsten freigegebenen Grafikpaket die metallischen HUD-Bezel und unteren Streben als sauber freigestellte, zusammengehörige Grafik ohne Sternenhimmel/Beispieltext erstellen, mit dynamischen Werten befüllen. Danach Kapsel, Schüsse, Triebwerk und passende Schiffsvorschau angleichen. Kein weiterer Test ohne ausdrückliche Freigabe.
 
 Nur Prüfbefund dokumentiert; kein Cockpit-Code nach dem Lauf geändert. Einmal-Trigger entfernt. `main` und TestFlight bleiben unverändert.
+
+## Kompakte freigestellte Cockpit-Grafiken · 27.12.2026
+
+Nach Christophs Freigabe wurde die geprüfte Ebenenarchitektur beibehalten, aber die bisher flachen CSS-Instrumente und die polygonal beschnittene Radarkonsole durch neu erstellte **echte Alpha-PNGs** ersetzt. Beide Grafiken orientieren sich an [flight.png](Artwork/flight.png), sind getrennt und enthalten keine eingebauten Wort-/Punkte-/Lebenswerte:
+
+- [hud-frame.png](Artwork/hud-frame.png), 1350 × 380 px: integrierter metallischer Rahmen mit drei dunklen Anzeigen und breiter Wortanzeige. Punkte, Lern-XP, Herzen, Frage und Pause sind weiterhin dynamisch; Schriftgrößen im iOS-Paket reduziert. Der obere Safe-Area-Abstand bleibt geräteabhängig.
+- [radar-frame.png](Artwork/radar-frame.png), 1749 × 470 px: niedrige zusammenhängende Radarkonsole einschließlich dünner seitlicher Streben, ohne Welt oder Hintergrund. Der untere Rahmen reserviert in der Spiellogik nur 16,2 % der Bildschirmbreite statt bisher 32,4 %; die seitlichen Streben überlagern die sichtbare Welt. iOS-Spielerbegrenzung an die neuen Maße angepasst.
+- Ziel: auf dem iPhone 17 Pro Max rechnerisch etwa 68 % der gesamten Displayhöhe als zentrales Spielfeld; genaue Safe Areas und tatsächliche Darstellung bleiben ungeprüft. Kein größerer GUI-Anteil durch die Grafik, keine Änderung an der Web-Demo oder Lernlogik. Quellmotiv und alte Grafiken bleiben erhalten.
+- PNG-Grafiken werden als lokale CSS-Bilder geladen, nicht nochmals in die Phaser-Texturdaten eingebettet. Logo und Pause bleiben dynamisch/CSS; obere Canopy-Streben unverändert. Kapsel, Schüsse und Triebwerk sind nicht Teil dieses Grafikpakets.
+
+**Kein Build, keine Tests, keine Simulator-Ausführung und kein TestFlight-Upload nach dieser Änderung.** Die nächste Sichtprüfung (auch genaue Textpositionen, Masken-/Alphakanten, lange Wörter, kleinere Geräte und Spielfeldgrenzen) braucht Christophs ausdrückliche Freigabe. Der letzte grüne Simulator-Lauf zeigt ausschließlich den vorherigen Stand.

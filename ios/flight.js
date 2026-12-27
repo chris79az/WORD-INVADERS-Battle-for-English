@@ -46,7 +46,7 @@ window.iphoneFlight = {
   // Match the lower diagonal struts in cockpit.css. Keep the whole player
   // sprite inside the visible windshield even in the bottom corners.
   sideInset(y, halfHeight, width, height) {
-    const supportHeight = width * (59.4 - 32.4) / 100;
+    const supportHeight = width * (26.87 - 16.2) / 100;
     const depth = Math.max(0, Math.min(1, (y + halfHeight - (height - supportHeight)) / supportHeight));
     return width * .15 * depth;
   },

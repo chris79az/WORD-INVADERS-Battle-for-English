@@ -4,9 +4,13 @@ Diese Bibliothek sammelt eigene Grafiken für **WORD INVADERS – Battle for Eng
 
 ## Demo_V26
 
+[HUD-Rahmen iOS](ios/Artwork/hud-frame.png) · 1350 × 380 px, PNG mit Alpha. Neu aus der eigenen freigegebenen Cockpit-Vorlage generiert: realistische metallische Bezel mit drei leeren Anzeigen und leerem Wortfeld. Werte bleiben dynamisch.
+
+[Radarkonsole iOS](ios/Artwork/radar-frame.png) · 1749 × 470 px, PNG mit Alpha. Zusammenhängende, niedrige Radarkonsole und zwei seitliche Streben; echte transparente Fensterflächen. Beide PNGs sind ungeprüft in der App, lokal als CSS-Bilder genutzt.
+
 [Obere Cockpit-Abdeckung](ios/Artwork/canopy.png) · 2172 × 724 px. Das iPhone maskiert nur die Metallstreben des Motivs als transparenten oberen Rahmen. Die Geräteabstände werden unabhängig davon berücksichtigt.
 
-[Motiv für das iPhone-Cockpit](ios/Artwork/flight.png) und [Sternorbit](ios/Artwork/space.png) · jeweils 852 × 1846 px. Der iOS-Build maskiert die unteren Streben und das Radar als einen zusammenhängenden Rahmen. Die oberen Instrumente werden dynamisch gerendert; Scout, Gegner und Wortkapsel werden weiterhin als bewegliche Grafiken aus dem Motiv ausgeschnitten. Der Orbit enthält keine fest eingezeichneten Spielobjekte.
+[Motiv für das iPhone-Cockpit](ios/Artwork/flight.png) und [Sternorbit](ios/Artwork/space.png) · jeweils 852 × 1846 px. Das ursprüngliche iOS-Motiv bleibt Referenz; Scout, Gegner und Wortkapsel werden weiterhin als bewegliche Grafiken daraus ausgeschnitten. Der iOS-Rahmen nutzt jetzt die separat freigestellten Grafiken unten. Der Orbit enthält keine fest eingezeichneten Spielobjekte.
 
 
 [Sternjäger-Cockpit](assets/entwuerfe/demo-v26/cockpit.jpg) · 852 × 682 px, JPEG. Obere Konsole und unteres Radar aus dem ausgewählten eigenen GUI-Entwurf. Die Demo zeigt beide Ausschnitte getrennt und überlagert die Anzeigen mit den aktuellen Spielwerten.

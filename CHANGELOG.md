@@ -6,6 +6,8 @@ Hier stehen die veröffentlichten HTML-Demos, die Entscheidungen zwischen den Ve
 
 ## Demo_V26 · Zweites Trümmerfeld
 
+- Freigestellte metallische HUD- und Radarrahmen als getrennte Alpha-PNGs eingebaut; kompaktere obere Anzeigen und halb so hohe untere Konsole (16,2 statt 32,4 % der Bildschirmbreite), um mehr Spielfeld freizuhalten. iOS-Text- und Strebenmaße angepasst, Web-Demo unverändert. Noch kein Build, Test, Simulator-Lauf oder TestFlight. [Grafikpaket](ios/README.md)
+
 - Separat genehmigte Sichtprüfung des neuen Cockpits auf iPhone 17 Pro Max: [Simulator-Lauf](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/actions/runs/52114074810) grün, Start/Flug. Kein dunkler Kamerastreifen, durchgehender Weltraum, einzelnes Radar. Optische Abweichungen: flache HUD-Instrumente, maskierte Rahmenkanten, Kapsel und Effekte. Keine grafische Abnahme, kein TestFlight. [Befunde](ios/README.md)
 
 - Ein genehmigter iPhone-17-Pro-Max-Simulator-Ausgangslauf erzeugte Start- und Flug-Screenshots. Nur der abschließende redundante Shutdown schlug fehl. Danach separates maskiertes iOS-Cockpit mit dynamischen Anzeigen, einem unteren Rahmen/Radar, transparenten Fensterflächen und Safe-Area-Regelung; iOS-Bewegungsgrenzen berücksichtigen die Streben. Neuer Stand nicht geprüft, kein zweiter Lauf und kein TestFlight. [Befunde](ios/README.md)

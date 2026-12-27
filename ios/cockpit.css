@@ -23,12 +23,12 @@ html.iphone body { padding: 0; overflow: hidden; }
    behind the island; the title, pause control and HUD start below the inset. */
 .iphone #wi3 .cockpit {
   display: grid;
-  gap: 4px;
+  gap: 0;
   position: relative;
   z-index: 3;
   aspect-ratio: auto;
   background: none;
-  padding: calc(var(--top) + 2px) max(8px,2.4cqw) 0;
+  padding: calc(var(--top) + 2px) 0 0;
   isolation: isolate;
   pointer-events: auto;
 }
@@ -43,14 +43,14 @@ html.iphone body { padding: 0; overflow: hidden; }
   pointer-events: none;
 }
 .iphone #wi3 .ios-brand {
-  min-height: max(44px,11cqw);
+  min-height: max(44px,9.5cqw);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   font-weight: 900;
   font-style: italic;
-  font-size: clamp(17px,5.6cqw,26px);
+  font-size: clamp(16px,5cqw,23px);
   line-height: .96;
   letter-spacing: -.025em;
   color: #e7f2f7;
@@ -66,8 +66,8 @@ html.iphone body { padding: 0; overflow: hidden; }
   position: absolute;
   right: max(8px,2.4cqw);
   top: calc(var(--top) + 2px);
-  width: max(44px,12cqw);
-  height: max(44px,11cqw);
+  width: max(44px,10cqw);
+  height: max(44px,9.5cqw);
   background: linear-gradient(150deg,#9af7ff,#28677f 45%,#60e8ef);
   clip-path: polygon(18% 0,82% 0,100% 23%,100% 77%,82% 100%,18% 100%,0 77%,0 23%);
   border: 0;
@@ -98,51 +98,49 @@ html.iphone body { padding: 0; overflow: hidden; }
 }
 .iphone #wi3 .pause[aria-label="Weiter"]::after { content: "▶"; }
 
-/* Independently rendered instruments; no screenshot values or words underneath. */
-.iphone #wi3 .score {
+/* The actual alpha PNG joins all four metal bezels. Dynamic text lives
+   on its blank glass areas; the reference values are not part of the art. */
+.iphone #wi3 .ios-hud {
   position: relative;
-  inset: auto;
+  width: 100%;
+  aspect-ratio: 1350 / 380;
+  background: url("assets/cockpit/hud-frame.png") center / 100% 100% no-repeat;
+  pointer-events: auto;
+}
+.iphone #wi3 .score {
+  position: absolute;
+  inset: 14% 7% 55% 7%;
   display: grid;
-  grid-template-columns: minmax(0,1fr) minmax(0,.95fr) minmax(0,1fr);
-  gap: 3px;
+  grid-template-columns: repeat(3,minmax(0,1fr));
   align-items: stretch;
+  gap: 0;
 }
 .iphone #wi3 .score strong {
   position: relative;
   inset: auto;
   width: auto;
-  height: auto;
-  min-height: clamp(46px,13cqw,62px);
+  height: 100%;
+  min-height: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 2px;
-  padding: 5px 4px;
-  background: var(--bevel);
-  clip-path: polygon(10% 0,90% 0,100% 22%,100% 78%,90% 100%,10% 100%,0 78%,0 22%);
-  isolation: isolate;
+  gap: 1px;
+  padding: 0 4px;
+  background: none;
   color: #f5fbff;
-  line-height: 1;
+  line-height: .96;
   font-variant-numeric: tabular-nums;
-}
-.iphone #wi3 .score strong::after {
-  content: "";
-  position: absolute;
-  inset: 3px;
-  z-index: -1;
-  clip-path: inherit;
-  background: var(--glass);
-  box-shadow: inset 0 1px 2px #57d8e6, inset 0 -2px 0 #e7a233;
+  text-shadow: 0 1px 3px #000;
 }
 .iphone #wi3 #w3-score, .iphone #wi3 #w3-xp {
   inset: auto;
-  font-size: clamp(19px,6.5cqw,30px);
+  font-size: clamp(16px,5.1cqw,24px);
 }
 .iphone #wi3 #w3-score::before, .iphone #wi3 #w3-xp::before {
-  font-size: clamp(9px,2.8cqw,13px);
+  font-size: clamp(9px,2.7cqw,12px);
   font-weight: 800;
-  color: #ffc33b;
+  color: #ffc43a;
   white-space: nowrap;
 }
 .iphone #wi3 #w3-score::before { content: "PUNKTE"; }
@@ -150,16 +148,16 @@ html.iphone body { padding: 0; overflow: hidden; }
 .iphone #wi3 #w3-life {
   inset: auto;
   width: auto;
-  height: auto;
+  height: 100%;
   flex-direction: row;
   gap: clamp(1px,.7cqw,4px);
-  background: var(--bevel);
+  background: none;
 }
 .iphone #wi3 .heart {
   width: auto;
   height: auto;
   background: none;
-  font-size: clamp(17px,5.5cqw,25px);
+  font-size: clamp(15px,5cqw,23px);
   line-height: 1;
 }
 .iphone #wi3 .heart::before {
@@ -168,46 +166,36 @@ html.iphone body { padding: 0; overflow: hidden; }
   text-shadow: 0 -1px 0 #ffd2d2,0 0 8px #f7274166,0 2px 2px #420008;
 }
 .iphone #wi3 .heart.empty { filter: grayscale(1); opacity: .38; }
-.iphone #wi3 .extra { font-size: clamp(10px,3cqw,14px); }
+.iphone #wi3 .extra { font-size: clamp(9px,2.7cqw,13px); }
 .iphone #wi3 .question {
-  position: relative;
-  inset: auto;
-  justify-self: center;
-  width: min(94%, 420px);
-  height: auto;
-  min-height: clamp(60px,17cqw,80px);
-  padding: 6px 12%;
-  gap: 2px;
-  background: linear-gradient(155deg,#98f7ff,#427c90 30%,#58edf3 65%,#c3fcff);
-  isolation: isolate;
-  clip-path: polygon(8% 0,92% 0,100% 34%,95% 78%,91% 100%,9% 100%,5% 78%,0 34%);
-}
-.iphone #wi3 .question::before {
-  content: "";
   position: absolute;
-  inset: 3px;
-  clip-path: inherit;
-  background: var(--glass);
-  box-shadow: inset 0 0 14px #2cbdcc55;
-  z-index: -1;
+  inset: 56% 21% 7%;
+  width: auto;
+  height: auto;
+  min-height: 0;
+  padding: 0;
+  gap: 1px;
+  background: none;
 }
 .iphone #wi3 .question strong {
   max-width: 100%;
-  line-height: 1.02;
+  font-size: clamp(18px,6.5cqw,30px);
+  line-height: 1;
   overflow-wrap: anywhere;
+  text-shadow: 0 2px 4px #000;
 }
 .iphone #wi3 .question small {
-  font-size: clamp(11px,3.3cqw,15px);
+  font-size: clamp(9px,2.8cqw,13px);
   white-space: nowrap;
 }
 
-/* The struts and radar are ONE width-scaled image from the same artwork.
-   The polygon clips away the original sky; the console reaches the physical
-   bottom exactly once, including the home-indicator area. */
+/* The free-standing lower alpha PNG contains both struts and the radar.
+   Only its central console height is reserved; the slim side struts overlap
+   the window. No borrowed sky, stretched strip or polygon cut through metal. */
 .iphone #wi3 .console {
   z-index: 4;
   position: relative;
-  height: 32.4cqw;
+  height: max(16.2cqw,var(--bottom));
   aspect-ratio: auto;
   background: none;
   isolation: isolate;
@@ -217,11 +205,10 @@ html.iphone body { padding: 0; overflow: hidden; }
   content: "";
   position: absolute;
   inset: auto 0 0;
-  height: 59.4cqw;
-  background: var(--art) center bottom / 100% auto no-repeat;
-  clip-path: polygon(0 61%,8% 57%,10% 55%,0 17%,0 7%,14% 48%,21% 48%,25% 52%,30% 49%,37% 47%,63% 47%,70% 49%,75% 52%,79% 48%,86% 48%,100% 7%,100% 17%,90% 55%,92% 57%,100% 61%,100% 100%,0 100%);
+  height: 26.87cqw;
+  background: url("assets/cockpit/radar-frame.png") center bottom / 100% 100% no-repeat;
   z-index: -1;
-  pointer-events: auto;
+  pointer-events: none;
 }
 .iphone #wi3 .feedback {
   left: 13%;

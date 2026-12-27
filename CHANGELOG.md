@@ -6,9 +6,9 @@ Hier stehen die veröffentlichten HTML-Demos, die Entscheidungen zwischen den Ve
 
 ## Demo_V26 · Zweites Trümmerfeld
 
-- Nach Gerätefeedback zu Build 4.1 rollt die iOS-Fassung Sterne, Wracks und Trümmer in getrennten Ebenen vor derselben Orbitkulisse. Der Scout ist wieder 46 Spieleinheiten breit. Das Startmenü zeigt die Wortlistenquelle und den spielbaren Anteil. Die gemischte Wortfolge läuft über neue Runden weiter. Sichtprüfung und ein neuer Upload stehen aus.
+- Nach Gerätefeedback zu Build 4.1 rollt die iOS-Fassung Sterne, Wracks und Trümmer in getrennten Ebenen vor derselben Orbitkulisse. Der Scout ist wieder 46 Spieleinheiten breit. Das Startmenü zeigt die Wortlistenquelle und den spielbaren Anteil. Die gemischte Wortfolge läuft über neue Runden weiter. Die Live-API lieferte 410 Wörter, der Themenfilter ergab 42 Fragen. XCTest brach nach der ersten Wrackaufnahme an einem flüchtigen Zeitmarker ab. Der Scout war bis dahin 46 × 28 Spieleinheiten groß. Die vollständige Sichtabnahme und der Upload stehen aus. [Prüfbefund](ios/README.md#endlosflug-scout-und-live-wortliste-nach-build-41)
 
-- Kurze iOS-Funktionsabnahme im Offline-Gastmodus bestanden. Apple hat den anschließenden internen Upload von 1.0 (4.1) ins persönliche Team bestätigt. Verarbeitung und Installierbarkeit offen. [Funktionsabnahme](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/actions/runs/52126448545) · [TestFlight-Upload](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/actions/runs/52126822533).
+- Kurze iOS-Funktionsabnahme im Offline-Gastmodus bestanden. Build 1.0 (4.1) wurde ins persönliche Team hochgeladen und lief anschließend auf Christophs iPhone. [Funktionsabnahme](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/actions/runs/52126448545) · [TestFlight-Upload](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/actions/runs/52126822533).
 
 - Ein freigegebener [Simulator-Sichtlauf](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/actions/runs/52122994261) der Reparatur `6c996cb` war erfolgreich. Start, Flug, Wortkorrektur und Feedback erfüllen die visuellen Kriterien. Ein Build, ein XCTest, vier PNGs und Fastlane-Log. [Prüfbefund](ios/README.md#sichtprüfung-der-simulator-reparatur--27122026).
 

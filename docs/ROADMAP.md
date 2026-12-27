@@ -24,11 +24,11 @@ Stand 27.12.2026: Demo_V25 live; Web-V26 in PR #22, iOS in PR #23. Die Tabelle g
 
 | Paket | Stand / nächster Schritt |
 |---|---|
-| I1 · Simulator zuverlässig | Regulärer Aufnahme- und Artefaktpfad für `6c996cb` erfolgreich. Fehlerpfad offen. |
-| I2 · Visuelle Abnahme | Vier PNGs mit der Cockpit-Vorlage verglichen und abgenommen. [Prüfbefund](../ios/README.md#sichtprüfung-der-simulator-reparatur--27122026). |
-| I3 · Grafik abschließen | Im Sichtlauf keine abnahmerelevanten Abweichungen festgestellt. |
-| I4 · Spiel/Lernen | Kurzer Offline-Gasttest für Start, Touch-Ziehen, richtiges und falsches Andocken, Korrektur, Punkte, XP und Pause bestanden. Wiederholung, Gerätegrenzen und Lernen mit Backend sind offen. [Prüfbefund](../ios/README.md#kurze-ios-funktionsabnahme--27122026). |
-| I5 · TestFlight | Apple hat den freigegebenen internen Upload von 1.0 (4.1) ins persönliche Team bestätigt. Verarbeitung und Installierbarkeit sind offen. [Upload](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/actions/runs/52126822533). |
+| I1 · Simulator zuverlässig | Vor neuem Lauf den flüchtigen XCTest-Zeitmarker absichern. Xcode-Parameter wie beim letzten Funktionslauf vorab prüfen. |
+| I2 · Visuelle Abnahme | Vier statische Ansichten vor Build 4.1 abgenommen. Der vollständige Umlauf der neuen iOS-Kulisse bleibt offen. [Prüfbefund](../ios/README.md#endlosflug-scout-und-live-wortliste-nach-build-41). |
+| I3 · Grafik abschließen | Durchlaufende Kulisse und kleinerer Scout implementiert. Scout-Maße im Simulator bestätigt. Beide Wrackpassagen und Zyklusübergang sind noch vollständig zu prüfen. |
+| I4 · Spiel/Lernen | Offline-Gasttest für Build 4.1 bestanden. Live-Katalog liefert 410 Wörter; der Themenfilter ergab im Prüflauf 42 Fragen. Wiederholung, Gerätegrenzen und PIN-/XP-Fluss sind offen. |
+| I5 · TestFlight | 1.0 (4.1) läuft intern. Neuer Upload nach bestandener Sichtabnahme und ausdrücklicher Freigabe. [Upload 4.1](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/actions/runs/52126822533). |
 
 [Aktueller Stand und Übergabe](UEBERGABE.md) · [Prüfkriterien](ABNAHME.md#ios-simulator-und-funktionsabnahme). Keine Arbeit am Learning-Backend, Walldorf, BMW oder AUTEC.
 

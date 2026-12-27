@@ -7,31 +7,35 @@
 - [Arbeitsregeln](../AGENTS.md) · [Roadmap mit iOS-Paketen](ROADMAP.md#aktueller-ios-paketplan-vor-dem-modularen-engine-build) · [iOS-Details](../ios/README.md) · [Abnahmeplan](ABNAHME.md#ios-simulator-und-funktionsabnahme) · [Changelog](../CHANGELOG.md).
 - `main` bei `ed9ca6a`: [Live-Demo V25](https://word-invaders-battle-for-english.sjczg55sg8.workers.dev/) (zuletzt dokumentierter Live-Stand, nicht neu getestet).
 - [PR #22](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/pull/22), Entwurf: `codex/demo-v26` bei `9299530` → `main`. V26: zweites Trümmerfeld, Übergänge, Themenrätsel, Wortkorrektur. Web-PR ungeprüft.
-- [PR #23](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/pull/23), Entwurf: `codex/ios-testflight` → `codex/demo-v26`. Nach Gerätefeedback zu 4.1 sind durchlaufende iOS-Hintergrundebenen, der kleinere Scout und der sichtbare Wortlistenstatus im Arbeitsbranch umgesetzt. Sicht- und Live-Prüfung der Korrekturen sind offen.
+- [PR #23](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/pull/23), Entwurf: `codex/ios-testflight` → `codex/demo-v26`. Code-Stand [`2554c5f`](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/commit/2554c5f): durchlaufende iOS-Hintergrundebenen, kleinerer Scout und Wortlistenstatus im Startmenü. Live-Wortliste bestätigt; vollständige Sichtabnahme offen. Der Einmal-Trigger ist seit [`bce6e51`](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/commit/bce6e51) entfernt.
 - Build 1.0 (4.1) wird im persönlichen Team über „Word Invaders Intern“ verteilt und lief laut Christoph auf seinem iPhone. **AUTEC ausgeschlossen.** Eine Änderung an `ios/submit-testflight.txt` löst einen echten Upload aus. [Upload](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/actions/runs/52126822533).
 - Learning-Backend, Walldorf und BMW bleiben unberührt. Learning-Backend-Stand vor Weiterarbeit lesen: [AGENTS.md](https://github.com/chris79az/Learning-Backend/blob/main/AGENTS.md), [Entwicklungsplan](https://github.com/chris79az/Learning-Backend/blob/main/ENTWICKLUNGSPLAN.md), [Übergabe](https://github.com/chris79az/Learning-Backend/blob/main/docs/UEBERGABE.md). 410 Schulvokabeln, PIN und Lernfortschritt live; keine produktiven Daten als Testdaten.
 
 ## 2. Was bereits erreicht ist
 
 - Transparenter metallischer HUD-Rahmen und bündige Radarkonsole, durchgehender Weltraum, native Safe-Area-Abstände; dynamische Punkte/Leben/XP/Wortanzeige. [Vorlage](../ios/Artwork/flight.png).
-- Sechs freigestellte Flug-Sprites, passende Scout-Vorschau. Letzter [grüner Sichtlauf](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/actions/runs/52117913062) mit [Start/Flug-Screenshots](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/actions/runs/52117913062/artifacts/17978963704): ca. 69 % zentrale Sichtfeldhöhe, Radar bündig, Kapsel ohne Etikettkante, orange Effekte sichtbar. iOS-Systemmeldung verdeckte einen Teil des oberen HUD.
+- Sechs freigestellte Flug-Sprites und passende Scout-Vorschau. Der [frühere Sichtlauf für die Flug-Effekte](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/actions/runs/52117913062) zeigte rund 69 % zentrale Sichtfeldhöhe, bündiges Radar und sichtbare Flug-Effekte.
 - Ring optisch vergrößert und Wortkorrektur auf den zentralen Bereich begrenzt. Der vorherige [Sichtlauf](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/actions/runs/52120094366) scheiterte beim Erkennen des Pause-Buttons nach dem Start-Tap.
-- Reparatur in `6c996cb`: vier feste Offline-Gast-Szenen mit eingefrorener Bewegung. Ein Build und ein XCTest auf iPhone 17 Pro Max (iOS 26.5), vier PNGs und Fastlane-Log gesichert. Der Lauf bestätigt die Darstellung. Funktionsprüfung und Fehlerpfad sind offen. [Aufnahmen und Log](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/actions/runs/52122994261/artifacts/17981641547).
+- Vor Build 4.1 bestanden die [statische Sichtprüfung](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/actions/runs/52122994261) und der [kurze Offline-Funktionstest](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/actions/runs/52126448545) auf iPhone 17 Pro Max mit iOS 26.5.
+- Die Live-Abfrage von `/api/vocabulary` ergab HTTP 200 und 410 gültige, eindeutige Schulwörter. Die App-Auswahl ergab im Prüflauf 42 spielbare Themenfragen. Zwei eindeutige, thematisch passende Alternativen sind Voraussetzung. Bei einem Ladefehler gibt es zwölf Beispielwörter. Die Abfrage war öffentlich und lesend; PIN und XP-Speicherung waren außerhalb des Prüfumfangs.
+- Im [Sichtlauf für `2554c5f`](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/actions/runs/52131399187) erreichte der Scout 46 × 28 Spieleinheiten. XCTest speicherte Start, Orbit und ersten rechten Wrackeinflug. Beim erneuten Auslesen des Zeitmarkers nach der dritten Aufnahme war der Marker bereits weitergesprungen. Der Rest des Umlaufs wurde nicht abgenommen. [Log und Artefakte](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/actions/runs/52131399187/artifacts/17984353167).
 
 ## 3. Nächster Auftrag – erst Freigabe einholen
 
 | Schritt | Aufgabe |
 |---|---|
-| I1 | Regulärer Aufnahme- und Artefaktpfad erfolgreich. Fehlerpfad und Abweichung bei der Runtime-Auswahl siehe [Prüfbefund](../ios/README.md#sichtprüfung-der-simulator-reparatur--27122026). |
-| I2 | Start, Flug, Wortkorrektur und Feedback anhand der PNGs abgenommen. |
-| I3 | Im Sichtlauf keine abnahmerelevanten Grafikfehler festgestellt. |
+| I1 | Nächster Schritt nach neuer Freigabe: Die Test-Zeitmarken bis zur Bestätigung durch XCTest halten. Die erste erkannte Marke unmittelbar auswerten, bevor die Aufnahme startet. [Fehlerursache](../ios/README.md#endlosflug-scout-und-live-wortliste-nach-build-41). |
+| I2 | Einen vollständigen Umlauf mit beiden durchziehenden Wracks und dem Zyklusübergang auf iPhone 17 Pro Max prüfen. Scout-Größe und die PNGs mitprüfen. |
+| I3 | Den bereits implementierten Endloshintergrund auf Basis des vollständigen Sichtlaufs beurteilen. |
 | I4 | Freigegebener Offline-Kurztest bestanden: Start, Touch-Ziehen, richtiges und falsches Andocken, Korrektur, Punkte, Gast-XP und Pause. Wiederholung, Backend, kleine Geräte und echte Dynamic Island sind offen. [Prüfbefund](../ios/README.md#kurze-ios-funktionsabnahme--27122026). |
-| I5 | Freigegebener interner Upload von 1.0 (4.1) durch Apple bestätigt. |
+| I5 | Build 4.1 ist der bestätigte interne Stand. Ein neuer Upload setzt eine bestandene Sichtabnahme und ausdrückliche Freigabe voraus. |
 
 ## 4. Technischer Einstieg
 
 [Simulator-Workflow](../.github/workflows/ios-simulator.yml) ist manuell und verlangt ausdrückliche Freigabe. Er liegt noch nicht auf `main`. Für den bereits praktizierten Einmallauf auf dem Arbeitsbranch ausschließlich nach Freigabe einen temporären Push-Trigger mit `ios/run-simulator-once.txt` einsetzen und nach dem einen Lauf entfernen; kein Merge zur Aktivierung der Action. Keine Wiederholung ohne neue Freigabe.
 
 [Simulator-Projekt](../ios/project-simulator.yml) · [Offline-Mock](../ios/SimulatorSupport/OfflineGameAPI.swift) · [Paketierung](../ios/package-game.mjs) · [Screenshot-Routine](../ios/SimulatorUITests/CaptureScreenshots.swift) · [CSS](../ios/cockpit.css) · [Phaser-Demo](../demo/index.html). Der Simulator nutzt lokale Beispielwörter; die tatsächliche App lädt das gepackte Spiel aus WKWebView. Keine Apple-Secrets im Simulator.
+
+GitHub-Lese- und Schreibzugriff auf den Arbeitsbranch wurde bestätigt. Der Apple-Upload über den bestehenden GitHub-Workflow für das persönliche Team funktionierte. Der direkte Browserzugang zu App Store Connect ist durch eine gespeicherte Berechtigung gesperrt. Cloudflare-Wrangler konnte den Worker lesen; der OAuth-Token meldete Workers- und D1-Schreibrechte. Diese Rechte ersetzen keine Freigabe für Änderungen, Deployments oder produktive D1-Abfragen.
 
 **Ziel:** spielbare, zuverlässige iPhone-App statt endloser kosmetischer Iterationen. Status und Prüfergebnis knapp sichern, keine Wiederholung bereits erledigter Analysen.

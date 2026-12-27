@@ -19,6 +19,10 @@ Nach entsprechender Freigabe sind für die nächsten Kapsel- und Weltvarianten z
 [Originalvorlage](../ios/Artwork/flight.png). Der [Einzellauf vom 27.12.2026](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/actions/runs/52122994261) der Reparatur `6c996cb` hat alle vier visuellen Kriterien erfüllt. Ein Build, ein XCTest ohne Fehler, vier PNGs und Fastlane-Log. Details zur Sichtprüfung und zum Wechsel von iOS 26.4.1 auf 26.5 stehen im [Prüfbefund](../ios/README.md#sichtprüfung-der-simulator-reparatur--27122026). [Aufnahmen und Log](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/actions/runs/52122994261/artifacts/17981641547).
 
 Bei Fehlern verfügbare Bilder und Log sichern, Ursache dokumentieren, keine automatische Wiederholung. Der Fehlerpfad wurde im erfolgreichen Einzellauf nicht ausgeführt.
+
+Für den iOS-Endloshintergrund ab `2554c5f` zusätzlich einen vollständigen Umlauf mit Orbit, rechter und linker Wrackpassage sowie Zyklusübergang abnehmen. Die Orbitkulisse muss durchgehend sichtbar bleiben. Die Wracks ziehen an den Seiten durchs Bild. Der Scout-Rumpf misst 46 × 28 Spieleinheiten. Der Einzellauf erreichte Start, Orbit und ersten rechten Wrackeinflug. Der erneute Zugriff auf den flüchtigen Zeitmarker brach den Test ab. Die vollständige Sichtabnahme steht aus. [Prüfbefund](../ios/README.md#endlosflug-scout-und-live-wortliste-nach-build-41)
+
+Die separate, lesende Live-Prüfung bestätigte HTTP 200 und 410 eindeutige Schulwörter. Die App-Auswahl ergab 42 spielbare Fragen. PIN-Anmeldung und gespeicherter Lernfortschritt waren außerhalb des Prüfumfangs.
  
 **Grenze:** Festgelegte Gast-Szenen prüfen Darstellung, nicht echte Touch-Bewegung, zeitabhängigen Spielablauf oder Backend. In einem später getrennt freizugebenden Funktionspaket werden Einhandsteuerung, Bewegungsgrenzen, Andockradius, Vorbeiflug, Treffer, Wortkorrektur ohne Extra-XP, Wiederholung, Pause, Trümmerfeld, lange Wörter und Lernfortschritt mit synthetischen Testdaten geprüft. Die echte Dynamic Island und kleinere Displays benötigen eigene Geräteprüfung. Kein TestFlight ohne ausdrückliche Freigabe.
 

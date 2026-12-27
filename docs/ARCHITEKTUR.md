@@ -1,5 +1,5 @@
 # Technische Architektur und Schnittstellen
-Die [aktuelle HTML-Demo V24](SPIELKONZEPT.md#aktuelle-html-demo) läuft mit Phaser 4. Ihr Worker liefert das Spiel aus und verbindet es über das Service Binding `LEARNING_BACKEND` mit der Lern-API. Die folgenden Engine- und V3-Abschnitte dokumentieren Entwürfe. Der [implementierte API-Vertrag](https://github.com/chris79az/Learning-Backend/blob/main/docs/LB5.md) gilt für die laufende Demo.
+Die [aktuelle HTML-Demo V25](SPIELKONZEPT.md#aktuelle-html-demo) läuft mit Phaser 4. Ihr Worker liefert das Spiel aus und verbindet es über das Service Binding `LEARNING_BACKEND` mit der Lern-API. Die folgenden Engine- und V3-Abschnitte dokumentieren Entwürfe. Der [implementierte API-Vertrag](https://github.com/chris79az/Learning-Backend/blob/main/docs/LB5.md) gilt für die laufende Demo.
 
 ## 1. Technologiestack und Laufzeit
 | Bereich | Ziel |
@@ -132,7 +132,7 @@ Word Invaders benutzt bei der späteren Integration semantisch kind=practice und
 
 ## 6. Historischer API-Entwurf und weiterführende Synchronisierung
 
-Für V24 gilt der [LB5-Vertrag](https://github.com/chris79az/Learning-Backend/blob/main/docs/LB5.md). Die nachfolgende Skizze beschreibt den älteren Entwurf.
+Für V25 gilt der [LB5-Vertrag](https://github.com/chris79az/Learning-Backend/blob/main/docs/LB5.md). Die nachfolgende Skizze beschreibt den älteren Entwurf.
 Neue, separat freizugebende, versionierte Schnittstelle auf Walldorf-Seite; keine Nutzung des ungeprüften bestehenden /api/stand als allgemeine Schreib-API. Word Invaders nutzt einen austauschbaren LearningPort und zunächst Mock/Fixture; spätere authentifizierte Server-zu-Server-Anbindung mit minimalem Zugriff (z.B. Service Binding nach technischer Prüfung), keine Datenbankzugangsdaten im Browser. Der bestehende Walldorf-Client muss über einen kompatiblen Übergang denselben autoritativen Bewertungs- und Synchronisierungsweg nutzen; andernfalls ist die gemeinsame Lern-API nicht sicher produktionsreif. Bestehende Historie bleibt erhalten und wird nicht nachträglich umbewertet.
 
 Vorgeschlagene Verträge, keine implementierten Endpunkte:

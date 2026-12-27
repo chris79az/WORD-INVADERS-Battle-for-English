@@ -1,7 +1,7 @@
 # Prüf- und Abnahmeplan
 ## Kurztest für die aktuelle HTML-Demo
 
-Aktueller Referenzstand ist [Demo_V24](../demo/index.html). Tests starten ausschließlich nach ausdrücklicher Freigabe durch Christoph, auch nach einem Update oder Deployment. Ein simulierter Touch-Test und eine echte iPhone-Safari-Abnahme werden getrennt im [Changelog](../CHANGELOG.md) ausgewiesen. Für V24 wurde kein Spieltest gestartet.
+[Demo_V25](../demo/index.html) ist für die Veröffentlichung ohne Tests freigegeben. Tests starten ausschließlich nach ausdrücklicher Freigabe durch Christoph, auch nach einem Update oder Deployment. Ein simulierter Touch-Test und eine echte iPhone-Safari-Abnahme werden getrennt im [Changelog](../CHANGELOG.md) ausgewiesen. Für V24 wurde kein Spieltest gestartet.
 
 Nach entsprechender Freigabe sind für die nächsten Kapsel- und Weltvarianten zwei kurze Szenarien vorgesehen: Ein langes und ein kurzes Wort einhändig lesen und am Ring andocken. Danach bewusst vorbeifliegen und im Trümmerfeld prüfen, ob Ring, Wort und Geschosse erkennbar bleiben.
 

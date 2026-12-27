@@ -3,7 +3,9 @@
 
 ## Aktuelle HTML-Demo
 
-**V24:** Der Endlosflug führt durch Sternorbit und Trümmerfeld. Andocken zählt innerhalb des sichtbaren türkisen Rings. Eine falsche Kapsel pausiert den Flug bis zur Multiple-Choice-Korrektur ohne zusätzliche XP. Das Wort kommt nach zwei weiteren Antworten erneut. Am Rundenende stehen Spielpunkte und Lern-XP getrennt.
+**V25:** Der Andockring leuchtet bei Annäherung auf und zieht sich bei Kontakt sofort zusammen. Das Wort steht mittig im dunklen Feld. Die Kapsel passt ihre Breite an das Wort an.
+
+Der Endlosflug führt durch Sternorbit und Trümmerfeld. Andocken zählt innerhalb des sichtbaren türkisen Rings. Eine falsche Kapsel pausiert den Flug bis zur Multiple-Choice-Korrektur ohne zusätzliche XP. Das Wort kommt nach zwei weiteren Antworten erneut. Am Rundenende stehen Spielpunkte und Lern-XP getrennt.
 
 **Zukünftige Idee – Funksprüche:** Ein kurzer englischer Funkspruch zum Hören und Mitlesen kündigt ein konkretes Ereignis an, etwa einen Flankenangriff. Wer den Spruch richtig übersetzt, erhält vorab eine sichtbare Warnung. Der Ablauf aus V23 bleibt im Spielcode erhalten und ist über `RADIO_ENABLED` ausgeschaltet.
 
@@ -79,7 +81,7 @@ Das Learning-Backend liefert Word Invaders die 410 aktiven Schulvokabeln und ver
 Der Wortschlüssel ist das englische Wort in Kleinschreibung. Der Katalog enthält Übersetzungen, Bedeutungsvarianten, Units und eine Versionsmarke. Varianten derselben Bedeutung sollen bei der Fragenerzeugung nicht als falsche Optionen erscheinen.
 
 ### Bewertung
-Die folgende Tabelle dokumentiert den historischen Entwurf. Die Spielwirkung einer Wortkollision in V24 steht unter [Aktuelle HTML-Demo](#aktuelle-html-demo).
+Die folgende Tabelle dokumentiert den historischen Entwurf. Die Spielwirkung einer Wortkollision steht unter [Aktuelle HTML-Demo](#aktuelle-html-demo).
 
 | Ereignis | Gemeinsame Lern-XP | Action-Auswirkung |
 |---|---:|---|

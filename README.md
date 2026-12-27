@@ -2,7 +2,7 @@
 
 Eigenständiges Action-Lernspiel für Kinder von 11–14 Jahren. Du fliegst frei durch das Spielfeld, weichst Gegnern aus und sammelst die richtige englische Übersetzung ein. Der Endlosflug dauert, bis alle Leben verloren sind. Die Demo ist für iPhone/Safari und Laptop gedacht.
 
-**[Demo_V24 spielen](https://word-invaders-battle-for-english.sjczg55sg8.workers.dev/)**
+**[Demo_V25 spielen](https://word-invaders-battle-for-english.sjczg55sg8.workers.dev/)**
 
 Die aktuelle HTML-Datei liegt unter [`demo/index.html`](demo/index.html). Bearbeite diese Datei für die nächste Iteration und halte die Änderung im [Changelog](CHANGELOG.md) fest. Cloudflare liefert die jeweils neueste freigegebene Fassung unter derselben Adresse aus. Für neue Aufgaben zuerst [die aktuellen Spielregeln](docs/SPIELKONZEPT.md#aktuelle-html-demo) und den obersten Changelog-Eintrag lesen.
 
@@ -13,7 +13,7 @@ Cloudflare Workers Builds baut aus diesem Repo (`wrangler.jsonc`, `scripts/build
 ## Repo-Übersicht
 
 - [Changelog](CHANGELOG.md) · Änderungen und Entscheidungen pro Version
-- [Nächste Vorschläge](docs/ROADMAP.md#aktuelle-html-demo-und-nächste-schritte) · Andockmoment und Varianten fürs Trümmerfeld
+- [Nächste Vorschläge](docs/ROADMAP.md#aktuelle-html-demo-und-nächste-schritte) · Varianten fürs Trümmerfeld
 - [Umsetzung von Demo_V22](docs/DEMO-V22.md) · Grafikentwürfe und Versionshistorie
 - [Grafikbibliothek](ASSETS.md) · Grafikliste, Formate und Pixelmaße
 - [Grafikdateien](assets/) · Ablage für fertige Spielgrafiken
@@ -23,7 +23,7 @@ Cloudflare Workers Builds baut aus diesem Repo (`wrangler.jsonc`, `scripts/build
 
 ## Status
 
-Demo_V24 läuft mit Phaser 4. Der Endlosflug wechselt zwischen Sternorbit und Trümmerfeld. Eine falsche Wortkapsel führt zur kurzen Multiple-Choice-Korrektur. Der Funk ist zurückgestellt.
+Demo_V25 läuft mit Phaser 4. Der Endlosflug wechselt zwischen Sternorbit und Trümmerfeld. Eine falsche Wortkapsel führt zur kurzen Multiple-Choice-Korrektur. Der Funk ist zurückgestellt.
 
 Die 410 Schulvokabeln kommen aus dem Learning-Backend. Ist die Liste nicht erreichbar, verwendet das Spiel Beispielwörter.
 

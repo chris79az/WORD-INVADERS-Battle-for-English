@@ -1,9 +1,8 @@
 name: Word Invaders · iPhone-Sichtprüfung Endlosflug
 
+# No automatic trigger: each simulator run requires Christoph's approval.
 on:
-  push:
-    branches: [codex/ios-testflight]
-    paths: [ios/run-simulator-once.txt]
+  workflow_dispatch:
 
 permissions:
   contents: read

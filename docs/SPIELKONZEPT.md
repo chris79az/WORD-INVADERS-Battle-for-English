@@ -7,18 +7,13 @@
 
 **Zukünftige Idee – Funksprüche:** Ein kurzer englischer Funkspruch zum Hören und Mitlesen kündigt ein konkretes Ereignis an, etwa einen Flankenangriff. Wer den Spruch richtig übersetzt, erhält vorab eine sichtbare Warnung. Der Ablauf aus V23 bleibt im Spielcode erhalten und ist über `RADIO_ENABLED` ausgeschaltet.
 
-**V18:** Gelegentliche Flankenjäger kommen versetzt von links und rechts. Eine Linie kündigt ihren ersten gezielten Schuss an. Weiterhin höchstens acht Gegner gleichzeitig.
-
-**V14:** Drei Startleben, höchstens fünf. Die Wortkapsel wird über ihren kleinen sichtbaren Andockpunkt eingesammelt. Bei einem richtigen Wort erfolgt immer die Druckwelle und es wird aus verfügbaren Zusatzboni gezogen: ein Leben, Doppellaser oder Einmalschild. Aktive Boni und Heilung bei fünf Leben sind aus der Ziehung ausgeschlossen. Für Details gilt der [V14-Changelog](../CHANGELOG.md#demo_v14--aktuell).
-
-Grundlage für die nächste Iteration ist [Demo_V13](../demo/index.html) auf Phaser 4 (Vorschau, live ist noch Demo_V12). Die Entwicklung von der ursprünglichen Referenz bis zu diesem Stand ist im [Changelog](../CHANGELOG.md) dokumentiert.
-
-- Endlosflug mit drei Startleben. Das Spiel endet bei null Leben. Die Spielrunde hat keinen Timer.
+- Endlosflug mit drei Startleben und höchstens fünf Leben. Das Spiel endet bei null Leben.
 - Das eigene Schiff folgt dem Finger relativ in X und Y. Ziehen funktioniert überall im Spielfeld. Am Laptop gehen auch die Pfeiltasten. Die Waffe feuert automatisch auf normale Gegner.
-- Oben steht ein deutsches Wort. Im Feld erscheint ein englischer Kandidat nach dem anderen, möglichst mit freier Flugbahn. Man sammelt ihn durch Überfliegen ein oder lässt ihn vorbeiziehen.
-- Richtig: 50 Spielpunkte und 10 lokale Demo-Lern-XP. Die Druckwelle räumt Gegner und ihre Schüsse ab, neue Gegner setzen kurz aus und der Doppellaser feuert sechs Sekunden lang. Danach wechselt das gesuchte Wort.
+- Oben steht ein deutsches Wort. Im Feld erscheint ein englischer Kandidat nach dem anderen. Die Schiffsmitte muss zum Einsammeln in den türkisen Andockring. Schüsse fliegen durch die Kapsel.
+- Richtig: 50 Spielpunkte, Druckwelle und ein verfügbarer Zusatzbonus aus Bonusleben, Doppellaser oder Einmalschild. Danach wechselt das gesuchte Wort. Das Learning-Backend bestätigt die Lern-XP angemeldeter Profile.
 - Falsch: Der Flug pausiert zur Wortkorrektur. Danach folgt entsprechend den Trefferregeln ein Treffer und die nächste Frage. Vorbeigeflogene Wörter zählen als unbeantwortet.
-- Schiffe werden in senkrechter Draufsicht gezeigt. Triebwerk, Waffen, Schadensstufen und Explosionen sind getrennte Grafikebenen bzw. animierte Effekte. Die [Grafikbibliothek](../ASSETS.md) enthält die vier in Demo_V11 verwendeten Schiffe: zwei wählbare Spielerschiffe mit gleichen Regeln und zwei abwechselnde Gegner.
+- Flankenjäger zeigen eine Warnlinie vor dem ersten gezielten Schuss. Maximal acht Gegner sind gleichzeitig aktiv.
+- Die [Grafikbibliothek](../ASSETS.md) beschreibt Schiffe, Kapsel und Weltgrafiken. Die [Roadmap](ROADMAP.md#aktuelle-html-demo-und-nächste-schritte) sammelt die Vorschläge für die nächste Iteration.
 
 ## Produktziel und ursprüngliche Grundlagen
 
@@ -79,11 +74,12 @@ Keine blinkenden Zwangseffekte, keine alleinige Rot/Grün-Codierung (Formen, Wö
 
 ## 5. Lernsystem
 ### Gemeinsame Datenbasis
-Walldorf-D1 ist die einzige führende Quelle für Kinderprofile, Schulwörter, Units, Antworten, Lern-XP, Lernkasten und Elternverwaltung. Word Invaders bekommt einen versionierten Lesecache und sendet ausschließlich validierte Lernversuche über die gemeinsame, noch zu implementierende und freizugebende Lern-API. Keine zweite autoritative Vokabel- oder Lerndatenbank, kein direkter D1-Zugriff. Zielbestand 445 eindeutige aktive Schulwörter; tatsächliche Anzahl, Units, Varianten und Dubletten erst in Schritt 8 in einer isolierten Testumgebung bzw. nach gesonderter Freigabe prüfen. Die Demo enthält 12 Beispielwörter.
-Walldorf nutzt derzeit englische Wortschlüssel in Kleinschreibung für den Lernkasten sowie en/de/means/unit und Katalogmarke. Dieselben Identitäten und Versionen in beiden Spielen verwenden; keine parallelen IDs für dieselben Wörter. Varianten derselben Bedeutung sind keine falschen Distraktoren.
+Das Learning-Backend liefert Word Invaders die 410 aktiven Schulvokabeln und verwaltet Profile, Antworten, Lern-XP und den Elternbereich. Word Invaders greift über seinen Worker und ein Service Binding auf die Lern-API zu. Fällt die Wortliste aus, bleiben zwölf Beispielwörter für Gastspiele nutzbar.
+
+Der Wortschlüssel ist das englische Wort in Kleinschreibung. Der Katalog enthält Übersetzungen, Bedeutungsvarianten, Units und eine Versionsmarke. Varianten derselben Bedeutung sollen bei der Fragenerzeugung nicht als falsche Optionen erscheinen.
 
 ### Bewertung
-Die folgende Tabelle beschreibt die frühere Action-Kopplung und die geplanten gemeinsamen XP-Regeln. In Demo_V11 richtet sich die Wirkung einer Wortkollision nach der aktuellen Spielbeschreibung oben.
+Die folgende Tabelle dokumentiert den historischen Entwurf. Die Spielwirkung einer Wortkollision in V24 steht unter [Aktuelle HTML-Demo](#aktuelle-html-demo).
 
 | Ereignis | Gemeinsame Lern-XP | Action-Auswirkung |
 |---|---:|---|
@@ -113,7 +109,7 @@ Der aktuelle Einzelspieler-Prototyp ist ein Endlos-Shooter. Kampagne, Challenges
 - Kosmetik, Punkte und Waffen nur als spielerische Belohnungen. Keine Lootboxen, Echtgeldkäufe oder Pay-to-Learn.
 
 ## 7. Profile, Datenschutz und Eltern
-Vorhandenes Walldorf-Kinderprofil bewusst verknüpfen; identische Spieler-ID, kein zweites Kinderkonto, keine Zuordnung allein anhand des Namens. Gemeinsamer Lernfortschritt und Elternbereich. Gespeicherte Unit übernehmen, temporäre Missionsauswahl ändert sie nicht ohne bewusste Auswahl. Eltern-Lernreset gilt in beiden Spielen und verwirft veraltete Offline-Antworten. Spielreset in Word Invaders berührt weder Walldorf-Abenteuerstand noch Lernhistorie und umgekehrt. Zugriff über künftig profilgebundene autorisierte Session (kein bloßes Übermitteln einer Spieler-ID). Der aktuelle Zugang muss für die gemeinsame API gesondert abgesichert werden. Kein öffentliches Leaderboard mit Klarnamen, minimale Daten, kein Werbetracking; Löschung/Export zentral, rechtliche Prüfung vor Release. Ohne Netz bzw. ohne verknüpftes Profil darf lokal gespielt werden, aber kein unbestätigter Lernstand als globaler Fortschritt gelten.
+In Word Invaders erscheint die freigegebene Profilauswahl am normalen Spiel-Link. Nach Eingabe der Spiel-PIN bestimmt die Sitzung, zu welchem Profil Antworten gehören. Der zentrale Elternbereich hat einen eigenen Zugang und zeigt nur die zugeordneten Profile. Eltern können deren Spiel-PIN ändern. Lernreset, Profillöschung und eine spätere Verknüpfung mit Walldorf bleiben offen. Spielpunkte werden getrennt vom Lernfortschritt geführt.
 
 ## 8. Referenz und offene Entscheidungen
 Version 3 zeigt: 60 Sekunden, drei Leben, 10 Startwörter aus zwölf, Wiederholung, lokal 10 XP je richtiger Antwort (ohne Tagesgrenze; nicht maßgeblich für die spätere Synchronisierung), 25 Punkte pro normalem Gegner, 8 s Doppellaser, Schild nach jeder dritten richtigen Auswahl. Das sind historische Referenzwerte. Die aktuelle Demo verwendet die Regeln aus dem Abschnitt oben.

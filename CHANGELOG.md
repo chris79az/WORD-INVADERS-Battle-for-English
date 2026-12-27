@@ -12,7 +12,8 @@ Hier stehen die veröffentlichten HTML-Demos, die Entscheidungen zwischen den Ve
 - Die Hintergründe bewegen sich gemeinsam und überblenden fünf Sekunden lang.
 - Das Sternjäger-Cockpit zeigt Punkte, Leben, Lern-XP und das gesuchte Wort über dem Spielfeld. Unten sitzt die Radarkonsole mit der Spielrückmeldung.
 - Die iPhone-App bindet Spieltexturen direkt ein. Fehlen Grafiken, zeigt die Demo eine Fehlermeldung vor dem Start.
-- Tests, Merge und Veröffentlichung stehen aus.
+- iPhone: Das Vollbild-Cockpit nutzt die sicheren Bildschirmabstände für die Instrumente. Der Sternorbit reicht hinter die seitlichen Streben. Scout, Standardgegner, Wortkapsel und Schüsse folgen dem freigegebenen Entwurf.
+- Die iPhone-Sichtprüfung und der Merge stehen aus.
 
 ## Demo_V25 · Andocken und Wortfeld
 

@@ -150,8 +150,9 @@
     const root=document.getElementById('wi3');
     const el=id=>root.querySelector('#w3-'+id);
     const canvas=el('canvas');
-    const W=360,SHIP_RADIUS=14,WORD_WIDTH=86,WORD_HEIGHT=28,WORD_SPEED=106;
-    const DOCK_RADIUS=16,DOCK_Y=29,DOCK_GLOW_RANGE=48,DOCK_COLLAPSE=.12,SEGMENT_TIME=18,TRANSITION_TIME=5;
+    const flight=window.iphoneFlight;
+    const W=360,SHIP_RADIUS=14,WORD_WIDTH=flight?132:86,WORD_HEIGHT=flight?40:28,WORD_SPEED=106;
+    const DOCK_RADIUS=16,DOCK_Y=flight?43:29,DOCK_GLOW_RANGE=48,DOCK_COLLAPSE=.12,SEGMENT_TIME=18,TRANSITION_TIME=5;
     const RADIO_ENABLED=false;
     const RADIO='A fighter is coming from the right.';
     const RADIO_ANSWER='Ein Jäger kommt von rechts.';
@@ -189,6 +190,10 @@
     // Bildschlüssel → Datei; Phaser lädt alle vor dem ersten Start.
     const IMAGES={frame:'assets/v22/wortkapsel.png',orbit:'assets/v22/sternorbit.webp',
       debris:'assets/v22/truemmerfeld.webp',core:'../assets/pickups/word-energy-core.png'};
+    if(flight){
+      IMAGES['flight-art']='assets/cockpit/flight.png';
+      IMAGES.orbit='assets/cockpit/space.png';
+    }
     const sprite=name=>{IMAGES[name]='../assets/ships/variants/'+name+'.png';return name};
     // Nur die Optik unterscheidet sich: Treffer- und Schussregeln sind für beide Schiffe gleich.
     const PLAYER_SHIPS={
@@ -212,6 +217,7 @@
     let playerShip='scout',spawned=0,wave=0,picked={standard:0,elite:0,boss:0};
     const WAVE_TIME=.65,WEAPON_TIME=6;
     let scene,view,shieldActive=false,coreFlight=null,dockEffect=null,weaponTime=0,weaponDeploy=0,muzzleTime=0,lean=0,shockwave=null,explosions=[];
+    let screenTop=0,screenHeight=540;
     let H=540,state='idle',clock=0,score=0,life=3,xp=0,correct=0,wrong=0,invul=0;
     let ship={x:180,y:420},drag=null,keys=new Set(),enemyDelay=.4,fireDelay=0,attackDelay=2.8;
     let enemies=[],shots=[],hazards=[],particles=[],queue=[],current=null,candidates=[],pickup=null,pickupDelay=0;
@@ -501,11 +507,15 @@
       const rect=canvas.getBoundingClientRect();
       if(!scene||!rect.width||!rect.height)return;
       const previousHeight=H;
-      H=W*rect.height/rect.width;
+      const area=flight?.viewport(canvas,W);
+      H=area?.height??W*rect.height/rect.width;
+      screenHeight=area?.fullHeight??H;
+      screenTop=area?.top??0;
       const ratio=Math.min(3,window.devicePixelRatio||1);
       const width=Math.round(rect.width*ratio),height=Math.round(rect.height*ratio);
       scene.scale.resize(width,height);
-      scene.cameras.main.setSize(width,height).setOrigin(0,0).setZoom(width/W,height/H);
+      scene.cameras.main.setSize(width,height).setOrigin(0,0)
+        .setZoom(width/W,height/screenHeight).setScroll(0,-screenTop);
       view.label.setResolution(width/W);
       ship.y=clamp(ship.y*H/previousHeight,SHIP_RADIUS,H-SHIP_RADIUS);
     }
@@ -526,7 +536,7 @@
       view.label.setText(label);
       // Das dunkle Feld zwischen den abgeschrägten Ecken ist 64 % der Schale breit.
       const width=clamp((view.label.width+8)/.64,WORD_WIDTH,W-24);
-      const textScale=Math.min(1,(width*.64-8)/view.label.width,16/view.label.height);
+      const textScale=Math.min(1,(width*.64-8)/view.label.width,(flight?24:16)/view.label.height);
       view.label.setScale(textScale);
       const travelTime=(H-y)/WORD_SPEED;
       const lanes=WORD_LANES.map(x=>clamp(x,width/2,W-width/2)).filter(x=>!enemies.some(enemy=>{
@@ -701,8 +711,10 @@
     function moveShip(dx,dy){
       const {x,y}=ship;
       lean=clamp(lean+dx*.012,-.32,.32);
-      ship.x=clamp(x+dx,SHIP_RADIUS,W-SHIP_RADIUS);
-      ship.y=clamp(y+dy,SHIP_RADIUS,H-SHIP_RADIUS);
+      const halfWidth=flight&&playerShip==='scout'?48:SHIP_RADIUS;
+      const halfHeight=flight&&playerShip==='scout'?29:SHIP_RADIUS;
+      ship.x=clamp(x+dx,halfWidth,W-halfWidth);
+      ship.y=clamp(y+dy,halfHeight,H-halfHeight);
       checkWord(x,y);
     }
     function beginDrag(id,x,y){
@@ -807,7 +819,7 @@
       if(fireDelay<=0){
         const powered=weaponTime>0&&weaponDeploy>.65;
         for(const offset of powered?[-19,19]:[0]){
-          shots.push({x:ship.x+offset,y:ship.y-(powered?7:17),powered});
+          shots.push({x:ship.x+offset,y:ship.y-(powered?7:flight&&playerShip==='scout'?30:17),powered});
         }
         fireDelay=powered?.17:.23;muzzleTime=.07;
       }
@@ -939,11 +951,13 @@
       const debris=add.image(0,0,'debris').setDepth(-2);
       const secondField=drawSecondField(add.graphics().setDepth(-2));
       const back=add.graphics().setDepth(0),mid=add.graphics().setDepth(2),fx=add.graphics().setDepth(4);
-      scene.textures.get('frame').add('shell',0,300,145,936,321);
-      const frame=add.image(0,0,'frame','shell'),dock=add.graphics();
-      const opening=[0,1].map(()=>add.image(0,0,'frame','shell').setDepth(4).setVisible(false));
+      if(flight)flight.prepare(scene);
+      else scene.textures.get('frame').add('shell',0,300,145,936,321);
+      const capsuleTexture=flight?'flight-capsule':'frame';
+      const frame=add.image(0,0,capsuleTexture,'shell'),dock=add.graphics();
+      const opening=[0,1].map(()=>add.image(0,0,capsuleTexture,'shell').setDepth(4).setVisible(false));
       const core=add.image(0,0,'core').setDisplaySize(16,16).setDepth(4).setVisible(false);
-      const label=add.text(0,-1.5,'',{fontFamily:'system-ui',fontSize:'16px',fontStyle:'700',color:'#ffffff'}).setOrigin(.5);
+      const label=add.text(0,-1.5,'',{fontFamily:'system-ui',fontSize:flight?'21px':'16px',fontStyle:'700',color:'#ffffff'}).setOrigin(.5);
       const word=add.container(0,0,[dock,frame,label]).setDepth(3).setVisible(false);
       // Schiff aus getrennten Ebenen: Triebwerke, Waffen, Rumpf, Schäden.
       const flames=add.graphics(),cannons=[-1,1].map(()=>add.graphics());
@@ -954,10 +968,17 @@
     function drawPlayer(){
       const hull=PLAYER_SHIPS[playerShip],{flames,cannons,damage,player}=view;
       player.setPosition(ship.x,ship.y).setRotation(lean*.24).setScale(1-Math.abs(lean)*.5,1);
-      view.hull.setTexture(hull.sprite).setDisplaySize(46,46);
+      const scout=flight&&playerShip==='scout';
+      view.hull.setTexture(scout?'flight-scout':hull.sprite).setDisplaySize(scout?96:46,scout?58:46);
       const flicker=.78+.22*Math.sin(clock*54);
       flames.clear();
-      for(const x of hull.engines){
+      if(scout){
+        const length=36*flicker;
+        poly(flames,[[-8,22],[0,29+length],[8,22]],'#ff820063');
+        poly(flames,[[-5,24],[0,27+length*.8],[5,24]],'#ff9100');
+        poly(flames,[[-3,24],[0,25+length*.5],[3,24]],'#fff9cf');
+      }
+      for(const x of scout?[]:hull.engines){
         const flame=(half,length,color)=>poly(flames,[[x-half,hull.engineY],[x,hull.engineY+length*flicker],[x+half,hull.engineY]],color);
         flame(3,18,'#1c86e477');flame(2,12,'#52d7ff');flame(1,8,'#e3ffff');
       }
@@ -994,10 +1015,14 @@
       // Die Überblendung liegt mittig auf der Grenze zwischen zwei Abschnitten.
       const distance=Math.abs(phase-SEGMENT_TIME);
       const mix=clamp(.5+(SEGMENT_TIME/2-distance)/TRANSITION_TIME,0,1);
-      const height=Math.max(H*1.35,W*2);
-      const margin=(height-H)/2;
-      const centerY=H/2-margin*Math.cos(clock*.12);
-      orbit.setDisplaySize(height/2,height).setPosition(W/2,centerY);
+      const height=Math.max(screenHeight*1.35,W*2);
+      const margin=(height-screenHeight)/2;
+      const centerY=screenHeight/2-screenTop-margin*Math.cos(clock*.12);
+      if(flight){
+        const skyHeight=Math.max(screenHeight,W*1846/852)*1.04;
+        const drift=(skyHeight-screenHeight)*.5*Math.sin(clock*.12);
+        orbit.setDisplaySize(skyHeight*852/1846,skyHeight).setPosition(W/2,screenHeight/2-screenTop+drift);
+      }else orbit.setDisplaySize(height/2,height).setPosition(W/2,centerY);
       const alternate=Math.floor(clock/(2*SEGMENT_TIME))%2===1;
       const alpha=mix*mix*(3-2*mix);
       debris.setDisplaySize(height/2,height).setPosition(W/2,centerY)
@@ -1013,11 +1038,19 @@
         const e=enemies[i];
         image.setVisible(!!e);
         if(!e)return;
-        image.setTexture(e.look.image).setPosition(e.x,e.y).setRotation(e.look.flip?Math.PI:0);
+        const standard=flight&&e.group==='standard';
+        image.setTexture(standard?'flight-enemy':e.look.image).setPosition(e.x,e.y)
+          .setRotation(!standard&&e.look.flip?Math.PI:0);
         image.setScale(ENEMY_GROUPS[e.group].size/Math.max(image.width,image.height));
       });
       mid.clear();
       for(const shot of shots){
+        if(flight&&!shot.powered){
+          poly(mid,[[shot.x-4,shot.y-9],[shot.x+4,shot.y-9],[shot.x,shot.y+20]],'#ff710047');
+          poly(mid,[[shot.x-2,shot.y-9],[shot.x+2,shot.y-9],[shot.x,shot.y+13]],'#ff8c09');
+          rect(mid,shot.x-1,shot.y-9,2,13,'#fff8c5');
+          continue;
+        }
         rect(mid,shot.x-3,shot.y-9,6,18,shot.powered?'#63ffe777':'#41dfe54d');
         rect(mid,shot.x-1,shot.y-7,2,12,'#d9fff0');
       }
@@ -1035,7 +1068,14 @@
         frame.setDisplaySize(width,WORD_HEIGHT+4).setAlpha(.88+.12*Math.sin(clock*5));
         const distance=Math.hypot(ship.x-pickup.x,ship.y-pickup.y-DOCK_Y);
         const glow=clamp(1-(distance-DOCK_RADIUS)/DOCK_GLOW_RANGE,0,1);
-        dock.clear().fillStyle(0x152139,.65).fillCircle(0,DOCK_Y,DOCK_RADIUS)
+        dock.clear();
+        if(flight){
+          const ringWidth=DOCK_RADIUS*2;
+          const ringHeight=ringWidth*.63;
+          dock.lineStyle(8,0x12f5ff,.14+.25*glow).strokeEllipse(0,DOCK_Y,ringWidth,ringHeight,64)
+            .lineStyle(3,0x47fbff,1).strokeEllipse(0,DOCK_Y,ringWidth,ringHeight,64)
+            .lineStyle(1,0x85ffff,.8).strokeEllipse(0,DOCK_Y,ringWidth-6,ringHeight-4,64);
+        }else dock.fillStyle(0x152139,.65).fillCircle(0,DOCK_Y,DOCK_RADIUS)
           .lineStyle(7,0x4af9ee,.18*glow).strokeCircle(0,DOCK_Y,DOCK_RADIUS)
           .lineStyle(2+glow,0x4af9ee,1).strokeCircle(0,DOCK_Y,DOCK_RADIUS);
       }

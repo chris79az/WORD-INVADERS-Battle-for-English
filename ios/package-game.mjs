@@ -4,6 +4,9 @@ import { join } from 'node:path';
 // Run after scripts/build.mjs. Only the files shipped by the web build enter the app.
 const game = join('ios', 'Game');
 cpSync('dist', game, { recursive: true });
+cpSync('ios/cockpit.css', join(game, 'cockpit.css'));
+cpSync('ios/flight.js', join(game, 'flight.js'));
+cpSync('ios/Artwork', join(game, 'assets', 'cockpit'), { recursive: true });
 const html = join(game, 'index.html');
 const page = readFileSync(html, 'utf8').replaceAll('../assets/', 'assets/');
 
@@ -24,4 +27,7 @@ function embedTextures(directory) {
 embedTextures('assets');
 
 const script = '<script>window.wordInvadersTextures=' + JSON.stringify(textures) + ';</script>';
-writeFileSync(html, page.replace('</head>', script + '\n</head>'));
+const mobilePage = page.replace('<html lang="de">', '<html lang="de" class="iphone">')
+  .replace('</head>', script + '\n<script src="flight.js"></script>\n</head>')
+  .replace('</style>\n  <div class="shell">', '</style>\n  <link rel="stylesheet" href="cockpit.css">\n  <div class="shell">');
+writeFileSync(html, mobilePage);

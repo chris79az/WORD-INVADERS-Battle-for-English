@@ -4,6 +4,9 @@ Diese Bibliothek sammelt eigene Grafiken für **WORD INVADERS – Battle for Eng
 
 ## Demo_V26
 
+[Motiv für das iPhone-Cockpit](ios/Artwork/flight.png) und [Sternorbit](ios/Artwork/space.png) · jeweils 852 × 1846 px. Der iOS-Build verwendet die Instrumente und schneidet Scout, Gegner und Wortkapsel als bewegliche Grafiken aus dem Motiv aus. Der Orbit enthält keine fest eingezeichneten Spielobjekte.
+
+
 [Sternjäger-Cockpit](assets/entwuerfe/demo-v26/cockpit.jpg) · 852 × 682 px, JPEG. Obere Konsole und unteres Radar aus dem ausgewählten eigenen GUI-Entwurf. Die Demo zeigt beide Ausschnitte getrennt und überlagert die Anzeigen mit den aktuellen Spielwerten.
 
 [Zweites Trümmerfeld](demo/index.html) · Phaser zeichnet Sterne, Mondrand, Stationswrack und lose Trümmer auf einer Fläche von 360 × 720 Einheiten. Die großen Objekte liegen in den äußeren 80 Einheiten jeder Seite.

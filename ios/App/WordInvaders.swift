@@ -18,7 +18,8 @@ struct GameView: UIViewRepresentable {
         controller.addUserScript(WKUserScript(
             source: GameAPI.script, injectionTime: .atDocumentStart, forMainFrameOnly: true
         ))
-        let view = WKWebView(frame: .zero, configuration: config)
+        let view = FlightWebView(frame: .zero, configuration: config)
+        view.navigationDelegate = view
         view.isOpaque = false
         view.backgroundColor = .black
         view.scrollView.bounces = false
@@ -30,4 +31,25 @@ struct GameView: UIViewRepresentable {
     }
 
     func updateUIView(_ view: WKWebView, context: Context) {}
+}
+
+private final class FlightWebView: WKWebView, WKNavigationDelegate {
+    private var lastInsets: UIEdgeInsets?
+
+    override func layoutSubviews() {
+        super.layoutSubviews()
+        guard let insets = window?.safeAreaInsets, insets != lastInsets else { return }
+        lastInsets = insets
+        let script = """
+        document.documentElement.style.setProperty('--native-top', '\(insets.top)px');
+        document.documentElement.style.setProperty('--native-bottom', '\(insets.bottom)px');
+        window.dispatchEvent(new Event('resize'));
+        """
+        evaluateJavaScript(script)
+    }
+
+    func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
+        lastInsets = nil
+        setNeedsLayout()
+    }
 }

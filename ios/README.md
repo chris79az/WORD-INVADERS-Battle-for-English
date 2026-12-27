@@ -6,6 +6,10 @@ Die App enthält den Web-Build des jeweiligen Commits. Sie nutzt die vorhandenen
 
 Build 1.1 zeigte auf dem iPhone grüne Ersatzgrafiken. Das iOS-Paket bettet die Texturen jetzt als Daten-URLs ein, damit Phaser sie ohne lokale XHR-Anfragen lädt. Die Darstellung auf dem iPhone ist noch ungeprüft.
 
+## Vollbild-Cockpit
+
+Der iPhone-Build nutzt `ios/Artwork/flight.png` als Quelle für die Konsolen und die beweglichen Spielgrafiken. `space.png` ist der durchgehende Sternorbit. Die Kamera füllt den Bildschirm. Die obere und untere Konsole nutzen die Sicherheitsabstände des iPhones, einschließlich Dynamic Island und Home-Geste. Die native Ansicht übermittelt die Abstände zusätzlich an die Webansicht.
+
 ## TestFlight
 
 - Persönliches Team Christoph Obenauer (`F2CT427XHH`), Bundle-ID `de.obenauer.WordInvaders`, Apple-App-ID `6852725085`, interne Gruppe „Word Invaders Intern“.

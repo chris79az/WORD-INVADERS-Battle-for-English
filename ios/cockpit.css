@@ -1,0 +1,89 @@
+/* The scene fills the entire screen. Only the instruments and controls use the safe area. */
+html.iphone {
+  --top: max(env(safe-area-inset-top), var(--native-top, 0px));
+  --bottom: max(env(safe-area-inset-bottom), var(--native-bottom, 0px));
+  --art: url("assets/cockpit/flight.png");
+}
+html.iphone body { padding: 0; overflow: hidden; }
+.iphone #wi3 { max-width: none; }
+.iphone #wi3 .shell {
+  position: relative;
+  display: flex;
+  padding-block: var(--top) var(--bottom);
+  background: #070d14;
+}
+.iphone #wi3 .shell::before, .iphone #wi3 .shell::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  right: 0;
+  pointer-events: none;
+  background: var(--art) center top / 100% auto;
+}
+.iphone #wi3 .shell::before {
+  top: 0;
+  height: var(--top);
+  background: linear-gradient(115deg,#21282e 0 11%,#44494b 11% 14%,#101317 14% 18%,transparent 18%),
+              linear-gradient(-115deg,#21282e 0 11%,#44494b 11% 14%,#101317 14% 18%,transparent 18%),
+              #090c10;
+}
+.iphone #wi3 .shell::after {
+  bottom: 0;
+  height: var(--bottom);
+  background-position: bottom;
+  background-size: 100% auto;
+  background-color: #111720;
+}
+.iphone #wi3 .cockpit, .iphone #wi3 .console {
+  z-index: 2;
+  background-image: var(--art);
+  background-size: 100% auto;
+  pointer-events: none;
+}
+.iphone #wi3 .cockpit {
+  aspect-ratio: 852/406;
+  clip-path: polygon(0 0,100% 0,100% 79%,89% 83%,85% 90%,82% 90%,78% 99%,22% 99%,18% 90%,15% 90%,11% 83%,0 79%);
+}
+.iphone #wi3 .pause { pointer-events: auto; }
+.iphone #wi3 .score strong {
+  background: linear-gradient(90deg,transparent,#071116 7% 93%,transparent);
+}
+.iphone #wi3 #w3-life { background: linear-gradient(90deg,transparent,#080f14 7% 93%,transparent); }
+.iphone #wi3 .heart {
+  background-image: var(--art);
+  background-position: 43.3% 8.67%;
+}
+.iphone #wi3 .question {
+  left: 21%;
+  width: 58%;
+  background: linear-gradient(90deg,transparent,#07151c 6% 94%,transparent);
+}
+.iphone #wi3 .field { overflow: visible; background: transparent; }
+.iphone #wi3 canvas { position: fixed; inset: 0; }
+.iphone #wi3 .overlay { z-index: 3; }
+.iphone #wi3 .console {
+  height: auto;
+  aspect-ratio: 852/276;
+  background-position: bottom;
+}
+/* The windshield supports project into the field without covering its centre. */
+.iphone #wi3 .console::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 100%;
+  height: 29cqw;
+  background: var(--art) center bottom / 100% auto;
+  background-position-y: calc(100% + 32.39cqw);
+  clip-path: polygon(0 0, 15% 100%, 0 100%, 0 0, 100% 0, 100% 100%, 85% 100%, 100% 0);
+}
+.iphone #wi3 .feedback {
+  bottom: 0;
+  background: linear-gradient(transparent,#030a10ec);
+  padding: 4px 12px;
+}
+.iphone #wi3 .feedback[data-kind=""] { opacity: 0; }
+.iphone #wi3 .feedback[data-kind="good"], .iphone #wi3 .feedback[data-kind="bad"] {
+  opacity: 1;
+  background: #07121bea;
+}

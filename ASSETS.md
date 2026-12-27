@@ -2,6 +2,16 @@
 
 Diese Bibliothek sammelt eigene Grafiken für **WORD INVADERS – Battle for English**. Die erste Lieferung richtet sich nach der [aktuellen HTML-Demo](demo/index.html) mit freier Schiffssteuerung, Wortboni und dem Räum-Effekt.
 
+## Entwürfe für Demo_V22
+
+Die drei Originalentwürfe wurden mit ImageGen erstellt und liegen außerhalb der Build-Pfade. Die [To-do-Liste](docs/DEMO-V22.md) beschreibt den Einsatz.
+
+| Datei | Format | Bildvorgabe |
+| --- | --- | --- |
+| [wortkapsel.png](assets/entwuerfe/demo-v22/wortkapsel.png) | 1536 × 1024 px, PNG mit Alpha | Violette Kapsel in Draufsicht, freies dunkles Wortfeld und klarer türkiser Andockring nach dem freigegebenen visuellen Entwurf. |
+| [sternorbit.webp](assets/entwuerfe/demo-v22/sternorbit.webp) | 887 × 1774 px, WebP | Dunkler Orbit im Hochformat mit Mondrand links oben und ruhigem Zentrum. |
+| [truemmerfeld.webp](assets/entwuerfe/demo-v22/truemmerfeld.webp) | 887 × 1774 px, WebP | Dunkles Trümmerfeld im Hochformat, großes Stationswrack rechts, freie Passage links davon. |
+
 ## Grafiken für die nächste Demo
 
 | Grafik | Wofür sie da ist | Vorgeschlagene Datei |

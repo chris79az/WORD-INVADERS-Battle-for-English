@@ -13,6 +13,7 @@ Cloudflare Workers Builds baut aus diesem Repo (`wrangler.jsonc`, `scripts/build
 ## Repo-Übersicht
 
 - [Changelog](CHANGELOG.md) · Änderungen und Entscheidungen pro Version
+- [To-do-Liste für Demo_V22](docs/DEMO-V22.md) · Geplante Änderungen und Grafikentwürfe
 - [Grafikbibliothek](ASSETS.md) · Grafikliste, Formate und Pixelmaße
 - [Grafikdateien](assets/) · Ablage für fertige Spielgrafiken
 - [Archiv](reference/archive/README.md) · Frühere Demos, Referenzprototypen und Tests

@@ -12,7 +12,7 @@ jobs:
   flight:
     if: github.repository == 'chris79az/WORD-INVADERS-Battle-for-English' && github.run_attempt == 1
     runs-on: macos-26
-    timeout-minutes: 20
+    timeout-minutes: 24
     steps:
       - uses: actions/checkout@v4
         with:
@@ -30,7 +30,8 @@ jobs:
         run: |
           brew install xcodegen
           xcodegen generate --spec project-simulator.yml
-      - name: Check the continuous flight and Scout size
+      - name: Check the complete 3:50 route, Scout and touch learning
+        timeout-minutes: 16
         working-directory: ios
         shell: bash
         run: |

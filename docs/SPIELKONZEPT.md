@@ -3,7 +3,9 @@
 
 ## Aktuelle HTML-Demo
 
-**V22:** Sternorbit und Trümmerfeld gehen ineinander über. Andocken zählt innerhalb des sichtbaren türkisen Rings. Eine falsche Kapsel pausiert den Flug bis zur Multiple-Choice-Korrektur ohne zusätzliche XP. Das Wort kommt nach zwei weiteren Antworten erneut. Im Trümmerfeld schaltet die richtige Übersetzung des Funkspruchs kurz eine geschützte Passage links am Wrack frei. Das Rundenende zeigt die Spielpunkte und die Lern-XP der Runde separat. [Demo_V22](DEMO-V22.md)
+**V24:** Der Endlosflug führt durch Sternorbit und Trümmerfeld. Andocken zählt innerhalb des sichtbaren türkisen Rings. Eine falsche Kapsel pausiert den Flug bis zur Multiple-Choice-Korrektur ohne zusätzliche XP. Das Wort kommt nach zwei weiteren Antworten erneut. Am Rundenende stehen Spielpunkte und Lern-XP getrennt.
+
+**Zukünftige Idee – Funksprüche:** Ein kurzer englischer Funkspruch zum Hören und Mitlesen kündigt ein konkretes Ereignis an, etwa einen Flankenangriff. Wer den Spruch richtig übersetzt, erhält vorab eine sichtbare Warnung. Der Ablauf aus V23 bleibt im Spielcode erhalten und ist über `RADIO_ENABLED` ausgeschaltet.
 
 **V18:** Gelegentliche Flankenjäger kommen versetzt von links und rechts. Eine Linie kündigt ihren ersten gezielten Schuss an. Weiterhin höchstens acht Gegner gleichzeitig.
 

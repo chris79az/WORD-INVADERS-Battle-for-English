@@ -4,6 +4,14 @@ Hier stehen die veröffentlichten HTML-Demos, die Entscheidungen zwischen den Ve
 
 [Spielbare Demo auf Cloudflare](https://word-invaders-battle-for-english.sjczg55sg8.workers.dev/) · [Aktuelle HTML-Datei](demo/index.html) · [Archiv](reference/archive/)
 
+## Demo_V22 · Endloswelt und Funk
+
+- Neue Wortkapsel mit gut lesbarem Wortfeld und einem Andockring, der der Trefferfläche entspricht. Vorbeigeflogene Kapseln werden schneller abgelöst.
+- Eine falsche Kapsel pausiert den Flug für eine Multiple-Choice-Korrektur ohne zusätzliche Lern-XP. Das gesuchte Wort kommt nach zwei weiteren Antworten wieder.
+- Der Endlosflug wechselt fließend zwischen Sternorbit und Trümmerfeld. Ein gesprochener und lesbarer Funkspruch führt bei richtiger Übersetzung zu einer vorübergehend sicheren Passage links am Wrack.
+- Die Rundenauswertung zeigt Spielpunkte und Lern-XP dieser Runde separat.
+- Kurzer Browser-Test in iPhone-Emulation: Grafiken, Andocken, Vorbeifliegen, Wortkorrektur, Funkspruch, Schutzpassage und Rundenergebnis geprüft. Ein Test auf einem echten iPhone steht aus.
+
 ## Demo_V21 · Profilauswahl
 
 - Ein persönlicher Link richtet die Profilauswahl auf dem Gerät ein. Danach auf den eigenen Namen tippen und die PIN eingeben.

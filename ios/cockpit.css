@@ -204,8 +204,9 @@ html.iphone body { padding: 0; overflow: hidden; }
 .iphone #wi3 .console::before {
   content: "";
   position: absolute;
-  inset: auto 0 0;
-  height: 26.87cqw;
+  /* Slight overscan covers the PNG's alpha margins without reserving more field. */
+  inset: auto -1% -1.5cqw;
+  height: 27.4cqw;
   background: url("assets/cockpit/radar-frame.png") center bottom / 100% 100% no-repeat;
   z-index: -1;
   pointer-events: none;

@@ -193,6 +193,7 @@
     if(flight){
       IMAGES['flight-art']='assets/cockpit/flight.png';
       IMAGES.orbit='assets/cockpit/space.png';
+      Object.assign(IMAGES,flight.images);
     }
     const sprite=name=>{IMAGES[name]='../assets/ships/variants/'+name+'.png';return name};
     // Nur die Optik unterscheidet sich: Treffer- und Schussregeln sind für beide Schiffe gleich.
@@ -963,15 +964,17 @@
       else scene.textures.get('frame').add('shell',0,300,145,936,321);
       const capsuleTexture=flight?'flight-capsule':'frame';
       const frame=add.image(0,0,capsuleTexture,'shell'),dock=add.graphics();
+      const ring=flight?add.image(0,DOCK_Y,'flight-ring').setVisible(false):null;
       const opening=[0,1].map(()=>add.image(0,0,capsuleTexture,'shell').setDepth(4).setVisible(false));
       const core=add.image(0,0,'core').setDisplaySize(16,16).setDepth(4).setVisible(false);
       const label=add.text(0,-1.5,'',{fontFamily:'system-ui',fontSize:flight?'21px':'16px',fontStyle:'700',color:'#ffffff'}).setOrigin(.5);
-      const word=add.container(0,0,[dock,frame,label]).setDepth(3).setVisible(false);
+      const word=add.container(0,0,[dock,...(ring?[ring]:[]),frame,label]).setDepth(3).setVisible(false);
       // Schiff aus getrennten Ebenen: Triebwerke, Waffen, Rumpf, Schäden.
       const flames=add.graphics(),cannons=[-1,1].map(()=>add.graphics());
+      const exhaust=flight?[0,1].map(()=>add.image(0,0,'flight-exhaust-orange').setOrigin(.5,0).setVisible(false)):[];
       const hull=add.image(0,0,PLAYER_SHIPS[playerShip].sprite),damage=add.graphics();
-      const player=add.container(ship.x,ship.y,[flames,...cannons,hull,damage]).setDepth(5);
-      return {orbit,debris,secondField,back,mid,fx,word,label,frame,dock,core,opening,flames,cannons,hull,damage,player,enemies:[]};
+      const player=add.container(ship.x,ship.y,[flames,...exhaust,...cannons,hull,damage]).setDepth(5);
+      return {orbit,debris,secondField,back,mid,fx,word,label,frame,dock,ring,core,opening,flames,exhaust,cannons,hull,damage,player,enemies:[],shotSprites:[]};
     }
     function drawPlayer(){
       const hull=PLAYER_SHIPS[playerShip],{flames,cannons,damage,player}=view;
@@ -980,13 +983,17 @@
       view.hull.setTexture(scout?'flight-scout':hull.sprite).setDisplaySize(scout?96:46,scout?58:46);
       const flicker=.78+.22*Math.sin(clock*54);
       flames.clear();
-      if(scout){
-        const length=36*flicker;
-        poly(flames,[[-8,22],[0,29+length],[8,22]],'#ff820063');
-        poly(flames,[[-5,24],[0,27+length*.8],[5,24]],'#ff9100');
-        poly(flames,[[-3,24],[0,25+length*.5],[3,24]],'#fff9cf');
-      }
-      for(const x of scout?[]:hull.engines){
+      if(flight){
+        const positions=scout?[0]:hull.engines;
+        view.exhaust.forEach((image,i)=>{
+          image.setVisible(i<positions.length);
+          if(i>=positions.length)return;
+          image.setTexture(scout?'flight-exhaust-orange':'flight-exhaust-cyan')
+            .setPosition(positions[i],scout?22:hull.engineY)
+            .setDisplaySize(scout?17:8,(scout?42:19)*flicker)
+            .setAlpha(.82+.18*flicker);
+        });
+      }else for(const x of hull.engines){
         const flame=(half,length,color)=>poly(flames,[[x-half,hull.engineY],[x,hull.engineY+length*flicker],[x+half,hull.engineY]],color);
         flame(3,18,'#1c86e477');flame(2,12,'#52d7ff');flame(1,8,'#e3ffff');
       }
@@ -1052,13 +1059,19 @@
         image.setScale(ENEMY_GROUPS[e.group].size/Math.max(image.width,image.height));
       });
       mid.clear();
-      for(const shot of shots){
-        if(flight&&!shot.powered){
-          poly(mid,[[shot.x-4,shot.y-9],[shot.x+4,shot.y-9],[shot.x,shot.y+20]],'#ff710047');
-          poly(mid,[[shot.x-2,shot.y-9],[shot.x+2,shot.y-9],[shot.x,shot.y+13]],'#ff8c09');
-          rect(mid,shot.x-1,shot.y-9,2,13,'#fff8c5');
-          continue;
-        }
+      if(flight){
+        // Reuse a small image pool; the coordinates and collision rules do not change.
+        while(view.shotSprites.length<shots.length)view.shotSprites.push(
+          scene.add.image(0,0,'flight-laser-orange').setOrigin(.5,.31).setDepth(2)
+        );
+        view.shotSprites.forEach((image,i)=>{
+          const shot=shots[i];
+          image.setVisible(!!shot);
+          if(!shot)return;
+          image.setTexture(shot.powered?'flight-laser-cyan':'flight-laser-orange')
+            .setPosition(shot.x,shot.y).setDisplaySize(shot.powered?8:10,shot.powered?22:30);
+        });
+      }else for(const shot of shots){
         rect(mid,shot.x-3,shot.y-9,6,18,shot.powered?'#63ffe777':'#41dfe54d');
         rect(mid,shot.x-1,shot.y-7,2,12,'#d9fff0');
       }
@@ -1078,11 +1091,10 @@
         const glow=clamp(1-(distance-DOCK_RADIUS)/DOCK_GLOW_RANGE,0,1);
         dock.clear();
         if(flight){
-          const ringWidth=DOCK_RADIUS*2;
-          const ringHeight=ringWidth*.63;
-          dock.lineStyle(8,0x12f5ff,.14+.25*glow).strokeEllipse(0,DOCK_Y,ringWidth,ringHeight,64)
-            .lineStyle(3,0x47fbff,1).strokeEllipse(0,DOCK_Y,ringWidth,ringHeight,64)
-            .lineStyle(1,0x85ffff,.8).strokeEllipse(0,DOCK_Y,ringWidth-6,ringHeight-4,64);
+          // The halo extends slightly beyond the same logical docking radius.
+          const ringWidth=DOCK_RADIUS*2+8;
+          view.ring.setVisible(true).setPosition(0,DOCK_Y)
+            .setDisplaySize(ringWidth,ringWidth*.48).setAlpha(.78+.22*glow);
         }else dock.fillStyle(0x152139,.65).fillCircle(0,DOCK_Y,DOCK_RADIUS)
           .lineStyle(7,0x4af9ee,.18*glow).strokeCircle(0,DOCK_Y,DOCK_RADIUS)
           .lineStyle(2+glow,0x4af9ee,1).strokeCircle(0,DOCK_Y,DOCK_RADIUS);

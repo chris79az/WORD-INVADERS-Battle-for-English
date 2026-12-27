@@ -102,3 +102,9 @@ Nach Christophs Freigabe wurde die geprüfte Ebenenarchitektur beibehalten, aber
 - Start und Flug im Gastmodus geprüft. Wortkorrektur, Pause, lange Wörter, kleinere Geräte, tatsächliche Dynamic Island und Touch-Bedienung sowie Andocken/Lernlogik sind nicht abgenommen.
 
 Nur Prüfbefund dokumentiert; kein Cockpit-Code nach dem Lauf geändert. Einmal-Trigger entfernt. Nächster Vorschlag: Wortkapsel, Schüsse, Triebwerksflamme und Schiffsvorschau angleichen, untere Rahmenkante bei Bedarf bündig machen – ausschließlich nach Freigabe.
+
+## Kapsel, Andockring und Flug-Effekte · 27.12.2026 (ungeprüft)
+
+Christoph hat die offenen Grafikverbesserungen freigegeben. Sechs freigestellte, aus der eigenen Vorlage generierte Alpha-PNG-Sprites ersetzen im iOS-Modus die bisherige ausgeschnittene Wortkapsel mit dunklem Rechteck sowie gezeichnete Ring-/Schuss-/Triebwerkseffekte. Die Kapsel hat ein leeres violettes Glasfeld; Wörter sind dynamisch. Der cyanfarbene segmentierte Andockring wird am unveränderten Andockpunkt mit unveränderter Trefferfläche gezeichnet. Schüsse (orange/cyan) nutzen einen wiederverwendeten Bildpool, Triebwerksflammen (orange/cyan) bleiben animiert. Die Scout-Vorschau nutzt jetzt den tatsächlichen Scout-Sprite. Die Radargrafik wird geringfügig über den unteren Bildschirmrand gezogen, damit die Alpha-Randlücke verschwindet, ohne mehr Spielfeld zu reservieren.
+
+Web-Demo, Kollisionen, Geschwindigkeiten, Lernlogik, HUD-/Spielfeldhöhe und TestFlight bleiben unverändert. **Kein Build, Test, Simulator-Lauf oder Upload nach dieser Änderung.** Der letzte grüne Sichttest gilt für den vorherigen Alpha-PNG-Cockpitstand. Nächste Freigabe: visuelle Prüfung der neuen Effekte und Radarunterkante, ggf. danach Wortkorrektur/Bedienung.

@@ -6,6 +6,8 @@ Hier stehen die veröffentlichten HTML-Demos, die Entscheidungen zwischen den Ve
 
 ## Demo_V26 · Zweites Trümmerfeld
 
+- iOS-Kapsel, Andockring, Laser und Triebwerksflammen durch freigestellte Alpha-PNG-Sprites ersetzt; Scout-Vorschau angeglichen, Radarunterkante bündiger positioniert. Keine Änderung an Spielflächenhöhe, Lernen, Trefferfläche oder Web-Demo. Noch kein Build, Test, Simulator oder TestFlight. [Grafikpaket](ios/README.md)
+
 - Separat genehmigter [Simulator-Sichtlauf](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/actions/runs/52115571623) für die neuen Alpha-PNGs: grün, Start/Flug. Metallrahmen sichtbar, Anzeigen lesbar, zentral rund 69 % Displayhöhe sichtbar. Kleine Randabweichungen; Kapsel und Effekte weiterhin offen. Kein TestFlight oder weiterer Lauf. [Befunde](ios/README.md)
 
 - Freigestellte metallische HUD- und Radarrahmen als getrennte Alpha-PNGs eingebaut; kompaktere obere Anzeigen und halb so hohe untere Konsole (16,2 statt 32,4 % der Bildschirmbreite), um mehr Spielfeld freizuhalten. iOS-Text- und Strebenmaße angepasst, Web-Demo unverändert. Noch kein Build, Test, Simulator-Lauf oder TestFlight. [Grafikpaket](ios/README.md)

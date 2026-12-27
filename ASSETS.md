@@ -4,6 +4,8 @@ Diese Bibliothek sammelt eigene Grafiken für **WORD INVADERS – Battle for Eng
 
 ## Demo_V26
 
+**iOS-Flug-Effekte (eigene Vorlage, Alpha-PNG, ungeprüft):** [Wortkapsel](ios/Artwork/word-capsule.png) 768 × 284, [Andockring](ios/Artwork/dock-ring.png) 384 × 158, [orange Laser](ios/Artwork/laser-orange.png) 86 × 192, [cyan Laser](ios/Artwork/laser-cyan.png) 85 × 192, [orange Triebwerk](ios/Artwork/exhaust-orange.png) 96 × 192 und [cyan Triebwerk](ios/Artwork/exhaust-cyan.png) 98 × 192. Echtes Alpha, keine eingebauten Wörter, keine Spielmechanikänderung.
+
 [HUD-Rahmen iOS](ios/Artwork/hud-frame.png) · 1350 × 380 px, PNG mit Alpha. Neu aus der eigenen freigegebenen Cockpit-Vorlage generiert: realistische metallische Bezel mit drei leeren Anzeigen und leerem Wortfeld. Werte bleiben dynamisch.
 
 [Radarkonsole iOS](ios/Artwork/radar-frame.png) · 1749 × 470 px, PNG mit Alpha. Zusammenhängende, niedrige Radarkonsole und zwei seitliche Streben; echte transparente Fensterflächen. Beide PNGs sind ungeprüft in der App, lokal als CSS-Bilder genutzt.

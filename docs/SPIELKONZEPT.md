@@ -3,7 +3,7 @@
 
 ## Aktuelle HTML-Demo
 
-**V25 (Entwurf):** Der Andockring leuchtet bei Annäherung auf und zieht sich bei Kontakt sofort zusammen. Das Wort steht mittig im dunklen Feld. Die Kapsel passt ihre Breite an das Wort an.
+**V25:** Der Andockring leuchtet bei Annäherung auf und zieht sich bei Kontakt sofort zusammen. Das Wort steht mittig im dunklen Feld. Die Kapsel passt ihre Breite an das Wort an.
 
 Der Endlosflug führt durch Sternorbit und Trümmerfeld. Andocken zählt innerhalb des sichtbaren türkisen Rings. Eine falsche Kapsel pausiert den Flug bis zur Multiple-Choice-Korrektur ohne zusätzliche XP. Das Wort kommt nach zwei weiteren Antworten erneut. Am Rundenende stehen Spielpunkte und Lern-XP getrennt.
 

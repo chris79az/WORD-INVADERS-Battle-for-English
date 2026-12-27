@@ -1,5 +1,5 @@
 # Roadmap und Freigaben
-Stand: Demo_V24 live. Die Tabelle gibt den Rahmen für den späteren modularen Engine-Build vor.
+Stand: Demo_V25 live. Die Tabelle gibt den Rahmen für den späteren modularen Engine-Build vor.
 
 | Schritt | Umfang | Abnahme / Gate |
 |---|---|---|
@@ -16,7 +16,7 @@ Stand: Demo_V24 live. Die Tabelle gibt den Rahmen für den späteren modularen E
 
 ## Aktuelle HTML-Demo und nächste Schritte
 
-Demo_V24 ist live. Der [Entwurf für Demo_V25](../demo/index.html) verbessert die Rückmeldung beim Andocken und die Platzierung der Wörter. Die Live-Version enthält Wortkapseln mit Andockring, eine Multiple-Choice-Korrektur und den Wechsel zwischen Sternorbit und Trümmerfeld. Funksprüche sind für später zurückgestellt. Der modulare Engine-Build bleibt ein eigener Auftrag.
+[Demo_V25](../demo/index.html) verbessert die Rückmeldung beim Andocken und die Platzierung der Wörter. Die Live-Version enthält Wortkapseln mit Andockring, eine Multiple-Choice-Korrektur und den Wechsel zwischen Sternorbit und Trümmerfeld. Funksprüche sind für später zurückgestellt. Der modulare Engine-Build bleibt ein eigener Auftrag.
 
 Nächster Vorschlag, noch offen:
 
@@ -46,4 +46,4 @@ Nächster Vorschlag, noch offen:
 | D11 | Echtes iPhone nicht verfügbar in Chat-Prototypprüfung | Offen; Freigabeblocker |
 | D12 | Exakte Auswahlregeln/Touch-Protokoll sowie Server-Offline-Strategie | Dokumentierte Designentscheidung, in Schritt 5–9 testen |
 | D13 | Das Learning-Backend verwaltet den Lernstand. Spielstände und Action-Punkte bleiben im jeweiligen Spiel. | Word Invaders ist angeschlossen. Walldorf bleibt zurückgestellt. |
-| D14 | Endlosflug, freie X/Y-Steuerung und ein Wortbonus im Spielfeld | Bestandteil von Demo_V24 |
+| D14 | Endlosflug, freie X/Y-Steuerung und ein Wortbonus im Spielfeld | Bestandteil von Demo_V25 |

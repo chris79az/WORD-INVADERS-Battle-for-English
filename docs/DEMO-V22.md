@@ -1,6 +1,6 @@
 # Demo_V22 – To-do-Liste
 
-Diese Seite dokumentiert die historische Umsetzung von Demo_V22. Die Live-Version ist V24. Funksprüche sind seit V24 deaktiviert. Die [Roadmap](ROADMAP.md#aktuelle-html-demo-und-nächste-schritte) hält die aktuellen Vorschläge fest. Bei V22 gab es einen Browser-Test in iPhone-Emulation. Der Einhandtest auf einem echten iPhone steht noch aus.
+Diese Seite dokumentiert die historische Umsetzung von Demo_V22. Die Live-Version ist V25. Funksprüche sind seit V24 deaktiviert. Die [Roadmap](ROADMAP.md#aktuelle-html-demo-und-nächste-schritte) hält die aktuellen Vorschläge fest. Bei V22 gab es einen Browser-Test in iPhone-Emulation. Der Einhandtest auf einem echten iPhone steht noch aus.
 
 1. **Wortkapsel:** Violetten Rahmen und türkisen Ring übernehmen. Das englische Wort setzt das Spiel in die freie Fläche. Der sichtbare Ring entspricht der Trefferfläche. Das Schiff sammelt die Kapsel durch Andocken ein. Schüsse fliegen hindurch.
 2. **Flugbahn und Takt:** Auf freien Bahnen starten und Wortkapseln beim Lesen möglichst selten durch Gegner oder Warnlinien verdecken. Nach einer vorbeigeflogenen Kapsel zügig den nächsten Kandidaten bringen. Vorbeifliegen bleibt unbeantwortet. Ein Ringdurchmesser um 32 Bildschirmpixel und eine erreichbare Flugzeit von drei bis vier Sekunden sind Startwerte für den Einhandtest.

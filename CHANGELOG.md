@@ -4,11 +4,11 @@ Hier stehen die veröffentlichten HTML-Demos, die Entscheidungen zwischen den Ve
 
 [Spielbare Demo auf Cloudflare](https://word-invaders-battle-for-english.sjczg55sg8.workers.dev/) · [Aktuelle HTML-Datei](demo/index.html) · [Archiv](reference/archive/)
 
-## Demo_V25 · Andocken und Wortfeld (Entwurf)
+## Demo_V25 · Andocken und Wortfeld
 
 - Der Ring leuchtet bei Annäherung sanft auf und zieht sich beim Kontakt in 120 Millisekunden zusammen.
 - Die Kapselbreite richtet sich nach dem dunklen Wortfeld. Lange Wörter werden bei Bedarf proportional verkleinert.
-- Tests und Veröffentlichung stehen aus.
+- Christoph hat die Veröffentlichung ohne Testlauf freigegeben.
 
 ## Demo_V24 · Funk zurückgestellt
 

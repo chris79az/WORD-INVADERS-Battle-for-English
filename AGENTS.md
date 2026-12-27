@@ -26,7 +26,7 @@ Diese Regeln gelten für alle Agenten und Mitwirkenden im Repository chris79az/W
 - Endlosflug ohne Rundentimer mit freier Bewegung in X/Y. Die Runde endet beim letzten verlorenen Leben.
 - Auto-Feuer trifft normale Gegner. Jeweils ein englischer Wortbonus treibt durchs Feld. Die Übersetzung wird durch Berührung mit dem eigenen Schiff ausgewählt.
 - Richtiges Wort: 50 Spielpunkte, Druckwelle und ein verfügbarer Zusatzbonus. Bei einer falschen Kapsel pausiert der Flug für eine Multiple-Choice-Korrektur ohne Extra-XP. Der Treffer folgt den Spielregeln, und das Wort kommt nach zwei weiteren Antworten wieder. Vorbeifliegen zählt als unbeantwortet.
-- Demo_V24 führt durch Sternorbit und Trümmerfeld. Funksprüche sind deaktiviert und bleiben als spätere Idee im Spielkonzept.
+- Demo_V25 führt durch Sternorbit und Trümmerfeld. Funksprüche sind deaktiviert und bleiben als spätere Idee im Spielkonzept.
 - iPhone zuerst. Steuerung durch Ziehen im Spielfeld, mit Einhandbedienung und lesbaren Wörtern. Desktop unterstützt die Pfeiltasten.
 - Die Lern-XP angemeldeter Profile werden im Learning-Backend bestätigt und gespeichert. Gast-XP und Spielpunkte bleiben lokal. Richtige Antworten belohnen das Spiel auch bei ausgeschöpfter Tagesgrenze für Lern-XP. Keine dauerhaften KI-Abfragen im Spiel, keine Mikrofonpflicht.
 

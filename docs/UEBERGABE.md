@@ -13,6 +13,8 @@
 
 ## 2. Was bereits erreicht ist
 
+Die erweiterten Themengruppen ermöglichen lokal mit der gespeicherten Schulwortliste 410 von 410 Fragen. Jede Frage hat zwei Alternativen aus derselben Gruppe mit getrennten hinterlegten Bedeutungen. Die frühere Auswertung ergab 42 Fragen. Die Änderung steht im iOS-Branch und wartet auf die Spielprüfung.
+
 - Transparenter metallischer HUD-Rahmen und bündige Radarkonsole, durchgehender Weltraum, native Safe-Area-Abstände; dynamische Punkte/Leben/XP/Wortanzeige. [Vorlage](../ios/Artwork/flight.png).
 - Sechs freigestellte Flug-Sprites und passende Scout-Vorschau. Der [frühere Sichtlauf für die Flug-Effekte](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/actions/runs/52117913062) zeigte rund 69 % zentrale Sichtfeldhöhe, bündiges Radar und sichtbare Flug-Effekte.
 - Ring optisch vergrößert und Wortkorrektur auf den zentralen Bereich begrenzt. Der vorherige [Sichtlauf](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/actions/runs/52120094366) scheiterte beim Erkennen des Pause-Buttons nach dem Start-Tap.

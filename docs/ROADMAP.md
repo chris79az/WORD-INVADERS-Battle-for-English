@@ -22,6 +22,8 @@ Stand 27.12.2026: Demo_V25 live; Web-V26 in PR #22, iOS in PR #23. Die Tabelle g
 
 ## Aktueller iOS-Paketplan (vor dem modularen Engine-Build)
 
+Die erweiterten Themengruppen ermöglichen lokal mit der gespeicherten Schulwortliste 410 von 410 Fragen. Jede Frage hat zwei Alternativen aus derselben Gruppe mit getrennten hinterlegten Bedeutungen. Die frühere Auswertung ergab 42 Fragen. Die Änderung steht im iOS-Branch und wartet auf die Spielprüfung.
+
 | Paket | Stand / nächster Schritt |
 |---|---|
 | I1 · Simulator zuverlässig | Vor neuem Lauf den flüchtigen XCTest-Zeitmarker absichern. Xcode-Parameter wie beim letzten Funktionslauf vorab prüfen. |

@@ -5,6 +5,8 @@
 
 **V26 im PR:** Das Sternjäger-Cockpit zeigt oben Punkte, Leben, Lern-XP und das gesuchte Wort. Die Spielrückmeldung steht am unteren Instrumentenfeld. Die Hintergründe bewegen sich gemeinsam und gehen über fünf Sekunden ineinander über. Bei jeder Rückkehr ins Trümmerfeld wechselt die Variante.
 
+Die erweiterten Themengruppen ermöglichen lokal mit der gespeicherten Schulwortliste 410 von 410 Fragen. Jede Frage hat zwei Alternativen aus derselben Gruppe mit getrennten hinterlegten Bedeutungen. Die frühere Auswertung ergab 42 Fragen. Die Änderung steht im iOS-Branch und wartet auf die Spielprüfung.
+
 **iOS-Korrektur nach Build 4.1.** Eine zusammenhängende Orbitkulisse trägt den Endlosflug. Sterne, Wracks und Trümmer bewegen sich in unterschiedlich schnellen Ebenen. Die beiden Trümmergruppen ziehen von oben durch die Randzonen und verlassen das Spielfeld unten.
 
 **iOS-V26 im PR #23:** Transparenter Cockpitrahmen um eine durchgehende Welt; kompakte Wortkorrektur im zentralen Fenster. Das Andockring-Motiv wurde optisch verbreitert, der logische Andockradius bleibt 16 Einheiten. Keine Änderung der Spiel-/XP-Regeln; finale Sicht- und Bedienungsabnahme offen. [iOS-Stand](../ios/README.md).

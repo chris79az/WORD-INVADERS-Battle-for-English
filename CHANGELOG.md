@@ -6,6 +6,8 @@ Hier stehen die veröffentlichten HTML-Demos, die Entscheidungen zwischen den Ve
 
 ## Demo_V26 · Zweites Trümmerfeld
 
+Die erweiterten Themengruppen ermöglichen lokal mit der gespeicherten Schulwortliste 410 von 410 Fragen. Jede Frage hat zwei Alternativen aus derselben Gruppe mit getrennten hinterlegten Bedeutungen. Die frühere Auswertung ergab 42 Fragen. Die Änderung steht im iOS-Branch und wartet auf die Spielprüfung.
+
 - Nach Gerätefeedback zu Build 4.1 rollt die iOS-Fassung Sterne, Wracks und Trümmer in getrennten Ebenen vor derselben Orbitkulisse. Der Scout ist wieder 46 Spieleinheiten breit. Das Startmenü zeigt die Wortlistenquelle und den spielbaren Anteil. Die gemischte Wortfolge läuft über neue Runden weiter. Die Live-API lieferte 410 Wörter, der Themenfilter ergab 42 Fragen. XCTest brach nach der ersten Wrackaufnahme an einem flüchtigen Zeitmarker ab. Der Scout war bis dahin 46 × 28 Spieleinheiten groß. Die vollständige Sichtabnahme und der Upload stehen aus. [Prüfbefund](ios/README.md#endlosflug-scout-und-live-wortliste-nach-build-41)
 
 - Kurze iOS-Funktionsabnahme im Offline-Gastmodus bestanden. Build 1.0 (4.1) wurde ins persönliche Team hochgeladen und lief anschließend auf Christophs iPhone. [Funktionsabnahme](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/actions/runs/52126448545) · [TestFlight-Upload](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/actions/runs/52126822533).

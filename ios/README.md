@@ -66,3 +66,17 @@ Umgesetzt, noch nicht visuell geprüft:
 - Keine neuen Bilddateien; vorhandene freigegebene Motive und die Schrift-/Farbgestaltung werden genutzt. Die Instrumente sind nun dynamisch gerendert, die obere Form daher bewusst nicht pixelidentisch zur Vorlage. Exakte Maskenkanten, lange Wörter, kleinere Displays, Kontrast, Pausen-/Korrekturdialog und die echte iPhone-Ansicht bleiben offen.
 
 **Keine weiteren Tests oder Builds nach der Überarbeitung.** Keine Veröffentlichung, kein TestFlight, kein Merge. Weitere visuelle Abnahme nur nach Christophs Freigabe.
+
+## Simulator-Sichtprüfung des neuen Cockpits · 27.12.2026
+
+**Ein freigegebener Lauf, grün:** [GitHub Actions](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/actions/runs/52114074810) · Code-Stand `f94a5bd`, Einmal-Trigger `a4991d8` · iPhone 17 Pro Max · [Start- und Flug-Screenshots](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/actions/runs/52114074810/artifacts/17977424760). Kein TestFlight, kein Live-Deployment. Der bisherige Cleanup-Fehler trat nicht mehr auf.
+
+Vergleich mit [Cockpit-Vorlage](Artwork/flight.png):
+- Durchgehender Weltraum von oben bis unten; breiter dunkler Kamerastreifen und horizontale Radar-Trennlinie verschwunden. Radar nur einmal. Beide Fenster neben den unteren Streben zeigen den echten Hintergrund. Logo und Pause liegen unterhalb des oberen Inset-Bereichs. Physische Dynamic Island/Home-Geste auf Christophs Gerät bleiben ungeprüft.
+- Punkte, Herzen, XP, Frage und Pause sind lesbar; Startmenü und Flug sichtbar. Die Startmenü-Aufnahme und der erfolgreiche Start belegen keine vollständige Spielprüfung. Wortkorrektur, Pause, kleinere Geräte, lange Wörter, Andocken und Bewegung bis zu den Streben sind nicht abgenommen.
+- Optisch noch nicht vorlagengetreu: obere drei Panels und Fragefeld wirken flach/geometrisch statt plastisch und metallisch; Logo ohne Raketenmotiv. Zwischen den Panels und am seitlichen Ende des oberen Rahmens bleiben sichtbare Übergänge. Unten schneidet die Maske Details der oberen Radarkante und der Strebenanschlüsse ab. Der transparent gerenderte Rahmen ist funktional richtig, grafisch noch keine Freigabe.
+- Kapsel-Etikett weiterhin als sichtbares dunkles Rechteck, Andockring deutlich einfacher/kleiner als in der Vorlage, Schüsse und Triebwerksflamme als spitze Dreiecke. Scout-Vorschau im Menü entspricht nicht dem tatsächlichen Scout im Flug.
+
+**Empfehlung:** Die jetzt funktionierende Ebenenarchitektur behalten; in einem nächsten freigegebenen Grafikpaket die metallischen HUD-Bezel und unteren Streben als sauber freigestellte, zusammengehörige Grafik ohne Sternenhimmel/Beispieltext erstellen, mit dynamischen Werten befüllen. Danach Kapsel, Schüsse, Triebwerk und passende Schiffsvorschau angleichen. Kein weiterer Test ohne ausdrückliche Freigabe.
+
+Nur Prüfbefund dokumentiert; kein Cockpit-Code nach dem Lauf geändert. Einmal-Trigger entfernt. `main` und TestFlight bleiben unverändert.

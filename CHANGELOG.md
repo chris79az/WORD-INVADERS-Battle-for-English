@@ -7,6 +7,7 @@ Hier stehen die veröffentlichten HTML-Demos, die Entscheidungen zwischen den Ve
 ## Demo_V26 · Zweites Trümmerfeld
 
 - Die beiden Trümmerfelder wechseln sich nach jedem Sternorbit ab. Im zweiten Feld liegen das Wrack links, der Mondrand rechts und lose Trümmer an beiden Rändern.
+- Die drei Antwortmöglichkeiten gehören zum selben Thema. Wörter ohne zwei eindeutige Alternativen entfallen in dieser Runde.
 - Nach einem falschen Treffer übersetzt das Kind das berührte englische Wort ins Deutsche. Die Auswahl bleibt bis zur richtigen Antwort offen. Jede Antwort erhält sofort eine Rückmeldung.
 - Die Hintergründe bewegen sich gemeinsam und überblenden fünf Sekunden lang.
 - Tests, Merge und Veröffentlichung stehen aus.

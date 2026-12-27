@@ -115,7 +115,7 @@
     const ENEMY_WAVES=[[0,4],[2],[1,3],[4],[0,2,4],[1],[2,4],[0]];
     const clamp=(n,min,max)=>Math.max(min,Math.min(max,n));
     const random=n=>Math.random()*n;
-    const exampleWords=[['Fenster','window','wall','door'],['Schule','school','street','station'],['Tasche','bag','box','book'],['Apfel','apple','orange','bread'],['Bleistift','pencil','paper','ruler'],['Garten','garden','kitchen','bedroom'],['Vogel','bird','fish','horse'],['Schlüssel','key','clock','phone'],['Wasser','water','milk','juice'],['Sonne','sun','moon','star'],['Stuhl','chair','table','bed'],['Freund','friend','teacher','brother']];
+    const exampleWords=[['Fenster','window','wall','door'],['Schule','school','library','station'],['Tasche','bag','notebook','book'],['Apfel','apple','orange','lemon'],['Bleistift','pencil','pen','ruler'],['Küche','kitchen','bathroom','bedroom'],['Vogel','bird','duck','chicken'],['Schlüssel','key','wallet','phone'],['Wasser','water','milk','juice'],['Sonne','sun','moon','star'],['Stuhl','chair','table','bed'],['Bruder','brother','sister','mother']];
     let words=exampleWords,catalogVersion=null,profile=null,questionId=null;
     let syncing=false,syncTimer,changingProfile=false,pendingAnswers=[];
     let profileOptions=[],selectedProfile='',profileReady=false;
@@ -174,10 +174,10 @@
     const roundQuestions=new Set();
     const translations=new Map([
       ...exampleWords.map(word=>[word[1],word[0]]),
-      ...Object.entries({wall:'Wand',door:'Tür',street:'Straße',station:'Bahnhof',box:'Schachtel',book:'Buch',
-        orange:'Orange',bread:'Brot',paper:'Papier',ruler:'Lineal',kitchen:'Küche',bedroom:'Schlafzimmer',
-        fish:'Fisch',horse:'Pferd',clock:'Uhr',phone:'Telefon',milk:'Milch',juice:'Saft',
-        moon:'Mond',star:'Stern',table:'Tisch',bed:'Bett',teacher:'Lehrer',brother:'Bruder'})
+      ...Object.entries({wall:'Wand',door:'Tür',library:'Bibliothek',station:'Bahnhof',notebook:'Notizbuch',book:'Buch',
+        orange:'Orange',lemon:'Zitrone',pen:'Stift',ruler:'Lineal',bathroom:'Badezimmer',bedroom:'Schlafzimmer',
+        duck:'Ente',chicken:'Huhn',wallet:'Geldbörse',phone:'Telefon',milk:'Milch',juice:'Saft',
+        moon:'Mond',star:'Stern',table:'Tisch',bed:'Bett',sister:'Schwester',mother:'Mutter'})
     ]);
 
     function shuffle(list){
@@ -318,6 +318,77 @@
         showProfileOptions();profileStatus();
       }
     });
+    // Sachgruppen ergänzen den Katalog. Die Antworten stammen aus der geladenen Wortliste.
+    const topics=[
+      'apple,orange,lemon,banana,pear,peach,grape,grapes,cherry,strawberry,pineapple,melon,plum,kiwi,mango',
+      'carrot,potato,tomato,cucumber,onion,pea,peas,pepper,salad,lettuce,cabbage',
+      'water,milk,juice,tea,coffee,lemonade,cola,hot chocolate,orange juice,apple juice',
+      'bread,toast,sandwich,roll,cake,biscuit,cookie,muffin,pancake',
+      'cheese,butter,egg,ham,sausage,bacon,chicken,fish,meat',
+      'breakfast,lunch,dinner,supper',
+      'dog,cat,rabbit,hamster,guinea pig,mouse,goldfish,pet',
+      'bird,duck,chicken,hen,goose,parrot,pigeon,owl,eagle',
+      'horse,cow,sheep,pig,goat,donkey,chicken',
+      'lion,tiger,elephant,monkey,giraffe,zebra,bear,crocodile,snake',
+      'mother,father,sister,brother,aunt,uncle,cousin,grandma,grandpa,grandmother,grandfather,parents',
+      'friend,classmate,pupil,student,teacher,headteacher,head teacher,caretaker',
+      'boy,girl,man,woman,child,baby,teenager',
+      'school,library,station,hospital,supermarket,museum,cinema,theatre,park,shop,restaurant',
+      'classroom,hall,gym,playground,canteen,library,schoolyard,office',
+      'bag,schoolbag,backpack,book,exercise book,notebook,folder,pencil case',
+      'pen,pencil,ruler,rubber,eraser,sharpener,scissors,glue,crayon,felt tip',
+      'english,german,maths,math,history,geography,science,music,art,french,sport,pe',
+      'kitchen,bathroom,bedroom,living room,dining room,hall,toilet,attic,cellar',
+      'chair,table,desk,bed,sofa,cupboard,wardrobe,shelf,bookcase,armchair',
+      'window,door,wall,floor,ceiling,roof,stairs',
+      'key,wallet,phone,mobile phone,purse,watch,glasses',
+      'shirt,t-shirt,jumper,sweater,jacket,coat,dress,skirt,trousers,jeans,shorts,socks,shoes,trainers,boots,hat,cap',
+      'head,face,eye,ear,nose,mouth,hair,tooth,teeth,neck',
+      'arm,hand,finger,leg,foot,feet,knee,shoulder,elbow',
+      'red,blue,green,yellow,black,white,pink,purple,brown,grey,gray,orange',
+      'monday,tuesday,wednesday,thursday,friday,saturday,sunday',
+      'january,february,march,april,may,june,july,august,september,october,november,december',
+      'spring,summer,autumn,fall,winter',
+      'morning,afternoon,evening,night,midday,midnight',
+      'today,tomorrow,yesterday',
+      'sun,moon,star,planet,earth',
+      'rain,snow,wind,cloud,fog,storm,sunshine',
+      'sunny,rainy,windy,cloudy,foggy,snowy',
+      'hot,warm,cold,cool',
+      'happy,sad,angry,scared,nervous,excited,tired,bored,hungry,thirsty',
+      'big,small,little,tall,short,long,wide,high,low',
+      'old,young,new',
+      'car,bus,train,bike,bicycle,taxi,plane,boat,ship,motorbike,underground',
+      'football,basketball,tennis,volleyball,hockey,rugby,cricket,badminton,swimming',
+      'run,walk,jump,swim,climb,dance,ride,skate,ski',
+      'read,write,draw,paint,sing,listen,speak,talk,learn',
+      'eat,drink,cook,bake,wash,clean',
+      'buy,sell,pay,cost,spend',
+      'in,on,under,behind,between,next to,opposite,in front of,near,above,below',
+      'left,right,straight ahead,north,south,east,west',
+      'who,what,where,when,why,how,which,whose',
+      'i,you,he,she,it,we,they',
+      'my,your,his,her,its,our,their',
+      'one,two,three,four,five,six,seven,eight,nine,ten,eleven,twelve,thirteen,fourteen,fifteen,sixteen,seventeen,eighteen,nineteen,twenty',
+      'first,second,third,fourth,fifth,sixth,seventh,eighth,ninth,tenth'
+    ].map(group=>new Set(group.split(',')));
+
+    function relatedQuestions(entries){
+      return entries.flatMap(word=>{
+        const groups=topics.filter(topic=>topic.has(word.key));
+        for(const group of groups){
+          const choices=[word];
+          for(const other of shuffle(entries)){
+            if(!group.has(other.key)||choices.includes(other))continue;
+            if(choices.some(choice=>[...other.meanings].some(meaning=>choice.meanings.has(meaning))))continue;
+            choices.push(other);
+            if(choices.length===3)return [[word.de,...choices.map(choice=>choice.en)]];
+          }
+        }
+        return [];
+      });
+    }
+
     async function loadWords(){
       feedback('Wortliste wird geladen …');
       try{
@@ -337,18 +408,11 @@
           unique.set(key,{en,de,key,meanings});
         }
         const entries=[...unique.values()];
-        const questions=entries.flatMap(word=>{
-          const wrong=entries.filter(other=>other!==word&&
-            !(' '+other.key+' ').includes(' '+word.key+' ')&&
-            !(' '+word.key+' ').includes(' '+other.key+' ')&&
-            ![...other.meanings].some(meaning=>word.meanings.has(meaning)));
-          if(wrong.length<2)return [];
-          return [[word.de,word.en,...shuffle(wrong).slice(0,2).map(other=>other.en)]];
-        });
+        const questions=relatedQuestions(entries);
         if(questions.length<3)throw new Error('Zu wenige eindeutige Fragen');
         for(const entry of entries)translations.set(entry.en,entry.de);
         words=questions;catalogVersion=catalog.version;
-        feedback('Schulvokabeln geladen');
+        feedback(questions.length+' Schulvokabeln für Themenrätsel geladen');
       }catch{
         feedback('Wortliste nicht verfügbar · Beispielwörter aktiv');
       }

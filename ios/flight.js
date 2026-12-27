@@ -48,6 +48,49 @@ window.iphoneFlight = {
     capsule.add('shell', 0, 0, 0, source.width, source.height);
   },
 
+  createScenery(scene, width) {
+    const objects = [];
+    for (const [arrival, side, hull, trim] of [
+      [10, 1, 0x273b4d, 0x6096ae],
+      [46, -1, 0x283244, 0x9e795c]
+    ]) {
+      const station = scene.add.graphics().setDepth(-2).setScale(-side, 1);
+      station.fillStyle(hull).fillPoints([
+        [0, -88], [23, -75], [53, -41], [64, -7], [47, 28],
+        [57, 48], [29, 81], [0, 90]
+      ].map(([x, y]) => ({ x, y })), true);
+      station.lineStyle(3, trim).strokePoints([
+        { x: 0, y: -84 }, { x: 23, y: -71 }, { x: 49, y: -38 },
+        { x: 59, y: -8 }, { x: 43, y: 29 }, { x: 53, y: 49 },
+        { x: 28, y: 77 }, { x: 0, y: 84 }
+      ]);
+      for (let rib = 0; rib < 5; rib++) {
+        station.fillStyle(0x121e2c).fillRect(0, -44 + rib * 13, 30, 8);
+        station.fillStyle(trim).fillRect(29, -43 + rib * 13, 12, 3);
+      }
+      objects.push({ object: station, x: side > 0 ? width : 0, arrival, speed: 59, extent: 92 });
+
+      for (const [delay, gap, size] of [[-3, 54, 7], [0, 71, 8], [2, 29, 11], [4, 57, 10], [6, 39, 6]]) {
+        const rock = scene.add.graphics().setDepth(-2);
+        rock.fillStyle(hull).fillTriangle(-size, 0, -size / 4, -size, size, size / 3);
+        rock.fillStyle(trim).fillTriangle(-size, 0, -size / 4, -size, size / 2, -size / 4);
+        objects.push({
+          object: rock, x: side > 0 ? width - gap : gap,
+          arrival: arrival + delay, speed: 75 + size, extent: size
+        });
+      }
+    }
+    return objects;
+  },
+
+  moveScenery(objects, clock, top, height, period) {
+    for (const { object, x, arrival, speed, extent } of objects) {
+      const age = (clock + period - arrival) % period;
+      const y = age * speed - extent;
+      object.setVisible(y < height + extent).setPosition(x, y - top);
+    }
+  },
+
   // Match the lower diagonal struts in cockpit.css. Keep the whole player
   // sprite inside the visible windshield even in the bottom corners.
   sideInset(y, halfHeight, width, height) {

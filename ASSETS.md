@@ -19,6 +19,8 @@ Diese Bibliothek sammelt eigene Grafiken für **WORD INVADERS – Battle for Eng
 
 [Zweites Trümmerfeld](demo/index.html) · Phaser zeichnet Sterne, Mondrand, Stationswrack und lose Trümmer auf einer Fläche von 360 × 720 Einheiten. Die großen Objekte liegen in den äußeren 80 Einheiten jeder Seite.
 
+Die iOS-Fassung zeichnet in [flight.js](ios/flight.js) zwei durchlaufende Wrack- und Trümmergruppen vor derselben Orbitkulisse. Die Sterne ziehen langsamer vorbei. Der Scout nutzt die vorhandene freigestellte Grafik in 46 × 28 Spieleinheiten.
+
 ## Entwürfe für Demo_V22
 
 Die drei Originalentwürfe wurden mit ImageGen erstellt. Der Build übernimmt sie für Demo_V22. Die [To-do-Liste](docs/DEMO-V22.md) beschreibt den Einsatz.

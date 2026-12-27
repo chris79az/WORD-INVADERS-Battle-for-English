@@ -122,6 +122,7 @@
           </form>
           <button type="button" id="w3-logout" hidden>Abmelden</button>
           <p id="w3-profile-status" role="status">Spielerprofile werden geladen …</p>
+          <p id="w3-word-source" role="status">Schulwortliste wird geladen …</p>
         </div>
         <div class="ships" id="w3-ships" role="group" aria-label="Spielerschiff wählen">
           <button type="button" data-ship="scout" aria-pressed="true"><img src="../assets/ships/variants/player-scout.png" alt="">Scout</button>
@@ -152,6 +153,7 @@
     const canvas=el('canvas');
     const flight=window.iphoneFlight;
     const W=360,SHIP_RADIUS=14,WORD_WIDTH=flight?132:86,WORD_HEIGHT=flight?40:28,WORD_SPEED=106;
+    const HULL_SIZE=46,SCOUT_HEIGHT=28;
     const DOCK_RADIUS=16,DOCK_Y=flight?43:29,DOCK_GLOW_RANGE=48,DOCK_COLLAPSE=.12,SEGMENT_TIME=18,TRANSITION_TIME=5;
     const RADIO_ENABLED=false;
     const RADIO='A fighter is coming from the right.';
@@ -189,12 +191,12 @@
     const stars=Array.from({length:85},(_,i)=>({x:random(W),y:random(1),r:.45+(i%3)*.52,speed:9+(i%3)*23}));
     // Bildschlüssel → Datei; Phaser lädt alle vor dem ersten Start.
     const IMAGES={frame:'assets/v22/wortkapsel.png',orbit:'assets/v22/sternorbit.webp',
-      debris:'assets/v22/truemmerfeld.webp',core:'../assets/pickups/word-energy-core.png'};
+      core:'../assets/pickups/word-energy-core.png'};
     if(flight){
       IMAGES['flight-art']='assets/cockpit/flight.png';
       IMAGES.orbit='assets/cockpit/space.png';
       Object.assign(IMAGES,flight.images);
-    }
+    }else IMAGES.debris='assets/v22/truemmerfeld.webp';
     const sprite=name=>{IMAGES[name]='../assets/ships/variants/'+name+'.png';return name};
     // Nur die Optik unterscheidet sich: Treffer- und Schussregeln sind für beide Schiffe gleich.
     const PLAYER_SHIPS={
@@ -443,7 +445,7 @@
     }
 
     async function loadWords(){
-      feedback('Wortliste wird geladen …');
+      const source=el('word-source');
       try{
         const response=await fetch('/api/vocabulary',{signal:AbortSignal.timeout(3000)});
         if(!response.ok)throw new Error('Wortliste nicht verfügbar');
@@ -465,9 +467,9 @@
         if(questions.length<3)throw new Error('Zu wenige eindeutige Fragen');
         for(const entry of entries)translations.set(entry.en,entry.de);
         words=questions;catalogVersion=catalog.version;
-        feedback(questions.length+' Schulvokabeln für Themenrätsel geladen');
+        source.textContent='Schulwortliste · '+questions.length+' von '+entries.length+' Wörtern im Spiel';
       }catch{
-        feedback('Wortliste nicht verfügbar · Beispielwörter aktiv');
+        source.textContent='Schulwortliste nicht verfügbar · '+exampleWords.length+' Beispielwörter aktiv';
       }
     }
     function feedback(text,kind=''){
@@ -518,19 +520,20 @@
       scene.cameras.main.setSize(width,height).setOrigin(0,0)
         .setZoom(width/W,height/screenHeight).setScroll(0,-screenTop);
       view.label.setResolution(width/W);
-      ship.y=clamp(ship.y*H/previousHeight,SHIP_RADIUS,H-SHIP_RADIUS);
-      if(flight){
-        const halfWidth=playerShip==='scout'?48:SHIP_RADIUS;
-        const halfHeight=playerShip==='scout'?29:SHIP_RADIUS;
-        ship.y=clamp(ship.y,halfHeight,H-halfHeight);
-        const inset=flight.sideInset(ship.y,halfHeight,W,H);
-        ship.x=clamp(ship.x,halfWidth+inset,W-halfWidth-inset);
-      }
+      const y=ship.y*H/previousHeight;
+      if(flight)placeShip(ship.x,y);
+      else ship.y=clamp(y,SHIP_RADIUS,H-SHIP_RADIUS);
     }
     function nextQuestion(){
-      if(queue.length===0)queue=shuffle(words).filter(word=>word!==current);
       const review=reviews.findIndex(item=>item.after<=answered);
-      current=review>=0?reviews.splice(review,1)[0].word:queue.shift();
+      if(review>=0)current=reviews.splice(review,1)[0].word;
+      else{
+        if(queue.length===0){
+          queue=shuffle(words);
+          if(queue[0]===current)queue.push(queue.shift());
+        }
+        current=queue.shift();
+      }
       questionId=profile&&catalogVersion?crypto.randomUUID():null;
       candidates=shuffle(current.slice(1));
       const target=el('word');
@@ -565,7 +568,7 @@
       ship={x:W/2,y:H*.8};spawned=0;wave=0;picked={standard:0,elite:0,boss:0};enemies=[];shots=[];hazards=[];particles=[];
       enemyDelay=.65;fireDelay=0;attackDelay=2.8;pickupDelay=0;
       weaponTime=weaponDeploy=muzzleTime=lean=0;shieldActive=false;coreFlight=null;dockEffect=null;shockwave=null;explosions=[];
-      queue=shuffle(words);resetInput();nextQuestion();spawnWord();hud();
+      resetInput();nextQuestion();spawnWord();hud();
       feedback('Flieg über die richtige Übersetzung.');
       el('pause').disabled=false;el('pause').ariaLabel='Pause';el('overlay').hidden=true;
     }
@@ -716,14 +719,17 @@
       const t=length?clamp((x*dx+y*dy)/length,0,1):0;
       if(Math.hypot(x-dx*t,y-dy*t)<=DOCK_RADIUS)collectWord();
     }
+    function placeShip(x,y){
+      const halfWidth=flight?HULL_SIZE/2:SHIP_RADIUS;
+      const halfHeight=flight?(playerShip==='scout'?SCOUT_HEIGHT:HULL_SIZE)/2:SHIP_RADIUS;
+      ship.y=clamp(y,halfHeight,H-halfHeight);
+      const inset=flight?.sideInset(ship.y,halfHeight,W,H)??0;
+      ship.x=clamp(x,halfWidth+inset,W-halfWidth-inset);
+    }
     function moveShip(dx,dy){
       const {x,y}=ship;
       lean=clamp(lean+dx*.012,-.32,.32);
-      const halfWidth=flight&&playerShip==='scout'?48:SHIP_RADIUS;
-      const halfHeight=flight&&playerShip==='scout'?29:SHIP_RADIUS;
-      ship.y=clamp(y+dy,halfHeight,H-halfHeight);
-      const inset=flight?.sideInset(ship.y,halfHeight,W,H)??0;
-      ship.x=clamp(x+dx,halfWidth+inset,W-halfWidth-inset);
+      placeShip(x+dx,y+dy);
       checkWord(x,y);
     }
     function beginDrag(id,x,y){
@@ -828,7 +834,7 @@
       if(fireDelay<=0){
         const powered=weaponTime>0&&weaponDeploy>.65;
         for(const offset of powered?[-19,19]:[0]){
-          shots.push({x:ship.x+offset,y:ship.y-(powered?7:flight&&playerShip==='scout'?30:17),powered});
+          shots.push({x:ship.x+offset,y:ship.y-(powered?7:flight&&playerShip==='scout'?SCOUT_HEIGHT/2+1:17),powered});
         }
         fireDelay=powered?.17:.23;muzzleTime=.07;
       }
@@ -957,9 +963,10 @@
     function createView(){
       const add=scene.add;
       const orbit=add.image(0,0,'orbit').setDepth(-3);
-      const debris=add.image(0,0,'debris').setDepth(-2);
-      const secondField=drawSecondField(add.graphics().setDepth(-2));
-      const back=add.graphics().setDepth(0),mid=add.graphics().setDepth(2),fx=add.graphics().setDepth(4);
+      const debris=flight?null:add.image(0,0,'debris').setDepth(-2);
+      const secondField=flight?null:drawSecondField(add.graphics().setDepth(-2));
+      const scenery=flight?.createScenery(scene,W);
+      const back=add.graphics().setDepth(flight?-2.5:0),mid=add.graphics().setDepth(2),fx=add.graphics().setDepth(4);
       if(flight)flight.prepare(scene);
       else scene.textures.get('frame').add('shell',0,300,145,936,321);
       const capsuleTexture=flight?'flight-capsule':'frame';
@@ -974,13 +981,13 @@
       const exhaust=flight?[0,1].map(()=>add.image(0,0,'flight-exhaust-orange').setOrigin(.5,0).setVisible(false)):[];
       const hull=add.image(0,0,PLAYER_SHIPS[playerShip].sprite),damage=add.graphics();
       const player=add.container(ship.x,ship.y,[flames,...exhaust,...cannons,hull,damage]).setDepth(5);
-      return {orbit,debris,secondField,back,mid,fx,word,label,frame,dock,ring,core,opening,flames,exhaust,cannons,hull,damage,player,enemies:[],shotSprites:[]};
+      return {orbit,debris,secondField,scenery,back,mid,fx,word,label,frame,dock,ring,core,opening,flames,exhaust,cannons,hull,damage,player,enemies:[],shotSprites:[]};
     }
     function drawPlayer(){
       const hull=PLAYER_SHIPS[playerShip],{flames,cannons,damage,player}=view;
       player.setPosition(ship.x,ship.y).setRotation(lean*.24).setScale(1-Math.abs(lean)*.5,1);
       const scout=flight&&playerShip==='scout';
-      view.hull.setTexture(scout?'flight-scout':hull.sprite).setDisplaySize(scout?96:46,scout?58:46);
+      view.hull.setTexture(scout?'flight-scout':hull.sprite).setDisplaySize(HULL_SIZE,scout?SCOUT_HEIGHT:HULL_SIZE);
       const flicker=.78+.22*Math.sin(clock*54);
       flames.clear();
       if(flight){
@@ -989,8 +996,8 @@
           image.setVisible(i<positions.length);
           if(i>=positions.length)return;
           image.setTexture(scout?'flight-exhaust-orange':'flight-exhaust-cyan')
-            .setPosition(positions[i],scout?22:hull.engineY)
-            .setDisplaySize(scout?17:8,(scout?42:19)*flicker)
+            .setPosition(positions[i],scout?11:hull.engineY)
+            .setDisplaySize(8,(scout?20:19)*flicker)
             .setAlpha(.82+.18*flicker);
         });
       }else for(const x of hull.engines){
@@ -1025,28 +1032,33 @@
       if(invul>.86)damage.lineStyle(2,0xffc279,.69).strokeCircle(0,0,24);
     }
     function draw(){
-      const {orbit,debris,secondField,back,mid,fx,word,frame,dock}=view;
-      const phase=clock%(2*SEGMENT_TIME);
-      // Die Überblendung liegt mittig auf der Grenze zwischen zwei Abschnitten.
-      const distance=Math.abs(phase-SEGMENT_TIME);
-      const mix=clamp(.5+(SEGMENT_TIME/2-distance)/TRANSITION_TIME,0,1);
-      const height=Math.max(screenHeight*1.35,W*2);
-      const margin=(height-screenHeight)/2;
-      const centerY=screenHeight/2-screenTop-margin*Math.cos(clock*.12);
+      const {orbit,debris,secondField,scenery,back,mid,fx,word,frame,dock}=view;
       if(flight){
         const skyHeight=Math.max(screenHeight,W*1846/852)*1.04;
         const drift=(skyHeight-screenHeight)*.5*Math.sin(clock*.12);
         orbit.setDisplaySize(skyHeight*852/1846,skyHeight).setPosition(W/2,screenHeight/2-screenTop+drift);
-      }else orbit.setDisplaySize(height/2,height).setPosition(W/2,centerY);
-      const alternate=Math.floor(clock/(2*SEGMENT_TIME))%2===1;
-      const alpha=mix*mix*(3-2*mix);
-      debris.setDisplaySize(height/2,height).setPosition(W/2,centerY)
-        .setAlpha(alternate?0:alpha);
-      secondField.setScale(height/(2*W)).setPosition(W/2-height/4,centerY-height/2)
-        .setAlpha(alternate?alpha:0);
+        flight.moveScenery(scenery,clock,screenTop,screenHeight,4*SEGMENT_TIME);
+      }else{
+        const phase=clock%(2*SEGMENT_TIME);
+        // Die Überblendung liegt mittig auf der Grenze zwischen zwei Abschnitten.
+        const distance=Math.abs(phase-SEGMENT_TIME);
+        const mix=clamp(.5+(SEGMENT_TIME/2-distance)/TRANSITION_TIME,0,1);
+        const height=Math.max(screenHeight*1.35,W*2);
+        const margin=(height-screenHeight)/2;
+        const centerY=screenHeight/2-screenTop-margin*Math.cos(clock*.12);
+        orbit.setDisplaySize(height/2,height).setPosition(W/2,centerY);
+        const alternate=Math.floor(clock/(2*SEGMENT_TIME))%2===1;
+        const alpha=mix*mix*(3-2*mix);
+        debris.setDisplaySize(height/2,height).setPosition(W/2,centerY).setAlpha(alternate?0:alpha);
+        secondField.setScale(height/(2*W)).setPosition(W/2-height/4,centerY-height/2)
+          .setAlpha(alternate?alpha:0);
+      }
       back.clear();
+      const starSpan=flight?screenHeight+4:H;
+      const starTop=flight?-screenTop-2:0;
       for(const star of stars){
-        rect(back,star.x,(star.y*H+clock*star.speed)%H,star.r,star.r*1.65,star.speed>40?'#d8efff':'#8fafcb',.3+star.r*.35);
+        rect(back,star.x,starTop+(star.y*starSpan+clock*star.speed)%starSpan,
+          star.r,star.r*1.65,star.speed>40?'#d8efff':'#8fafcb',.3+star.r*.35);
       }
       while(view.enemies.length<enemies.length)view.enemies.push(scene.add.image(0,0,'player-scout').setDepth(1));
       view.enemies.forEach((image,i)=>{

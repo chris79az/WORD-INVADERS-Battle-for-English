@@ -5,6 +5,7 @@
   "workers_dev": true,
   "preview_urls": true,
   "previews": {},
+  "vars": { "PROFILE_OPTIONS_HOST": "word-invaders-battle-for-english.sjczg55sg8.workers.dev" },
   "build": { "command": "node scripts/build.mjs" },
   "assets": { "directory": "./dist", "binding": "ASSETS" },
   "services": [

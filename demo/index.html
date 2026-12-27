@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>WORD INVADERS – Battle for English | Demo_V22</title>
+<title>WORD INVADERS – Battle for English | Demo_V23</title>
 <style>body{box-sizing:border-box;margin:0;height:100vh;height:100dvh;padding:8px;padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(12px,env(safe-area-inset-bottom));padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right));background:#07101f;}</style>
 </head>
 <body>
@@ -22,6 +22,7 @@
     #wi3 .score small{display:block;color:#a8bed2;font-size:10px;line-height:1.3}
     #wi3 .score strong{display:block;font-size:17px;font-variant-numeric:tabular-nums;line-height:1.3}
     #wi3 .field{position:relative;flex:1;min-height:0;background:#07101f;border:1px solid #30445e;border-radius:9px;overflow:hidden}
+    #wi3 .radio-warning{position:absolute;z-index:1;top:8px;right:8px;padding:4px 8px;border:1px solid #ff9a83;border-radius:6px;color:#ffe0dc;background:#592733;font-weight:700;pointer-events:none}
     #wi3 canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
     #wi3 canvas{width:100%!important;height:100%!important;margin:0!important}
     #wi3 .overlay{position:absolute;inset:0;background:#081324ed;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:12px;gap:9px}
@@ -54,7 +55,7 @@
     #wi3 .feedback[data-kind=bad]{color:#ffc1ab}
   </style>
   <div class="shell">
-    <div class="top"><span class="brand">WORD INVADERS · Demo_V22</span><button type="button" class="pause" id="w3-pause" disabled>Pause</button></div>
+    <div class="top"><span class="brand">WORD INVADERS · Demo_V23</span><button type="button" class="pause" id="w3-pause" disabled>Pause</button></div>
     <div class="score">
       <div><small>PUNKTE</small><strong id="w3-score">0</strong></div>
       <div><small>LEBEN</small><strong id="w3-life" style="color:#ff829b">♥♥♥</strong></div>
@@ -63,6 +64,7 @@
     <div class="question"><small>Sammle die englische Übersetzung für</small><strong id="w3-word">Bereit?</strong></div>
     <div class="field">
       <canvas id="w3-canvas" width="360" height="282" aria-label="Spielfeld. Ziehe mit dem Finger, um dein Schiff frei zu bewegen."></canvas>
+      <div class="radio-warning" id="w3-radio-warning" hidden>Jäger von rechts →</div>
       <div class="overlay" id="w3-overlay">
         <h2 id="w3-title">Endlosflug</h2>
         <p id="w3-desc">Ziehe im Spielfeld, um dein Schiff zu steuern. Docke am türkisen Ring der richtigen Wortkapsel an und achte im Trümmerfeld auf den Funk.</p>
@@ -73,7 +75,7 @@
             <button type="submit" disabled>Anmelden</button>
           </form>
           <button type="button" id="w3-logout" hidden>Abmelden</button>
-          <p id="w3-profile-status" role="status">Als Gast spielen oder den persönlichen Anmeldelink öffnen.</p>
+          <p id="w3-profile-status" role="status">Spielerprofile werden geladen …</p>
         </div>
         <div class="ships" id="w3-ships" role="group" aria-label="Spielerschiff wählen">
           <button type="button" data-ship="scout" aria-pressed="true"><img src="../assets/ships/variants/player-scout.png" alt="">Scout</button>
@@ -101,9 +103,9 @@
     const el=id=>root.querySelector('#w3-'+id);
     const canvas=el('canvas');
     const W=360,SHIP_RADIUS=14,WORD_WIDTH=78,WORD_HEIGHT=28,WORD_SPEED=106;
-    const DOCK_RADIUS=16,DOCK_Y=29,SEGMENT_TIME=18,TRANSITION_TIME=3,PASSAGE_X=83,PASSAGE_RADIUS=39;
-    const RADIO='Keep left of the wreck.';
-    const RADIO_ANSWER='Flieg links am Wrack vorbei.';
+    const DOCK_RADIUS=16,DOCK_Y=29,SEGMENT_TIME=18,TRANSITION_TIME=3;
+    const RADIO='A fighter is coming from the right.';
+    const RADIO_ANSWER='Ein Jäger kommt von rechts.';
     const WORD_LANES=[56,118,180,242,304],WORD_CLEARANCE=86;
     const ENEMY_LANES=[38,109,180,251,322];
     const ENEMY_WAVES=[[0,4],[2],[1,3],[4],[0,2,4],[1],[2,4],[0]];
@@ -164,7 +166,7 @@
     let H=540,state='idle',clock=0,score=0,life=3,xp=0,correct=0,wrong=0,invul=0;
     let ship={x:180,y:420},drag=null,keys=new Set(),enemyDelay=.4,fireDelay=0,attackDelay=2.8;
     let enemies=[],shots=[],hazards=[],particles=[],queue=[],current=null,candidates=[],pickup=null,pickupDelay=0;
-    let challenge=null,radioOffered=false,passageUntil=0,roundXp=0,answered=0,reviews=[],roundSignedIn=false;
+    let challenge=null,radioOffered=false,radioArrival=Infinity,roundXp=0,answered=0,reviews=[],roundSignedIn=false;
     const roundQuestions=new Set();
     const translations=new Map([
       ...exampleWords.map(word=>[word[1],word[0]]),
@@ -197,7 +199,7 @@
       const practiced=profile?Object.keys(profile.words).length:0;
       el('profile-status').textContent=message??(profile
         ? profile.name+' · '+profile.xp+' Lern-XP · '+practiced+(practiced===1?' Wort geübt':' Wörter geübt')
-        : profileOptions.length?'Profil antippen und PIN eingeben.':'Als Gast spielen oder den persönlichen Anmeldelink öffnen.');
+        : profileOptions.length?'Profil antippen und PIN eingeben.':'Als Gast spielen.');
     }
     function showProfileOptions(){
       const buttons=profileOptions.map(name=>{
@@ -266,6 +268,16 @@
       try{
         const response=await api('session');
         if(response.ok){setProfile(await response.json());void flushAnswers()}
+      }catch{}
+    }
+    async function loadProfileOptions(){
+      try{
+        const response=await api('profile-options');
+        if(!response.ok)return;
+        const {names}=await response.json();
+        if(!Array.isArray(names)||!names.length)return;
+        rememberProfiles(names);
+        showProfileOptions();profileStatus();
       }catch{}
     }
     async function changeProfile(action){
@@ -401,7 +413,8 @@
     function start(){
       state='play';clock=0;score=correct=wrong=invul=0;xp=profile?.xp??0;life=3;
       roundXp=answered=0;roundQuestions.clear();reviews=[];roundSignedIn=!!profile;
-      challenge=null;radioOffered=false;passageUntil=0;el('challenge').hidden=true;
+      challenge=null;radioOffered=false;radioArrival=Infinity;
+      el('challenge').hidden=true;el('radio-warning').hidden=true;
       ship={x:W/2,y:H*.8};spawned=0;wave=0;picked={standard:0,elite:0,boss:0};enemies=[];shots=[];hazards=[];particles=[];
       enemyDelay=.65;fireDelay=0;attackDelay=2.8;pickupDelay=0;
       weaponTime=weaponDeploy=muzzleTime=lean=0;shieldActive=false;coreFlight=null;dockEffect=null;shockwave=null;explosions=[];
@@ -458,7 +471,7 @@
       challenge.correct=option===challenge.solution;
       el('challenge-answers').hidden=true;
       el('challenge-feedback').textContent=challenge.explanation+
-        (challenge.kind==='radio'&&challenge.correct?' Die Passage links ist frei.':'');
+        (challenge.kind==='radio'&&challenge.correct?' Die Warnanzeige zeigt dir die Angriffsseite.':'');
       el('continue').hidden=false;el('continue').focus();
     }
     el('hear').onclick=speakRadio;
@@ -473,10 +486,11 @@
         pickupDelay=.3;
         feedback(resolved.explanation);
         takeHit();
-      }else if(resolved.correct){
-        passageUntil=clock+9;
-        feedback('Freie Passage links am Wrack.','good');
-      }else feedback(resolved.explanation);
+      }else{
+        radioArrival=clock+2.6;
+        el('radio-warning').hidden=!resolved.correct;
+        feedback(resolved.explanation,resolved.correct?'good':'');
+      }
     };
     function burst(x,y,color,count=9){
       for(let i=0;i<count;i++){
@@ -611,12 +625,19 @@
     el('start').onclick=()=>state==='paused'?resume():start();
     el('pause').onclick=()=>state==='paused'?resume():pause();
 
+    function spawnEnemy(lane,group,flank,offset=0,stagger=0){
+      const type=ENEMY_GROUPS[group];
+      const look=type.ships[picked[group]++%type.ships.length];
+      const origin=lane<W/2?-type.size:W+type.size;
+      enemies.push({x:flank?origin:lane,base:lane,y:flank?63+offset:-type.size/2-stagger,
+        age:0,speed:68,dead:false,group,look,flank,origin,aim:null,fired:false});
+    }
     function update(dt){
       clock+=dt;invul=Math.max(0,invul-dt);
       if(!radioOffered&&clock>=SEGMENT_TIME+TRANSITION_TIME){
         radioOffered=true;
         offerChallenge('radio','Funk im Trümmerfeld',RADIO,
-          [RADIO_ANSWER,'Flieg rechts am Wrack vorbei.','Flieg auf das Wrack zu.'],RADIO_ANSWER,RADIO_ANSWER);
+          [RADIO_ANSWER,'Ein Jäger kommt von links.','Ein Jäger fliegt von uns weg.'],RADIO_ANSWER,RADIO_ANSWER);
         speakRadio();
         return;
       }
@@ -655,19 +676,23 @@
         fireDelay=powered?.17:.23;muzzleTime=.07;
       }
       enemyDelay-=dt;
-      if(enemyDelay<=0&&enemies.length<8){
+      if(clock>=radioArrival&&enemies.length<8){
+        spawnEnemy(ENEMY_LANES.at(-1),'elite',true);
+        radioArrival=Infinity;
+        el('radio-warning').hidden=true;
+        enemyDelay=Math.max(enemyDelay,.7);
+      }
+      const enemyLimit=Number.isFinite(radioArrival)?7:8;
+      if(enemyDelay<=0&&enemies.length<enemyLimit){
         const safe=lane=>(!pickup||Math.abs(lane-pickup.x)>=62)
           && !enemies.some(enemy=>enemy.base===lane&&enemy.y<80);
-        const lanes=ENEMY_WAVES[wave%ENEMY_WAVES.length].map(i=>ENEMY_LANES[i]).filter(safe).slice(0,8-enemies.length);
+        const lanes=ENEMY_WAVES[wave%ENEMY_WAVES.length].map(i=>ENEMY_LANES[i]).filter(safe).slice(0,enemyLimit-enemies.length);
         if(lanes.length){
-          const group=GROUP_ORDER[spawned++%GROUP_ORDER.length],type=ENEMY_GROUPS[group];
+          const group=GROUP_ORDER[spawned++%GROUP_ORDER.length];
           lanes.forEach((lane,i)=>{
-            const look=type.ships[picked[group]++%type.ships.length];
             const stagger=lanes.length===3&&i===1?20:0;
             const flank=wave%3===0&&(lane===ENEMY_LANES[0]||lane===ENEMY_LANES.at(-1));
-            const origin=lane<W/2?-type.size:W+type.size;
-            enemies.push({x:flank?origin:lane,base:lane,y:flank?63+i*34:-type.size/2-stagger,
-              age:0,speed:68,dead:false,group,look,flank,origin,aim:null,fired:false});
+            spawnEnemy(lane,group,flank,i*34,stagger);
           });
           wave++;
           enemyDelay=lanes.length===3?2.2:lanes.length===2?1.6:1.05;
@@ -711,7 +736,7 @@
         hazard.y+=(hazard.vy??155)*dt;
         if(Math.hypot(hazard.x-ship.x,hazard.y-ship.y)<17){
           hazard.dead=true;
-          if(clock>=passageUntil||Math.abs(ship.x-PASSAGE_X)>PASSAGE_RADIUS)takeHit();
+          takeHit();
           if(state!=='play')return;
         }
       }
@@ -795,11 +820,6 @@
       debris.setDisplaySize(height/2,height).setPosition(W/2,H/2-margin*Math.cos(clock*.19))
         .setAlpha(mix*mix*(3-2*mix));
       back.clear();
-      if(clock<passageUntil){
-        const opacity=Math.min(1,passageUntil-clock);
-        back.fillStyle(0x35dec6,.14*opacity).fillRect(PASSAGE_X-PASSAGE_RADIUS,0,PASSAGE_RADIUS*2,H);
-        back.lineStyle(2,0x67ffe0,.65*opacity).strokeRect(PASSAGE_X-PASSAGE_RADIUS,0,PASSAGE_RADIUS*2,H);
-      }
       for(const star of stars){
         rect(back,star.x,(star.y*H+clock*star.speed)%H,star.r,star.r*1.65,star.speed>40?'#d8efff':'#8fafcb',.3+star.r*.35);
       }
@@ -868,6 +888,7 @@
       drawPlayer();
     }
 
+    void loadProfileOptions();
     new Phaser.Game({
       type:Phaser.WEBGL,canvas,width:W,height:H,banner:false,
       scale:{mode:Phaser.Scale.NONE},

@@ -236,9 +236,11 @@ html.iphone body { padding: 0; overflow: hidden; }
   pointer-events: none;
 }
 .iphone #wi3 .feedback {
-  left: 13%;
-  right: 13%;
-  bottom: max(var(--bottom), 6px);
+  left: 16%;
+  right: 16%;
+  /* The footer's box is the radar. Anchor the transient message just above
+     it, within the centre of the windshield, not on the instruments. */
+  bottom: calc(100% + 1.5cqw);
   padding: 4px 8px;
   border-radius: 4px;
   background: #07121bd9;
@@ -256,7 +258,7 @@ html.iphone body { padding: 0; overflow: hidden; }
   background: linear-gradient(150deg,#254752,#102530);
   box-shadow: inset 0 0 12px #42c8d126,0 0 8px #42c8d126;
 }
-.iphone #wi3 .feedback[data-kind=""] { opacity: 0; }
+.iphone #wi3 .feedback:not([data-kind]), .iphone #wi3 .feedback[data-kind=""] { opacity: 0; }
 .iphone #wi3 .feedback[data-kind="good"], .iphone #wi3 .feedback[data-kind="bad"] { opacity: 1; }
 
 /* Menus and correction use local, translucent glass; not a full-width panel.

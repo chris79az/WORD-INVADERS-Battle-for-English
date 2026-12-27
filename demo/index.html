@@ -670,6 +670,7 @@
     function pause(){
       if(state!=='play')return;
       state='paused';resetInput();el('pause').ariaLabel='Weiter';
+      if(flight)feedback('');
       overlay('Pause','Der Flug ist angehalten.','Weiter spielen');
     }
     function resume(){
@@ -684,6 +685,7 @@
     }
     function offerChallenge(kind,title,prompt,options,solution,explanation){
       state='challenge';resetInput();el('pause').disabled=true;
+      if(flight&&kind==='word')feedback('');
       challenge={kind,solution,explanation,solved:false};
       const buttons=shuffle(options).map(option=>{
         const button=document.createElement('button');

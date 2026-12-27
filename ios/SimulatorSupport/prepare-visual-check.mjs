@@ -75,6 +75,12 @@ replaceOnce('    function draw(){', `
       return valid;
     }
     function prepareDragPickup(label,x){
+      // A real next capsule cannot spawn until the prior bonus animation
+      // has finished. The frozen simulator fixture skips that delay, so
+      // clear old transient effects before showing the next capsule.
+      if(correct>0){
+        coreFlight=null;dockEffect=null;shockwave=null;explosions=[];particles=[];shots=[];
+      }
       enemies=[];hazards=[];candidates=[label];spawnWord();
       if(!pickup)throw Error('Drag fixture capsule missing');
       pickup.x=pickup.base=x;pickup.y=ship.y-DOCK_Y;

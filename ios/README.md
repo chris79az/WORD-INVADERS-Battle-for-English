@@ -120,6 +120,11 @@ Web-Demo, Kollisionen, Geschwindigkeiten, Lernlogik, HUD-/Spielfeldhöhe und Tes
 
 Nur Befunde dokumentiert; Einmal-Trigger entfernt, Workflow wieder manuell. Kein weiterer Lauf, keine App-Codeänderung, kein Merge/Upload.
 
-## Gebündelte Cockpit-Nacharbeit · 27.12.2026 (noch ungeprüft)
+## Gebündelte Cockpit-Nacharbeit · 27.12.2026 (Sichtprüfung fehlgeschlagen)
 
 Andockring optisch um 15 % verbreitert und höher dargestellt; Trefferpunkt/-radius bleiben unverändert. Wortkorrektur auf die zentrale Scheibe begrenzt, mit Scrollmöglichkeit oberhalb der unteren Streben. Ein künftiger Simulator-Lauf soll Start, Flug, Wortkorrektur und Korrektur-Feedback erfassen; dafür wird ausschließlich im separaten Simulator-Paket ein synthetischer Gast-Andockfall (Fenster/wall/Wand) über die vorhandene Kollisions- und Korrekturlogik ausgelöst. Die Startaufnahme wartet acht Sekunden auf kurzzeitige iOS-Systemmeldungen (keine Garantie). Keine Tests, kein Build, kein TestFlight; Web und Lernlogik unverändert.
+
+
+## Visuelle iOS-Abnahme · 27.12.2026
+
+**Genau ein von Christoph freigegebener [Simulator-Lauf](undefined) · fehlgeschlagen.** iPhone 17 Pro Max, iOS 26.5, Code `efe6af7`, Trigger `4b8a01b`. App und UI-Test erfolgreich gebaut. Fastlane/XCTest nahm den Start-Screenshot auf, erreichte nach dem Start-Tap jedoch innerhalb von 30 s keinen vorhandenen und aktivierten Pause-Button (CaptureScreenshots.swift:25). Ursache nicht belegt; kein Nachweis eines App-Absturzes. Der Artefakt-Schritt wurde nach Testfehler übersprungen; die Startaufnahme ist daher nicht abrufbar. Kein visueller Vergleich oder Abnahme der vier Ansichten möglich. Kein Wiederholungslauf, keine Änderung an App/Testcode, kein TestFlight. Einmal-Trigger entfernt. Nächster Vorschlag: Screenshot-Artefakte auch bei Fehlern sichern und Übergang Start/Flug im Test robuster diagnostizieren; Umsetzung und erneuter Lauf nur nach separater Freigabe.

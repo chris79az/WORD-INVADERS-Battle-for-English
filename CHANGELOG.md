@@ -6,7 +6,7 @@ Hier stehen die veröffentlichten HTML-Demos, die Entscheidungen zwischen den Ve
 
 ## Demo_V26 · Zweites Trümmerfeld
 
-- iOS-Nacharbeit gebündelt: besser sichtbarer Andockring (Trefferfläche unverändert), kompakte Wortkorrektur, vorbereitete Einzel-Simulator-Sichtprüfung mit vier Screenshots. Noch kein Build, Test oder TestFlight. [Details](ios/README.md)
+- iOS-Nacharbeit gebündelt: besser sichtbarer Andockring (Trefferfläche unverändert), kompakte Wortkorrektur, vorbereitete Einzel-Simulator-Sichtprüfung mit vier Screenshots. [Ein freigegebener Sichtlauf](undefined): Build grün, Screenshot-Sequenz beim Warten auf den Pause-Button fehlgeschlagen. Kein abrufbares Screenshot-Artefakt, keine visuelle Abnahme. Kein zweiter Lauf oder TestFlight. [Details](ios/README.md)
 
 - iOS-Kapsel, Andockring, Laser und Triebwerksflammen durch freigestellte Alpha-PNG-Sprites ersetzt; Scout-Vorschau angeglichen, Radarunterkante bündiger positioniert. Keine Änderung an Spielflächenhöhe, Lernen, Trefferfläche oder Web-Demo. [Ein separat genehmigter Simulator-Sichtlauf](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/actions/runs/52117913062) grün (Start/Flug): bündiges Radar, passende Scout-Vorschau, Kapsel ohne Etikettkante und weiche orange Effekte sichtbar; kleiner Andockring, Systemmeldung verdeckt oberen HUD im Flug. [Screenshots](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/actions/runs/52117913062/artifacts/17978963704). Kein weiterer Lauf oder TestFlight. [Grafikpaket](ios/README.md)
 

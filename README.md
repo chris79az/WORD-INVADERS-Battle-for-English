@@ -25,4 +25,4 @@ Die HTML-Demo läuft mit Phaser 4. Ab Demo_V19 kommen die 410 Schulvokabeln aus 
 
 ## Wortliste aus dem Learning-Backend
 
-Das Spiel lädt die Vokabeln über `GET /api/vocabulary`. Der Word-Invaders-Worker ruft `GET /v1/words` über das Service Binding `LEARNING_BACKEND` auf. Das Binding ist in `wrangler.jsonc` eingetragen. Das Spiel erwartet das Format `{ version, words: [{ en, de, means, unit }] }`. Profile, gemeinsame Lern-XP und Antwortspeicherung folgen später. [API-Vertrag](https://github.com/chris79az/Learning-Backend/blob/main/docs/LB5.md)
+Das Spiel lädt die Vokabeln über `GET /api/vocabulary`. Über dasselbe Service Binding zum Learning-Backend laufen die Anmeldung unter `/api/session` und das Speichern von Antworten unter `/api/answers`. Das Spiel zeigt bestätigte Lern-XP und die Zahl der geübten Wörter beim nächsten Start wieder an. [API-Vertrag](https://github.com/chris79az/Learning-Backend/blob/main/docs/LB5.md)

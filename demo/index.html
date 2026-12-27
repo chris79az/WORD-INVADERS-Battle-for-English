@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>WORD INVADERS – Battle for English | Demo_V19</title>
+<title>WORD INVADERS – Battle for English | Demo_V20</title>
 <style>body{box-sizing:border-box;margin:0;height:100vh;height:100dvh;padding:8px;padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(12px,env(safe-area-inset-bottom));padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right));background:#07101f;}</style>
 </head>
 <body>
@@ -29,6 +29,11 @@
     #wi3 .overlay h2{color:#8bf4e4;font-size:23px;margin:0;line-height:1.1}
     #wi3 .overlay p{max-width:280px;color:#e3edf8;margin:0;line-height:1.4;font-size:13px}
     #wi3 .overlay .primary{background:#77e9d2;color:#092332;border:0;padding:10px 24px}
+    #wi3 .profile{display:flex;flex-direction:column;align-items:center;gap:6px;max-width:100%}
+    #wi3 .profile[hidden],#wi3 .profile form[hidden],#wi3 .profile button[hidden]{display:none}
+    #wi3 .profile form{display:flex;justify-content:center;flex-wrap:wrap;gap:6px}
+    #wi3 .profile input{max-width:108px;padding:5px;border:1px solid #6d849b;border-radius:4px;font-size:16px}
+    #wi3 .profile input[name=pin]{max-width:66px}
     #wi3 .question{margin:8px 0 5px;min-height:42px;text-align:center;background:#142b41;border-radius:8px;padding:4px 6px}
     #wi3 .question small{display:block;font-size:11px;color:#b6c8da;line-height:1.2}
     #wi3 .question strong{font-size:20px;line-height:1.25;color:#fff}
@@ -43,7 +48,7 @@
     #wi3 .feedback[data-kind=bad]{color:#ffc1ab}
   </style>
   <div class="shell">
-    <div class="top"><span class="brand">WORD INVADERS · Demo_V19</span><button type="button" class="pause" id="w3-pause" disabled>Pause</button></div>
+    <div class="top"><span class="brand">WORD INVADERS · Demo_V20</span><button type="button" class="pause" id="w3-pause" disabled>Pause</button></div>
     <div class="score">
       <div><small>PUNKTE</small><strong id="w3-score">0</strong></div>
       <div><small>LEBEN</small><strong id="w3-life" style="color:#ff829b">♥♥♥</strong></div>
@@ -55,6 +60,15 @@
       <div class="overlay" id="w3-overlay">
         <h2 id="w3-title">Endlosflug</h2>
         <p id="w3-desc">Ziehe irgendwo im Spielfeld. Flieg weiter, solange du noch Leben hast. Sammle das richtige Wort ein: Eine Druckwelle räumt das Feld und du erhältst einen Bonus. Weiche falschen Wörtern aus.</p>
+        <div class="profile" id="w3-profile">
+          <form id="w3-login">
+            <input name="name" aria-label="Spielername" placeholder="Spielername" autocomplete="username" maxlength="40" required>
+            <input name="pin" aria-label="PIN" placeholder="PIN" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off" required>
+            <button type="submit" disabled>Anmelden</button>
+          </form>
+          <button type="button" id="w3-logout" hidden>Abmelden</button>
+          <p id="w3-profile-status" role="status">Als Gast spielen oder mit PIN anmelden.</p>
+        </div>
         <div class="ships" id="w3-ships" role="group" aria-label="Spielerschiff wählen">
           <button type="button" data-ship="scout" aria-pressed="true"><img src="../assets/ships/variants/player-scout.png" alt="">Scout</button>
           <button type="button" data-ship="heavy" aria-pressed="false"><img src="../assets/ships/variants/player-heavy.png" alt="">Kanonenboot</button>
@@ -79,7 +93,8 @@
     const clamp=(n,min,max)=>Math.max(min,Math.min(max,n));
     const random=n=>Math.random()*n;
     const exampleWords=[['Fenster','window','wall','door'],['Schule','school','street','station'],['Tasche','bag','box','book'],['Apfel','apple','orange','bread'],['Bleistift','pencil','paper','ruler'],['Garten','garden','kitchen','bedroom'],['Vogel','bird','fish','horse'],['Schlüssel','key','clock','phone'],['Wasser','water','milk','juice'],['Sonne','sun','moon','star'],['Stuhl','chair','table','bed'],['Freund','friend','teacher','brother']];
-    let words=exampleWords;
+    let words=exampleWords,catalogVersion=null,profile=null,questionId=null;
+    let syncing=false,syncTimer,changingProfile=false,pendingAnswers=[];
     const directions={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};
     const stars=Array.from({length:85},(_,i)=>({x:random(W),y:random(1),r:.45+(i%3)*.52,speed:9+(i%3)*23}));
     // Bildschlüssel → Datei; Phaser lädt alle vor dem ersten Start.
@@ -119,12 +134,101 @@
       }
       return result;
     }
+    const api=(path,method='GET',body)=>fetch('/api/'+path,{
+      method,cache:'no-store',signal:AbortSignal.timeout(6000),
+      ...(body===undefined?{}:{headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+    });
+    const queueKey=id=>'word-invaders:answers:'+id;
+    function savePending(){
+      try{
+        if(pendingAnswers.length)localStorage.setItem(queueKey(profile.id),JSON.stringify(pendingAnswers));
+        else localStorage.removeItem(queueKey(profile.id));
+      }catch{}
+    }
+    function profileStatus(message){
+      const practiced=profile?Object.keys(profile.words).length:0;
+      el('profile-status').textContent=message??(profile
+        ? profile.name+' · '+profile.xp+' Lern-XP · '+practiced+(practiced===1?' Wort geübt':' Wörter geübt')
+        : 'Als Gast spielen oder mit PIN anmelden.');
+    }
+    function setProfile(value){
+      profile=value;pendingAnswers=[];
+      if(value){
+        try{pendingAnswers=JSON.parse(localStorage.getItem(queueKey(value.id)))??[]}catch{}
+        if(!Array.isArray(pendingAnswers))pendingAnswers=[];
+        xp=value.xp;
+      }else xp=0;
+      el('login').hidden=!!value;el('logout').hidden=!value;
+      hud();profileStatus();
+    }
+    async function flushAnswers(){
+      if(syncing||changingProfile||!profile||!pendingAnswers.length)return;
+      clearTimeout(syncTimer);
+      syncing=true;
+      let notice;
+      try{
+        while(profile&&pendingAnswers.length){
+          const response=await api('answers','POST',pendingAnswers[0]);
+          if(response.status===401){
+            setProfile(null);
+            notice='Bitte erneut anmelden, um ausstehende Antworten zu speichern.';
+            break;
+          }
+          if(response.status===429||response.status>=500)throw new Error('retry');
+          if(response.ok){
+            const result=await response.json();
+            profile={...profile,xp:result.xp,words:result.words,generation:result.generation};
+            xp=profile.xp;hud();
+          }else notice='Eine Antwort konnte nicht gespeichert werden.';
+          pendingAnswers.shift();savePending();
+        }
+      }catch{
+        notice='Antworten warten auf die Verbindung.';
+        syncTimer=setTimeout(flushAnswers,5000);
+      }finally{
+        syncing=false;profileStatus(notice);
+      }
+    }
+    async function restoreProfile(){
+      try{
+        const response=await api('session');
+        if(response.ok){setProfile(await response.json());void flushAnswers()}
+      }catch{}
+    }
+    async function changeProfile(action){
+      if(changingProfile||syncing)return;
+      changingProfile=true;el('start').disabled=true;
+      el('login').querySelector('button').disabled=true;el('logout').disabled=true;
+      try{await action()}catch{profileStatus('Anmeldung gerade nicht verfügbar.')}
+      finally{
+        changingProfile=false;el('start').disabled=false;
+        el('login').querySelector('button').disabled=false;el('logout').disabled=false;
+        void flushAnswers();
+      }
+    }
+    el('login').onsubmit=event=>{
+      event.preventDefault();
+      const form=new FormData(el('login'));
+      void changeProfile(async()=>{
+        const response=await api('session','POST',{name:form.get('name'),pin:form.get('pin')});
+        el('login').elements.pin.value='';
+        if(response.ok){await restoreProfile();return}
+        profileStatus(response.status===401?'Name oder PIN stimmt nicht.'
+          :response.status===429?'Zu viele Versuche. Bitte warte fünf Minuten.':'Anmeldung gerade nicht verfügbar.');
+      });
+    };
+    el('logout').onclick=()=>void changeProfile(async()=>{
+      if(!(await api('session','DELETE')).ok)throw new Error('logout');
+      setProfile(null);
+    });
+    window.addEventListener('online',()=>void flushAnswers());
     async function loadWords(){
       feedback('Wortliste wird geladen …');
       try{
         const response=await fetch('/api/vocabulary',{signal:AbortSignal.timeout(3000)});
         if(!response.ok)throw new Error('Wortliste nicht verfügbar');
         const catalog=await response.json();
+        if(typeof catalog.version!=='string'||!catalog.version)throw new Error('Katalogversion fehlt');
         const unique=new Map();
         for(const word of catalog.words){
           if(typeof word?.en!=='string'||typeof word.de!=='string')continue;
@@ -146,12 +250,10 @@
           return [[word.de,word.en,...shuffle(wrong).slice(0,2).map(other=>other.en)]];
         });
         if(questions.length<3)throw new Error('Zu wenige eindeutige Fragen');
-        words=questions;
+        words=questions;catalogVersion=catalog.version;
         feedback('Schulvokabeln geladen');
       }catch{
         feedback('Wortliste nicht verfügbar · Beispielwörter aktiv');
-      }finally{
-        el('start').disabled=false;
       }
     }
     function feedback(text,kind=''){
@@ -175,6 +277,7 @@
       el('desc').textContent=description;
       el('start').textContent=button;
       el('ships').hidden=state==='paused';
+      el('profile').hidden=state==='paused';
       el('overlay').hidden=false;
     }
     function fitField(){
@@ -192,6 +295,7 @@
     function nextQuestion(){
       if(queue.length===0)queue=shuffle(words).filter(word=>word!==current);
       current=queue.shift();
+      questionId=profile&&catalogVersion?crypto.randomUUID():null;
       candidates=shuffle(current.slice(1));
       el('word').textContent=current[0];
     }
@@ -209,7 +313,7 @@
     }
     function resetInput(){drag=null;keys.clear()}
     function start(){
-      state='play';clock=0;score=xp=correct=wrong=invul=0;life=3;
+      state='play';clock=0;score=correct=wrong=invul=0;xp=profile?.xp??0;life=3;
       ship={x:W/2,y:H*.8};spawned=0;wave=0;picked={standard:0,elite:0,boss:0};enemies=[];shots=[];hazards=[];particles=[];
       enemyDelay=.65;fireDelay=0;attackDelay=2.8;pickupDelay=0;
       weaponTime=weaponDeploy=muzzleTime=lean=0;shieldActive=false;coreFlight=null;shockwave=null;explosions=[];
@@ -252,8 +356,13 @@
     function collectWord(){
       const {x,y,label}=pickup;
       pickup=null;pickupDelay=.65;
+      if(profile&&questionId){
+        pendingAnswers.push({questionId,kind:'practice',word:current[1].toLowerCase(),answer:label,
+          catalogVersion,occurredAt:Date.now(),generation:profile.generation});
+        questionId=null;savePending();void flushAnswers();
+      }
       if(label===current[1]){
-        score+=50;xp+=10;correct++;
+        score+=50;if(!profile)xp+=10;correct++;
         burst(x,y,'#73f8cc');
         for(const enemy of enemies)explode(enemy.x,enemy.y);
         shockwave={x,y,time:WAVE_TIME};
@@ -601,7 +710,10 @@
           for(const [key,url] of Object.entries(IMAGES))this.load.image(key,url);
         },
         create(){
-          scene=this;view=createView();fitField();void loadWords();
+          scene=this;view=createView();fitField();
+          void Promise.all([loadWords(),restoreProfile()]).finally(()=>{
+            el('start').disabled=false;el('login').querySelector('button').disabled=false;
+          });
         },
         update(time,delta){
           if(state==='play')update(Math.min(.05,Math.max(0,delta/1000)));

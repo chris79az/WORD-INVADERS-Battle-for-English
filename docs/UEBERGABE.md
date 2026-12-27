@@ -24,7 +24,7 @@
 
 | Schritt | Aufgabe |
 |---|---|
-| I1 | Umgesetzt, ungeprüft (27.12.2026): Das Spiel hält an jeder Test-Zeitmarke, bis XCTest sie ausgewertet, aufgenommen und angetippt hat. Für den Lauf nach Freigabe nur noch Workflow und Trigger aus `ec3a0a1` einsetzen. [Fehlerursache](../ios/README.md#endlosflug-scout-und-live-wortliste-nach-build-41). |
+| I1 | Umgesetzt, ungeprüft (27.12.2026): Das Spiel hält an jeder Test-Zeitmarke, bis XCTest sie ausgewertet, aufgenommen und angetippt hat. Für den Lauf nach Freigabe Workflow, Trigger und die Zeile in `project-simulator.yml` aus `ec3a0a1` einsetzen. [Fehlerursache](../ios/README.md#endlosflug-scout-und-live-wortliste-nach-build-41). |
 | I2 | Einen vollständigen Umlauf mit beiden durchziehenden Wracks und dem Zyklusübergang auf iPhone 17 Pro Max prüfen. Scout-Größe und die PNGs mitprüfen. |
 | I3 | Den bereits implementierten Endloshintergrund auf Basis des vollständigen Sichtlaufs beurteilen. |
 | I4 | Freigegebener Offline-Kurztest bestanden: Start, Touch-Ziehen, richtiges und falsches Andocken, Korrektur, Punkte, Gast-XP und Pause. Wiederholung, Backend, kleine Geräte und echte Dynamic Island sind offen. [Prüfbefund](../ios/README.md#kurze-ios-funktionsabnahme--27122026). |

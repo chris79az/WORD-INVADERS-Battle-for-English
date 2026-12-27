@@ -1,20 +1,49 @@
-# Word Invaders auf dem iPhone
+# Word Invaders · iPhone und TestFlight
 
-Die App enthält den Web-Build des jeweiligen Commits. Sie nutzt die vorhandenen Word-Invaders-Endpunkte für Wortliste, Anmeldung und Lernfortschritt. Die Web-Demo und das Backend haben eigene Veröffentlichungswege.
+**Stand 27.12.2026.** [PR #23](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/pull/23) baut auf [PR #22](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/pull/22) auf. Der aktuelle Auftrag endet bei der Dokumentation. Christoph entscheidet die weitere Lösung mit dem nächsten Agenten. Siehe [Übergabe](../docs/UEBERGABE.md).
 
-## Spielgrafiken
+## Zielbild
 
-Build 1.1 zeigte auf dem iPhone grüne Ersatzgrafiken. Das iOS-Paket bettet die Texturen jetzt als Daten-URLs ein, damit Phaser sie ohne lokale XHR-Anfragen lädt. Die Darstellung auf dem iPhone ist noch ungeprüft.
+Die [freigegebene Vorschau](Artwork/flight.png) ist ein generierter Entwurf. Sie zeigt den Sternjäger mit einer durchgehenden Weltraumszene, leuchtender Wortkapsel, türkisem Andockring und schrägen Streben bis zur Radarkonsole. Das tatsächliche Spiel braucht bewegliche Schiffe, Geschosse und Wörter, dynamische Punkte, Herzen und Lern-XP sowie lesbare Menüs und Rückmeldungen. Kameraausschnitt, Dynamic Island und Home-Geste müssen auf dem jeweiligen Gerät berücksichtigt werden. Der Entwurf enthält keine verlässlichen Sicherheitsabstände.
 
-## Vollbild-Cockpit
+## Verlauf und Befunde
 
-Der iPhone-Build nutzt `ios/Artwork/flight.png` als Quelle für die Konsolen und die beweglichen Spielgrafiken. `space.png` ist der durchgehende Sternorbit. Die Kamera füllt den Bildschirm. Die obere und untere Konsole nutzen die Sicherheitsabstände des iPhones, einschließlich Dynamic Island und Home-Geste. Die native Ansicht übermittelt die Abstände zusätzlich an die Webansicht.
+| TestFlight | Git und Upload | Beobachtung auf Christophs iPhone |
+| --- | --- | --- |
+| 1.0 (1.1) | [81e48ab](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/commit/81e48ab) · [Build](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/actions/runs/52105349206) | Das Cockpit erschien. Hintergrund, Schiffe und Kapsel zeigten grüne Phaser-Ersatzgrafiken. Text und einfache Formen blieben sichtbar. Screenshot `IMG_3171.PNG`. |
+| 1.0 (2.1) | [49d4920](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/commit/49d4920) · [Build](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/actions/runs/52107377996) | Die Spielgrafiken waren wieder sichtbar. Dunkle Balken, harte horizontale Kanten, fehlende Streben und die alten kleinen Schiffe und Geschosse wichen vom Konzept ab. Screenshot `IMG_3173.PNG` zeigt die alte Gestaltung. Die Buildnummer ist darin nicht sichtbar. |
+| 1.0 (3.1) | [0f93c63](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/commit/0f93c63) · [Build](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/actions/runs/52110140395) | `IMG_3175.PNG` bestätigt 3.1 mit „Open“ im persönlichen Team. `IMG_3174.PNG` zeigt die Wortkorrektur. Oben sitzt eine breite, künstlich wirkende Abdeckung. Die dunkle rechteckige Fläche verdeckt das Spielfeld und die Streben. Unten wiederholt sich der Radarabschluss. Das ist der letzte ausgelieferte Build. |
 
-Das Radar endet am Bildschirmrand. Die Home-Geste bleibt unterhalb der Rückmeldungen frei. Die obere Abdeckung verwendet `canopy.png`, und die Wortkorrektur dimmt die Szene zur Mitte hin ab.
+Die Bildnamen beziehen sich auf Christophs lokale Dateien. Die Bildschirmfotos liegen außerhalb des Repos. Die frühere Vermutung, Christoph habe das Update nicht installiert, war unbegründet. Der Screenshot der Wortkorrektur zeigt keinen ungestörten Flug. Wie gut das freie Spielfeld in 3.1 aussieht, bleibt offen.
 
-## TestFlight
+**Nach 3.1** änderte Commit `5b9e468` die obere Abdeckung, die Wortkorrektur und den unteren Rand. Der Stand ist nur im PR. Es gibt dazu weder eine Sichtprüfung noch einen neuen TestFlight-Build.
 
-- Persönliches Team Christoph Obenauer (`F2CT427XHH`), Bundle-ID `de.obenauer.WordInvaders`, Apple-App-ID `6852725085`, interne Gruppe „Word Invaders Intern“.
-- GitHub Actions benötigt die Repository-Secrets `ASC_KEY_ID`, `ASC_ISSUER_ID` und `ASC_KEY` (Inhalt der privaten .p8-Datei). Nur Zugangsdaten des persönlichen Teams verwenden.
-- Der Workflow läuft auf `codex/ios-testflight`. Eine Änderung an `ios/submit-testflight.txt` löst das Archivieren und Hochladen aus. Vor jedem Upload Christophs Freigabe einholen. Die Signatur und die Bundle-ID müssen zur persönlichen App passen.
-- Nach der Verarbeitung bei Apple den Build der internen Gruppe zuordnen. Tests und Einladungen brauchen eine eigene Freigabe.
+## Ursachen und Grenzen
+
+- **Bildausfall in 1.1.** Phaser lud die Spieltexturen über lokale Dateianfragen in WKWebView. Das ist die vermutete Ursache. Seit `ad3e9dd` bettet [package-game.mjs](package-game.mjs) die Bilder als Daten-URLs ein. Die Demo blockiert den Start bei fehlenden Texturen. Die wiederhergestellte Darstellung in 2.1 ist sichtbar. Ein isolierter Ursachenbeweis fehlt.
+- **Gestaltung.** Die Umsetzung nutzte ein fertiges Bild als Quelle für Konsole, Streben und Sprites. Das erzeugt harte Übergänge, wenn getrennte Teile unterschiedlich skaliert oder verschoben werden. Der Hintergrund kann sich gegenüber den im Motiv enthaltenen Ausschnitten bewegen. Der Entwurf war keine Aufnahme der laufenden App.
+- **Doppeltes Radar in 3.1.** Das untere Konsolenbild endete oberhalb des Home-Bereichs. Ein zusätzliches CSS-Pseudoelement zeichnete dort denselben unteren Bildausschnitt erneut. `5b9e468` entfernt die zweite Zeichnung und legt die Rückmeldung oberhalb der Home-Geste ab.
+- **Korrektur und Kamera.** Die deckende Dialogfläche überlagerte das Spielfeld und die Streben. Der letzte Commit nutzt eine radiale Abdunklung und kantige Antworten. Die obere Abdeckung verwendet jetzt [canopy.png](Artwork/canopy.png). Ausrichtung, Kontrast, Textlängen und tatsächliche Abstände sind offen.
+- **Qualitätssicherung.** GitHub und Apple bestätigten Archivierung, Signierung, Upload und Verarbeitung. Es gab vor den Uploads keine visuelle Prüfung der laufenden iOS-App. Der Agent hatte keinen direkten Zugriff auf Christophs iPhone. Die Screenshots von Christoph sind die bisherigen Gerätebefunde. Einzelne erfolgreiche Builds belegen weder ein funktionierendes Layout noch korrekte Spielmechanik.
+
+## Technischer Einstieg
+
+- [Web-Demo](../demo/index.html) mit Phaser 4 und WebGL. [Web-Build](../scripts/build.mjs) erzeugt `dist/`. [iOS-Paket](package-game.mjs) kopiert den Build nach `ios/Game/`, bettet Texturen ein und ergänzt [cockpit.css](cockpit.css) sowie [flight.js](flight.js). `ios/Game/` ist generiert.
+- [SwiftUI und WKWebView](App/WordInvaders.swift) laden das lokale Spiel. Die native Ansicht übermittelt die sicheren Bildschirmabstände. [GameAPI.swift](App/GameAPI.swift) verbindet die App mit den vorhandenen Word-Invaders-Endpunkten für Wortliste, Profil, Anmeldung und Antworten. Keine Backend-Änderungen.
+- [flight.js](flight.js) schneidet Scout, Standardgegner und Kapsel aus [flight.png](Artwork/flight.png) aus. [space.png](Artwork/space.png) ist der Hintergrund für den Sternorbit. [cockpit.css](cockpit.css) platziert Konsolen und Streben. Die Kamera füllt den Bildschirm, die Spiellogik benutzt den nutzbaren Bereich zwischen den Instrumenten.
+- [XcodeGen-Projekt](project.yml) und [GitHub Actions](../.github/workflows/ios-testflight.yml) bauen auf einem macOS-Runner. Christoph arbeitet unter Windows ohne eigenes Mac-Gerät. Das BMW-Repo diente als Vorlage. Alle Änderungen gehören ins bestehende Word-Invaders-Repo.
+
+## Vorschlag für die Besprechung
+
+1. Architekturentscheidung mit Christoph abstimmen. Die bisherige Bildzerlegung durch einen transparenten Rahmen ohne eingebauten Sternenhimmel, Zahlen oder Wörter ersetzen. Das Spiel rendert die Welt durchgehend. Die Instrumente und Dialoge haben eigene dynamische Ebenen.
+2. Einen separaten, manuell gestarteten Simulator-Workflow auf GitHub planen. Er soll das gleiche iOS-Paket ohne Upload bauen und Screenshots als Artefakte liefern. Dafür fehlt bisher die Umsetzung und die Testfreigabe.
+3. Vor einem weiteren Upload die tatsächliche App mit der Vorschau vergleichen. Erst danach über ein neues TestFlight-Paket entscheiden.
+
+**Prüfumfang nach Freigabe:** Start, Flug, Pause und Wortkorrektur auf einem iPhone mit Dynamic Island und einem kleineren Display. Sichere Abstände, durchgehender Hintergrund, Radar ohne Wiederholung, sichtbare Streben, lange Wörter, Herzen, Schüsse und Andockring prüfen. Die Steuerung muss bis zu den sichtbaren Grenzen passen. Auch Übergänge ins Trümmerfeld, falsche Treffer, Wiederholung, Gastmodus, PIN-Anmeldung und gespeicherter Fortschritt sind offen. Keine produktiven Kinderprofile als Testdaten verwenden. Ein Simulator ersetzt die Geräteprüfung nicht.
+
+## TestFlight und Zugriff
+
+- Ausschließlich das persönliche Team **Christoph Obenauer** (`F2CT427XHH`), Bundle-ID `de.obenauer.WordInvaders`, App-ID `6852725085`. [Word Invaders Intern](https://appstoreconnect.apple.com/teams/dd53278f-ee14-4444-bef6-007ecd84f6db/apps/6852725085/testflight/groups/d33794b3-e8ca-418c-b955-f204b7725d97) hat automatische Verteilung und Christoph als internen Tester. **AUTEC ist ausgeschlossen.**
+- Der Workflow verwendet die GitHub-Secrets `ASC_KEY_ID`, `ASC_ISSUER_ID` und `ASC_KEY`. Der persönliche Teamschlüssel hat Administratorrechte. Die private .p8-Datei wurde lokal heruntergeladen. Keine Schlüsselwerte, PINs oder privaten Daten in Git, Logs oder Übergaben aufnehmen.
+- **Eine Änderung an `ios/submit-testflight.txt` auf `codex/ios-testflight` löst einen echten Upload aus.** Der manuelle Workflow kann ebenfalls hochladen. Beide Wege brauchen eine eigene ausdrückliche Freigabe. Die Signatur und Bundle-ID werden vor dem Export geprüft. GitHub-Status und Apples Verarbeitung getrennt kontrollieren.
+- Apple meldete die SDK-Warnung 90725 für künftige Uploads. Laut Apple wird ab April 2027 das iOS-27-SDK benötigt. Build 3.1 wurde akzeptiert. Kein öffentlicher App-Store-Release.

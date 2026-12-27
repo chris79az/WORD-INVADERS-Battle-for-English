@@ -1,11 +1,20 @@
 # Übergabe · WORD INVADERS – Battle for English
 
-- `main` und [Live-Demo](https://word-invaders-battle-for-english.sjczg55sg8.workers.dev/) stehen auf Demo_V25. Andockanimation und Wortlesbarkeit sind ungeprüft. Funk ist aus.
-- `codex/demo-v26` enthält das Sternjäger-Cockpit, das zweite Trümmerfeld, längere Überblendungen und die deutsche Wortkorrektur mit Rückmeldung. Die Themenrätsel nutzen nur Wörter mit zwei passenden Alternativen. Die Zahl der spielbaren Wörter ist offen. Alles ist ungeprüft. Jeder Test, der Merge und die Veröffentlichung brauchen jeweils Christophs ausdrückliche Freigabe.
-- [Learning-Backend](https://github.com/chris79az/Learning-Backend/blob/main/docs/UEBERGABE.md) liefert 410 Vokabeln, PIN-Anmeldung, Lernfortschritt und Elternbereich. Für Backend und Walldorf gibt es keinen Änderungsauftrag.
+**Stand 27.12.2026 · Arbeit pausiert.** Christoph möchte zuerst mit dem nächsten Agenten die Lösung besprechen. Der Auftrag umfasst die Dokumentation. Für Umsetzung, jeden Test (auch Simulator, Browser und Gerät), Merge und Veröffentlichung sind jeweils eigene ausdrückliche Freigaben erforderlich. Das gilt auch für TestFlight.
 
-- `codex/ios-testflight` baut auf V26 auf. Apple-Team Christoph Obenauer (`F2CT427XHH`), Bundle-ID `de.obenauer.WordInvaders`, App-ID `6852725085`, Gruppe „Word Invaders Intern“. [iOS-Ablauf](../ios/README.md) · Upload, Tests und Einladungen getrennt freigeben.
+## Git und Live-Stand
 
-- TestFlight 2.1 zeigte die Spielgrafiken wieder. Build 3.1 zeigte eine doppelte Radarunterkante und eine rechteckige Korrekturfläche. Im iOS-PR sind beide korrigiert und die obere Abdeckung überarbeitet. Sichtprüfung und neuer Upload stehen aus.
+- [Word Invaders](https://github.com/chris79az/WORD-INVADERS-Battle-for-English) · `main` (`ed9ca6a`) und [Cloudflare](https://word-invaders-battle-for-english.sjczg55sg8.workers.dev/) stehen auf Demo_V25. Funksprüche sind aus. Andockanimation und Wortlesbarkeit sind ungeprüft.
+- [PR #22](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/pull/22) · `codex/demo-v26` (`9299530`) → `main`. Zweites Trümmerfeld, längere Überblendungen, Themenrätsel, deutsche Wortkorrektur mit Rückmeldung und erste Cockpitfassung. Die Zahl der spielbaren Katalogwörter ist offen. Der Web-PR ist ungetestet.
+- [PR #23](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/pull/23) · `codex/ios-testflight` → `codex/demo-v26`. iPhone-Projekt, GitHub Actions und iOS-Grafiken im selben Repo. Beide PRs sind Entwürfe. Der letzte Code-Commit `5b9e468` ist **ungetestet und nicht hochgeladen**.
+- [Learning-Backend](https://github.com/chris79az/Learning-Backend/blob/main/docs/UEBERGABE.md) · 410 Schulvokabeln, PIN-Anmeldung, Lernfortschritt und Elternbereich sind live. Kein Auftrag für Backend, Walldorf, BMW-Repo oder AUTEC.
+
+## iPhone · Stand und offene Fehler
+
+**TestFlight 1.0 (3.1)** ist der letzte ausgelieferte Build. Christoph hat die Installation mit Screenshot bestätigt. Die App läuft, das Cockpit verfehlt die Vorlage. Der bisherige Ansatz zerlegt ein fertiges Motiv in Ausschnitte. Sie treffen auf unterschiedliche Bildschirmbereiche und erzeugen sichtbare Kanten und Wiederholungen. Die Upload-Erfolge belegten keine korrekte Darstellung.
+
+Die [iOS-Übergabe](../ios/README.md) enthält den Verlauf aller Builds, die Bildbefunde, den technischen Aufbau und die offenen Prüfungen. Vor jeder Arbeit die [Arbeitsregeln](../AGENTS.md), [Roadmap](ROADMAP.md) und die Regeln und Pläne des Learning-Backends auf `main` lesen.
+
+**Vorschlag zur Besprechung:** Phaser für die Spiellogik behalten. Eine durchgehende Spielfläche mit einem transparenten Cockpitrahmen und separaten, dynamischen Anzeigen gestalten. Vor einem weiteren Upload die laufende App im iPhone-Simulator über GitHub Actions mit der Vorlage vergleichen. Umsetzung und Tests stehen zur Entscheidung.
 
 **Tokens sparen:** Lies zuerst die Arbeitsregeln und aktuellen Pläne beider Repos. Beschränke weitere Lektüre auf die betroffenen Codeabschnitte und Dokumente. Halte Tool-Ausgaben kurz und frage den Veröffentlichungsstatus direkt bei Cloudflare in größeren Abständen ab. Vermeide wiederholte Abfragen und halte die nächste Übergabe knapp.

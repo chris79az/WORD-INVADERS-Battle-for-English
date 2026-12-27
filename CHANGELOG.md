@@ -12,8 +12,8 @@ Hier stehen die veröffentlichten HTML-Demos, die Entscheidungen zwischen den Ve
 - Die Hintergründe bewegen sich gemeinsam und überblenden fünf Sekunden lang.
 - Das Sternjäger-Cockpit zeigt Punkte, Leben, Lern-XP und das gesuchte Wort über dem Spielfeld. Unten sitzt die Radarkonsole mit der Spielrückmeldung.
 - Die iPhone-App bindet Spieltexturen direkt ein. Fehlen Grafiken, zeigt die Demo eine Fehlermeldung vor dem Start.
-- iPhone: Das Vollbild-Cockpit nutzt die sicheren Bildschirmabstände für die Instrumente. Der Sternorbit reicht hinter die seitlichen Streben. Scout, Standardgegner, Wortkapsel und Schüsse folgen dem freigegebenen Entwurf.
-- Nach der Sichtprüfung von Build 3.1 endet das Radar direkt am Bildschirmrand. Die Wortkorrektur erhält eine weiche Abdunklung und kantige Antwortfelder. Die neue Fassung ist ungeprüft.
+- TestFlight 1.1 zeigte grüne Platzhalter. In 2.1 waren die Grafiken sichtbar, mit harten Kanten und dunklen Balken. Build 3.1 führte die Vollbild-Kamera, neue Spielgrafiken und die seitlichen Streben ein.
+- Build 3.1 zeigte eine doppelte Radarunterkante und eine rechteckige Korrekturfläche. Die Anpassungen in `5b9e468` sind ungeprüft und nicht hochgeladen. [Befunde und nächste Entscheidung](ios/README.md)
 
 ## Demo_V25 · Andocken und Wortfeld
 

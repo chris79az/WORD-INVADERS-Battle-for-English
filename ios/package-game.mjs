@@ -13,7 +13,7 @@ const page = readFileSync(html, 'utf8').replaceAll('../assets/', 'assets/');
 // WKWebView can load CSS images from file://, but Phaser's XHR texture loader
 // cannot reliably read local files. Data URLs use Phaser's image-element path.
 const textures = {};
-const cssOnly = new Set(['assets/cockpit/canopy.png', 'assets/cockpit/hud-frame.png', 'assets/cockpit/radar-frame.png']);
+const cssOnly = new Set(['assets/cockpit/canopy.png', 'assets/cockpit/hud-frame.png', 'assets/cockpit/radar-frame.png', 'assets/cockpit/space.png']);
 function embedTextures(directory) {
   for (const entry of readdirSync(join(game, directory), { withFileTypes: true })) {
     const path = directory + '/' + entry.name;

@@ -44,6 +44,11 @@ html.iphone body { padding: 0; overflow: hidden; }
 }
 .iphone #wi3 .ios-brand {
   min-height: max(44px,9.5cqw);
+  position: relative;
+  isolation: isolate;
+  justify-self: center;
+  width: min(60%,260px);
+  padding: 3px 8px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -52,10 +57,29 @@ html.iphone body { padding: 0; overflow: hidden; }
   font-style: italic;
   font-size: clamp(16px,5cqw,23px);
   line-height: .96;
-  letter-spacing: -.025em;
   color: #e7f2f7;
   text-shadow: 0 2px 0 #53646f,0 3px 6px #000;
+  letter-spacing: -.035em;
   pointer-events: none;
+}
+/* Connect the logo to the instrument frame with a compact metal/glass rail.
+   The safe area remains open; no additional height is reserved. */
+.iphone #wi3 .ios-brand::before,
+.iphone #wi3 .ios-brand::after {
+  content: "";
+  position: absolute;
+  clip-path: polygon(8% 0,92% 0,100% 34%,95% 100%,5% 100%,0 34%);
+  pointer-events: none;
+}
+.iphone #wi3 .ios-brand::before {
+  inset: 0 0 -2px;
+  background: linear-gradient(155deg,#718c9c 0%,#172b39 28%,#527285 52%,#26323a 78%,#54c3d1 100%);
+  z-index: -2;
+}
+.iphone #wi3 .ios-brand::after {
+  inset: 2px 3px 0;
+  background: linear-gradient(170deg,#10212c 0%,#06111a 60%,#0b2732 100%);
+  z-index: -1;
 }
 .iphone #wi3 .ios-brand strong {
   color: #ffc43a;
@@ -219,6 +243,18 @@ html.iphone body { padding: 0; overflow: hidden; }
   border-radius: 4px;
   background: #07121bd9;
   pointer-events: none;
+}
+.iphone #wi3 .ships button {
+  min-width: max(90px,25cqw);
+  border: 1px solid #527481;
+  border-radius: 4px;
+  background: linear-gradient(150deg,#1c3441c9,#071623ed);
+  box-shadow: inset 0 1px 0 #8ba0ae50;
+}
+.iphone #wi3 .ships button[aria-pressed=true] {
+  border: 2px solid #6be8eb;
+  background: linear-gradient(150deg,#254752,#102530);
+  box-shadow: inset 0 0 12px #42c8d126,0 0 8px #42c8d126;
 }
 .iphone #wi3 .feedback[data-kind=""] { opacity: 0; }
 .iphone #wi3 .feedback[data-kind="good"], .iphone #wi3 .feedback[data-kind="bad"] { opacity: 1; }

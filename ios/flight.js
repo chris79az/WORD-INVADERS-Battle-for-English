@@ -7,7 +7,11 @@ window.iphoneFlight = {
     'flight-laser-orange': 'assets/cockpit/laser-orange.png',
     'flight-laser-cyan': 'assets/cockpit/laser-cyan.png',
     'flight-exhaust-orange': 'assets/cockpit/exhaust-orange.png',
-    'flight-exhaust-cyan': 'assets/cockpit/exhaust-cyan.png'
+    'flight-exhaust-cyan': 'assets/cockpit/exhaust-cyan.png',
+    'flight-capital': 'assets/cockpit/capital.webp',
+    'flight-station': 'assets/cockpit/station.webp',
+    'flight-explorer': 'assets/cockpit/explorer.webp',
+    'flight-wreckage': 'assets/cockpit/wreckage.webp'
   },
 
   prepare(scene) {
@@ -48,46 +52,66 @@ window.iphoneFlight = {
     capsule.add('shell', 0, 0, 0, source.width, source.height);
   },
 
-  createScenery(scene, width) {
-    const objects = [];
-    for (const [arrival, side, hull, trim] of [
-      [10, 1, 0x273b4d, 0x6096ae],
-      [46, -1, 0x283244, 0x9e795c]
-    ]) {
-      const station = scene.add.graphics().setDepth(-2).setScale(-side, 1);
-      station.fillStyle(hull).fillPoints([
-        [0, -88], [23, -75], [53, -41], [64, -7], [47, 28],
-        [57, 48], [29, 81], [0, 90]
-      ].map(([x, y]) => ({ x, y })), true);
-      station.lineStyle(3, trim).strokePoints([
-        { x: 0, y: -84 }, { x: 23, y: -71 }, { x: 49, y: -38 },
-        { x: 59, y: -8 }, { x: 43, y: 29 }, { x: 53, y: 49 },
-        { x: 28, y: 77 }, { x: 0, y: 84 }
-      ]);
-      for (let rib = 0; rib < 5; rib++) {
-        station.fillStyle(0x121e2c).fillRect(0, -44 + rib * 13, 30, 8);
-        station.fillStyle(trim).fillRect(29, -43 + rib * 13, 12, 3);
-      }
-      objects.push({ object: station, x: side > 0 ? width : 0, arrival, speed: 59, extent: 92 });
+  sceneryPeriod: 108,
 
-      for (const [delay, gap, size] of [[-3, 54, 7], [0, 71, 8], [2, 29, 11], [4, 57, 10], [6, 39, 6]]) {
-        const rock = scene.add.graphics().setDepth(-2);
-        rock.fillStyle(hull).fillTriangle(-size, 0, -size / 4, -size, size, size / 3);
-        rock.fillStyle(trim).fillTriangle(-size, 0, -size / 4, -size, size / 2, -size / 4);
-        objects.push({
-          object: rock, x: side > 0 ? width - gap : gap,
-          arrival: arrival + delay, speed: 75 + size, extent: size
-        });
-      }
-    }
-    return objects;
+  // Three reusable tiles. Adjacent tiles mirror vertically, so their shared
+  // edges carry exactly the same pixels. The scroll is independent of the
+  // scenery cycle; resetting a prop never resets the sky.
+  createSky(scene, orbit) {
+    return [orbit, scene.add.image(0, 0, 'orbit'), scene.add.image(0, 0, 'orbit')]
+      .map(image => image.setDepth(-3));
   },
 
-  moveScenery(objects, clock, top, height, period) {
+  skyTileHeight(width, height) {
+    return Math.max(width * 1.5, height * .54);
+  },
+
+  moveSky(tiles, clock, top, height, width) {
+    const tileHeight = this.skyTileHeight(width, height);
+    const scroll = clock * 7;
+    const row = Math.floor(scroll / tileHeight);
+    const offset = scroll - row * tileHeight;
+    const displayWidth = Math.max(width + 1, tileHeight * 2 / 3);
+    tiles.forEach((image, i) => {
+      const lane = i - 1;
+      image.setFlipY(Math.abs(row - lane) % 2 === 1)
+        .setDisplaySize(displayWidth, tileHeight + .6)
+        .setPosition(width / 2, offset + (lane + .5) * tileHeight - top);
+    });
+  },
+
+  // Decorative props only: no collision bodies, no obstruction of gameplay.
+  // Large slow ships pass on alternating edges; loose wreckage is faster.
+  // Each object is recycled only beyond the visible screen and mirrored on
+  // alternate cycles, so the flight has no full-screen cuts or obvious loop.
+  createScenery(scene, width) {
+    const entries = [
+      ['capital', 'flight-capital', 2, .14, .59, 52, .78, -2],
+      ['station', 'flight-station', 25, .88, .66, 35, .72, -2],
+      ['explorer', 'flight-explorer', 59, .15, .55, 48, .82, -2],
+      ['wreckage-a', 'flight-wreckage', 16, .91, .27, 85, .72, -1.7],
+      ['wreckage-b', 'flight-wreckage', 45, .08, .23, 91, .68, -1.7],
+      ['wreckage-c', 'flight-wreckage', 83, .87, .43, 74, .82, -1.7],
+      ['wreckage-d', 'flight-wreckage', 95, .09, .20, 92, .68, -1.7]
+    ];
+    return entries.map(([id, key, arrival, lane, size, speed, opacity, depth]) => {
+      const object = scene.add.image(0, 0, key).setDepth(depth).setAlpha(opacity);
+      const w = width * size, h = w * object.height / object.width;
+      object.setDisplaySize(w, h).setVisible(false);
+      return { id, object, x: width * lane, arrival, speed, extent: h / 2 + 3 };
+    });
+  },
+
+  moveScenery(objects, clock, top, height, width) {
+    const period = this.sceneryPeriod;
     for (const { object, x, arrival, speed, extent } of objects) {
-      const age = (clock + period - arrival) % period;
+      const cycle = Math.floor((clock - arrival) / period);
+      const age = clock - arrival - cycle * period;
       const y = age * speed - extent;
-      object.setVisible(y < height + extent).setPosition(x, y - top);
+      const mirrored = Math.abs(cycle) % 2 === 1;
+      object.setFlipX(mirrored)
+        .setVisible(y < height + extent)
+        .setPosition(mirrored ? width - x : x, y - top);
     }
   },
 

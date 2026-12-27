@@ -1,6 +1,6 @@
 # Übergabe · WORD INVADERS – Battle for English
 
-**Stand 27.12.2026 · Arbeit pausiert.** Nächster Agent: zuerst Arbeitsregeln und Stand lesen, dann mit Christoph besprechen. Keine weiteren Änderungen, Tests, Simulator-Läufe, Builds, Uploads, Merges oder Veröffentlichungen ohne seine ausdrückliche Freigabe. Tokens sparen – nur betroffene Dateien und einen Lauf pro freigegebenem Prüfauftrag.
+**Stand 27.12.2026 · Christoph hat Parallax, Cockpit-Nacharbeit, zwei Sichtläufe und bei bestandener Abnahme internen TestFlight-Upload freigegeben.** Nächster Agent: zuerst Arbeitsregeln und Stand lesen, dann mit Christoph besprechen. Keine weiteren Änderungen, Tests, Simulator-Läufe, Builds, Uploads, Merges oder Veröffentlichungen ohne seine ausdrückliche Freigabe. Tokens sparen – nur betroffene Dateien und einen Lauf pro freigegebenem Prüfauftrag.
 
 ## 1. Einstieg und Git-Stand
 
@@ -41,3 +41,10 @@ Die erweiterten Themengruppen ermöglichen lokal mit der gespeicherten Schulwort
 GitHub-Lese- und Schreibzugriff auf den Arbeitsbranch wurde bestätigt. Der Apple-Upload über den bestehenden GitHub-Workflow für das persönliche Team funktionierte. Der direkte Browserzugang zu App Store Connect ist durch eine gespeicherte Berechtigung gesperrt. Cloudflare-Wrangler konnte den Worker lesen; der OAuth-Token meldete Workers- und D1-Schreibrechte. Diese Rechte ersetzen keine Freigabe für Änderungen, Deployments oder produktive D1-Abfragen.
 
 **Ziel:** spielbare, zuverlässige iPhone-App statt endloser kosmetischer Iterationen. Status und Prüfergebnis knapp sichern, keine Wiederholung bereits erledigter Analysen.
+
+
+## Aktuelles Arbeitspaket (nach Upload 5.2)
+
+iOS-Endlosflug: neuer dunkler Nebel-Hintergrund (drei gespiegelte, nahtarm durchlaufende Kacheln), bewegte Sterne und getrennte, dekorative Großschiffe/Stationen/Wrackteile. Objektumlauf 108 s, Seitenwechsel je Umlauf, keine Kollisionen. Eigenständige Originalentwürfe statt nachgebauter Filmobjekte. Cockpit-Logo in kompakten Metallrahmen integriert; Schiffsauswahl in passendem Glasstil, keine zusätzliche Spielfeldreserve. Scout, Lernmechanik und Web-Demo unverändert. Sichtlauf mit sechs Zeitmarken inklusive Umlaufwechsel und Wortkorrektur, Feedback und Pause vorbereitet; noch ungeprüft.
+
+Ausgangsbranch `5a5cd1f`: [Upload 5.2](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/actions/runs/52134649557) erfolgreich; kein Nachweis der Installation auf Gerät. Aktueller Sichtlauf folgt, kein Upload ohne bestandene Sicht-/Funktionsprüfung.

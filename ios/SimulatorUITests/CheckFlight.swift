@@ -13,33 +13,61 @@ final class CheckFlight: XCTestCase {
             attachment.lifetime = .keepAlways
             add(attachment)
         }
+        func ready(_ element: XCUIElement, _ name: String) -> Bool {
+            let expectation = XCTNSPredicateExpectation(
+                predicate: NSPredicate(format: "exists == true AND enabled == true AND hittable == true"),
+                object: element
+            )
+            if XCTWaiter.wait(for: [expectation], timeout: 20) != .completed {
+                capture("Fehler-" + name)
+                XCTFail("Nicht bereit: " + name)
+                return false
+            }
+            return true
+        }
 
         let start = app.buttons["Spiel starten"].firstMatch
-        let ready = XCTNSPredicateExpectation(
-            predicate: NSPredicate(format: "exists == true AND enabled == true AND hittable == true"),
-            object: start
-        )
-        XCTAssertEqual(XCTWaiter.wait(for: [ready], timeout: 20), .completed, "Spielstart muss bereit sein")
+        guard ready(start, "Start") else { return }
         capture("00-Start")
         start.tap()
 
         for checkpoint in [
-            "01-Orbit", "02-Rechts-einflug", "03-Rechts-vorbei", "04-Freier-Orbit",
-            "05-Links-einflug", "06-Links-vorbei", "07-Neuer-Umlauf"
+            "01-Orbit", "02-Grosskampfschiff", "03-Orbitalstation",
+            "04-Forschungskreuzer", "05-Truemmer", "06-Neuer-Umlauf"
         ] {
             let status = app.buttons.matching(NSPredicate(
                 format: "label == %@ OR label BEGINSWITH %@", checkpoint, "Sichtprüfung fehlgeschlagen:"
             )).firstMatch
-            guard status.waitForExistence(timeout: 32) else {
+            guard status.waitForExistence(timeout: 20) else {
                 capture("Fehler-" + checkpoint)
                 XCTFail("Zeitmarke nicht erreicht: " + checkpoint)
                 return
             }
-            // Erst auswerten, dann aufnehmen; das Antippen lässt das Spiel weiterlaufen.
             let label = status.label
             capture(checkpoint)
             XCTAssertEqual(label, checkpoint)
             status.tap()
         }
+
+        let answer = app.buttons["Wand"].firstMatch
+        guard ready(answer, "Wortkorrektur") else { return }
+        capture("07-Wortkorrektur")
+        let wrong = app.buttons["Tür"].firstMatch
+        guard ready(wrong, "Falsche-Antwort") else { return }
+        wrong.tap()
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "Noch nicht richtig")).firstMatch.waitForExistence(timeout: 5))
+        answer.tap()
+        let resume = app.buttons["Weiterfliegen"].firstMatch
+        guard ready(resume, "Feedback") else { return }
+        capture("08-Korrektur-Feedback")
+        resume.tap()
+        let pause = app.buttons["Pause"].firstMatch
+        guard ready(pause, "Pause") else { return }
+        pause.tap()
+        let continueButton = app.buttons["Weiter spielen"].firstMatch
+        guard ready(continueButton, "Fortsetzen") else { return }
+        capture("09-Pause")
+        continueButton.tap()
+        guard ready(pause, "Flug-fortgesetzt") else { return }
     }
 }

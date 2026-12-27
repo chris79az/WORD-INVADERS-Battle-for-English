@@ -194,7 +194,7 @@
       core:'../assets/pickups/word-energy-core.png'};
     if(flight){
       IMAGES['flight-art']='assets/cockpit/flight.png';
-      IMAGES.orbit='assets/cockpit/space.png';
+      IMAGES.orbit='assets/cockpit/nebula.webp';
       Object.assign(IMAGES,flight.images);
     }else IMAGES.debris='assets/v22/truemmerfeld.webp';
     const sprite=name=>{IMAGES[name]='../assets/ships/variants/'+name+'.png';return name};
@@ -1049,6 +1049,7 @@
     function createView(){
       const add=scene.add;
       const orbit=add.image(0,0,'orbit').setDepth(-3);
+      const sky=flight?flight.createSky(scene,orbit):null;
       const debris=flight?null:add.image(0,0,'debris').setDepth(-2);
       const secondField=flight?null:drawSecondField(add.graphics().setDepth(-2));
       const scenery=flight?.createScenery(scene,W);
@@ -1067,7 +1068,7 @@
       const exhaust=flight?[0,1].map(()=>add.image(0,0,'flight-exhaust-orange').setOrigin(.5,0).setVisible(false)):[];
       const hull=add.image(0,0,PLAYER_SHIPS[playerShip].sprite),damage=add.graphics();
       const player=add.container(ship.x,ship.y,[flames,...exhaust,...cannons,hull,damage]).setDepth(5);
-      return {orbit,debris,secondField,scenery,back,mid,fx,word,label,frame,dock,ring,core,opening,flames,exhaust,cannons,hull,damage,player,enemies:[],shotSprites:[]};
+      return {orbit,sky,debris,secondField,scenery,back,mid,fx,word,label,frame,dock,ring,core,opening,flames,exhaust,cannons,hull,damage,player,enemies:[],shotSprites:[]};
     }
     function drawPlayer(){
       const hull=PLAYER_SHIPS[playerShip],{flames,cannons,damage,player}=view;
@@ -1118,12 +1119,10 @@
       if(invul>.86)damage.lineStyle(2,0xffc279,.69).strokeCircle(0,0,24);
     }
     function draw(){
-      const {orbit,debris,secondField,scenery,back,mid,fx,word,frame,dock}=view;
+      const {orbit,sky,debris,secondField,scenery,back,mid,fx,word,frame,dock}=view;
       if(flight){
-        const skyHeight=Math.max(screenHeight,W*1846/852)*1.04;
-        const drift=(skyHeight-screenHeight)*.5*Math.sin(clock*.12);
-        orbit.setDisplaySize(skyHeight*852/1846,skyHeight).setPosition(W/2,screenHeight/2-screenTop+drift);
-        flight.moveScenery(scenery,clock,screenTop,screenHeight,4*SEGMENT_TIME);
+        flight.moveSky(sky,clock,screenTop,screenHeight,W);
+        flight.moveScenery(scenery,clock,screenTop,screenHeight,W);
       }else{
         const phase=clock%(2*SEGMENT_TIME);
         // Die Überblendung liegt mittig auf der Grenze zwischen zwei Abschnitten.

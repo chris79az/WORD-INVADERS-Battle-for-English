@@ -34,6 +34,8 @@ Die erweiterten Themengruppen ermöglichen lokal mit der gespeicherten Schulwort
 
 [Aktueller Stand und Übergabe](UEBERGABE.md) · [Prüfkriterien](ABNAHME.md#ios-simulator-und-funktionsabnahme). Keine Arbeit am Learning-Backend, Walldorf, BMW oder AUTEC.
 
+**Aktuelles Paket:** Original-Parallax-Kulisse und kompakter Cockpit-Logo-Rahmen; nach zwei jeweils freigegebenen Sichtläufen und bestandener Abnahme neuer interner TestFlight-Build. Ausgangspunkt: Upload 1.0 (5.2), [GitHub](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/actions/runs/52134649557).
+
 ## Freigabepolitik
 - Tests nur nach ausdrücklicher Freigabe durch Christoph, auch nach einem Deployment. Die laufende Cloudflare-Bereitstellung kann über ihren Status verfolgt werden. [Arbeitsregeln](../AGENTS.md)
 - Die Schritte 1–4 beschreiben die ursprüngliche Grundlagenphase. Der aktuelle Demo-Auftrag steht im Abschnitt oben.

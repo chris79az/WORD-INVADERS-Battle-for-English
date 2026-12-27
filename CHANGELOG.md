@@ -6,6 +6,8 @@ Hier stehen die veröffentlichten HTML-Demos, die Entscheidungen zwischen den Ve
 
 ## Demo_V26 · Zweites Trümmerfeld
 
+- iOS-Endlosflug: neuer dunkler Nebel-Hintergrund (drei gespiegelte, nahtarm durchlaufende Kacheln), bewegte Sterne und getrennte, dekorative Großschiffe/Stationen/Wrackteile. Objektumlauf 108 s, Seitenwechsel je Umlauf, keine Kollisionen. Eigenständige Originalentwürfe statt nachgebauter Filmobjekte. Cockpit-Logo in kompakten Metallrahmen integriert; Schiffsauswahl in passendem Glasstil, keine zusätzliche Spielfeldreserve. Scout, Lernmechanik und Web-Demo unverändert. Sichtlauf mit sechs Zeitmarken inklusive Umlaufwechsel und Wortkorrektur, Feedback und Pause vorbereitet; noch ungeprüft.
+
 Die erweiterten Themengruppen ermöglichen lokal mit der gespeicherten Schulwortliste 410 von 410 Fragen. Jede Frage hat zwei Alternativen aus derselben Gruppe mit getrennten hinterlegten Bedeutungen. Die frühere Auswertung ergab 42 Fragen. Die Änderung steht im iOS-Branch und wartet auf die Spielprüfung.
 
 - Nach Gerätefeedback zu Build 4.1 rollt die iOS-Fassung Sterne, Wracks und Trümmer in getrennten Ebenen vor derselben Orbitkulisse. Der Scout ist wieder 46 Spieleinheiten breit. Das Startmenü zeigt die Wortlistenquelle und den spielbaren Anteil. Die gemischte Wortfolge läuft über neue Runden weiter. Die Live-API lieferte 410 Wörter, der Themenfilter ergab 42 Fragen. XCTest brach nach der ersten Wrackaufnahme an einem flüchtigen Zeitmarker ab. Der Scout war bis dahin 46 × 28 Spieleinheiten groß. Die vollständige Sichtabnahme und der Upload stehen aus. [Prüfbefund](ios/README.md#endlosflug-scout-und-live-wortliste-nach-build-41)

@@ -71,7 +71,6 @@ jobs:
           results="$RUNNER_TEMP/functional-check"
           if [[ -d "$results/Flight.xcresult" ]]; then
             xcrun xcresulttool get test-results tests --path "$results/Flight.xcresult" > "$results/tests.json"
-            ditto -c -k --keepParent "$results/Flight.xcresult" "$results/Flight.xcresult.zip"
             xcrun xcresulttool export attachments --path "$results/Flight.xcresult" --output-path "$results/attachments"
           fi
       - name: Save functional test evidence
@@ -83,7 +82,7 @@ jobs:
             ${{ runner.temp }}/functional-check/xcode-preflight.log
             ${{ runner.temp }}/functional-check/xcodebuild.log
             ${{ runner.temp }}/functional-check/tests.json
-            ${{ runner.temp }}/functional-check/attachments/
-            ${{ runner.temp }}/functional-check/Flight.xcresult.zip
+            ${{ runner.temp }}/functional-check/attachments/**/*.png
+            ${{ runner.temp }}/functional-check/attachments/**/*.json
           if-no-files-found: warn
           retention-days: 7

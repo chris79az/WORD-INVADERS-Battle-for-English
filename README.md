@@ -23,6 +23,8 @@ Cloudflare Workers Builds baut aus diesem Repo (`wrangler.jsonc`, `scripts/build
 
 Die HTML-Demo läuft mit Phaser 4. Ab Demo_V19 kommen die 410 Schulvokabeln aus dem Learning-Backend. Ist die Wortliste nicht erreichbar, verwendet das Spiel seine Beispielwörter.
 
+Öffne den persönlichen Anmeldelink einmal auf dem Gerät. Danach kannst du dein Profil antippen und die Spiel-PIN eingeben.
+
 ## Wortliste aus dem Learning-Backend
 
 Das Spiel lädt die Vokabeln über `GET /api/vocabulary`. Über dasselbe Service Binding zum Learning-Backend laufen die Anmeldung unter `/api/session` und das Speichern von Antworten unter `/api/answers`. Das Spiel zeigt bestätigte Lern-XP und die Zahl der geübten Wörter beim nächsten Start wieder an. [API-Vertrag](https://github.com/chris79az/Learning-Backend/blob/main/docs/LB5.md)

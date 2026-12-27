@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>WORD INVADERS – Battle for English | Demo_V20</title>
+<title>WORD INVADERS – Battle for English | Demo_V21</title>
 <style>body{box-sizing:border-box;margin:0;height:100vh;height:100dvh;padding:8px;padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(12px,env(safe-area-inset-bottom));padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right));background:#07101f;}</style>
 </head>
 <body>
@@ -32,6 +32,8 @@
     #wi3 .profile{display:flex;flex-direction:column;align-items:center;gap:6px;max-width:100%}
     #wi3 .profile[hidden],#wi3 .profile form[hidden],#wi3 .profile button[hidden]{display:none}
     #wi3 .profile form{display:flex;justify-content:center;flex-wrap:wrap;gap:6px}
+    #wi3 .profile-options{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+    #wi3 .profile-options button[aria-pressed=true]{border-color:#77e9d2;background:#1d4a56}
     #wi3 .profile input{max-width:108px;padding:5px;border:1px solid #6d849b;border-radius:4px;font-size:16px}
     #wi3 .profile input[name=pin]{max-width:66px}
     #wi3 .question{margin:8px 0 5px;min-height:42px;text-align:center;background:#142b41;border-radius:8px;padding:4px 6px}
@@ -48,7 +50,7 @@
     #wi3 .feedback[data-kind=bad]{color:#ffc1ab}
   </style>
   <div class="shell">
-    <div class="top"><span class="brand">WORD INVADERS · Demo_V20</span><button type="button" class="pause" id="w3-pause" disabled>Pause</button></div>
+    <div class="top"><span class="brand">WORD INVADERS · Demo_V21</span><button type="button" class="pause" id="w3-pause" disabled>Pause</button></div>
     <div class="score">
       <div><small>PUNKTE</small><strong id="w3-score">0</strong></div>
       <div><small>LEBEN</small><strong id="w3-life" style="color:#ff829b">♥♥♥</strong></div>
@@ -61,13 +63,13 @@
         <h2 id="w3-title">Endlosflug</h2>
         <p id="w3-desc">Ziehe irgendwo im Spielfeld. Flieg weiter, solange du noch Leben hast. Sammle das richtige Wort ein: Eine Druckwelle räumt das Feld und du erhältst einen Bonus. Weiche falschen Wörtern aus.</p>
         <div class="profile" id="w3-profile">
-          <form id="w3-login">
-            <input name="name" aria-label="Spielername" placeholder="Spielername" autocomplete="username" maxlength="40" required>
+          <div class="profile-options" id="w3-profile-options" role="group" aria-label="Spielerprofil auswählen"></div>
+          <form id="w3-login" hidden>
             <input name="pin" aria-label="PIN" placeholder="PIN" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off" required>
             <button type="submit" disabled>Anmelden</button>
           </form>
           <button type="button" id="w3-logout" hidden>Abmelden</button>
-          <p id="w3-profile-status" role="status">Als Gast spielen oder mit PIN anmelden.</p>
+          <p id="w3-profile-status" role="status">Als Gast spielen oder den persönlichen Anmeldelink öffnen.</p>
         </div>
         <div class="ships" id="w3-ships" role="group" aria-label="Spielerschiff wählen">
           <button type="button" data-ship="scout" aria-pressed="true"><img src="../assets/ships/variants/player-scout.png" alt="">Scout</button>
@@ -95,6 +97,27 @@
     const exampleWords=[['Fenster','window','wall','door'],['Schule','school','street','station'],['Tasche','bag','box','book'],['Apfel','apple','orange','bread'],['Bleistift','pencil','paper','ruler'],['Garten','garden','kitchen','bedroom'],['Vogel','bird','fish','horse'],['Schlüssel','key','clock','phone'],['Wasser','water','milk','juice'],['Sonne','sun','moon','star'],['Stuhl','chair','table','bed'],['Freund','friend','teacher','brother']];
     let words=exampleWords,catalogVersion=null,profile=null,questionId=null;
     let syncing=false,syncTimer,changingProfile=false,pendingAnswers=[];
+    let profileOptions=[],selectedProfile='',profileReady=false;
+    const profileStorage='word-invaders:profile-options';
+    function rememberProfiles(names){
+      profileOptions=[...new Set(names.filter(name=>typeof name==='string').map(name=>name.trim())
+        .filter(name=>name&&name.length<=40))].slice(0,8);
+      try{localStorage.setItem(profileStorage,JSON.stringify(profileOptions))}catch{}
+    }
+    function loadLinkedProfiles(){
+      const profileLinks=new URLSearchParams(location.hash.slice(1)).getAll('profil');
+      if(!profileLinks.length)return false;
+      rememberProfiles(profileLinks);
+      history.replaceState(null,'',location.pathname+location.search);
+      selectedProfile='';
+      return true;
+    }
+    if(!loadLinkedProfiles()){
+      try{
+        const saved=JSON.parse(localStorage.getItem(profileStorage)??'[]');
+        if(Array.isArray(saved))rememberProfiles(saved);
+      }catch{}
+    }
     const directions={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};
     const stars=Array.from({length:85},(_,i)=>({x:random(W),y:random(1),r:.45+(i%3)*.52,speed:9+(i%3)*23}));
     // Bildschlüssel → Datei; Phaser lädt alle vor dem ersten Start.
@@ -149,16 +172,35 @@
       const practiced=profile?Object.keys(profile.words).length:0;
       el('profile-status').textContent=message??(profile
         ? profile.name+' · '+profile.xp+' Lern-XP · '+practiced+(practiced===1?' Wort geübt':' Wörter geübt')
-        : 'Als Gast spielen oder mit PIN anmelden.');
+        : profileOptions.length?'Profil antippen und PIN eingeben.':'Als Gast spielen oder den persönlichen Anmeldelink öffnen.');
+    }
+    function showProfileOptions(){
+      const buttons=profileOptions.map(name=>{
+        const button=document.createElement('button');
+        button.type='button';button.textContent=name;button.disabled=!profileReady||changingProfile;
+        button.setAttribute('aria-pressed',String(name===selectedProfile));
+        button.onclick=()=>{
+          selectedProfile=name;
+          el('login').elements.pin.value='';
+          showProfileOptions();el('login').elements.pin.focus();
+        };
+        return button;
+      });
+      el('profile-options').replaceChildren(...buttons);
+      el('profile-options').hidden=!!profile||!buttons.length;
+      el('login').hidden=!!profile||!selectedProfile;
+      el('login').querySelector('button').disabled=!profileReady||changingProfile;
     }
     function setProfile(value){
       profile=value;pendingAnswers=[];
       if(value){
+        rememberProfiles([...profileOptions,value.name]);
         try{pendingAnswers=JSON.parse(localStorage.getItem(queueKey(value.id)))??[]}catch{}
         if(!Array.isArray(pendingAnswers))pendingAnswers=[];
         xp=value.xp;
-      }else xp=0;
-      el('login').hidden=!!value;el('logout').hidden=!value;
+      }else {xp=0;selectedProfile=''}
+      el('logout').hidden=!value;
+      showProfileOptions();
       hud();profileStatus();
     }
     async function flushAnswers(){
@@ -198,22 +240,23 @@
     async function changeProfile(action){
       if(changingProfile||syncing)return;
       changingProfile=true;el('start').disabled=true;
-      el('login').querySelector('button').disabled=true;el('logout').disabled=true;
+      showProfileOptions();el('logout').disabled=true;
       try{await action()}catch{profileStatus('Anmeldung gerade nicht verfügbar.')}
       finally{
         changingProfile=false;el('start').disabled=false;
-        el('login').querySelector('button').disabled=false;el('logout').disabled=false;
+        showProfileOptions();el('logout').disabled=false;
         void flushAnswers();
       }
     }
     el('login').onsubmit=event=>{
       event.preventDefault();
+      if(!selectedProfile)return;
       const form=new FormData(el('login'));
       void changeProfile(async()=>{
-        const response=await api('session','POST',{name:form.get('name'),pin:form.get('pin')});
+        const response=await api('session','POST',{name:selectedProfile,pin:form.get('pin')});
         el('login').elements.pin.value='';
         if(response.ok){await restoreProfile();return}
-        profileStatus(response.status===401?'Name oder PIN stimmt nicht.'
+        profileStatus(response.status===401?'Die PIN stimmt nicht.'
           :response.status===429?'Zu viele Versuche. Bitte warte fünf Minuten.':'Anmeldung gerade nicht verfügbar.');
       });
     };
@@ -222,6 +265,12 @@
       setProfile(null);
     });
     window.addEventListener('online',()=>void flushAnswers());
+    window.addEventListener('hashchange',()=>{
+      if(loadLinkedProfiles()){
+        el('login').elements.pin.value='';
+        showProfileOptions();profileStatus();
+      }
+    });
     async function loadWords(){
       feedback('Wortliste wird geladen …');
       try{
@@ -712,7 +761,7 @@
         create(){
           scene=this;view=createView();fitField();
           void Promise.all([loadWords(),restoreProfile()]).finally(()=>{
-            el('start').disabled=false;el('login').querySelector('button').disabled=false;
+            profileReady=true;el('start').disabled=false;showProfileOptions();profileStatus();
           });
         },
         update(time,delta){

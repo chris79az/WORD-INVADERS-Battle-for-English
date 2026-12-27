@@ -115,7 +115,7 @@
     const ENEMY_WAVES=[[0,4],[2],[1,3],[4],[0,2,4],[1],[2,4],[0]];
     const clamp=(n,min,max)=>Math.max(min,Math.min(max,n));
     const random=n=>Math.random()*n;
-    const exampleWords=[['Fenster','window','wall','door'],['Schule','school','library','station'],['Tasche','bag','notebook','book'],['Apfel','apple','orange','lemon'],['Bleistift','pencil','pen','ruler'],['Küche','kitchen','bathroom','bedroom'],['Vogel','bird','duck','chicken'],['Schlüssel','key','wallet','phone'],['Wasser','water','milk','juice'],['Sonne','sun','moon','star'],['Stuhl','chair','table','bed'],['Bruder','brother','sister','mother']];
+    const exampleWords=[['Fenster','window','wall','door'],['Haus','house','room','building'],['Tasche','bag','notebook','book'],['Apfel','apple','orange','lemon'],['Bleistift','pencil','pen','ruler'],['Küche','kitchen','bathroom','bedroom'],['Vogel','bird','duck','chicken'],['Schlüssel','key','wallet','phone'],['Wasser','water','milk','juice'],['Sonne','sun','moon','star'],['Stuhl','chair','table','bed'],['Bruder','brother','sister','mother']];
     let words=exampleWords,catalogVersion=null,profile=null,questionId=null;
     let syncing=false,syncTimer,changingProfile=false,pendingAnswers=[];
     let profileOptions=[],selectedProfile='',profileReady=false;
@@ -174,7 +174,7 @@
     const roundQuestions=new Set();
     const translations=new Map([
       ...exampleWords.map(word=>[word[1],word[0]]),
-      ...Object.entries({wall:'Wand',door:'Tür',library:'Bibliothek',station:'Bahnhof',notebook:'Notizbuch',book:'Buch',
+      ...Object.entries({wall:'Wand',door:'Tür',room:'Zimmer',building:'Gebäude',notebook:'Notizbuch',book:'Buch',
         orange:'Orange',lemon:'Zitrone',pen:'Stift',ruler:'Lineal',bathroom:'Badezimmer',bedroom:'Schlafzimmer',
         duck:'Ente',chicken:'Huhn',wallet:'Geldbörse',phone:'Telefon',milk:'Milch',juice:'Saft',
         moon:'Mond',star:'Stern',table:'Tisch',bed:'Bett',sister:'Schwester',mother:'Mutter'})
@@ -333,6 +333,7 @@
       'mother,father,sister,brother,aunt,uncle,cousin,grandma,grandpa,grandmother,grandfather,parents',
       'friend,classmate,pupil,student,teacher,headteacher,head teacher,caretaker',
       'boy,girl,man,woman,child,baby,teenager',
+      'house,room,building,home,flat,apartment,cottage,hotel,office,garage,shop,school,library',
       'school,library,station,hospital,supermarket,museum,cinema,theatre,park,shop,restaurant',
       'classroom,hall,gym,playground,canteen,library,schoolyard,office',
       'bag,schoolbag,backpack,book,exercise book,notebook,folder,pencil case',

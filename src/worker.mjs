@@ -11,6 +11,19 @@ const sessionCookie = (token, age) => `${cookie}=${token}; Max-Age=${age}; Path=
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.pathname === "/api/profile-options") {
+      if (request.method !== "GET") return new Response(null, { status: 405, headers: { Allow: "GET" } });
+      if (url.hostname !== env.PROFILE_OPTIONS_HOST) return Response.json({ names: [] }, { headers: noCache });
+      try {
+        const names = JSON.parse(env.PROFILE_OPTIONS ?? "[]");
+        if (!Array.isArray(names) || !names.every(name => typeof name === "string" && name.length > 0 && name.length <= 40)) {
+          return fail("temporary_unavailable", 503);
+        }
+        return Response.json({ names }, { headers: noCache });
+      } catch {
+        return fail("temporary_unavailable", 503);
+      }
+    }
     const route = routes.get(url.pathname);
     if (!route) return env.ASSETS.fetch(request);
     const [path, methods] = route;

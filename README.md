@@ -24,7 +24,7 @@ Cloudflare Workers Builds baut aus diesem Repo (`wrangler.jsonc`, `scripts/build
 
 Die HTML-Demo läuft mit Phaser 4. Ab Demo_V19 kommen die 410 Schulvokabeln aus dem Learning-Backend. Ist die Wortliste nicht erreichbar, verwendet das Spiel seine Beispielwörter.
 
-Öffne den persönlichen Anmeldelink einmal auf dem Gerät. Danach kannst du dein Profil antippen und die Spiel-PIN eingeben.
+Tippe direkt im Spiel auf dein Profil und gib die Spiel-PIN ein. Die öffentliche Auswahl enthält nur die für diesen Spiel-Link hinterlegten Vornamen.
 
 ## Wortliste aus dem Learning-Backend
 

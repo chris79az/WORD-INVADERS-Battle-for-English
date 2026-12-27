@@ -1,9 +1,6 @@
 name: Word Invaders · iPhone Simulator Screenshots
 
 on:
-  push:
-    branches: [codex/ios-testflight]
-    paths: [ios/run-simulator-once.txt]
   workflow_dispatch:
     inputs:
       device:
@@ -28,11 +25,11 @@ concurrency:
 
 jobs:
   screenshots:
-    if: github.repository == 'chris79az/WORD-INVADERS-Battle-for-English' && ((github.event_name == 'workflow_dispatch' && inputs.approved) || (github.event_name == 'push' && github.ref == 'refs/heads/codex/ios-testflight'))
+    if: github.repository == 'chris79az/WORD-INVADERS-Battle-for-English' && inputs.approved
     runs-on: macos-26
     timeout-minutes: 30
     env:
-      SNAPSHOT_DEVICE: ${{ inputs.device || 'iPhone 17 Pro Max' }}
+      SNAPSHOT_DEVICE: ${{ inputs.device }}
       FASTLANE_SKIP_UPDATE_CHECK: "1"
       FASTLANE_OPT_OUT_USAGE: "1"
       CI: "true"
@@ -65,7 +62,7 @@ jobs:
         id: simulator
         uses: futureware-tech/simulator-action@v5
         with:
-          model: ${{ inputs.device || 'iPhone 17 Pro Max' }}
+          model: ${{ inputs.device }}
           os: iOS
           wait_for_boot: true
           erase_before_boot: true
@@ -107,7 +104,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: word-invaders-${{ inputs.device || 'iPhone 17 Pro Max' }}-screenshots
+          name: word-invaders-${{ inputs.device }}-screenshots
           path: |
             ${{ runner.temp }}/word-invaders-screenshots/
             ${{ runner.temp }}/word-invaders-snapshot.log

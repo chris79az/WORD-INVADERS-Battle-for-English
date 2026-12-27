@@ -24,9 +24,9 @@ Stand 27.12.2026: Demo_V25 live; Web-V26 in PR #22, iOS in PR #23. Die Tabelle g
 
 | Paket | Stand / nächster Schritt |
 |---|---|
-| I1 · Simulator zuverlässig | Vier reproduzierbare offline Gast-Szenen, Fehler-Artefakte und Abschlussprüfung der vier Dateien vorbereitet. Commit `6c996cb`, noch ungeprüft. |
-| I2 · Visuelle Abnahme | **Nächster Schritt:** nach ausdrücklicher Freigabe genau ein Simulator-Lauf, Start/Flug/Wortkorrektur/Feedback mit [Cockpit-Vorlage](../ios/Artwork/flight.png) vergleichen. Keine Wiederholung ohne neue Freigabe. |
-| I3 · Grafik abschließen | Nur abnahmerelevante Abweichungen gesammelt beheben; keine kosmetischen Einzeliterationen. |
+| I1 · Simulator zuverlässig | Regulärer Aufnahme- und Artefaktpfad für `6c996cb` erfolgreich. Fehlerpfad offen. |
+| I2 · Visuelle Abnahme | Vier PNGs mit der Cockpit-Vorlage verglichen und abgenommen. [Prüfbefund](../ios/README.md#sichtprüfung-der-simulator-reparatur--27122026). |
+| I3 · Grafik abschließen | Im Sichtlauf keine abnahmerelevanten Abweichungen festgestellt. |
 | I4 · Spiel/Lernen | Separat freigegebene Funktionsprüfung: Touch-Steuerung, Andocken, falsche Kapsel, Wiederholung, XP, Pause, Gerätegrenzen; keine produktiven Kinderprofile. |
 | I5 · TestFlight | Erst nach Sicht- und Funktionsabnahme sowie ausdrücklicher Upload-Freigabe; persönliches Apple-Team. Aktuell 1.0 (3.1). |
 

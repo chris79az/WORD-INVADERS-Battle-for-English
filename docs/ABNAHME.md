@@ -16,7 +16,9 @@ Nach entsprechender Freigabe sind für die nächsten Kapsel- und Weltvarianten z
 | 03-Wortkorrektur | Deutsche Frage und drei lesbare Antworten, kein Überdecken der Streben. |
 | 04-Korrektur-Feedback | Rückmeldung und Weiterfliegen sichtbar, innerhalb des Fensters. |
 
-[Originalvorlage](../ios/Artwork/flight.png). Der letzte [Sichtlauf](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/actions/runs/52120094366) scheiterte nach erfolgreichem Build am Übergang zum Flug; keine abrufbaren Bilder. Die reparierte Infrastruktur ist noch ungeprüft. Bei Fehlern verfügbare Bilder und Log sichern, Ursache dokumentieren, keine automatische Wiederholung.
+[Originalvorlage](../ios/Artwork/flight.png). Der [Einzellauf vom 27.12.2026](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/actions/runs/52122994261) der Reparatur `6c996cb` hat alle vier visuellen Kriterien erfüllt. Ein Build, ein XCTest ohne Fehler, vier PNGs und Fastlane-Log. Details zur Sichtprüfung und zum Wechsel von iOS 26.4.1 auf 26.5 stehen im [Prüfbefund](../ios/README.md#sichtprüfung-der-simulator-reparatur--27122026). [Aufnahmen und Log](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/actions/runs/52122994261/artifacts/17981641547).
+
+Bei Fehlern verfügbare Bilder und Log sichern, Ursache dokumentieren, keine automatische Wiederholung. Der Fehlerpfad wurde im erfolgreichen Einzellauf nicht ausgeführt.
  
 **Grenze:** Festgelegte Gast-Szenen prüfen Darstellung, nicht echte Touch-Bewegung, zeitabhängigen Spielablauf oder Backend. In einem später getrennt freizugebenden Funktionspaket werden Einhandsteuerung, Bewegungsgrenzen, Andockradius, Vorbeiflug, Treffer, Wortkorrektur ohne Extra-XP, Wiederholung, Pause, Trümmerfeld, lange Wörter und Lernfortschritt mit synthetischen Testdaten geprüft. Die echte Dynamic Island und kleinere Displays benötigen eigene Geräteprüfung. Kein TestFlight ohne ausdrückliche Freigabe.
 

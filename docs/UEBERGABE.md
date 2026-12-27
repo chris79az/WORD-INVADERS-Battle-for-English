@@ -7,7 +7,7 @@
 - [Arbeitsregeln](../AGENTS.md) · [Roadmap mit iOS-Paketen](ROADMAP.md#aktueller-ios-paketplan-vor-dem-modularen-engine-build) · [iOS-Details](../ios/README.md) · [Abnahmeplan](ABNAHME.md#ios-simulator-und-funktionsabnahme) · [Changelog](../CHANGELOG.md).
 - `main` bei `ed9ca6a`: [Live-Demo V25](https://word-invaders-battle-for-english.sjczg55sg8.workers.dev/) (zuletzt dokumentierter Live-Stand, nicht neu getestet).
 - [PR #22](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/pull/22), Entwurf: `codex/demo-v26` bei `9299530` → `main`. V26: zweites Trümmerfeld, Übergänge, Themenrätsel, Wortkorrektur. Web-PR ungeprüft.
-- [PR #23](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/pull/23), Entwurf: `codex/ios-testflight` → `codex/demo-v26`. Letzter Code-Commit [`6c996cb`](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/commit/6c996cb32287faa3d2d82bda84ed3e318d57f180): reparierte Screenshot-Infrastruktur, ungeprüft. Nachfolgender Commit aktualisiert nur Markdown.
+- [PR #23](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/pull/23), Entwurf: `codex/ios-testflight` → `codex/demo-v26`. Letzter Code-Commit [`6c996cb`](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/commit/6c996cb32287faa3d2d82bda84ed3e318d57f180) mit erfolgreichem [Einzellauf](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/actions/runs/52122994261). Alle vier visuellen Kriterien erfüllt. Einmal-Trigger entfernt.
 - TestFlight 1.0 (3.1) bleibt letzter ausgelieferter Stand. Ausschließlich Christophs persönliches Apple-Team; **AUTEC ausgeschlossen.** Nicht `ios/submit-testflight.txt` ändern: dadurch wird ein echter Upload ausgelöst.
 - Learning-Backend, Walldorf und BMW bleiben unberührt. Learning-Backend-Stand vor Weiterarbeit lesen: [AGENTS.md](https://github.com/chris79az/Learning-Backend/blob/main/AGENTS.md), [Entwicklungsplan](https://github.com/chris79az/Learning-Backend/blob/main/ENTWICKLUNGSPLAN.md), [Übergabe](https://github.com/chris79az/Learning-Backend/blob/main/docs/UEBERGABE.md). 410 Schulvokabeln, PIN und Lernfortschritt live; keine produktiven Daten als Testdaten.
 
@@ -15,17 +15,16 @@
 
 - Transparenter metallischer HUD-Rahmen und bündige Radarkonsole, durchgehender Weltraum, native Safe-Area-Abstände; dynamische Punkte/Leben/XP/Wortanzeige. [Vorlage](../ios/Artwork/flight.png).
 - Sechs freigestellte Flug-Sprites, passende Scout-Vorschau. Letzter [grüner Sichtlauf](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/actions/runs/52117913062) mit [Start/Flug-Screenshots](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/actions/runs/52117913062/artifacts/17978963704): ca. 69 % zentrale Sichtfeldhöhe, Radar bündig, Kapsel ohne Etikettkante, orange Effekte sichtbar. iOS-Systemmeldung verdeckte einen Teil des oberen HUD.
-- Danach Ring optisch vergrößert (logischer Radius unverändert), Wortkorrektur auf zentralen Bereich begrenzt. **Diese zwei Änderungen visuell nicht abgenommen.**
-- Letzter [Simulator-Lauf](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/actions/runs/52120094366) auf iPhone 17 Pro Max: Build grün; XCTest scheiterte beim Erkennen des Pause-Buttons nach Start-Tap. Startbild aufgenommen, aber kein Artefakt gesichert. Ursache nicht bewiesen; kein Beleg eines App-Absturzes.
-- Reparatur in `6c996cb`: ein Build/ein Simulator/ein XCTest, vier feste Offline-Gast-Szenen; Kamera/Spielrenderer unverändert, Bewegung für die Szenen eingefroren. Verfügbare PNGs, Fastlane-Log und nach Möglichkeit Fehlerbild werden auch bei Fehlern gespeichert. Keine Ausführung nach der Reparatur. Feste Szenen sind **keine Funktions- oder Touch-Abnahme**.
+- Ring optisch vergrößert und Wortkorrektur auf den zentralen Bereich begrenzt. Der vorherige [Sichtlauf](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/actions/runs/52120094366) scheiterte beim Erkennen des Pause-Buttons nach dem Start-Tap.
+- Reparatur in `6c996cb`: vier feste Offline-Gast-Szenen mit eingefrorener Bewegung. Ein Build und ein XCTest auf iPhone 17 Pro Max (iOS 26.5), vier PNGs und Fastlane-Log gesichert. Der Lauf bestätigt die Darstellung. Funktionsprüfung und Fehlerpfad sind offen. [Aufnahmen und Log](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/actions/runs/52122994261/artifacts/17981641547).
 
 ## 3. Nächster Auftrag – erst Freigabe einholen
 
 | Schritt | Aufgabe |
 |---|---|
-| I1 | Infrastruktur vorbereitet, noch ungeprüft. |
-| I2 | Genau ein freigegebener Sichtlauf: Start, Flug, Wortkorrektur und Feedback; PNGs mit Vorlage vergleichen. |
-| I3 | Nur noch abnahmerelevante Grafikfehler gebündelt lösen; Grafikphase abschließen. |
+| I1 | Regulärer Aufnahme- und Artefaktpfad erfolgreich. Fehlerpfad und Abweichung bei der Runtime-Auswahl siehe [Prüfbefund](../ios/README.md#sichtprüfung-der-simulator-reparatur--27122026). |
+| I2 | Start, Flug, Wortkorrektur und Feedback anhand der PNGs abgenommen. |
+| I3 | Im Sichtlauf keine abnahmerelevanten Grafikfehler festgestellt. |
 | I4 | Getrennt freigegebene Spiel-/Lernprüfung mit synthetischen Daten: Bewegung, Andocken, Feedback, XP/Wiederholung, Pause, kleine Geräte und echte Dynamic Island. |
 | I5 | Erst bei bestandener Abnahme und separater Freigabe TestFlight. |
 

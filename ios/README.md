@@ -1,6 +1,6 @@
 # Word Invaders · iPhone und TestFlight
 
-**Stand 27.12.2026.** [PR #23](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/pull/23) baut auf [PR #22](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/pull/22) auf. TestFlight bleibt 1.0 (3.1). Der letzte grüne Sichtlauf zeigte die neuen Alpha-PNGs in Start/Flug; der nachfolgende Sichtlauf scheiterte trotz erfolgreichem Build. Die vier reproduzierbaren Simulator-Gastzustände und Fehler-Artefakte sind in `6c996cb` vorbereitet, noch ungeprüft. Kein weiterer Test bzw. TestFlight-Upload ohne separate Freigabe. Siehe [Übergabe](../docs/UEBERGABE.md).
+**Stand 27.12.2026.** [PR #23](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/pull/23) baut auf [PR #22](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/pull/22) auf. TestFlight bleibt 1.0 (3.1). Der [Einzellauf nach der Simulator-Reparatur](#sichtprüfung-der-simulator-reparatur--27122026) war erfolgreich. Alle vier Gast-Szenen erfüllen die visuellen Abnahmekriterien. Die Funktionsabnahme braucht eine eigene Freigabe. Siehe [Übergabe](../docs/UEBERGABE.md).
 
 ## Zielbild
 
@@ -35,9 +35,7 @@ Die Bildnamen beziehen sich auf Christophs lokale Dateien. Die Bildschirmfotos l
 
 ## Nächster Schritt
 
-1. Nach Christophs ausdrücklicher Freigabe genau einen Simulator-Lauf zur Sichtabnahme der vier Ansichten starten. Vergleich mit der Vorlage; auch bei Fehlern Artefakte sichern.
-2. Nur abnahmerelevante Grafikabweichungen gebündelt bearbeiten. Danach Grafikphase abschließen.
-3. Spiel- und Lernfunktionen separat abnehmen. Erst danach über ein neues TestFlight-Paket entscheiden. [Paketplan](../docs/ROADMAP.md#aktueller-ios-paketplan-vor-dem-modularen-engine-build) · [Abnahme](../docs/ABNAHME.md#ios-simulator-und-funktionsabnahme).
+Nach separater Freigabe die Spiel- und Lernfunktionen abnehmen. Erst danach über ein neues TestFlight-Paket entscheiden. [Paketplan](../docs/ROADMAP.md#aktueller-ios-paketplan-vor-dem-modularen-engine-build) · [Abnahme](../docs/ABNAHME.md#ios-simulator-und-funktionsabnahme).
 
 **Prüfumfang nach Freigabe:** Start, Flug, Pause und Wortkorrektur auf einem iPhone mit Dynamic Island und einem kleineren Display. Sichere Abstände, durchgehender Hintergrund, Radar ohne Wiederholung, sichtbare Streben, lange Wörter, Herzen, Schüsse und Andockring prüfen. Die Steuerung muss bis zu den sichtbaren Grenzen passen. Auch Übergänge ins Trümmerfeld, falsche Treffer, Wiederholung, Gastmodus, PIN-Anmeldung und gespeicherter Fortschritt sind offen. Keine produktiven Kinderprofile als Testdaten verwenden. Ein Simulator ersetzt die Geräteprüfung nicht.
 
@@ -52,7 +50,7 @@ Die Bildnamen beziehen sich auf Christophs lokale Dateien. Die Bildschirmfotos l
 
 - [GitHub-Actions-Workflow](../.github/workflows/ios-simulator.yml): ausschließlich `workflow_dispatch` mit zusätzlicher Freigabe-Eingabe, Simulator Action und Fastlane Snapshot. Kein Push-/PR-Trigger, keine Apple-Secrets, kein Signing, kein TestFlight. Die Workflow-Datei muss vor der manuellen Nutzung auf der Standardbranch vorhanden sein; kein Merge ohne Freigabe.
 - [Separates XcodeGen-Projekt](project-simulator.yml): nutzt dasselbe gepackte Spiel und dieselbe native Darstellung; eigener Simulator-Bundle-Identifier. Nur die API wird über [OfflineGameAPI](SimulatorSupport/OfflineGameAPI.swift) isoliert: Gastmodus und lokale Beispielwörter; keine produktiven Profile bzw. Lern-API-Zugriffe. Der TestFlight-Build ist unverändert.
-- [Snapfile](fastlane/Snapfile) und [Screenshot-Routine](SimulatorUITests/CaptureScreenshots.swift): Fastlane 2.241.2, Helper aus dem installierten Gem. Vier feste Gast-Szenen über App-Launch-Environment, mit eingefrorener Bewegung nur im Simulator-Paket; regulärer Web-/TestFlight-Build enthält keine Fixture. Auswahl iPhone 17 Pro Max / iPhone 17, PNGs und Fastlane-Log als GitHub-Artefakt auch bei Fehlern. Letzte Überarbeitung noch ungeprüft. Der iPhone 17 Pro Max war beim Ausgangslauf vorhanden; der kleinere iPhone 17 wurde nicht gestartet.
+- [Snapfile](fastlane/Snapfile) und [Screenshot-Routine](SimulatorUITests/CaptureScreenshots.swift): Fastlane 2.241.2, Helper aus dem installierten Gem. Vier feste Gast-Szenen über App-Launch-Environment, mit eingefrorener Bewegung nur im Simulator-Paket; regulärer Web-/TestFlight-Build enthält keine Fixture. Auswahl iPhone 17 Pro Max / iPhone 17, PNGs und Fastlane-Log als GitHub-Artefakt. Erfolgsfall auf dem iPhone 17 Pro Max geprüft, kleineres iPhone 17 und Fehlerpfad offen.
 - [Historischer Simulator-Ausgangslauf 52113099657](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/actions/runs/52113099657) · Basis-Commit `6636057` · iPhone 17 Pro Max. Paket, XcodeGen, Boot, Fastlane-Aufnahme und [Artefakt mit Start/Flug](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/actions/runs/52113099657/artifacts/17977603623) erfolgreich. Der Job ist insgesamt rot, weil Simulator Action danach den bereits angehaltenen Simulator erneut herunterfahren wollte. Kein zweiter Lauf; redundanter Shutdown ist im neuen Workflow deaktiviert. Der einmalige Push-Trigger wurde entfernt; `main` bleibt unangetastet.
 
 ## Cockpit-Überarbeitung nach dem Einzellauf
@@ -130,6 +128,19 @@ Andockring optisch um 15 % verbreitert und höher dargestellt; Trefferpunkt/-rad
 **Genau ein von Christoph freigegebener [Simulator-Lauf](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/actions/runs/52120094366) · fehlgeschlagen.** iPhone 17 Pro Max, iOS 26.5, Code `efe6af7`, Trigger `4b8a01b`. App und UI-Test erfolgreich gebaut. Fastlane/XCTest nahm den Start-Screenshot auf, erreichte nach dem Start-Tap jedoch innerhalb von 30 s keinen vorhandenen und aktivierten Pause-Button (CaptureScreenshots.swift:25). Ursache nicht belegt; kein Nachweis eines App-Absturzes. Der Artefakt-Schritt wurde nach Testfehler übersprungen; die Startaufnahme ist daher nicht abrufbar. Kein visueller Vergleich oder Abnahme der vier Ansichten möglich. Kein Wiederholungslauf, keine Änderung an App/Testcode, kein TestFlight. Einmal-Trigger entfernt. Nächster Vorschlag: Screenshot-Artefakte auch bei Fehlern sichern und Übergang Start/Flug im Test robuster diagnostizieren; Umsetzung und erneuter Lauf nur nach separater Freigabe.
 
 
-## Robuste Simulator-Aufnahmen · 27.12.2026 (vorbereitet, ungeprüft)
+## Robuste Simulator-Aufnahmen · 27.12.2026
 
-**Screenshot-Infrastruktur überarbeitet; noch nicht ausgeführt.** Ein Workflow-Job/ein iPhone-Simulator/ein XCTest, vier App-Starts mit festgelegten Gast-Szenen (Start, Flug, Wortkorrektur, Feedback). Feste Szene nutzt den tatsächlichen Phaser-Renderer, Kollisions- und Korrekturcode; automatische Bewegung ist nur in den Simulator-Fixtures eingefroren. Keine Klickfolge, keine produktiven Daten, kein TestFlight-/Web-Fixture. Die Routine protokolliert fehlende Zustände und nimmt auch dann Fehlerbilder auf; der Workflow sichert verfügbare Bilder und Fastlane-Log unabhängig vom Testergebnis, bei Fehler zusätzlich einen aktuellen Simulator-Screenshot (sofern verfügbar). Kein erneuter Build/Lauf. Sichtabnahme weiterhin offen; die Bedienung und Lernlogik brauchen später eine eigene Funktionsprüfung.
+Die überarbeitete Screenshot-Infrastruktur startet die App in vier festgelegten Gast-Szenen (Start, Flug, Wortkorrektur, Feedback). Die Szenen nutzen den Phaser-Renderer, Kollisions- und Korrekturcode. Die automatische Bewegung ist in den Simulator-Fixtures eingefroren. Der Workflow ist darauf ausgelegt, auch bei Fehlern verfügbare Bilder und das Fastlane-Log zu sichern und nach Möglichkeit einen Fehler-Screenshot aufzunehmen.
+
+## Sichtprüfung der Simulator-Reparatur · 27.12.2026
+
+Ein erfolgreicher [GitHub-Actions-Lauf](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/actions/runs/52122994261) für Code `6c996cb` mit Einmal-Trigger `50bd060`. Ein Build, ein XCTest ohne Fehler, vier PNGs mit je 1320 × 2868 px und Fastlane-Log. Der XCTest lief auf dem iPhone 17 Pro Max mit iOS 26.5. Fastlane hat für die angeforderte Version 26.4.1 kein passendes Ziel gefunden und auf 26.5 gewechselt. [Aufnahmen und Log](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/actions/runs/52122994261/artifacts/17981641547).
+
+| Aufnahme | Befund im Vergleich zur Vorlage und zu den Abnahmekriterien |
+|---|---|
+| 01-Start | Logo, Pause und Instrumente liegen unter dem oberen Sicherheitsabstand. Scout und Kanonenboot sind klar beschriftet. |
+| 02-Flug | Sternenfeld durchgehend, Radar einmal sichtbar und bündig, Streben sichtbar. Kapselwort, Ring, Schiff und Schüsse klar erkennbar. Das zentrale Sichtfeld zwischen Wortanzeige und Radar umfasst rund 69 % der Displayhöhe. Der Ring fällt relativ zur Kapsel kleiner aus als in der Vorlage. |
+| 03-Wortkorrektur | Deutsche Frage und alle drei Antworten sind lesbar. Die Streben bleiben frei. |
+| 04-Korrektur-Feedback | Rückmeldung und „Weiterfliegen“ sind vollständig sichtbar und liegen im Cockpitfenster. |
+
+Alle vier visuellen Kriterien erfüllt. Der Fehlerpfad blieb im grünen Lauf offen. Touch-Steuerung, Spielablauf und Lernfunktionen sind separat zu prüfen. Einmal-Trigger entfernt.

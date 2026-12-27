@@ -4,6 +4,10 @@ Hier stehen die veröffentlichten HTML-Demos, die Entscheidungen zwischen den Ve
 
 [Spielbare Demo auf Cloudflare](https://word-invaders-battle-for-english.sjczg55sg8.workers.dev/) · [Aktuelle HTML-Datei](demo/index.html) · [Archiv](reference/archive/)
 
+## Demo_V24 · Funk zurückgestellt
+
+- Funksprüche sind deaktiviert. Der Warnfunk bleibt im Code und ist als künftige Spielidee dokumentiert.
+
 ## Demo_V23 · Profilauswahl und Warnfunk
 
 - Die freigegebenen Vornamen stehen direkt am normalen Spiel-Link zur Auswahl.

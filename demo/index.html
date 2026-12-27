@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>WORD INVADERS – Battle for English | Demo_V23</title>
+<title>WORD INVADERS – Battle for English | Demo_V24</title>
 <style>body{box-sizing:border-box;margin:0;height:100vh;height:100dvh;padding:8px;padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(12px,env(safe-area-inset-bottom));padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right));background:#07101f;}</style>
 </head>
 <body>
@@ -55,7 +55,7 @@
     #wi3 .feedback[data-kind=bad]{color:#ffc1ab}
   </style>
   <div class="shell">
-    <div class="top"><span class="brand">WORD INVADERS · Demo_V23</span><button type="button" class="pause" id="w3-pause" disabled>Pause</button></div>
+    <div class="top"><span class="brand">WORD INVADERS · Demo_V24</span><button type="button" class="pause" id="w3-pause" disabled>Pause</button></div>
     <div class="score">
       <div><small>PUNKTE</small><strong id="w3-score">0</strong></div>
       <div><small>LEBEN</small><strong id="w3-life" style="color:#ff829b">♥♥♥</strong></div>
@@ -67,7 +67,7 @@
       <div class="radio-warning" id="w3-radio-warning" hidden>Jäger von rechts →</div>
       <div class="overlay" id="w3-overlay">
         <h2 id="w3-title">Endlosflug</h2>
-        <p id="w3-desc">Ziehe im Spielfeld, um dein Schiff zu steuern. Docke am türkisen Ring der richtigen Wortkapsel an und achte im Trümmerfeld auf den Funk.</p>
+        <p id="w3-desc">Ziehe im Spielfeld, um dein Schiff zu steuern. Docke am türkisen Ring der richtigen Wortkapsel an.</p>
         <div class="profile" id="w3-profile">
           <div class="profile-options" id="w3-profile-options" role="group" aria-label="Spielerprofil auswählen"></div>
           <form id="w3-login" hidden>
@@ -104,6 +104,7 @@
     const canvas=el('canvas');
     const W=360,SHIP_RADIUS=14,WORD_WIDTH=78,WORD_HEIGHT=28,WORD_SPEED=106;
     const DOCK_RADIUS=16,DOCK_Y=29,SEGMENT_TIME=18,TRANSITION_TIME=3;
+    const RADIO_ENABLED=false;
     const RADIO='A fighter is coming from the right.';
     const RADIO_ANSWER='Ein Jäger kommt von rechts.';
     const WORD_LANES=[56,118,180,242,304],WORD_CLEARANCE=86;
@@ -634,7 +635,7 @@
     }
     function update(dt){
       clock+=dt;invul=Math.max(0,invul-dt);
-      if(!radioOffered&&clock>=SEGMENT_TIME+TRANSITION_TIME){
+      if(RADIO_ENABLED&&!radioOffered&&clock>=SEGMENT_TIME+TRANSITION_TIME){
         radioOffered=true;
         offerChallenge('radio','Funk im Trümmerfeld',RADIO,
           [RADIO_ANSWER,'Ein Jäger kommt von links.','Ein Jäger fliegt von uns weg.'],RADIO_ANSWER,RADIO_ANSWER);

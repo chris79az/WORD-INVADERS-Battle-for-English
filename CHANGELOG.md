@@ -4,6 +4,10 @@ Hier stehen die veröffentlichten HTML-Demos, die Entscheidungen zwischen den Ve
 
 [Spielbare Demo auf Cloudflare](https://word-invaders-battle-for-english.sjczg55sg8.workers.dev/) · [Aktuelle HTML-Datei](demo/index.html) · [Archiv](reference/archive/)
 
+## Demo_V21 · Profilauswahl
+
+- Ein persönlicher Link richtet die Profilauswahl auf dem Gerät ein. Danach auf den eigenen Namen tippen und die PIN eingeben.
+
 ## Demo_V20 · Lernstand
 
 - Mit Spielernamen und vierstelliger PIN anmelden. Antworten und bestätigte Lern-XP werden im Learning-Backend gespeichert und beim nächsten Start geladen.

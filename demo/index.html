@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>WORD INVADERS – Battle for English | Demo_V25</title>
+<title>WORD INVADERS – Battle for English | Demo_V26</title>
 <style>body{box-sizing:border-box;margin:0;height:100vh;height:100dvh;padding:8px;padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(12px,env(safe-area-inset-bottom));padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right));background:#07101f;}</style>
 </head>
 <body>
@@ -55,7 +55,7 @@
     #wi3 .feedback[data-kind=bad]{color:#ffc1ab}
   </style>
   <div class="shell">
-    <div class="top"><span class="brand">WORD INVADERS · Demo_V25</span><button type="button" class="pause" id="w3-pause" disabled>Pause</button></div>
+    <div class="top"><span class="brand">WORD INVADERS · Demo_V26</span><button type="button" class="pause" id="w3-pause" disabled>Pause</button></div>
     <div class="score">
       <div><small>PUNKTE</small><strong id="w3-score">0</strong></div>
       <div><small>LEBEN</small><strong id="w3-life" style="color:#ff829b">♥♥♥</strong></div>
@@ -759,11 +759,53 @@
     function rect(g,x,y,w,h,fill,alpha=1){
       g.fillStyle(rgba(fill)[0],rgba(fill)[1]*alpha).fillRect(x,y,w,h);
     }
+    // Das zweite Trümmerfeld nutzt dieselbe 1:2-Fläche wie die WebP-Hintergründe.
+    function drawSecondField(g){
+      rect(g,0,0,W,2*W,'#060d1b');
+      for(let i=0;i<420;i++){
+        const x=(i*137+i*i*17)%W;
+        const y=(i*109+i*i*13)%(2*W);
+        rect(g,x,y,i%9===0?2:1,1,'#b4d7ff',.15+(i%7)*.07);
+      }
+
+      // Der Mond ragt höchstens 76 Einheiten von rechts ins Bild.
+      for(let i=0;i<16;i++){
+        g.fillStyle(0x398ac4,.035).fillCircle(548,217,264+i);
+      }
+      g.fillStyle(0x74c9ed).fillCircle(548,217,264);
+      g.fillStyle(0x355b80).fillCircle(551,218,264);
+      g.fillStyle(0x182b48).fillCircle(562,220,264);
+      for(const [x,y,r] of [[308,171,8],[321,258,14],[303,232,4],[335,118,12]]){
+        g.fillStyle(0x12223b).fillCircle(x,y,r);
+      }
+
+      // Aufgerissener Stationsrumpf mit freiliegenden Streben und Solarzellen.
+      poly(g,[[0,274],[42,308],[67,407],[37,437],[0,416]],'#111b30');
+      poly(g,[[0,280],[42,308],[67,407],[55,395],[31,315],[0,298]],'#54728c');
+      poly(g,[[0,303],[29,325],[43,382],[16,365],[0,372]],'#283c56');
+      for(let i=0;i<5;i++){
+        rect(g,6+i*7,381+i*5,4,43,'#7891a4');
+        rect(g,6+i*7,381+i*5,4,3,'#ffb16b');
+      }
+      poly(g,[[0,436],[38,448],[59,514],[0,496]],'#3c5675');
+      for(let row=0;row<5;row++){
+        for(let col=0;col<4;col++){
+          rect(g,col*10+row*3,440+row*12+col*3,9,10,'#142d52');
+        }
+      }
+      for(const [x,y,size] of [[65,289,9],[42,223,6],[73,439,4],[67,537,8],
+        [25,565,12],[315,442,10],[290,480,5],[336,528,14],[305,574,6]]){
+        poly(g,[[x-size,y],[x,y-size],[x+size,y+3],[x-3,y+size]],'#30465e');
+        poly(g,[[x-size,y],[x,y-size],[x+size,y+3],[x,y-2]],'#68839c');
+      }
+      return g;
+    }
     // Reihenfolge der Ebenen: Hintergrund, Gegner, Schüsse, Wortkapsel, Effekte, Schiff.
     function createView(){
       const add=scene.add;
       const orbit=add.image(0,0,'orbit').setDepth(-3);
       const debris=add.image(0,0,'debris').setDepth(-2);
+      const secondField=drawSecondField(add.graphics().setDepth(-2));
       const back=add.graphics().setDepth(0),mid=add.graphics().setDepth(2),fx=add.graphics().setDepth(4);
       scene.textures.get('frame').add('shell',0,300,145,936,321);
       const frame=add.image(0,0,'frame','shell'),dock=add.graphics();
@@ -775,7 +817,7 @@
       const flames=add.graphics(),cannons=[-1,1].map(()=>add.graphics());
       const hull=add.image(0,0,PLAYER_SHIPS[playerShip].sprite),damage=add.graphics();
       const player=add.container(ship.x,ship.y,[flames,...cannons,hull,damage]).setDepth(5);
-      return {orbit,debris,back,mid,fx,word,label,frame,dock,core,opening,flames,cannons,hull,damage,player,enemies:[]};
+      return {orbit,debris,secondField,back,mid,fx,word,label,frame,dock,core,opening,flames,cannons,hull,damage,player,enemies:[]};
     }
     function drawPlayer(){
       const hull=PLAYER_SHIPS[playerShip],{flames,cannons,damage,player}=view;
@@ -815,14 +857,19 @@
       if(invul>.86)damage.lineStyle(2,0xffc279,.69).strokeCircle(0,0,24);
     }
     function draw(){
-      const {orbit,debris,back,mid,fx,word,frame,dock}=view;
+      const {orbit,debris,secondField,back,mid,fx,word,frame,dock}=view;
       const phase=clock%(2*SEGMENT_TIME);
       const mix=clamp(Math.min((phase-SEGMENT_TIME)/TRANSITION_TIME,(2*SEGMENT_TIME-phase)/TRANSITION_TIME),0,1);
       const height=Math.max(H*1.35,W*2);
       const margin=(height-H)/2;
       orbit.setDisplaySize(height/2,height).setPosition(W/2,H/2-margin*Math.cos(clock*.12));
-      debris.setDisplaySize(height/2,height).setPosition(W/2,H/2-margin*Math.cos(clock*.19))
-        .setAlpha(mix*mix*(3-2*mix));
+      const alternate=Math.floor(clock/(2*SEGMENT_TIME))%2===1;
+      const alpha=mix*mix*(3-2*mix);
+      const centerY=H/2-margin*Math.cos(clock*.19);
+      debris.setDisplaySize(height/2,height).setPosition(W/2,centerY)
+        .setAlpha(alternate?0:alpha);
+      secondField.setScale(height/(2*W)).setPosition(W/2-height/4,centerY-height/2)
+        .setAlpha(alternate?alpha:0);
       back.clear();
       for(const star of stars){
         rect(back,star.x,(star.y*H+clock*star.speed)%H,star.r,star.r*1.65,star.speed>40?'#d8efff':'#8fafcb',.3+star.r*.35);

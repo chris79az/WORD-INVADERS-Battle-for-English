@@ -4,6 +4,11 @@ Hier stehen die veröffentlichten HTML-Demos, die Entscheidungen zwischen den Ve
 
 [Spielbare Demo auf Cloudflare](https://word-invaders-battle-for-english.sjczg55sg8.workers.dev/) · [Aktuelle HTML-Datei](demo/index.html) · [Archiv](reference/archive/)
 
+## Demo_V26 · Zweites Trümmerfeld
+
+- Die beiden Trümmerfelder wechseln sich nach jedem Sternorbit ab. Im zweiten Feld liegen das Wrack links, der Mondrand rechts und lose Trümmer an beiden Rändern.
+- Tests, Merge und Veröffentlichung stehen aus.
+
 ## Demo_V25 · Andocken und Wortfeld
 
 - Der Ring leuchtet bei Annäherung sanft auf und zieht sich beim Kontakt in 120 Millisekunden zusammen.

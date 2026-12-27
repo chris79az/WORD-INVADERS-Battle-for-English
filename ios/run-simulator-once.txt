@@ -1,1 +1,0 @@
-Christoph: 27.12.2026 – genau ein freigegebener Simulator-Lauf zur Prüfung der neuen Alpha-PNG-Cockpitgrafiken; kein TestFlight.

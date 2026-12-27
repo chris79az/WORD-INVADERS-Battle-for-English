@@ -91,3 +91,14 @@ Nach Christophs Freigabe wurde die geprüfte Ebenenarchitektur beibehalten, aber
 - PNG-Grafiken werden als lokale CSS-Bilder geladen, nicht nochmals in die Phaser-Texturdaten eingebettet. Logo und Pause bleiben dynamisch/CSS; obere Canopy-Streben unverändert. Kapsel, Schüsse und Triebwerk sind nicht Teil dieses Grafikpakets.
 
 **Kein Build, keine Tests, keine Simulator-Ausführung und kein TestFlight-Upload nach dieser Änderung.** Die nächste Sichtprüfung (auch genaue Textpositionen, Masken-/Alphakanten, lange Wörter, kleinere Geräte und Spielfeldgrenzen) braucht Christophs ausdrückliche Freigabe. Der letzte grüne Simulator-Lauf zeigt ausschließlich den vorherigen Stand.
+
+## Simulator-Sichtprüfung der Alpha-PNG-Cockpitgrafiken · 27.12.2026
+
+**Ein freigegebener Lauf, grün:** [GitHub Actions](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/actions/runs/52115571623) · Code-Stand `6e229cc`, Einmal-Trigger `c24f83f` · iPhone 17 Pro Max · [Start- und Flug-Screenshots](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/actions/runs/52115571623/artifacts/17979011339). Kein TestFlight oder Live-Deployment.
+
+- Oberer integrierter metallischer HUD-Rahmen und untere Radarkonsole werden tatsächlich geladen und komplett dargestellt. Punkte, Herzen, XP, kurze Frage und Untertitel sind lesbar und innerhalb der Glasflächen. Weltraum durchgehend, keine Radar-Dopplung, keine schwarzen Balken.
+- Auf dem 1320 × 2868 px großen Flug-Screenshot reicht die zentrale sichtbare Spielfläche ungefähr von y=680 bis y=2660: rund 69 % der Höhe. Die seitlichen Streben bedecken nur die unteren Randbereiche. Das ist eine visuelle Näherung, kein Nachweis der mechanischen Bewegungsgrenzen.
+- Ästhetik jetzt deutlich näher an der Vorlage. Restabweichungen: schmaler Spalt am unteren Bildrand (Radar wirkt etwas aufgesetzt), kurze Streben enden knapp innerhalb der Bildschirmkante; Logo und Pause bleiben einfacher als das Quellmotiv. Hauptsächlich noch offene Spielgrafiken: sichtbares rechteckiges Kapsel-Etikett, einfacher Andockring, dreieckige Projektil-/Antriebsflammen, Scout-Vorschaubild passt nicht zum Schiff.
+- Start und Flug im Gastmodus geprüft. Wortkorrektur, Pause, lange Wörter, kleinere Geräte, tatsächliche Dynamic Island und Touch-Bedienung sowie Andocken/Lernlogik sind nicht abgenommen.
+
+Nur Prüfbefund dokumentiert; kein Cockpit-Code nach dem Lauf geändert. Einmal-Trigger entfernt. Nächster Vorschlag: Wortkapsel, Schüsse, Triebwerksflamme und Schiffsvorschau angleichen, untere Rahmenkante bei Bedarf bündig machen – ausschließlich nach Freigabe.

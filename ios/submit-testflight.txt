@@ -1,1 +1,2 @@
 Demo_V26 · Vollbild-Cockpit und Dynamic Island · interner TestFlight-Build für Christoph Obenauer
+Freigegebener interner Build nach bestandener iOS-Funktionsabnahme (Lauf 52126448545).

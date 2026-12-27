@@ -4,24 +4,44 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>WORD INVADERS – Battle for English | Demo_V26</title>
-<style>body{box-sizing:border-box;margin:0;height:100vh;height:100dvh;padding:8px;padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(12px,env(safe-area-inset-bottom));padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right));background:#07101f;}</style>
+<style>body{box-sizing:border-box;margin:0;height:100vh;height:100dvh;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);background:#040a10;}</style>
 </head>
 <body>
 <div id="wi3">
   <style>
-    #wi3{max-width:500px;height:100%;margin:auto;font:14px system-ui,-apple-system,sans-serif;color:#edf6ff;-webkit-user-select:none;user-select:none;box-sizing:border-box}
+    #wi3{max-width:500px;height:100%;margin:auto;container-type:inline-size;font:14px system-ui,-apple-system,sans-serif;color:#edf6ff;-webkit-user-select:none;user-select:none;box-sizing:border-box}
     #wi3 *{box-sizing:border-box}
-    #wi3 .shell{background:#0b1528;border:1px solid #293d56;border-radius:16px;overflow:hidden;padding:8px;display:flex;flex-direction:column;height:100%;min-height:0}
-    #wi3 .top{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:8px}
-    #wi3 .brand{font-weight:800;font-size:15px;letter-spacing:.7px;color:#75e7dc}
+    #wi3 .shell{background:#07101f;overflow:hidden;display:flex;flex-direction:column;height:100%;min-height:0}
+    #wi3 .cockpit,#wi3 .console{
+      position:relative;flex:none;background:url("assets/v26/cockpit.jpg") no-repeat;
+      background-size:100% auto;
+    }
+    #wi3 .cockpit{aspect-ratio:852/406;background-position:top}
+    #wi3 .console{aspect-ratio:852/276;background-position:bottom}
     #wi3 button{font:600 14px system-ui,-apple-system,sans-serif;min-height:44px;touch-action:manipulation;color:#edf6ff;border:1px solid #3c526f;background:#1a304a;border-radius:8px;padding:5px 8px;white-space:normal}
     #wi3 button:disabled{opacity:.6}
     #wi3 button:focus-visible,#wi3 input:focus-visible{outline:2px solid #fff;outline-offset:2px}
-    #wi3 .pause{min-width:55px;flex-shrink:0}
-    #wi3 .score{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;text-align:center;margin-bottom:8px}
-    #wi3 .score small{display:block;color:#a8bed2;font-size:10px;line-height:1.3}
-    #wi3 .score strong{display:block;font-size:17px;font-variant-numeric:tabular-nums;line-height:1.3}
-    #wi3 .field{position:relative;flex:1;min-height:0;background:#07101f;border:1px solid #30445e;border-radius:9px;overflow:hidden}
+    #wi3 .pause{
+      position:absolute;right:0;top:0;width:max(14cqw,44px);height:max(11cqw,44px);
+      border:0;background:transparent;color:transparent;padding:0;
+    }
+    #wi3 .pause[aria-label="Weiter"]::after{
+      content:"▶";position:absolute;inset:17% 18%;display:grid;place-items:center;
+      color:#b5ffff;background:#09191e;font-size:5cqw;
+    }
+    #wi3 .score{position:absolute;inset:0;text-align:center;font-variant-numeric:tabular-nums}
+    #wi3 .score strong{
+      position:absolute;top:39%;height:14%;width:28%;display:grid;place-items:center;
+      font-size:6.5cqw;line-height:1;color:#fff;background:linear-gradient(90deg,transparent,#061116 10% 90%,transparent);
+    }
+    #wi3 #w3-score{left:5.5%}
+    #wi3 #w3-xp{right:4%}
+    #wi3 #w3-life{left:37%;top:35%;width:26%;height:16%;display:flex;align-items:center;justify-content:center;
+      gap:1.3cqw;background:linear-gradient(90deg,transparent,#081013 6% 94%,transparent)}
+    #wi3 .heart{width:5.6cqw;height:5.3cqw;background:url("assets/v26/cockpit.jpg") 43.3% 24.5%/1775% auto no-repeat}
+    #wi3 .heart.empty{filter:grayscale(1);opacity:.38}
+    #wi3 .extra{font-size:3.4cqw;color:#76e9de}
+    #wi3 .field{position:relative;flex:1;min-height:0;background:#07101f;overflow:hidden}
     #wi3 .radio-warning{position:absolute;z-index:1;top:8px;right:8px;padding:4px 8px;border:1px solid #ff9a83;border-radius:6px;color:#ffe0dc;background:#592733;font-weight:700;pointer-events:none}
     #wi3 canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
     #wi3 canvas{width:100%!important;height:100%!important;margin:0!important}
@@ -41,16 +61,37 @@
     #wi3 .profile-options button[aria-pressed=true]{border-color:#77e9d2;background:#1d4a56}
     #wi3 .profile input{max-width:108px;padding:5px;border:1px solid #6d849b;border-radius:4px;font-size:16px}
     #wi3 .profile input[name=pin]{max-width:66px}
-    #wi3 .question{margin:8px 0 5px;min-height:42px;text-align:center;background:#142b41;border-radius:8px;padding:4px 6px}
-    #wi3 .question small{display:block;font-size:11px;color:#b6c8da;line-height:1.2}
-    #wi3 .question strong{font-size:20px;line-height:1.25;color:#fff}
+    #wi3 .question{
+      position:absolute;left:21%;width:58%;top:65.5%;height:28%;text-align:center;
+      display:flex;flex-direction:column;justify-content:center;align-items:center;
+      background:linear-gradient(90deg,transparent,#07171e 4% 96%,transparent);
+    }
+    #wi3 .question small{font-size:3.5cqw;font-weight:600;color:#b9f4f4;line-height:1.1}
+    #wi3 .question strong{font-size:8.7cqw;line-height:1.05;color:#fff;overflow-wrap:anywhere;max-width:100%}
     #wi3 .overlay{z-index:2;overflow-y:auto;justify-content:safe center}
     #wi3 .ships{display:flex;gap:10px}
     #wi3 .ships[hidden]{display:none}
     #wi3 .ships button{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:104px;font-size:12px}
     #wi3 .ships button[aria-pressed=true]{border:2px solid #77e9d2;background:#1d4a56}
     #wi3 .ships img{width:48px;height:48px;pointer-events:none}
-    #wi3 .feedback{height:28px;flex-shrink:0;font-size:12px;line-height:1.2;display:flex;align-items:center;justify-content:center;text-align:center;color:#abc0d5;padding:3px 0}
+    #wi3 .feedback{
+      position:absolute;bottom:0;left:0;right:0;text-align:center;color:#fff;
+      padding:3px 6px;font-size:clamp(11px,3cqw,14px);line-height:1.2;
+      background:linear-gradient(transparent,#030a10ed 35%);text-shadow:0 1px 3px #000;
+    }
+    @media (max-height:650px){
+      #wi3 .console{aspect-ratio:auto;height:32px;background-position:bottom}
+      #wi3 .feedback{background:#061119e6}
+    }
+    @media (max-height:480px){
+      #wi3 .shell{display:grid;grid-template-columns: min(42%,48dvh) 1fr;grid-template-rows:auto 1fr}
+      #wi3 .field{grid-area:1/2/3/3}
+      #wi3 .console{height:auto;aspect-ratio:auto;background-size:100% auto;background-position:bottom}
+      #wi3 .feedback{bottom:auto;top:0}
+      #wi3 .cockpit{container-type:inline-size}
+      #wi3 .pause{width:44px;height:44px}
+      #wi3 .question small{font-size:clamp(9px,3.5cqw,14px)}
+    }
     #wi3 #w3-challenge-feedback{font-size:16px;font-weight:700}
     #wi3 #w3-challenge-feedback[data-kind=good]{color:#86efac}
     #wi3 #w3-challenge-feedback[data-kind=bad]{color:#ffc1ab}
@@ -58,13 +99,15 @@
     #wi3 .feedback[data-kind=bad]{color:#ffc1ab}
   </style>
   <div class="shell">
-    <div class="top"><span class="brand">WORD INVADERS · Demo_V26</span><button type="button" class="pause" id="w3-pause" disabled>Pause</button></div>
-    <div class="score">
-      <div><small>PUNKTE</small><strong id="w3-score">0</strong></div>
-      <div><small>LEBEN</small><strong id="w3-life" style="color:#ff829b">♥♥♥</strong></div>
-      <div><small>LERN-XP</small><strong id="w3-xp" style="color:#86efac">0</strong></div>
-    </div>
-    <div class="question"><small>Sammle die englische Übersetzung für</small><strong id="w3-word">Bereit?</strong></div>
+    <header class="cockpit" aria-label="Word Invaders">
+      <div class="score">
+        <strong id="w3-score" aria-label="Punkte">0</strong>
+        <strong id="w3-life" aria-label="3 von 5 Leben"></strong>
+        <strong id="w3-xp" aria-label="Lern-XP">0</strong>
+      </div>
+      <div class="question"><strong id="w3-word">Bereit?</strong><small>Englisch gesucht</small></div>
+      <button type="button" class="pause" id="w3-pause" aria-label="Pause" disabled></button>
+    </header>
     <div class="field">
       <canvas id="w3-canvas" width="360" height="282" aria-label="Spielfeld. Ziehe mit dem Finger, um dein Schiff frei zu bewegen."></canvas>
       <div class="radio-warning" id="w3-radio-warning" hidden>Jäger von rechts →</div>
@@ -96,7 +139,9 @@
       </div>
     </div>
 
-    <div class="feedback" id="w3-feedback" aria-live="polite">Richtiges Wort einsammeln · falsches Wort meiden</div>
+    <footer class="console">
+      <div class="feedback" id="w3-feedback" aria-live="polite">Richtiges Wort einsammeln · falsches Wort meiden</div>
+    </footer>
   </div>
   <script src="vendor/phaser.min.js"></script>
   <script>
@@ -425,14 +470,24 @@
     function hud(){
       el('score').textContent=score;
       const hearts=el('life');
-      hearts.textContent='♥'.repeat(Math.min(life,3))+'♡'.repeat(Math.max(0,3-life));
-      if(life>3){
-        const bonus=document.createElement('span');bonus.style.color='#7cf4d7';
-        bonus.textContent='♥'.repeat(life-3);hearts.append(bonus);
+      hearts.replaceChildren();
+      for(let i=0;i<3;i++){
+        const heart=document.createElement('span');
+        heart.className=i<life?'heart':'heart empty';
+        hearts.append(heart);
+      }
+      if(life>3||shieldActive){
+        const extra=document.createElement('span');
+        extra.className='extra';
+        extra.textContent=(life>3?'+'+(life-3):'')+(shieldActive?'◈':'');
+        hearts.append(extra);
       }
       hearts.setAttribute('aria-label',life+' von 5 Leben'+(shieldActive?', Schild aktiv':''));
-      if(shieldActive){const shield=document.createElement('span');shield.style.color='#91deff';shield.textContent=' ◈';hearts.append(shield);}
       el('xp').textContent=xp;
+      for(const id of ['score','xp']){
+        const counter=el(id);
+        counter.style.fontSize=Math.min(6.5,36/counter.textContent.length)+'cqw';
+      }
     }
     function overlay(title,description,button){
       el('title').textContent=title;
@@ -460,7 +515,9 @@
       current=review>=0?reviews.splice(review,1)[0].word:queue.shift();
       questionId=profile&&catalogVersion?crypto.randomUUID():null;
       candidates=shuffle(current.slice(1));
-      el('word').textContent=current[0];
+      const target=el('word');
+      target.textContent=current[0];
+      target.style.fontSize=Math.min(8.7,Math.max(3.2,85/current[0].length))+'cqw';
     }
     function spawnWord(){
       const y=Math.min(75,H*.22);
@@ -492,7 +549,7 @@
       weaponTime=weaponDeploy=muzzleTime=lean=0;shieldActive=false;coreFlight=null;dockEffect=null;shockwave=null;explosions=[];
       queue=shuffle(words);resetInput();nextQuestion();spawnWord();hud();
       feedback('Flieg über die richtige Übersetzung.');
-      el('pause').disabled=false;el('pause').textContent='Pause';el('overlay').hidden=true;
+      el('pause').disabled=false;el('pause').ariaLabel='Pause';el('overlay').hidden=true;
     }
     function finish(){
       state='end';resetInput();el('pause').disabled=true;
@@ -505,11 +562,11 @@
     }
     function pause(){
       if(state!=='play')return;
-      state='paused';resetInput();el('pause').textContent='Weiter';
+      state='paused';resetInput();el('pause').ariaLabel='Weiter';
       overlay('Pause','Der Flug ist angehalten.','Weiter spielen');
     }
     function resume(){
-      state='play';el('pause').textContent='Pause';el('overlay').hidden=true;
+      state='play';el('pause').ariaLabel='Pause';el('overlay').hidden=true;
     }
     function speakRadio(){
       if(!window.speechSynthesis||!window.SpeechSynthesisUtterance)return;

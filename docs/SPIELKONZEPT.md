@@ -3,7 +3,7 @@
 
 ## Aktuelle HTML-Demo
 
-**V26 im PR:** Die Hintergründe bewegen sich gemeinsam und gehen über fünf Sekunden ineinander über. Bei jeder Rückkehr ins Trümmerfeld wechselt die Variante.
+**V26 im PR:** Das Sternjäger-Cockpit zeigt oben Punkte, Leben, Lern-XP und das gesuchte Wort. Die Spielrückmeldung steht am unteren Instrumentenfeld. Die Hintergründe bewegen sich gemeinsam und gehen über fünf Sekunden ineinander über. Bei jeder Rückkehr ins Trümmerfeld wechselt die Variante.
 
 **V25:** Der Andockring leuchtet bei Annäherung auf und zieht sich bei Kontakt sofort zusammen. Das Wort steht mittig im dunklen Feld. Die Kapsel passt ihre Breite an das Wort an.
 

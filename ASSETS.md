@@ -4,6 +4,8 @@ Diese Bibliothek sammelt eigene Grafiken für **WORD INVADERS – Battle for Eng
 
 ## Demo_V26
 
+[Sternjäger-Cockpit](assets/entwuerfe/demo-v26/cockpit.jpg) · 852 × 682 px, JPEG. Obere Konsole und unteres Radar aus dem ausgewählten eigenen GUI-Entwurf. Die Demo zeigt beide Ausschnitte getrennt und überlagert die Anzeigen mit den aktuellen Spielwerten.
+
 [Zweites Trümmerfeld](demo/index.html) · Phaser zeichnet Sterne, Mondrand, Stationswrack und lose Trümmer auf einer Fläche von 360 × 720 Einheiten. Die großen Objekte liegen in den äußeren 80 Einheiten jeder Seite.
 
 ## Entwürfe für Demo_V22

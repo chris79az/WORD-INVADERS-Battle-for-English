@@ -18,7 +18,7 @@ Stand: Demo_V25 live. Die Tabelle gibt den Rahmen für den späteren modularen E
 
 [Demo_V25](../demo/index.html) verbessert die Rückmeldung beim Andocken und die Platzierung der Wörter. Die Live-Version enthält Wortkapseln mit Andockring, eine Multiple-Choice-Korrektur und den Wechsel zwischen Sternorbit und Trümmerfeld. Funksprüche sind für später zurückgestellt. Der modulare Engine-Build bleibt ein eigener Auftrag.
 
-**Demo_V26 im PR:** Bei jedem Eintritt ins Trümmerfeld wechselt die Variante. Das zweite Feld zeigt ein Wrack links, lose Trümmer an beiden Seiten und einen Mondrand rechts. Die Mitte bleibt für Wörter und Geschosse frei. Die Hintergründe bewegen sich gemeinsam und blenden fünf Sekunden lang ineinander über. Die Wortkorrektur fragt nach der deutschen Bedeutung der berührten Kapsel.
+**Demo_V26 im PR:** Das Sternjäger-Cockpit rahmt die Spielfläche mit Instrumenten und einer großen Wortanzeige ein. Bei jedem Eintritt ins Trümmerfeld wechselt die Variante. Das zweite Feld zeigt ein Wrack links, lose Trümmer an beiden Seiten und einen Mondrand rechts. Die Mitte bleibt für Wörter und Geschosse frei. Die Hintergründe bewegen sich gemeinsam und blenden fünf Sekunden lang ineinander über. Die Wortkorrektur fragt nach der deutschen Bedeutung der berührten Kapsel.
 
 ## Freigabepolitik
 - Tests nur nach ausdrücklicher Freigabe durch Christoph, auch nach einem Deployment. Die laufende Cloudflare-Bereitstellung kann über ihren Status verfolgt werden. [Arbeitsregeln](../AGENTS.md)

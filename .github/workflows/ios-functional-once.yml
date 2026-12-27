@@ -1,0 +1,87 @@
+name: Word Invaders · iPhone-Funktionsabnahme
+
+on:
+  push:
+    branches: [codex/ios-testflight]
+    paths: [ios/run-simulator-once.txt]
+
+permissions:
+  contents: read
+
+jobs:
+  flight:
+    if: github.repository == 'chris79az/WORD-INVADERS-Battle-for-English' && github.run_attempt == 1
+    runs-on: macos-26
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Package the offline simulator app
+        run: |
+          node scripts/build.mjs
+          node ios/package-game.mjs
+          node ios/SimulatorSupport/prepare-functional-check.mjs
+      - name: Generate the simulator project
+        working-directory: ios
+        run: |
+          brew install xcodegen
+          xcodegen generate --spec project-simulator.yml
+      - name: Check start, docking, correction and pause with touch gestures
+        working-directory: ios
+        shell: bash
+        run: |
+          set -euo pipefail
+          results="$RUNNER_TEMP/functional-check"
+          mkdir -p "$results"
+          target=(-project WordInvadersSimulator.xcodeproj \
+            -scheme WordInvadersSimulator \
+            -destination 'platform=iOS Simulator,name=iPhone 17 Pro Max,OS=latest')
+          only_test='WordInvadersSnapshotTests/CheckFlight/testOfflineGuestFlight'
+          bundle="$results/Flight.xcresult"
+
+          xcodebuild -help > "$results/xcode-help.txt" 2>&1 || true
+          {
+            xcodebuild -version
+            for flag in -project -scheme -destination -showBuildSettings -parallel-testing-enabled -only-testing -resultBundlePath; do
+              if ! grep -Fq -- "$flag" "$results/xcode-help.txt"; then
+                echo "Unsupported xcodebuild option: $flag"
+                exit 1
+              fi
+            done
+            test ! -e "$bundle"
+            xcodebuild "${target[@]}" -showBuildSettings CODE_SIGNING_ALLOWED=NO > "$results/build-settings.log" 2>&1 ||
+              { cat "$results/build-settings.log"; exit 1; }
+            echo "Xcode resolved the project, scheme and iPhone 17 Pro Max destination."
+            echo "Selected XCTest: $only_test"
+          } 2>&1 | tee "$results/xcode-preflight.log"
+
+          xcodebuild test "${target[@]}" \
+            -parallel-testing-enabled NO \
+            "-only-testing:$only_test" \
+            -resultBundlePath "$bundle" \
+            CODE_SIGNING_ALLOWED=NO 2>&1 | tee "$results/xcodebuild.log"
+      - name: Record the test result
+        if: always()
+        continue-on-error: true
+        run: |
+          results="$RUNNER_TEMP/functional-check"
+          if [[ -d "$results/Flight.xcresult" ]]; then
+            xcrun xcresulttool get test-results tests --path "$results/Flight.xcresult" > "$results/tests.json"
+            ditto -c -k --keepParent "$results/Flight.xcresult" "$results/Flight.xcresult.zip"
+          fi
+      - name: Save functional test evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: word-invaders-functional-iphone-17-pro-max
+          path: |
+            ${{ runner.temp }}/functional-check/xcode-preflight.log
+            ${{ runner.temp }}/functional-check/xcodebuild.log
+            ${{ runner.temp }}/functional-check/tests.json
+            ${{ runner.temp }}/functional-check/Flight.xcresult.zip
+          if-no-files-found: warn
+          retention-days: 7

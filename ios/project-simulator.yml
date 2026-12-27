@@ -22,7 +22,7 @@ targets:
     type: bundle.ui-testing
     platform: iOS
     sources:
-      - SimulatorUITests/CheckFlight.swift
+      - SimulatorUITests
     dependencies:
       - target: WordInvaders
     settings:

@@ -36,40 +36,49 @@ let mobilePage = page.replace('<html lang="de">', '<html lang="de" class="iphone
   .replace('<button type="button" class="pause"', '</div>\n      <button type="button" class="pause"')
   .replace("Math.min(6.5,36/counter.textContent.length)+'cqw'", "Math.min(5.1,30/counter.textContent.length)+'cqw'")
   .replace("Math.min(8.7,Math.max(3.2,85/current[0].length))+'cqw'", "Math.min(6.5,Math.max(2.7,62/current[0].length))+'cqw'");
-// Fixture is injected exclusively into the dedicated simulator package.
-// Neither the Web demo nor the TestFlight package includes this control.
+// Deterministic fixtures are injected exclusively into the dedicated simulator
+// package. The offline native GameAPI selects a scene via the UI test's launch
+// environment; no preview controls or fixtures are shipped to TestFlight/Web.
 if (process.env.WORD_INVADERS_SNAPSHOT === '1') {
   function inject(anchor, replacement) {
-    if (!mobilePage.includes(anchor)) throw new Error('Snapshot fixture anchor missing: ' + anchor);
+    if (mobilePage.split(anchor).length !== 2) throw new Error('Snapshot fixture anchor missing/ambiguous: ' + anchor);
     mobilePage = mobilePage.replace(anchor, replacement);
   }
-  // With the stationary ship, keep the flight screenshot free of accidental docking.
-  inject('const base=lanes[Math.floor(random(lanes.length))];',
-    'const base=lanes.reduce((farthest,x)=>Math.abs(x-ship.x)>Math.abs(farthest-ship.x)?x:farthest);');
-  const pauseHandler = "el('pause').onclick=()=>state==='paused'?resume():pause();";
-  inject(pauseHandler, pauseHandler + `
-    const snapshotCorrection=document.createElement('button');
-    snapshotCorrection.type='button';
-    snapshotCorrection.textContent='Wortkorrektur anzeigen (Simulator)';
-    snapshotCorrection.hidden=true;
-    el('overlay').append(snapshotCorrection);
-    const ordinaryPause=el('pause').onclick;
-    el('pause').onclick=()=>{
-      ordinaryPause();
-      snapshotCorrection.hidden=state!=='paused';
-    };
-    snapshotCorrection.onclick=()=>{
-      if(state!=='paused'||profile)return;
-      snapshotCorrection.hidden=true;
-      el('overlay').hidden=true;
-      el('pause').ariaLabel='Pause';
-      current=exampleWords[0];
-      el('word').textContent=current[0];
-      state='play';
-      // Synthetic guest collision at the existing docking point.
-      pickup={label:'wall',width:WORD_WIDTH,x:ship.x,y:ship.y-DOCK_Y,base:ship.x,age:0};
-      checkWord(ship.x,ship.y);
-    };
+  const sceneAnchor = 'const flight=window.iphoneFlight;';
+  inject(sceneAnchor, sceneAnchor + `
+    const snapshotScene=window.wordInvadersSnapshotScene;
+    function prepareSnapshotScene(){
+      if(!snapshotScene||snapshotScene==='start')return;
+      if(profile)throw Error('Snapshot must use guest mode');
+
+      // Populate the real engine with a reproducible example word and scene.
+      words=[exampleWords[0]];
+      start();
+      candidates=['wall'];
+      spawnWord();
+      if(!pickup)throw Error('Snapshot capsule missing');
+      pickup.x=pickup.base=W/2;
+      pickup.y=H*.31;
+      spawnEnemy(ENEMY_LANES[0],'standard',false);
+      spawnEnemy(ENEMY_LANES[4],'standard',false);
+      enemies[0].y=H*.12;enemies[1].y=H*.20;
+      shots=[{x:ship.x,y:H*.58,powered:false},{x:ship.x,y:H*.68,powered:false}];
+      clock=1;
+
+      if(snapshotScene==='correction'||snapshotScene==='feedback'){
+        // Use the real collision and correction code with a synthetic guest pickup.
+        pickup.x=ship.x;pickup.y=ship.y-DOCK_Y;
+        checkWord(ship.x,ship.y);
+        if(snapshotScene==='feedback')resolveChallenge('Wand');
+      }
+    }
   `);
+  inject("function pause(){\n      if(state!=='play')return;",
+    "function pause(){\n      if(snapshotScene||state!=='play')return;");
+  const ready = "profileReady=true;el('start').disabled=false;showProfileOptions();profileStatus();";
+  inject(ready, ready + '\n            prepareSnapshotScene();');
+  // Freeze only the four fixture views, so screenshot timing cannot change the
+  // word, lose lives, or cause a pause. An ordinary simulator launch is untouched.
+  inject("if(state==='play')update(dt);", "if(state==='play'&&!snapshotScene)update(dt);");
 }
 writeFileSync(html, mobilePage);

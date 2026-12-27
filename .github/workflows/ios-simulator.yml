@@ -82,11 +82,31 @@ jobs:
           '
       - name: Capture the app using Fastlane Snapshot
         working-directory: ios
-        run: fastlane snapshot
-      - name: Save screenshots as GitHub artifacts
+        run: |
+          set -o pipefail
+          mkdir -p "$RUNNER_TEMP/word-invaders-screenshots"
+          fastlane snapshot 2>&1 | tee "$RUNNER_TEMP/word-invaders-snapshot.log"
+          for name in 01-Start 02-Flug 03-Wortkorrektur 04-Korrektur-Feedback; do
+            if ! find "$RUNNER_TEMP/word-invaders-screenshots" -type f -name "*-$name.png" -print -quit | grep -q .; then
+              echo "::error::Missing screenshot: $name"
+              exit 1
+            fi
+          done
+      - name: Capture the simulator screen on failure
+        if: ${{ failure() && steps.simulator.outcome == 'success' }}
+        continue-on-error: true
+        env:
+          SIMULATOR_UDID: ${{ steps.simulator.outputs.udid }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/word-invaders-screenshots"
+          xcrun simctl io "$SIMULATOR_UDID" screenshot "$RUNNER_TEMP/word-invaders-screenshots/99-Fehler.png"
+      - name: Save screenshots and logs even on failure
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: word-invaders-${{ inputs.device }}-screenshots
-          path: ${{ runner.temp }}/word-invaders-screenshots/
-          if-no-files-found: error
+          path: |
+            ${{ runner.temp }}/word-invaders-screenshots/
+            ${{ runner.temp }}/word-invaders-snapshot.log
+          if-no-files-found: warn
           retention-days: 7

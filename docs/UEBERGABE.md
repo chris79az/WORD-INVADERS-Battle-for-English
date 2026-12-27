@@ -50,7 +50,7 @@ iOS-Endlosflug: neuer dunkler Nebel-Hintergrund (drei gespiegelte, nahtarm durch
 Ausgangsbranch `5a5cd1f`: [Upload 5.2](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/actions/runs/52134649557) erfolgreich; kein Nachweis der Installation auf Gerät. Aktueller Sichtlauf folgt, kein Upload ohne bestandene Sicht-/Funktionsprüfung.
 
 
-**Historischer Sichtlauf der kurzen Kulisse:** [GitHub Actions](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/actions/runs/52173551437), Code `498fe0e`. Er begann erst nach zehn Minuten Wartezeit und war beim Einreihen der neuen, separat versionierten Langstrecken-Abnahme noch in Xcode. Dieser Lauf betrifft nicht die neue 3:50-Grafik. Die frühere Upload-Planung ist durch den neuen Auftrag überholt.
+**Historischer Sichtlauf der kurzen Kulisse:** [GitHub Actions](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/actions/runs/52173551437), Code `498fe0e`. Er begann erst nach zehn Minuten Wartezeit und war beim Einreihen der neuen, separat versionierten Langstrecken-Abnahme noch in Xcode.  Ergebnis: XCTest erreichte alle sechs Flugzeitmarken und die Wortkorrektur; neun PNGs belegen die vollständige kurze Kulisse, den kompakten Cockpitrahmen und die dekorativen Objekte. Danach scheiterte die Wartebedingung auf den sichtbaren Button „Tür“ (`Nicht bereit: Falsche-Antwort`), nicht die Paketierung oder Hintergrundabdeckung. [Bilder und Log](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/actions/runs/52173551437/artifacts/18001388879). Dieser Lauf betrifft nicht die neue 3:50-Grafik. Die frühere Upload-Planung ist durch den neuen Auftrag überholt.
 
 ## Langstrecke 3:50 · 27.12.2026
 

@@ -5,6 +5,8 @@
 
 **V26 im PR:** Das Sternjäger-Cockpit zeigt oben Punkte, Leben, Lern-XP und das gesuchte Wort. Die Spielrückmeldung steht am unteren Instrumentenfeld. Die Hintergründe bewegen sich gemeinsam und gehen über fünf Sekunden ineinander über. Bei jeder Rückkehr ins Trümmerfeld wechselt die Variante.
 
+**iOS-V26 im PR #23:** Transparenter Cockpitrahmen um eine durchgehende Welt; kompakte Wortkorrektur im zentralen Fenster. Das Andockring-Motiv wurde optisch verbreitert, der logische Andockradius bleibt 16 Einheiten. Keine Änderung der Spiel-/XP-Regeln; finale Sicht- und Bedienungsabnahme offen. [iOS-Stand](../ios/README.md).
+
 **V25:** Der Andockring leuchtet bei Annäherung auf und zieht sich bei Kontakt sofort zusammen. Das Wort steht mittig im dunklen Feld. Die Kapsel passt ihre Breite an das Wort an.
 
 Der Endlosflug führt durch Sternorbit und Trümmerfeld. Andocken zählt innerhalb des sichtbaren türkisen Rings. Die drei Kapseln einer Aufgabe gehören zum selben Thema. Das Spiel verwendet nur Wörter mit zwei passenden Alternativen ohne gemeinsame Bedeutungen. Bei einer falschen Kapsel pausiert der Flug. Das Kind wählt die deutsche Bedeutung des berührten englischen Wortes aus drei Antworten. Jede Auswahl erhält sofort eine Rückmeldung. Erst nach der richtigen Antwort erscheint „Weiterfliegen“. Die Korrektur bringt keine zusätzlichen XP. Das Wort kommt nach zwei weiteren Antworten erneut. Am Rundenende stehen Spielpunkte und Lern-XP getrennt.

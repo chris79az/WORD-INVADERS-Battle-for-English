@@ -1,6 +1,6 @@
 # Word Invaders · iPhone und TestFlight
 
-**Stand 27.12.2026.** [PR #23](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/pull/23) baut auf [PR #22](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/pull/22) auf. Christoph hat einen einzigen Simulator-Lauf zum Ausgangsstand und anschließend die Cockpit-Überarbeitung freigegeben. Kein weiterer Test bzw. TestFlight-Upload ohne separate Freigabe. Siehe [Übergabe](../docs/UEBERGABE.md).
+**Stand 27.12.2026.** [PR #23](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/pull/23) baut auf [PR #22](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/pull/22) auf. TestFlight bleibt 1.0 (3.1). Der letzte grüne Sichtlauf zeigte die neuen Alpha-PNGs in Start/Flug; der nachfolgende Sichtlauf scheiterte trotz erfolgreichem Build. Die vier reproduzierbaren Simulator-Gastzustände und Fehler-Artefakte sind in `6c996cb` vorbereitet, noch ungeprüft. Kein weiterer Test bzw. TestFlight-Upload ohne separate Freigabe. Siehe [Übergabe](../docs/UEBERGABE.md).
 
 ## Zielbild
 
@@ -30,14 +30,14 @@ Die Bildnamen beziehen sich auf Christophs lokale Dateien. Die Bildschirmfotos l
 
 - [Web-Demo](../demo/index.html) mit Phaser 4 und WebGL. [Web-Build](../scripts/build.mjs) erzeugt `dist/`. [iOS-Paket](package-game.mjs) kopiert den Build nach `ios/Game/`, bettet Texturen ein und ergänzt [cockpit.css](cockpit.css) sowie [flight.js](flight.js). `ios/Game/` ist generiert.
 - [SwiftUI und WKWebView](App/WordInvaders.swift) laden das lokale Spiel. Die native Ansicht übermittelt die sicheren Bildschirmabstände. [GameAPI.swift](App/GameAPI.swift) verbindet die App mit den vorhandenen Word-Invaders-Endpunkten für Wortliste, Profil, Anmeldung und Antworten. Keine Backend-Änderungen.
-- [flight.js](flight.js) schneidet Scout, Standardgegner und Kapsel aus [flight.png](Artwork/flight.png) aus. [space.png](Artwork/space.png) ist der Hintergrund für den Sternorbit. [cockpit.css](cockpit.css) platziert Konsolen und Streben. Die Kamera füllt den Bildschirm, die Spiellogik benutzt den nutzbaren Bereich zwischen den Instrumenten.
+- [flight.js](flight.js) schneidet Scout und Standardgegner aus [flight.png](Artwork/flight.png) aus und lädt separate Alpha-PNGs für Wortkapsel, Ring, Laser und Triebwerke. [space.png](Artwork/space.png) ist der Hintergrund für den Sternorbit. [cockpit.css](cockpit.css) platziert Konsolen und Streben. Die Kamera füllt den Bildschirm, die Spiellogik benutzt den nutzbaren Bereich zwischen den Instrumenten.
 - [XcodeGen-Projekt](project.yml) und [GitHub Actions](../.github/workflows/ios-testflight.yml) bauen auf einem macOS-Runner. Christoph arbeitet unter Windows ohne eigenes Mac-Gerät. Das BMW-Repo diente als Vorlage. Alle Änderungen gehören ins bestehende Word-Invaders-Repo.
 
-## Vorschlag für die Besprechung
+## Nächster Schritt
 
-1. Architekturentscheidung mit Christoph abstimmen. Die bisherige Bildzerlegung durch einen transparenten Rahmen ohne eingebauten Sternenhimmel, Zahlen oder Wörter ersetzen. Das Spiel rendert die Welt durchgehend. Die Instrumente und Dialoge haben eigene dynamische Ebenen.
-2. Der getrennte Simulator-Workflow lieferte beim genehmigten Einzellauf auf dem iPhone 17 Pro Max zwei Screenshots des Ausgangsstands (siehe unten).
-3. Vor einem weiteren Upload die tatsächliche App mit der Vorschau vergleichen. Erst danach über ein neues TestFlight-Paket entscheiden.
+1. Nach Christophs ausdrücklicher Freigabe genau einen Simulator-Lauf zur Sichtabnahme der vier Ansichten starten. Vergleich mit der Vorlage; auch bei Fehlern Artefakte sichern.
+2. Nur abnahmerelevante Grafikabweichungen gebündelt bearbeiten. Danach Grafikphase abschließen.
+3. Spiel- und Lernfunktionen separat abnehmen. Erst danach über ein neues TestFlight-Paket entscheiden. [Paketplan](../docs/ROADMAP.md#aktueller-ios-paketplan-vor-dem-modularen-engine-build) · [Abnahme](../docs/ABNAHME.md#ios-simulator-und-funktionsabnahme).
 
 **Prüfumfang nach Freigabe:** Start, Flug, Pause und Wortkorrektur auf einem iPhone mit Dynamic Island und einem kleineren Display. Sichere Abstände, durchgehender Hintergrund, Radar ohne Wiederholung, sichtbare Streben, lange Wörter, Herzen, Schüsse und Andockring prüfen. Die Steuerung muss bis zu den sichtbaren Grenzen passen. Auch Übergänge ins Trümmerfeld, falsche Treffer, Wiederholung, Gastmodus, PIN-Anmeldung und gespeicherter Fortschritt sind offen. Keine produktiven Kinderprofile als Testdaten verwenden. Ein Simulator ersetzt die Geräteprüfung nicht.
 
@@ -48,12 +48,12 @@ Die Bildnamen beziehen sich auf Christophs lokale Dateien. Die Bildschirmfotos l
 - **Eine Änderung an `ios/submit-testflight.txt` auf `codex/ios-testflight` löst einen echten Upload aus.** Der manuelle Workflow kann ebenfalls hochladen. Beide Wege brauchen eine eigene ausdrückliche Freigabe. Die Signatur und Bundle-ID werden vor dem Export geprüft. GitHub-Status und Apples Verarbeitung getrennt kontrollieren.
 - Apple meldete die SDK-Warnung 90725 für künftige Uploads. Laut Apple wird ab April 2027 das iOS-27-SDK benötigt. Build 3.1 wurde akzeptiert. Kein öffentlicher App-Store-Release.
 
-## Simulator-Screenshots (ein Ausgangslauf)
+## Simulator-Screenshots (Infrastruktur und historischer Ausgangslauf)
 
 - [GitHub-Actions-Workflow](../.github/workflows/ios-simulator.yml): ausschließlich `workflow_dispatch` mit zusätzlicher Freigabe-Eingabe, Simulator Action und Fastlane Snapshot. Kein Push-/PR-Trigger, keine Apple-Secrets, kein Signing, kein TestFlight. Die Workflow-Datei muss vor der manuellen Nutzung auf der Standardbranch vorhanden sein; kein Merge ohne Freigabe.
 - [Separates XcodeGen-Projekt](project-simulator.yml): nutzt dasselbe gepackte Spiel und dieselbe native Darstellung; eigener Simulator-Bundle-Identifier. Nur die API wird über [OfflineGameAPI](SimulatorSupport/OfflineGameAPI.swift) isoliert: Gastmodus und lokale Beispielwörter; keine produktiven Profile bzw. Lern-API-Zugriffe. Der TestFlight-Build ist unverändert.
-- [Snapfile](fastlane/Snapfile) und [Screenshot-Routine](SimulatorUITests/CaptureScreenshots.swift): Fastlane 2.241.2, Helper aus dem installierten Gem; zunächst Start und freier Flug. Auswahl iPhone 17 Pro Max / iPhone 17, PNGs und Fastlane-Bericht als GitHub-Artefakt. Der iPhone 17 Pro Max war beim Ausgangslauf vorhanden; der kleinere iPhone 17 wurde nicht gestartet.
-- [Einziger Simulator-Lauf 52113099657](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/actions/runs/52113099657) · Basis-Commit `6636057` · iPhone 17 Pro Max. Paket, XcodeGen, Boot, Fastlane-Aufnahme und [Artefakt mit Start/Flug](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/actions/runs/52113099657/artifacts/17977603623) erfolgreich. Der Job ist insgesamt rot, weil Simulator Action danach den bereits angehaltenen Simulator erneut herunterfahren wollte. Kein zweiter Lauf; redundanter Shutdown ist im neuen Workflow deaktiviert. Der einmalige Push-Trigger wurde entfernt; `main` bleibt unangetastet.
+- [Snapfile](fastlane/Snapfile) und [Screenshot-Routine](SimulatorUITests/CaptureScreenshots.swift): Fastlane 2.241.2, Helper aus dem installierten Gem. Vier feste Gast-Szenen über App-Launch-Environment, mit eingefrorener Bewegung nur im Simulator-Paket; regulärer Web-/TestFlight-Build enthält keine Fixture. Auswahl iPhone 17 Pro Max / iPhone 17, PNGs und Fastlane-Log als GitHub-Artefakt auch bei Fehlern. Letzte Überarbeitung noch ungeprüft. Der iPhone 17 Pro Max war beim Ausgangslauf vorhanden; der kleinere iPhone 17 wurde nicht gestartet.
+- [Historischer Simulator-Ausgangslauf 52113099657](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/actions/runs/52113099657) · Basis-Commit `6636057` · iPhone 17 Pro Max. Paket, XcodeGen, Boot, Fastlane-Aufnahme und [Artefakt mit Start/Flug](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/actions/runs/52113099657/artifacts/17977603623) erfolgreich. Der Job ist insgesamt rot, weil Simulator Action danach den bereits angehaltenen Simulator erneut herunterfahren wollte. Kein zweiter Lauf; redundanter Shutdown ist im neuen Workflow deaktiviert. Der einmalige Push-Trigger wurde entfernt; `main` bleibt unangetastet.
 
 ## Cockpit-Überarbeitung nach dem Einzellauf
 

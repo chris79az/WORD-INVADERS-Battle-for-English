@@ -6,6 +6,8 @@ Hier stehen die veröffentlichten HTML-Demos, die Entscheidungen zwischen den Ve
 
 ## Demo_V26 · Zweites Trümmerfeld
 
+- Markdown-Dokumentation und Übergabe auf Stand der Simulator-Reparatur abgeglichen; iOS-Paketplan und Abnahmekriterien ergänzt. Keine Codeänderung, kein Test oder Upload.
+
 - Simulator-Sichtprüfung stabiler vorbereitet: vier feste Gast-Szenen in einem Job, Fehlerbilder und Log auch bei fehlgeschlagenem XCTest sichern. Keine Änderungen an Spiel oder TestFlight-Paket, kein Build/Lauf. [Details](ios/README.md)
 
 - iOS-Nacharbeit gebündelt: besser sichtbarer Andockring (Trefferfläche unverändert), kompakte Wortkorrektur, vorbereitete Einzel-Simulator-Sichtprüfung mit vier Screenshots. [Ein freigegebener Sichtlauf](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/actions/runs/52120094366): Build grün, Screenshot-Sequenz beim Warten auf den Pause-Button fehlgeschlagen. Kein abrufbares Screenshot-Artefakt, keine visuelle Abnahme. Kein zweiter Lauf oder TestFlight. [Details](ios/README.md)

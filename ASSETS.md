@@ -4,15 +4,15 @@ Diese Bibliothek sammelt eigene Grafiken für **WORD INVADERS – Battle for Eng
 
 ## Demo_V26
 
-**iOS-Flug-Effekte (eigene Vorlage, Alpha-PNG, ungeprüft):** [Wortkapsel](ios/Artwork/word-capsule.png) 768 × 284, [Andockring](ios/Artwork/dock-ring.png) 384 × 158, [orange Laser](ios/Artwork/laser-orange.png) 86 × 192, [cyan Laser](ios/Artwork/laser-cyan.png) 85 × 192, [orange Triebwerk](ios/Artwork/exhaust-orange.png) 96 × 192 und [cyan Triebwerk](ios/Artwork/exhaust-cyan.png) 98 × 192. Echtes Alpha, keine eingebauten Wörter, keine Spielmechanikänderung.
+**iOS-Flug-Effekte (eigene Vorlage, Alpha-PNG):** [Wortkapsel](ios/Artwork/word-capsule.png) 768 × 284, [Andockring](ios/Artwork/dock-ring.png) 384 × 158, [orange Laser](ios/Artwork/laser-orange.png) 86 × 192, [cyan Laser](ios/Artwork/laser-cyan.png) 85 × 192, [orange Triebwerk](ios/Artwork/exhaust-orange.png) 96 × 192 und [cyan Triebwerk](ios/Artwork/exhaust-cyan.png) 98 × 192. Echtes Alpha, keine eingebauten Wörter, keine Spielmechanikänderung. Wortkapsel, orange Effekte und ursprünglicher Ring waren im [letzten grünen Sichtlauf](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/actions/runs/52117913062) sichtbar. Cyan-Effekte, vergrößerter Ring und Wortkorrektur sind noch nicht abgenommen.
 
 [HUD-Rahmen iOS](ios/Artwork/hud-frame.png) · 1350 × 380 px, PNG mit Alpha. Neu aus der eigenen freigegebenen Cockpit-Vorlage generiert: realistische metallische Bezel mit drei leeren Anzeigen und leerem Wortfeld. Werte bleiben dynamisch.
 
-[Radarkonsole iOS](ios/Artwork/radar-frame.png) · 1749 × 470 px, PNG mit Alpha. Zusammenhängende, niedrige Radarkonsole und zwei seitliche Streben; echte transparente Fensterflächen. Beide PNGs sind ungeprüft in der App, lokal als CSS-Bilder genutzt.
+[Radarkonsole iOS](ios/Artwork/radar-frame.png) · 1749 × 470 px, PNG mit Alpha. Zusammenhängende, niedrige Radarkonsole und zwei seitliche Streben; echte transparente Fensterflächen. Beide PNGs werden lokal als CSS-Bilder genutzt; im [letzten grünen Sichtlauf](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/actions/runs/52117913062) waren sie sichtbar, Radar bündig und ca. 69 % der Displayhöhe als zentrales Sichtfeld frei.
 
 [Obere Cockpit-Abdeckung](ios/Artwork/canopy.png) · 2172 × 724 px. Das iPhone maskiert nur die Metallstreben des Motivs als transparenten oberen Rahmen. Die Geräteabstände werden unabhängig davon berücksichtigt.
 
-[Motiv für das iPhone-Cockpit](ios/Artwork/flight.png) und [Sternorbit](ios/Artwork/space.png) · jeweils 852 × 1846 px. Das ursprüngliche iOS-Motiv bleibt Referenz; Scout, Gegner und Wortkapsel werden weiterhin als bewegliche Grafiken daraus ausgeschnitten. Der iOS-Rahmen nutzt jetzt die separat freigestellten Grafiken unten. Der Orbit enthält keine fest eingezeichneten Spielobjekte.
+[Motiv für das iPhone-Cockpit](ios/Artwork/flight.png) und [Sternorbit](ios/Artwork/space.png) · jeweils 852 × 1846 px. Das ursprüngliche iOS-Motiv bleibt Referenz; Scout und Standardgegner werden als bewegliche Grafiken daraus ausgeschnitten; die Wortkapsel und Flug-Effekte nutzen die separaten Alpha-PNGs oben. Der iOS-Rahmen nutzt HUD-/Radar-PNGs und die obere Canopy-Maske. Der Orbit enthält keine fest eingezeichneten Spielobjekte.
 
 
 [Sternjäger-Cockpit](assets/entwuerfe/demo-v26/cockpit.jpg) · 852 × 682 px, JPEG. Obere Konsole und unteres Radar aus dem ausgewählten eigenen GUI-Entwurf. Die Demo zeigt beide Ausschnitte getrennt und überlagert die Anzeigen mit den aktuellen Spielwerten.

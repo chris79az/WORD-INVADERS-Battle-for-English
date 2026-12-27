@@ -1,6 +1,13 @@
 # Technische Architektur und Schnittstellen
 Die [aktuelle HTML-Demo V25](SPIELKONZEPT.md#aktuelle-html-demo) läuft mit Phaser 4. Ihr Worker liefert das Spiel aus und verbindet es über das Service Binding `LEARNING_BACKEND` mit der Lern-API. Die folgenden Engine- und V3-Abschnitte dokumentieren Entwürfe. Der [implementierte API-Vertrag](https://github.com/chris79az/Learning-Backend/blob/main/docs/LB5.md) gilt für die laufende Demo.
 
+## Aktueller iOS-Aufbau (PR #23, V26)
+
+- SwiftUI/WKWebView lädt das lokal gepackte Phaser-Spiel, keine reine Online-Webhülle. [Paket](../ios/package-game.mjs), [native Ansicht](../ios/App/WordInvaders.swift).
+- iOS-CSS überlagert die vollflächige Kamera mit freigestelltem HUD, Radar und dynamischen Anzeigen; native Safe Areas und Strebenbegrenzung. Web-Demo bleibt von iOS-Layout getrennt.
+- [Native API](../ios/App/GameAPI.swift) bindet vorhandene Word-Invaders-Endpunkte an; kein Datenbankzugriff aus der App. Separate [Simulator-App](../ios/project-simulator.yml) ersetzt nur die API durch [Offline-Mock](../ios/SimulatorSupport/OfflineGameAPI.swift) und erzeugt vier feste Gast-Szenen über den Simulator-Paketmodus. Der Web-/TestFlight-Build enthält diese Fixture nicht.
+- [Manueller Simulator-Workflow](../.github/workflows/ios-simulator.yml) ohne Signing/Apple-Secrets; Fastlane Snapshot. [iOS-Details und Prüfstand](../ios/README.md). Neue Infrastruktur ungeprüft, keine weiteren Läufe/Uploads ohne Freigabe.
+
 ## 1. Technologiestack und Laufzeit
 | Bereich | Ziel |
 |---|---|

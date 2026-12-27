@@ -5,6 +5,21 @@
 
 Nach entsprechender Freigabe sind für die nächsten Kapsel- und Weltvarianten zwei kurze Szenarien vorgesehen: Ein langes und ein kurzes Wort einhändig lesen und am Ring andocken. Danach bewusst vorbeifliegen und im Trümmerfeld prüfen, ob Ring, Wort und Geschosse erkennbar bleiben.
 
+## iOS-Simulator und Funktionsabnahme
+
+**Nur nach separater Freigabe:** genau ein Lauf auf iPhone 17 Pro Max, ein Build, ein XCTest; vier App-Starts in festen Offline-Gastzuständen. [Workflow](../.github/workflows/ios-simulator.yml), [Screenshot-Routine](../ios/SimulatorUITests/CaptureScreenshots.swift). Abnahme anhand der tatsächlichen PNGs, nicht allein anhand des Build-Status.
+
+| Aufnahme | Visuelles Kriterium |
+|---|---|
+| 01-Start | Logo, Pause und Instrumente unter sicheren Bildschirmabständen; lesbare Schiffsauswahl. |
+| 02-Flug | durchgehendes Spielfeld, kein doppeltes Radar, sichtbare Streben, Kapsel/Andockring/Schiff/Schüsse lesbar; rund 69 % zentrale Sichtfeldhöhe als bisheriger Vergleichswert, kein unnötiger Platzverlust. |
+| 03-Wortkorrektur | Deutsche Frage und drei lesbare Antworten, kein Überdecken der Streben. |
+| 04-Korrektur-Feedback | Rückmeldung und Weiterfliegen sichtbar, innerhalb des Fensters. |
+
+[Originalvorlage](../ios/Artwork/flight.png). Der letzte [Sichtlauf](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/actions/runs/52120094366) scheiterte nach erfolgreichem Build am Übergang zum Flug; keine abrufbaren Bilder. Die reparierte Infrastruktur ist noch ungeprüft. Bei Fehlern verfügbare Bilder und Log sichern, Ursache dokumentieren, keine automatische Wiederholung.
+ 
+**Grenze:** Festgelegte Gast-Szenen prüfen Darstellung, nicht echte Touch-Bewegung, zeitabhängigen Spielablauf oder Backend. In einem später getrennt freizugebenden Funktionspaket werden Einhandsteuerung, Bewegungsgrenzen, Andockradius, Vorbeiflug, Treffer, Wortkorrektur ohne Extra-XP, Wiederholung, Pause, Trümmerfeld, lange Wörter und Lernfortschritt mit synthetischen Testdaten geprüft. Die echte Dynamic Island und kleinere Displays benötigen eigene Geräteprüfung. Kein TestFlight ohne ausdrückliche Freigabe.
+
 ## Historische Referenz und spätere Engine-Abnahme
 
 Die folgenden V3-Szenarien halten frühere Spielregeln und geplante Engine-Prüfungen fest. Die aktuelle Demo folgt dem [aktuellen Spielkonzept](SPIELKONZEPT.md#aktuelle-html-demo). Die historischen Prüfnachweise liegen im [Demo-Archiv](../reference/archive/README.md).

@@ -23,6 +23,8 @@ Cloudflare Workers Builds baut aus diesem Repo (`wrangler.jsonc`, `scripts/build
 
 ## Status
 
+**Arbeitsstand (27.12.2026):** V26 als Web-Entwurf in [PR #22](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/pull/22); iOS-Aufbau und Simulator in [PR #23](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/pull/23) darauf. TestFlight bleibt 1.0 (3.1). Die zuletzt vorbereitete Screenshot-Routine ist noch ungeprüft. [Aktuelle Übergabe](docs/UEBERGABE.md) · [iOS-Details](ios/README.md).
+
 Demo_V25 läuft mit Phaser 4. Der Endlosflug wechselt zwischen Sternorbit und Trümmerfeld. Eine falsche Wortkapsel führt zur kurzen Multiple-Choice-Korrektur. Der Funk ist zurückgestellt.
 
 Die 410 Schulvokabeln kommen aus dem Learning-Backend. Ist die Liste nicht erreichbar, verwendet das Spiel Beispielwörter.

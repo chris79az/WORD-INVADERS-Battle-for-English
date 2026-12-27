@@ -12,7 +12,7 @@ Die drei Originalentwürfe wurden mit ImageGen erstellt. Der Build übernimmt si
 | [sternorbit.webp](assets/entwuerfe/demo-v22/sternorbit.webp) | 887 × 1774 px, WebP | Dunkler Orbit im Hochformat mit Mondrand links oben und ruhigem Zentrum. |
 | [truemmerfeld.webp](assets/entwuerfe/demo-v22/truemmerfeld.webp) | 887 × 1774 px, WebP | Dunkles Trümmerfeld im Hochformat, großes Stationswrack rechts, freie Passage links davon. |
 
-## Grafiken für die nächste Demo
+## Frühere Vorgaben für die Demo-Grafik
 
 | Grafik | Wofür sie da ist | Vorgeschlagene Datei |
 | --- | --- | --- |

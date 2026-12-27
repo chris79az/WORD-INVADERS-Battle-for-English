@@ -1,5 +1,5 @@
 # Roadmap und Freigaben
-Stand: 26.12.2026. Abgeschlossen gilt erst nach Speicherung und Nachweis. Die Reihenfolge folgt der Nutzerentscheidung.
+Stand: Demo_V24 live. Die Tabelle gibt den Rahmen für den späteren modularen Engine-Build vor.
 
 | Schritt | Umfang | Abnahme / Gate |
 |---|---|---|
@@ -10,16 +10,21 @@ Stand: 26.12.2026. Abgeschlossen gilt erst nach Speicherung und Nachweis. Die Re
 | 5 | Entwicklungsumgebung aufbauen | Node-LTS/Phaser/TypeScript/Vite nach aktuellem Stand festschreiben, Lockfile, Git-Workflow, Vitest/Playwright, minimale CI; kein Grafikaufwand |
 | 6 | Cloudflare-Testumgebung | Staging separat mit Testdaten; kein Live-Deployment. Vorher Kosten-/Berechtigungsprüfung |
 | 7 | Modulare Action-Engine | Erst Input/Spielzustand, dann Gegner/Kollisionen, dann Wort-Grenze/Feedback/Bonus; kleiner vertikaler Durchstich, Tests |
-| 8 | Gemeinsames Walldorf-Lernsystem integrieren | Adapter/Mock, Profilverknüpfung, bestehender Wortbestand (Ziel 445), gemeinsame Bewertungsregeln, abgesicherte API, Offline-/Reset-Sync mit isolierten Testdaten; Walldorf-Änderungen und Live-Anbindung separat freigeben |
+| 8 | Learning-Backend integrieren | 410 Schulvokabeln, PIN-Anmeldung und gespeicherter Lernfortschritt sind in Word Invaders live. Vollständiger Offline-Abgleich und Lernreset bleiben offen. Walldorf bleibt zurückgestellt. |
 | 9 | Spielbare Alpha | Echtes iPhone (Safari) und Laptop, Abnahme der Touch- und Lernlogik, Performanceprofil, wiederholte Spielrunden |
 | 10 | Weitere Grafiken/Spielwelten/Bosse/Modi | Erst nach Abnahme der Grundlagen. Multiplayer in separatem Teilprojekt mit Protokoll und serverautoritativer Simulation |
 
 ## Aktuelle HTML-Demo und nächste Schritte
 
-Wir iterieren an [Demo_V13](../demo/index.html) (Phaser 4, Vorschau; live ist noch Demo_V12), dem Endlos-Shooter mit freier Bewegung und Wortboni. Die verwendeten Raumschiff-Varianten liegen in der [Grafikbibliothek](../ASSETS.md). Für Demo-Iterationen gilt ein kurzer Browser-Test, ein Changelog-Eintrag und die bestehende Cloudflare-Adresse für die freigegebene neueste Version. Schritt 5 und der Engine-Aufbau folgen bei gesondertem Auftrag.
+[Demo_V24](../demo/index.html) ist live. Sie enthält Wortkapseln mit Andockring, eine Multiple-Choice-Korrektur und den Wechsel zwischen Sternorbit und Trümmerfeld. Funksprüche sind für später zurückgestellt. Der modulare Engine-Build bleibt ein eigener Auftrag.
+
+Vorschläge für die nächste Version, noch offen:
+
+1. **Andocken:** Ring beim Annähern dezent aufleuchten und beim Treffer sofort zusammenziehen lassen. Kurze und lange Wörter bekommen ein lesbares Textfeld bei gleich großem Ring. Die Korrektur zeigt drei Antworten und eine kurze Auflösung.
+2. **Endloswelt:** Zuerst eine zweite Trümmerfeld-Variante vorbereiten. Wrack, lockere Trümmer und Mondrand können in späteren Runden variieren. Große Objekte bleiben an den Rändern, damit die Spielfeldmitte lesbar bleibt.
 
 ## Freigabepolitik
-- Entwicklungsmodus seit 26.12.2026: HTML-Demo nach kurzem Browser-Test direkt mergen und live schalten (siehe AGENTS.md).
+- Tests nur nach ausdrücklicher Freigabe durch Christoph, auch nach einem Deployment. Die laufende Cloudflare-Bereitstellung kann über ihren Status verfolgt werden. [Arbeitsregeln](../AGENTS.md)
 - Die Schritte 1–4 beschreiben die ursprüngliche Grundlagenphase. Der aktuelle Demo-Auftrag steht im Abschnitt oben.
 - Änderungen über eigene Branches und Pull Requests vorbereiten. Merge nach main und Live-Veröffentlichung benötigen die entsprechende Freigabe. Die Walldorf-Anbindung und ihre Testumgebung bleiben ein eigener Auftrag.
 - Vor Schritt 5 Anforderungen bestätigen bzw. Abweichungen sammeln. Erst Toolchain aufbauen, danach Testumgebung, danach Entwicklung.
@@ -34,12 +39,12 @@ Wir iterieren an [Demo_V13](../demo/index.html) (Phaser 4, Vorschau; live ist no
 | D03 | Feste Wortoptionen, separater Steuerbereich; keine unbeabsichtigte Antwort | Historischer Entwurf, für die aktuelle HTML-Demo durch D14 ersetzt |
 | D04 | iPhone zuerst, Laptop ebenfalls | Aktuell HTML-Demo, Engine später |
 | D05 | TypeScript, Phaser 4, Vite, Cloudflare Workers/D1, später Durable Objects | Architekturvorschlag aus Gespräch; Versionswahl in Schritt 5 |
-| D06 | 445 Schulvokabeln, keine Zwangsbarrieren, falsche Antworten 0 XP | Gemeinsamen Walldorf-Bestand prüfen, kein eigener Import |
+| D06 | 410 Schulvokabeln aus dem Learning-Backend, falsche Antworten 0 XP | In Word Invaders live |
 | D07 | 60 s / 3 Leben / 10 Startwörter / 10 Lern-XP / 25 Action-Punkte | Historische V3-Referenz, heutige Runde ohne Limit |
 | D08 | Schreibaufgaben zwischen Missionen; gemeinsame Walldorf-Lernstufen und XP-Regel (Üben bis 10 je Wort/Tag) | 20 Schreib-XP zurückgestellt; keine abweichende Lernlogik |
 | D09 | Elternkontrolle, Offline-Einzelspieler, kein öffentliches Leaderboard im ersten Release | Architektur-/Sicherheitsannahme, vor Release konkretisieren |
 | D10 | Marken-/Titelschutzprüfung vor einer öffentlichen Vermarktung | Offen, gleichnamige Spiele bekannt |
 | D11 | Echtes iPhone nicht verfügbar in Chat-Prototypprüfung | Offen; Freigabeblocker |
 | D12 | Exakte Auswahlregeln/Touch-Protokoll sowie Server-Offline-Strategie | Dokumentierte Designentscheidung, in Schritt 5–9 testen |
-| D13 | Walldorf-D1 bleibt alleinige Lern-Datenhoheit; gemeinsame Profile, Vokabeln, Units, Antworten, XP und Lernkasten; getrennte Spielstände/Action-Punkte | Nutzerentscheidung 26.12.2026; nur Konzept, Adapter/Mock zuerst; Walldorf bleibt unverändert bis separate Freigabe |
-| D14 | Endlosflug, freie X/Y-Steuerung und ein Wortbonus im Spielfeld | Aktuelle HTML-Demo V11 |
+| D13 | Das Learning-Backend verwaltet den Lernstand. Spielstände und Action-Punkte bleiben im jeweiligen Spiel. | Word Invaders ist angeschlossen. Walldorf bleibt zurückgestellt. |
+| D14 | Endlosflug, freie X/Y-Steuerung und ein Wortbonus im Spielfeld | Bestandteil von Demo_V24 |

@@ -10,7 +10,7 @@ Diese Regeln gelten für alle Agenten und Mitwirkenden im Repository chris79az/W
 - Für Arbeit an der Demo gelten die ausdrücklichen Nutzerentscheidungen und der Abschnitt [Aktuelle HTML-Demo](docs/SPIELKONZEPT.md#aktuelle-html-demo). Architektur, Abnahmeplan und Roadmap unterscheiden den Prototyp vom späteren Engine-Build. Frühere Spielvarianten stehen im Changelog und im Archiv.
 
 ## 2. Arbeitsablauf
-- **Entwicklungsmodus (Nutzerentscheidung 26.12.2026, ersetzt für die HTML-Demo abweichende Freigaberegeln unten):** Nach kurzem, bestandenem Browser-Test darf der Agent den PR selbst nach main mergen. Jeder Merge geht über Workers Builds automatisch live; die feste Adresse zeigt immer den neuesten Stand. Freigaben gelten wieder, sobald andere Kinder das Spiel nutzen.
+- **Tests brauchen jedes Mal Christophs ausdrückliche Erlaubnis.** Das gilt auch für Browser-, Geräte-, Live- und kurze Funktionschecks nach Änderungen oder Deployments. Eine Freigabe zur Umsetzung oder Veröffentlichung ist keine Testfreigabe.
 - Die HTML-Demo in kleinen, nachvollziehbaren Schritten weiterentwickeln. Den späteren Engine-Build getrennt planen.
 - Vor Änderungen: aktuellen Branch, Arbeitsstand und betroffene Anforderungen lesen; bestehendes nicht blind überschreiben. AGENTS.md und die unmittelbar relevanten Dokumente lesen, keine unnötigen Vollscans.
 - Pro Demo genau einen gemeinsamen Arbeitsbranch und einen Pull Request verwenden. Dort bleiben Demo-Code, Grafiken und Changelog zusammen. Claude und Codex arbeiten für dieselbe Demo auf diesem Branch und stimmen Änderungen an denselben Dateien ab. Für den späteren Engine-Build wird die Arbeit weiterhin über GitHub-Issues koordiniert.
@@ -18,16 +18,17 @@ Diese Regeln gelten für alle Agenten und Mitwirkenden im Repository chris79az/W
 - main ist die freigegebene Basis. Erstinitialisierung der Dokumentation ist ausdrücklich erlaubt; später kein Merge/Live-Deployment ohne Freigabe. Staging getrennt; keine automatische Live-Veröffentlichung.
 - Jede Demo-Iteration im selben PR dokumentieren: Demo-Version und Entscheidung in [CHANGELOG.md](CHANGELOG.md) ergänzen, bei Regeländerungen das [Spielkonzept](docs/SPIELKONZEPT.md#aktuelle-html-demo) mitziehen, bei Grafikänderungen [ASSETS.md](ASSETS.md) aktualisieren und betroffene Links prüfen. Im Übergabetext den Stand auf main, den Arbeitsbranch und die Live-Version eindeutig nennen.
 - Rückfragen nur wenn ein erheblicher Konflikt oder irreversible Entscheidung nicht verantwortbar auflösbar ist; sonst sinnvolle Annahmen dokumentieren. Keine unnötigen Bestätigungen verlangen.
-- Für HTML-Demos die geänderte Mechanik einmal kurz im Browser testen. Bei einer freigegebenen Veröffentlichung liefert dieselbe Cloudflare-Adresse nur die neueste Demo aus. Die umfangreiche Geräte- und Release-Abnahme ist Teil des späteren Engine-Builds.
+- Nach einer ausdrücklich erteilten Testfreigabe nur den vereinbarten Umfang prüfen. Bei einer freigegebenen Veröffentlichung liefert dieselbe Cloudflare-Adresse die neueste Demo aus.
 - Abschlussmeldung kurz: erledigt, Commit/PR, Testergebnis, offene Einschränkungen, nächster Schritt. Nie einen Test, echte Geräteprüfung oder Deployment behaupten, der nicht durchgeführt wurde.
 
 ## 3. Aktuelle Spielregeln und Lernsystem
 
 - Endlosflug ohne Rundentimer mit freier Bewegung in X/Y. Die Runde endet beim letzten verlorenen Leben.
 - Auto-Feuer trifft normale Gegner. Jeweils ein englischer Wortbonus treibt durchs Feld. Die Übersetzung wird durch Berührung mit dem eigenen Schiff ausgewählt.
-- Richtiges Wort: 50 Spielpunkte, 10 lokale Demo-Lern-XP, Druckwelle mit Räumung von Gegnern und Schüssen sowie sechs Sekunden Doppellaser. Falsches Wort: Treffer nach den Schutzregeln des Spiels, richtige Übersetzung anzeigen, keine Lern-XP. Vorbeifliegen zählt als unbeantwortet.
+- Richtiges Wort: 50 Spielpunkte, Druckwelle und ein verfügbarer Zusatzbonus. Bei einer falschen Kapsel pausiert der Flug für eine Multiple-Choice-Korrektur ohne Extra-XP. Der Treffer folgt den Spielregeln, und das Wort kommt nach zwei weiteren Antworten wieder. Vorbeifliegen zählt als unbeantwortet.
+- Demo_V24 führt durch Sternorbit und Trümmerfeld. Funksprüche sind deaktiviert und bleiben als spätere Idee im Spielkonzept.
 - iPhone zuerst. Steuerung durch Ziehen im Spielfeld, mit Einhandbedienung und lesbaren Wörtern. Desktop unterstützt die Pfeiltasten.
-- Lern-XP werden später serverseitig über die abgesicherte API des Learning-Backends bestätigt. Lokale Demo-Werte sind davon getrennt. Richtige Antworten belohnen das Spiel auch bei ausgeschöpfter Tagesgrenze für gemeinsame XP. Keine dauerhaften KI-Abfragen im Spiel, keine Mikrofonpflicht.
+- Die Lern-XP angemeldeter Profile werden im Learning-Backend bestätigt und gespeichert. Gast-XP und Spielpunkte bleiben lokal. Richtige Antworten belohnen das Spiel auch bei ausgeschöpfter Tagesgrenze für Lern-XP. Keine dauerhaften KI-Abfragen im Spiel, keine Mikrofonpflicht.
 
 ## 4. Sicherheit und Verantwortung
 - Keine Secrets, Zugangsdaten, echten Kinderprofile oder privaten Schuldaten committen. Kein öffentliches Leaderboard mit Klarnamen. Minimale Datenerhebung, Elternkontrolle, keine manipulative Kauf-/Belohnungsmechanik.

@@ -1,5 +1,5 @@
 # Technische Architektur und Schnittstellen
-Entwurf für den späteren Engine-Build. Die aktuelle HTML-Demo, freie X/Y-Steuerung und Wortkollisionen sind im [Spielkonzept](SPIELKONZEPT.md#aktuelle-html-demo) beschrieben. Die Interaktionsverträge und Testparameter der V3-Referenz in Abschnitt 4 bleiben als historische Entwurfsgrundlage erhalten. Die geplante Walldorf-Integration in den Abschnitten 5–7 bleibt separat.
+Die [aktuelle HTML-Demo V24](SPIELKONZEPT.md#aktuelle-html-demo) läuft mit Phaser 4. Ihr Worker liefert das Spiel aus und verbindet es über das Service Binding `LEARNING_BACKEND` mit der Lern-API. Die folgenden Engine- und V3-Abschnitte dokumentieren Entwürfe. Der [implementierte API-Vertrag](https://github.com/chris79az/Learning-Backend/blob/main/docs/LB5.md) gilt für die laufende Demo.
 
 ## 1. Technologiestack und Laufzeit
 | Bereich | Ziel |
@@ -7,7 +7,7 @@ Entwurf für den späteren Engine-Build. Die aktuelle HTML-Demo, freie X/Y-Steue
 | Client | TypeScript strict, Phaser 4, Vite, HTML/CSS für native UI |
 | Rendering | Phaser WebGL, Canvas-Fallback wenn tragfähig; Originalgrafik und später Asset-Atlas |
 | Hosting | Cloudflare statische Assets + Workers API, getrennte Staging-/Live-Konfiguration |
-| Datenbank | Vorhandene Walldorf-D1 als einzige Lern-Datenhoheit; separate Word-Invaders-Action-Daten nur bei Bedarf |
+| Datenbank | Cloudflare-D1 des Learning-Backends für Wortbestand, Profile und Lernfortschritt. Word Invaders nutzt das Service Binding. |
 | Offline | IndexedDB für Wort-/Asset-Version und Event-Outbox, Service Worker/PWA nach Freigabe |
 | Tests | Vitest für reine Logik; Playwright für Browser/Viewport-Emulation; echter Safari-iPhone-Test manuell |
 | Multiplayer später | Durable Objects + WebSockets, serverautoritativ; noch keine Ressourcen |
@@ -98,28 +98,25 @@ Answer command flow: UI valid press → Controller verifies session/question/pha
 MissionConfig { id, durationSec, initialLives, waves, actionDifficulty, attackSlowFactor }; EnemyConfig { id, health, movement, firePattern, score }; WeaponConfig { id, rate, speed, duration }; LearningConfig { itemCount, choices, feedbackSec, repeatGap, mode, rewardPolicy }. Values from V3 reference (60 s, 3 lives, 25 normal points, 10 Demo-XP (ohne Tagesgrenze; produktiv Walldorf-Regel), 8 s Doppellaser, 2.15 s feedback) initial test fixtures, not production balancing. No dynamically evaluated remote code. Validate finite ranges and references before starting a mission.
 
 ## 5. Gemeinsames Lernsystem / Datenhoheit (Schritt 8)
-**Entscheidung 26.12.2026:** Die vorhandene Walldorf-D1 bleibt die einzige Quelle der Wahrheit für Profile, Schulwörter, Units, Antworten, Lern-XP und Lernkasten. Word Invaders ist ein zweiter Lernclient. Keine separate Produktiv-Lerndatenbank, keine laufende Datenbankreplikation zwischen Spielen und kein direkter SQL-Zugriff aus dem Word-Invaders-Worker. Spielstände, Missionen, Action-Punkte, Ranglisten und Aktionsresets bleiben getrennt. Elternverwaltung und Lernreset bleiben zentral in Walldorf. Bis zur separaten Freigabe weder Walldorf-Code noch Datenbank, Worker, API, Bindings oder Deployment ändern.
+**Aktueller Stand:** Word Invaders nutzt die Ziel-D1 des Learning-Backends mit 410 Schulvokabeln. Der Worker liefert die freigegebenen Profilvornamen über `GET /api/profile-options`. Anmeldung und Antwortspeicherung laufen über `/api/session` und `/api/answers`. Der Elternbereich nutzt ein eigenes Service Binding. Walldorf und seine Daten bleiben zurückgestellt.
 
 ```mermaid
 flowchart TD
-  WA[Walldorf Adventure] --> LA[Gemeinsame abgesicherte Lern-API]
   WI[Word Invaders] --> W[Word Invaders Worker / Adapter]
   W --> LA
-  LA --> DB[(Vorhandene Walldorf D1)]
+  P[Elternbereich] --> LA[Learning-Backend]
+  LA --> DB[(Learning-Backend D1)]
   W --> A[(Optionale eigene Action-Daten)]
-  LA --> P[Gemeinsamer Elternbereich]
 ```
 
-### 5.1 Geprüfter Quellcode, nicht Produktionsdaten
+### 5.1 Historische Walldorf-Quellcodeprüfung
 Grundlage: chris79az/walldorf-adventure auf GitHub, main, gelesen am 26.12.2026:
 - [packages/backend/db.ts](https://github.com/chris79az/walldorf-adventure/blob/main/packages/backend/db.ts) (Blob 8230a2bf): players(id, name, unit), words(en PRIMARY KEY COLLATE NOCASE, de, means, unit, source, pos, removed), answers(n, id UNIQUE, player, word, kind, ok, chapter, at, day), saves, resets(game, learn) und meta.
 - [packages/backend/api.ts](https://github.com/chris79az/walldorf-adventure/blob/main/packages/backend/api.ts) (Blob 8f324cc9): GET /api/spieler, POST /api/stand; letzterer nimmt heute clientseitig geliefertes ok, kind, word und day an, dedupliziert per id, liefert Wortliste/Katalogmarke, Antworten und Abenteuerstände. Kein sicherer unveränderter Integrationspfad für zusätzliche Anwendungen.
 - [packages/vocab-core/index.ts](https://github.com/chris79az/walldorf-adventure/blob/main/packages/vocab-core/index.ts) (Blob a4bf7367): id(en)=en.toLowerCase(), replay rekonstruiert Lern-XP, Lernkasten/Boxen und tägliche Berechtigung aus Antworten; kind=word 30 XP, practice 10 XP, erste Antwort je Wort/Art/Tag verbraucht Berechtigung unabhängig von Korrektheit. Früh vor Fälligkeit korrekt erhöht die Box nicht. Fehler setzt Box 1. Keine separate XP-Tabelle erforderlich.
 - [packages/backend/gate.ts](https://github.com/chris79az/walldorf-adventure/blob/main/packages/backend/gate.ts) (Blob e6fe2c80): vorhandener gemeinsamer Gerätezugang/cookie, kein nachgewiesener profilgebundener App-übergreifender Zugriff. Offene Links dürfen niemals automatisch Zugriff auf Kinderprofile der Lern-API gewähren.
 
-Quelle der Analyse ist ausschließlich das Repository, nicht die laufende D1. Reale Datenbankanzahl, Deployment-Version, tatsächliche Profile, Auth-Konfiguration und 445-Wortbestand sind nicht verifiziert. Keine Datenbankmigration oder Verbindung eingerichtet.
-
-### 5.2 Identität und Verantwortlichkeit
+### 5.2 Historischer Entwurf einer Walldorf-Anbindung
 | Daten | Führende Quelle und Nutzung |
 |---|---|
 | Profil | Walldorf players.id; bewusste profilgebundene Verknüpfung, niemals Name allein oder frei vom Client gewählte ID |
@@ -133,7 +130,9 @@ Quelle der Analyse ist ausschließlich das Repository, nicht die laufende D1. Re
 
 Word Invaders benutzt bei der späteren Integration semantisch kind=practice und einen reservierten Herkunftswert chapter=word-invaders für Kompatibilität mit dem vorhandenen Ledger (genauer Vertrag und mögliche Nebenwirkungen auf Statistiken erst im Integrationstest prüfen). IDs z.B. wi:<UUID>, innerhalb der vorhandenen Längenbegrenzung. Keine de-facto-PK-Änderung, keine neuen Tabellen oder Migration ohne separate Genehmigung. Falls die sichere Integration zusätzliche serverseitige Tickets oder eine eindeutige Fragebindung erfordert, zunächst isoliertes Testschema und kompatiblen Übergang entwerfen; Produktivschema erst nach ausdrücklicher Freigabe.
 
-## 6. Geplante gemeinsame API und Synchronisierung
+## 6. Historischer API-Entwurf und weiterführende Synchronisierung
+
+Für V24 gilt der [LB5-Vertrag](https://github.com/chris79az/Learning-Backend/blob/main/docs/LB5.md). Die nachfolgende Skizze beschreibt den älteren Entwurf.
 Neue, separat freizugebende, versionierte Schnittstelle auf Walldorf-Seite; keine Nutzung des ungeprüften bestehenden /api/stand als allgemeine Schreib-API. Word Invaders nutzt einen austauschbaren LearningPort und zunächst Mock/Fixture; spätere authentifizierte Server-zu-Server-Anbindung mit minimalem Zugriff (z.B. Service Binding nach technischer Prüfung), keine Datenbankzugangsdaten im Browser. Der bestehende Walldorf-Client muss über einen kompatiblen Übergang denselben autoritativen Bewertungs- und Synchronisierungsweg nutzen; andernfalls ist die gemeinsame Lern-API nicht sicher produktionsreif. Bestehende Historie bleibt erhalten und wird nicht nachträglich umbewertet.
 
 Vorgeschlagene Verträge, keine implementierten Endpunkte:

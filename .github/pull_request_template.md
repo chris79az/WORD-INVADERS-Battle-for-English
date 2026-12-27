@@ -4,6 +4,7 @@
 - Umfang (was bewusst nicht geändert wurde):
 
 ## Prüfung
+- Ausdrückliche Testfreigabe von Christoph und vereinbarter Umfang:
 - Betroffene automatisierte Tests / Ergebnis:
 - Gesamtsuite vor Freigabe / Ergebnis:
 - iPhone Safari (Gerät, OS, Browser; falls GUI relevant):

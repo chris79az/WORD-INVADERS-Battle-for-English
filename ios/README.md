@@ -2,6 +2,10 @@
 
 Die App enthält den Web-Build des jeweiligen Commits. Sie nutzt die vorhandenen Word-Invaders-Endpunkte für Wortliste, Anmeldung und Lernfortschritt. Die Web-Demo und das Backend haben eigene Veröffentlichungswege.
 
+## Spielgrafiken
+
+Build 1.1 zeigte auf dem iPhone grüne Ersatzgrafiken. Das iOS-Paket bettet die Texturen jetzt als Daten-URLs ein, damit Phaser sie ohne lokale XHR-Anfragen lädt. Die Darstellung auf dem iPhone ist noch ungeprüft.
+
 ## TestFlight
 
 - Persönliches Team Christoph Obenauer (`F2CT427XHH`), Bundle-ID `de.obenauer.WordInvaders`, Apple-App-ID `6852725085`, interne Gruppe „Word Invaders Intern“.

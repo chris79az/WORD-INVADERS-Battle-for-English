@@ -1082,9 +1082,21 @@
       input:{mouse:false,touch:false,keyboard:false},
       scene:{
         preload(){
-          for(const [key,url] of Object.entries(IMAGES))this.load.image(key,url);
+          const localTextures=window.wordInvadersTextures;
+          for(const [key,url] of Object.entries(IMAGES)){
+            this.load.image(key,localTextures?.[url]??url);
+          }
         },
         create(){
+          if(Object.keys(IMAGES).some(key=>!this.textures.exists(key))){
+            el('profile').hidden=true;
+            el('ships').hidden=true;
+            el('start').hidden=true;
+            el('title').textContent='Spielgrafiken fehlen';
+            el('desc').textContent='Schließe das Spiel und öffne es erneut.';
+            feedback('Die Runde kann nicht starten.','bad');
+            return;
+          }
           scene=this;view=createView();fitField();
           void Promise.all([loadWords(),restoreProfile()]).finally(()=>{
             profileReady=true;el('start').disabled=false;showProfileOptions();profileStatus();

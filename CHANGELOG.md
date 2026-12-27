@@ -11,6 +11,7 @@ Hier stehen die veröffentlichten HTML-Demos, die Entscheidungen zwischen den Ve
 - Nach einem falschen Treffer übersetzt das Kind das berührte englische Wort ins Deutsche. Die Auswahl bleibt bis zur richtigen Antwort offen. Jede Antwort erhält sofort eine Rückmeldung.
 - Die Hintergründe bewegen sich gemeinsam und überblenden fünf Sekunden lang.
 - Das Sternjäger-Cockpit zeigt Punkte, Leben, Lern-XP und das gesuchte Wort über dem Spielfeld. Unten sitzt die Radarkonsole mit der Spielrückmeldung.
+- Die iPhone-App bindet Spieltexturen direkt ein. Fehlen Grafiken, zeigt die Demo eine Fehlermeldung vor dem Start.
 - Tests, Merge und Veröffentlichung stehen aus.
 
 ## Demo_V25 · Andocken und Wortfeld

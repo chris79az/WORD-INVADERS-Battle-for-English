@@ -15,3 +15,6 @@ test-results/
 ios/Game/
 ios/*.xcodeproj/
 *.p8
+
+# Fastlane helper is copied from the installed gem for the simulator build.
+ios/SimulatorUITests/SnapshotHelper.swift

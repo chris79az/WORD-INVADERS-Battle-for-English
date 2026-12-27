@@ -1,6 +1,6 @@
 # Übergabe · WORD INVADERS – Battle for English
 
-**Stand 27.12.2026 · Arbeit pausiert.** Christoph möchte zuerst mit dem nächsten Agenten die Lösung besprechen. Der Auftrag umfasst die Dokumentation. Für Umsetzung, jeden Test (auch Simulator, Browser und Gerät), Merge und Veröffentlichung sind jeweils eigene ausdrückliche Freigaben erforderlich. Das gilt auch für TestFlight.
+**Stand 27.12.2026 · Arbeit pausiert.** Christoph möchte zuerst mit dem nächsten Agenten die Lösung besprechen. Zusätzlich zur Dokumentation hat Christoph ausschließlich die Einrichtung von Simulator Action und Fastlane Snapshot freigegeben. Für Umsetzung, jeden Test (auch Simulator, Browser und Gerät), Merge und Veröffentlichung sind jeweils eigene ausdrückliche Freigaben erforderlich. Das gilt auch für TestFlight.
 
 ## Git und Live-Stand
 
@@ -15,6 +15,6 @@
 
 Die [iOS-Übergabe](../ios/README.md) enthält den Verlauf aller Builds, die Bildbefunde, den technischen Aufbau und die offenen Prüfungen. Vor jeder Arbeit die [Arbeitsregeln](../AGENTS.md), [Roadmap](ROADMAP.md) und die Regeln und Pläne des Learning-Backends auf `main` lesen.
 
-**Vorschlag zur Besprechung:** Phaser für die Spiellogik behalten. Eine durchgehende Spielfläche mit einem transparenten Cockpitrahmen und separaten, dynamischen Anzeigen gestalten. Vor einem weiteren Upload die laufende App im iPhone-Simulator über GitHub Actions mit der Vorlage vergleichen. Umsetzung und Tests stehen zur Entscheidung.
+**Vorschlag zur Besprechung:** Phaser für die Spiellogik behalten. Eine durchgehende Spielfläche mit einem transparenten Cockpitrahmen und separaten, dynamischen Anzeigen gestalten. Vor einem weiteren Upload die laufende App im iPhone-Simulator über GitHub Actions mit der Vorlage vergleichen. Cockpit-Umsetzung und Tests stehen zur Entscheidung. Der [separate Simulator-Workflow](../.github/workflows/ios-simulator.yml) ist vorbereitet, manuell und noch nicht ausgeführt. Er nutzt Gastmodus und lokale Beispielwörter ohne Produktivzugriff. Kein TestFlight-Upload; die bisherigen PRs und Live-Stände bleiben unverändert.
 
 **Tokens sparen:** Lies zuerst die Arbeitsregeln und aktuellen Pläne beider Repos. Beschränke weitere Lektüre auf die betroffenen Codeabschnitte und Dokumente. Halte Tool-Ausgaben kurz und frage den Veröffentlichungsstatus direkt bei Cloudflare in größeren Abständen ab. Vermeide wiederholte Abfragen und halte die nächste Übergabe knapp.

@@ -36,7 +36,7 @@ Die Bildnamen beziehen sich auf Christophs lokale Dateien. Die Bildschirmfotos l
 ## Vorschlag für die Besprechung
 
 1. Architekturentscheidung mit Christoph abstimmen. Die bisherige Bildzerlegung durch einen transparenten Rahmen ohne eingebauten Sternenhimmel, Zahlen oder Wörter ersetzen. Das Spiel rendert die Welt durchgehend. Die Instrumente und Dialoge haben eigene dynamische Ebenen.
-2. Einen separaten, manuell gestarteten Simulator-Workflow auf GitHub planen. Er soll das gleiche iOS-Paket ohne Upload bauen und Screenshots als Artefakte liefern. Dafür fehlt bisher die Umsetzung und die Testfreigabe.
+2. Der getrennte Simulator-Workflow ist vorbereitet (siehe unten). Eine Ausführung oder Testfreigabe steht aus.
 3. Vor einem weiteren Upload die tatsächliche App mit der Vorschau vergleichen. Erst danach über ein neues TestFlight-Paket entscheiden.
 
 **Prüfumfang nach Freigabe:** Start, Flug, Pause und Wortkorrektur auf einem iPhone mit Dynamic Island und einem kleineren Display. Sichere Abstände, durchgehender Hintergrund, Radar ohne Wiederholung, sichtbare Streben, lange Wörter, Herzen, Schüsse und Andockring prüfen. Die Steuerung muss bis zu den sichtbaren Grenzen passen. Auch Übergänge ins Trümmerfeld, falsche Treffer, Wiederholung, Gastmodus, PIN-Anmeldung und gespeicherter Fortschritt sind offen. Keine produktiven Kinderprofile als Testdaten verwenden. Ein Simulator ersetzt die Geräteprüfung nicht.
@@ -47,3 +47,10 @@ Die Bildnamen beziehen sich auf Christophs lokale Dateien. Die Bildschirmfotos l
 - Der Workflow verwendet die GitHub-Secrets `ASC_KEY_ID`, `ASC_ISSUER_ID` und `ASC_KEY`. Der persönliche Teamschlüssel hat Administratorrechte. Die private .p8-Datei wurde lokal heruntergeladen. Keine Schlüsselwerte, PINs oder privaten Daten in Git, Logs oder Übergaben aufnehmen.
 - **Eine Änderung an `ios/submit-testflight.txt` auf `codex/ios-testflight` löst einen echten Upload aus.** Der manuelle Workflow kann ebenfalls hochladen. Beide Wege brauchen eine eigene ausdrückliche Freigabe. Die Signatur und Bundle-ID werden vor dem Export geprüft. GitHub-Status und Apples Verarbeitung getrennt kontrollieren.
 - Apple meldete die SDK-Warnung 90725 für künftige Uploads. Laut Apple wird ab April 2027 das iOS-27-SDK benötigt. Build 3.1 wurde akzeptiert. Kein öffentlicher App-Store-Release.
+
+## Simulator-Screenshots (vorbereitet, nicht ausgeführt)
+
+- [GitHub-Actions-Workflow](../.github/workflows/ios-simulator.yml): ausschließlich `workflow_dispatch` mit zusätzlicher Freigabe-Eingabe, Simulator Action und Fastlane Snapshot. Kein Push-/PR-Trigger, keine Apple-Secrets, kein Signing, kein TestFlight. Die Workflow-Datei muss vor der manuellen Nutzung auf der Standardbranch vorhanden sein; kein Merge ohne Freigabe.
+- [Separates XcodeGen-Projekt](project-simulator.yml): nutzt dasselbe gepackte Spiel und dieselbe native Darstellung; eigener Simulator-Bundle-Identifier. Nur die API wird über [OfflineGameAPI](SimulatorSupport/OfflineGameAPI.swift) isoliert: Gastmodus und lokale Beispielwörter; keine produktiven Profile bzw. Lern-API-Zugriffe. Der TestFlight-Build ist unverändert.
+- [Snapfile](fastlane/Snapfile) und [Screenshot-Routine](SimulatorUITests/CaptureScreenshots.swift): Fastlane 2.241.2, Helper aus dem installierten Gem; zunächst Start und freier Flug. Auswahl iPhone 17 Pro Max / iPhone 17, PNGs und Fastlane-Bericht als GitHub-Artefakt. Modellverfügbarkeit und tatsächlicher Screenshot-Lauf sind noch nicht verifiziert.
+- Stand nach Einrichtung: **Kein Build, Simulator-Start, UI-Test oder Upload durchgeführt.** Pause, Wortkorrektur, Layout-Abnahme und weitere Prüfungen brauchen eigene Freigaben. Der Ablauf kann später pro Repo angepasst werden; kein BMW-Projekt wurde berührt.

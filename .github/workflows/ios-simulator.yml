@@ -1,0 +1,90 @@
+name: Word Invaders · iPhone Simulator Screenshots
+
+on:
+  workflow_dispatch:
+    inputs:
+      device:
+        description: iPhone-Simulator
+        type: choice
+        options:
+          - iPhone 17 Pro Max
+          - iPhone 17
+        default: iPhone 17 Pro Max
+      approved:
+        description: Christoph hat diesen Screenshot-Lauf ausdrücklich freigegeben
+        type: boolean
+        default: false
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: word-invaders-ios-screenshots
+  cancel-in-progress: false
+
+jobs:
+  screenshots:
+    if: github.repository == 'chris79az/WORD-INVADERS-Battle-for-English' && inputs.approved
+    runs-on: macos-26
+    timeout-minutes: 30
+    env:
+      SNAPSHOT_DEVICE: ${{ inputs.device }}
+      FASTLANE_SKIP_UPDATE_CHECK: "1"
+      FASTLANE_OPT_OUT_USAGE: "1"
+      CI: "true"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+      - name: Install Fastlane Snapshot and XcodeGen
+        run: |
+          gem install fastlane --version 2.241.2 --no-document
+          brew install xcodegen
+      - name: Package the game from this commit
+        run: |
+          node scripts/build.mjs
+          node ios/package-game.mjs
+      - name: Generate the isolated simulator project
+        working-directory: ios
+        run: |
+          set -euo pipefail
+          helper="$(ruby -e 'print Gem::Specification.find_by_name("fastlane", "= 2.241.2").full_gem_path')/snapshot/lib/assets/SnapshotHelper.swift"
+          cp "$helper" SimulatorUITests/SnapshotHelper.swift
+          xcodegen generate --spec project-simulator.yml
+      - name: Boot the iPhone simulator
+        id: simulator
+        uses: futureware-tech/simulator-action@v5
+        with:
+          model: ${{ inputs.device }}
+          os: iOS
+          wait_for_boot: true
+          erase_before_boot: true
+      - name: Match the running simulator's iOS version
+        env:
+          SIMULATOR_UDID: ${{ steps.simulator.outputs.udid }}
+        run: |
+          xcrun simctl list -j | node -e '
+            const fs = require("node:fs");
+            const {devices,runtimes} = JSON.parse(fs.readFileSync(0,"utf8"));
+            const selected = Object.entries(devices).find(([, list]) => list.some(d => d.udid === process.env.SIMULATOR_UDID));
+            const runtime = runtimes.find(r => r.identifier === selected?.[0]);
+            if (!runtime) throw Error("Simulator runtime not found");
+            fs.appendFileSync(process.env.GITHUB_ENV, "SNAPSHOT_IOS_VERSION=" + runtime.version + "\n");
+          '
+      - name: Capture the app using Fastlane Snapshot
+        working-directory: ios
+        run: fastlane snapshot
+      - name: Save screenshots as GitHub artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: word-invaders-${{ inputs.device }}-screenshots
+          path: ${{ runner.temp }}/word-invaders-screenshots/
+          if-no-files-found: error
+          retention-days: 7

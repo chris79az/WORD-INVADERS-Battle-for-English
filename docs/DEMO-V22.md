@@ -1,6 +1,6 @@
 # Demo_V22 – To-do-Liste
 
-Demo_V21 ist der aktuelle Spielstand. Die folgende Liste und die Grafiken bereiten die nächste Version vor.
+Die To-do-Liste ist in Demo_V22 umgesetzt. Geprüft wurde sie in einem kurzen Browser-Test in iPhone-Emulation. Der Einhandtest auf einem echten iPhone steht noch aus.
 
 1. **Wortkapsel:** Violetten Rahmen und türkisen Ring übernehmen. Das englische Wort setzt das Spiel in die freie Fläche. Der sichtbare Ring entspricht der Trefferfläche. Das Schiff sammelt die Kapsel durch Andocken ein. Schüsse fliegen hindurch.
 2. **Flugbahn und Takt:** Auf freien Bahnen starten und Wortkapseln beim Lesen möglichst selten durch Gegner oder Warnlinien verdecken. Nach einer vorbeigeflogenen Kapsel zügig den nächsten Kandidaten bringen. Vorbeifliegen bleibt unbeantwortet. Ein Ringdurchmesser um 32 Bildschirmpixel und eine erreichbare Flugzeit von drei bis vier Sekunden sind Startwerte für den Einhandtest.
@@ -19,4 +19,4 @@ Demo_V21 ist der aktuelle Spielstand. Die folgende Liste und die Grafiken bereit
 | [Sternorbit](../assets/entwuerfe/demo-v22/sternorbit.webp) | Mondrand oben links und ruhiges dunkles Zentrum. |
 | [Trümmerfeld](../assets/entwuerfe/demo-v22/truemmerfeld.webp) | Stationswrack rechts mit Platz für die aufleuchtende Passage links davon. |
 
-Die Hintergründe sind Entwürfe im Hochformat. Der Spieltest muss zeigen, wie der Übergang und der Beschnitt auf dem iPhone wirken.
+Die Hintergründe werden weich überblendet. Der Beschnitt und die Einhandbedienung auf einem echten iPhone bleiben zu prüfen.

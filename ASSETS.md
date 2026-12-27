@@ -4,7 +4,7 @@ Diese Bibliothek sammelt eigene Grafiken für **WORD INVADERS – Battle for Eng
 
 ## Entwürfe für Demo_V22
 
-Die drei Originalentwürfe wurden mit ImageGen erstellt und liegen außerhalb der Build-Pfade. Die [To-do-Liste](docs/DEMO-V22.md) beschreibt den Einsatz.
+Die drei Originalentwürfe wurden mit ImageGen erstellt. Der Build übernimmt sie für Demo_V22. Die [To-do-Liste](docs/DEMO-V22.md) beschreibt den Einsatz.
 
 | Datei | Format | Bildvorgabe |
 | --- | --- | --- |

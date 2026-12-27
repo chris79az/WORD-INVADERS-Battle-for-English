@@ -3,6 +3,8 @@
 
 ## Aktuelle HTML-Demo
 
+**V22:** Sternorbit und Trümmerfeld gehen ineinander über. Andocken zählt innerhalb des sichtbaren türkisen Rings. Eine falsche Kapsel pausiert den Flug bis zur Multiple-Choice-Korrektur ohne zusätzliche XP. Das Wort kommt nach zwei weiteren Antworten erneut. Im Trümmerfeld schaltet die richtige Übersetzung des Funkspruchs kurz eine geschützte Passage links am Wrack frei. Das Rundenende zeigt die Spielpunkte und die Lern-XP der Runde separat. [Demo_V22](DEMO-V22.md)
+
 **V18:** Gelegentliche Flankenjäger kommen versetzt von links und rechts. Eine Linie kündigt ihren ersten gezielten Schuss an. Weiterhin höchstens acht Gegner gleichzeitig.
 
 **V14:** Drei Startleben, höchstens fünf. Die Wortkapsel wird über ihren kleinen sichtbaren Andockpunkt eingesammelt. Bei einem richtigen Wort erfolgt immer die Druckwelle und es wird aus verfügbaren Zusatzboni gezogen: ein Leben, Doppellaser oder Einmalschild. Aktive Boni und Heilung bei fünf Leben sind aus der Ziehung ausgeschlossen. Für Details gilt der [V14-Changelog](../CHANGELOG.md#demo_v14--aktuell).
@@ -13,7 +15,7 @@ Grundlage für die nächste Iteration ist [Demo_V13](../demo/index.html) auf Pha
 - Das eigene Schiff folgt dem Finger relativ in X und Y. Ziehen funktioniert überall im Spielfeld. Am Laptop gehen auch die Pfeiltasten. Die Waffe feuert automatisch auf normale Gegner.
 - Oben steht ein deutsches Wort. Im Feld erscheint ein englischer Kandidat nach dem anderen, möglichst mit freier Flugbahn. Man sammelt ihn durch Überfliegen ein oder lässt ihn vorbeiziehen.
 - Richtig: 50 Spielpunkte und 10 lokale Demo-Lern-XP. Die Druckwelle räumt Gegner und ihre Schüsse ab, neue Gegner setzen kurz aus und der Doppellaser feuert sechs Sekunden lang. Danach wechselt das gesuchte Wort.
-- Falsch: ein Treffer im Spiel, solange das Schiff nicht gerade kurz unverwundbar ist. Die richtige Übersetzung erscheint, das gesuchte Wort bleibt stehen. Vorbeigeflogene Wörter zählen als unbeantwortet.
+- Falsch: Der Flug pausiert zur Wortkorrektur. Danach folgt entsprechend den Trefferregeln ein Treffer und die nächste Frage. Vorbeigeflogene Wörter zählen als unbeantwortet.
 - Schiffe werden in senkrechter Draufsicht gezeigt. Triebwerk, Waffen, Schadensstufen und Explosionen sind getrennte Grafikebenen bzw. animierte Effekte. Die [Grafikbibliothek](../ASSETS.md) enthält die vier in Demo_V11 verwendeten Schiffe: zwei wählbare Spielerschiffe mit gleichen Regeln und zwei abwechselnde Gegner.
 
 ## Produktziel und ursprüngliche Grundlagen

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>WORD INVADERS – Battle for English | Demo_V21</title>
+<title>WORD INVADERS – Battle for English | Demo_V22</title>
 <style>body{box-sizing:border-box;margin:0;height:100vh;height:100dvh;padding:8px;padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(12px,env(safe-area-inset-bottom));padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right));background:#07101f;}</style>
 </head>
 <body>
@@ -29,6 +29,10 @@
     #wi3 .overlay h2{color:#8bf4e4;font-size:23px;margin:0;line-height:1.1}
     #wi3 .overlay p{max-width:280px;color:#e3edf8;margin:0;line-height:1.4;font-size:13px}
     #wi3 .overlay .primary{background:#77e9d2;color:#092332;border:0;padding:10px 24px}
+    #wi3 .answers{display:grid;gap:6px;width:min(100%,280px)}
+    #wi3 .answers[hidden],#wi3 .overlay button[hidden]{display:none}
+    #wi3 .answers button{width:100%}
+    #wi3 .overlay .english{font-weight:700;font-size:17px}
     #wi3 .profile{display:flex;flex-direction:column;align-items:center;gap:6px;max-width:100%}
     #wi3 .profile[hidden],#wi3 .profile form[hidden],#wi3 .profile button[hidden]{display:none}
     #wi3 .profile form{display:flex;justify-content:center;flex-wrap:wrap;gap:6px}
@@ -50,7 +54,7 @@
     #wi3 .feedback[data-kind=bad]{color:#ffc1ab}
   </style>
   <div class="shell">
-    <div class="top"><span class="brand">WORD INVADERS · Demo_V21</span><button type="button" class="pause" id="w3-pause" disabled>Pause</button></div>
+    <div class="top"><span class="brand">WORD INVADERS · Demo_V22</span><button type="button" class="pause" id="w3-pause" disabled>Pause</button></div>
     <div class="score">
       <div><small>PUNKTE</small><strong id="w3-score">0</strong></div>
       <div><small>LEBEN</small><strong id="w3-life" style="color:#ff829b">♥♥♥</strong></div>
@@ -61,7 +65,7 @@
       <canvas id="w3-canvas" width="360" height="282" aria-label="Spielfeld. Ziehe mit dem Finger, um dein Schiff frei zu bewegen."></canvas>
       <div class="overlay" id="w3-overlay">
         <h2 id="w3-title">Endlosflug</h2>
-        <p id="w3-desc">Ziehe irgendwo im Spielfeld. Flieg weiter, solange du noch Leben hast. Sammle das richtige Wort ein: Eine Druckwelle räumt das Feld und du erhältst einen Bonus. Weiche falschen Wörtern aus.</p>
+        <p id="w3-desc">Ziehe im Spielfeld, um dein Schiff zu steuern. Docke am türkisen Ring der richtigen Wortkapsel an und achte im Trümmerfeld auf den Funk.</p>
         <div class="profile" id="w3-profile">
           <div class="profile-options" id="w3-profile-options" role="group" aria-label="Spielerprofil auswählen"></div>
           <form id="w3-login" hidden>
@@ -77,6 +81,14 @@
         </div>
         <button type="button" class="primary" id="w3-start" disabled>Spiel starten</button>
       </div>
+      <div class="overlay" id="w3-challenge" role="dialog" aria-modal="true" aria-labelledby="w3-challenge-title" hidden>
+        <h2 id="w3-challenge-title"></h2>
+        <p id="w3-challenge-prompt" class="english"></p>
+        <div class="answers" id="w3-challenge-answers"></div>
+        <p id="w3-challenge-feedback" role="status"></p>
+        <button type="button" id="w3-hear" hidden>Funkspruch anhören</button>
+        <button type="button" class="primary" id="w3-continue" hidden>Weiterfliegen</button>
+      </div>
     </div>
 
     <div class="feedback" id="w3-feedback" aria-live="polite">Richtiges Wort einsammeln · falsches Wort meiden</div>
@@ -88,7 +100,10 @@
     const root=document.getElementById('wi3');
     const el=id=>root.querySelector('#w3-'+id);
     const canvas=el('canvas');
-    const W=360,SHIP_RADIUS=14,WORD_WIDTH=78,WORD_HEIGHT=29,WORD_SPEED=92;
+    const W=360,SHIP_RADIUS=14,WORD_WIDTH=78,WORD_HEIGHT=28,WORD_SPEED=106;
+    const DOCK_RADIUS=16,DOCK_Y=29,SEGMENT_TIME=18,TRANSITION_TIME=3,PASSAGE_X=83,PASSAGE_RADIUS=39;
+    const RADIO='Keep left of the wreck.';
+    const RADIO_ANSWER='Flieg links am Wrack vorbei.';
     const WORD_LANES=[56,118,180,242,304],WORD_CLEARANCE=86;
     const ENEMY_LANES=[38,109,180,251,322];
     const ENEMY_WAVES=[[0,4],[2],[1,3],[4],[0,2,4],[1],[2,4],[0]];
@@ -121,7 +136,8 @@
     const directions={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};
     const stars=Array.from({length:85},(_,i)=>({x:random(W),y:random(1),r:.45+(i%3)*.52,speed:9+(i%3)*23}));
     // Bildschlüssel → Datei; Phaser lädt alle vor dem ersten Start.
-    const IMAGES={frame:'../assets/pickups/word-capsule-frame.png',core:'../assets/pickups/word-energy-core.png'};
+    const IMAGES={frame:'assets/v22/wortkapsel.png',orbit:'assets/v22/sternorbit.webp',
+      debris:'assets/v22/truemmerfeld.webp',core:'../assets/pickups/word-energy-core.png'};
     const sprite=name=>{IMAGES[name]='../assets/ships/variants/'+name+'.png';return name};
     // Nur die Optik unterscheidet sich: Treffer- und Schussregeln sind für beide Schiffe gleich.
     const PLAYER_SHIPS={
@@ -144,10 +160,19 @@
     const GROUP_ORDER=['standard','standard','elite','standard','boss','standard','elite','standard'];
     let playerShip='scout',spawned=0,wave=0,picked={standard:0,elite:0,boss:0};
     const WAVE_TIME=.65,WEAPON_TIME=6;
-    let scene,view,shieldActive=false,coreFlight=null,weaponTime=0,weaponDeploy=0,muzzleTime=0,lean=0,shockwave=null,explosions=[];
+    let scene,view,shieldActive=false,coreFlight=null,dockEffect=null,weaponTime=0,weaponDeploy=0,muzzleTime=0,lean=0,shockwave=null,explosions=[];
     let H=540,state='idle',clock=0,score=0,life=3,xp=0,correct=0,wrong=0,invul=0;
     let ship={x:180,y:420},drag=null,keys=new Set(),enemyDelay=.4,fireDelay=0,attackDelay=2.8;
     let enemies=[],shots=[],hazards=[],particles=[],queue=[],current=null,candidates=[],pickup=null,pickupDelay=0;
+    let challenge=null,radioOffered=false,passageUntil=0,roundXp=0,answered=0,reviews=[],roundSignedIn=false;
+    const roundQuestions=new Set();
+    const translations=new Map([
+      ...exampleWords.map(word=>[word[1],word[0]]),
+      ...Object.entries({wall:'Wand',door:'Tür',street:'Straße',station:'Bahnhof',box:'Schachtel',book:'Buch',
+        orange:'Orange',bread:'Brot',paper:'Papier',ruler:'Lineal',kitchen:'Küche',bedroom:'Schlafzimmer',
+        fish:'Fisch',horse:'Pferd',clock:'Uhr',phone:'Telefon',milk:'Milch',juice:'Saft',
+        moon:'Mond',star:'Stern',table:'Tisch',bed:'Bett',teacher:'Lehrer',brother:'Bruder'})
+    ]);
 
     function shuffle(list){
       const result=[...list];
@@ -210,7 +235,8 @@
       let notice;
       try{
         while(profile&&pendingAnswers.length){
-          const response=await api('answers','POST',pendingAnswers[0]);
+          const attempt=pendingAnswers[0];
+          const response=await api('answers','POST',attempt);
           if(response.status===401){
             setProfile(null);
             notice='Bitte erneut anmelden, um ausstehende Antworten zu speichern.';
@@ -219,9 +245,14 @@
           if(response.status===429||response.status>=500)throw new Error('retry');
           if(response.ok){
             const result=await response.json();
+            if(roundQuestions.delete(attempt.questionId))roundXp+=result.earnedXp??0;
             profile={...profile,xp:result.xp,words:result.words,generation:result.generation};
             xp=profile.xp;hud();
-          }else notice='Eine Antwort konnte nicht gespeichert werden.';
+          }else {
+            roundQuestions.delete(attempt.questionId);
+            notice='Eine Antwort konnte nicht gespeichert werden.';
+          }
+          if(state==='end')el('desc').textContent=roundResult();
           pendingAnswers.shift();savePending();
         }
       }catch{
@@ -299,6 +330,7 @@
           return [[word.de,word.en,...shuffle(wrong).slice(0,2).map(other=>other.en)]];
         });
         if(questions.length<3)throw new Error('Zu wenige eindeutige Fragen');
+        for(const entry of entries)translations.set(entry.en,entry.de);
         words=questions;catalogVersion=catalog.version;
         feedback('Schulvokabeln geladen');
       }catch{
@@ -343,37 +375,48 @@
     }
     function nextQuestion(){
       if(queue.length===0)queue=shuffle(words).filter(word=>word!==current);
-      current=queue.shift();
+      const review=reviews.findIndex(item=>item.after<=answered);
+      current=review>=0?reviews.splice(review,1)[0].word:queue.shift();
       questionId=profile&&catalogVersion?crypto.randomUUID():null;
       candidates=shuffle(current.slice(1));
       el('word').textContent=current[0];
     }
-    function spawnWord(first=false){
-      const y=first?Math.min(74,H*.22):-WORD_HEIGHT/2;
+    function spawnWord(){
+      const y=Math.min(75,H*.22);
+      if(candidates.length===0)candidates=shuffle(current.slice(1));
+      const label=candidates[0];
+      view.label.setScale(1).setText(label);
+      const width=clamp(view.label.width+34,WORD_WIDTH,W-24);
       const travelTime=(H-y)/WORD_SPEED;
-      const lanes=WORD_LANES.filter(x=>!enemies.some(enemy=>{
+      const lanes=WORD_LANES.map(x=>clamp(x,width/2,W-width/2)).filter(x=>!enemies.some(enemy=>{
         const gap=enemy.y-y;
         return Math.abs(enemy.base-x)<WORD_CLEARANCE&&gap>=-30&&gap<(WORD_SPEED-enemy.speed)*travelTime+30;
       }));
-      if(lanes.length===0){pickupDelay=.25;return}
-      if(candidates.length===0)candidates=shuffle(current.slice(1));
+      if(lanes.length===0){pickupDelay=.18;return}
       const base=lanes[Math.floor(random(lanes.length))];
-      pickup={label:candidates.shift(),x:base,y,base,age:0};
+      candidates.shift();
+      pickup={label,width,x:base,y,base,age:0};
     }
     function resetInput(){drag=null;keys.clear()}
     function start(){
       state='play';clock=0;score=correct=wrong=invul=0;xp=profile?.xp??0;life=3;
+      roundXp=answered=0;roundQuestions.clear();reviews=[];roundSignedIn=!!profile;
+      challenge=null;radioOffered=false;passageUntil=0;el('challenge').hidden=true;
       ship={x:W/2,y:H*.8};spawned=0;wave=0;picked={standard:0,elite:0,boss:0};enemies=[];shots=[];hazards=[];particles=[];
       enemyDelay=.65;fireDelay=0;attackDelay=2.8;pickupDelay=0;
-      weaponTime=weaponDeploy=muzzleTime=lean=0;shieldActive=false;coreFlight=null;shockwave=null;explosions=[];
-      queue=shuffle(words);resetInput();nextQuestion();spawnWord(true);hud();
+      weaponTime=weaponDeploy=muzzleTime=lean=0;shieldActive=false;coreFlight=null;dockEffect=null;shockwave=null;explosions=[];
+      queue=shuffle(words);resetInput();nextQuestion();spawnWord();hud();
       feedback('Flieg über die richtige Übersetzung.');
       el('pause').disabled=false;el('pause').textContent='Pause';el('overlay').hidden=true;
     }
     function finish(){
       state='end';resetInput();el('pause').disabled=true;
-      overlay('Schiff zerstört',
-        score+' Spielpunkte · '+xp+' Lern-XP · '+correct+' richtig · '+wrong+' falsch','Nochmal spielen');
+      overlay('Schiff zerstört',roundResult(),'Nochmal spielen');
+    }
+    function roundResult(){
+      const learning=roundSignedIn?'bestätigte Lern-XP dieser Runde':'Übungs-XP dieser Runde';
+      const pending=roundQuestions.size?' · '+roundQuestions.size+' ausstehend':'';
+      return score+' Spielpunkte · '+roundXp+' '+learning+pending+' · '+correct+' richtig · '+wrong+' falsch';
     }
     function pause(){
       if(state!=='play')return;
@@ -383,6 +426,58 @@
     function resume(){
       state='play';el('pause').textContent='Pause';el('overlay').hidden=true;
     }
+    function speakRadio(){
+      if(!window.speechSynthesis||!window.SpeechSynthesisUtterance)return;
+      window.speechSynthesis.cancel();
+      const utterance=new SpeechSynthesisUtterance(RADIO);
+      utterance.lang='en-GB';utterance.rate=.88;
+      window.speechSynthesis.speak(utterance);
+    }
+    function offerChallenge(kind,title,prompt,options,solution,explanation){
+      state='challenge';resetInput();el('pause').disabled=true;
+      challenge={kind,solution,explanation,solved:false};
+      const buttons=shuffle(options).map(option=>{
+        const button=document.createElement('button');
+        button.type='button';button.textContent=option;
+        button.onclick=()=>resolveChallenge(option);
+        return button;
+      });
+      el('challenge-title').textContent=title;
+      el('challenge-prompt').textContent=prompt;
+      el('challenge-answers').replaceChildren(...buttons);
+      el('challenge-answers').hidden=false;
+      el('challenge-feedback').textContent='';
+      el('continue').hidden=true;
+      el('hear').hidden=kind!=='radio'||!window.speechSynthesis;
+      el('challenge').hidden=false;
+      buttons[0].focus();
+    }
+    function resolveChallenge(option){
+      if(!challenge||challenge.solved)return;
+      challenge.solved=true;
+      challenge.correct=option===challenge.solution;
+      el('challenge-answers').hidden=true;
+      el('challenge-feedback').textContent=challenge.explanation+
+        (challenge.kind==='radio'&&challenge.correct?' Die Passage links ist frei.':'');
+      el('continue').hidden=false;el('continue').focus();
+    }
+    el('hear').onclick=speakRadio;
+    el('continue').onclick=()=>{
+      if(!challenge?.solved)return;
+      const resolved=challenge;challenge=null;
+      if(resolved.kind==='radio')window.speechSynthesis?.cancel();
+      el('challenge').hidden=true;el('pause').disabled=false;
+      state='play';
+      if(resolved.kind==='word'){
+        nextQuestion();
+        pickupDelay=.3;
+        feedback(resolved.explanation);
+        takeHit();
+      }else if(resolved.correct){
+        passageUntil=clock+9;
+        feedback('Freie Passage links am Wrack.','good');
+      }else feedback(resolved.explanation);
+    };
     function burst(x,y,color,count=9){
       for(let i=0;i<count;i++){
         const angle=random(Math.PI*2),speed=25+random(75);
@@ -403,19 +498,24 @@
       if(life===0){hud();finish()}
     }
     function collectWord(){
-      const {x,y,label}=pickup;
+      const {x,y,label,width}=pickup;
       pickup=null;pickupDelay=.65;
+      answered++;
+      dockEffect={x,y:y+DOCK_Y,age:0};
       if(profile&&questionId){
+        roundQuestions.add(questionId);
         pendingAnswers.push({questionId,kind:'practice',word:current[1].toLowerCase(),answer:label,
           catalogVersion,occurredAt:Date.now(),generation:profile.generation});
         questionId=null;savePending();void flushAnswers();
       }
       if(label===current[1]){
-        score+=50;if(!profile)xp+=10;correct++;
+        score+=50;
+        if(!roundSignedIn){xp+=10;roundXp+=10}
+        correct++;
         burst(x,y,'#73f8cc');
         for(const enemy of enemies)explode(enemy.x,enemy.y);
         shockwave={x,y,time:WAVE_TIME};
-        coreFlight={x:view.word.x,y,age:0,width:view.frame.displayWidth};
+        coreFlight={x,y,age:0,width};
         const choices=[];
         if(life<5)choices.push('life');
         if(weaponTime<=0&&weaponDeploy<=.03)choices.push('laser');
@@ -433,23 +533,20 @@
       }else{
         wrong++;
         burst(x,y,'#ffaf93');
-        feedback('Richtig ist: '+current[0]+' = '+current[1],'bad');
-        takeHit();
+        reviews.push({word:current,after:answered+2});
+        const meaning=translations.get(label);
+        const explanation=current[0]+' = '+current[1]+(meaning?' · '+label+' = '+meaning:'');
+        offerChallenge('word','Wortkorrektur','Was heißt „'+current[0]+'“ auf Englisch?',
+          current.slice(1),current[1],explanation);
       }
       hud();
     }
     function checkWord(fromX,fromY){
       if(!pickup||state!=='play')return;
-      const distance=Math.hypot(ship.x-fromX,ship.y-fromY);
-      const steps=Math.max(1,Math.ceil(distance/12));
-      for(let step=1;step<=steps;step++){
-        const x=fromX+(ship.x-fromX)*step/steps;
-        const y=fromY+(ship.y-fromY)*step/steps;
-        if(Math.hypot(x-view.word.x,y-pickup.y-19)<=13){
-          collectWord();
-          return;
-        }
-      }
+      const dx=ship.x-fromX,dy=ship.y-fromY,length=dx*dx+dy*dy;
+      const x=pickup.x-fromX,y=pickup.y+DOCK_Y-fromY;
+      const t=length?clamp((x*dx+y*dy)/length,0,1):0;
+      if(Math.hypot(x-dx*t,y-dy*t)<=DOCK_RADIUS)collectWord();
     }
     function moveShip(dx,dy){
       const {x,y}=ship;
@@ -516,6 +613,13 @@
 
     function update(dt){
       clock+=dt;invul=Math.max(0,invul-dt);
+      if(!radioOffered&&clock>=SEGMENT_TIME+TRANSITION_TIME){
+        radioOffered=true;
+        offerChallenge('radio','Funk im Trümmerfeld',RADIO,
+          [RADIO_ANSWER,'Flieg rechts am Wrack vorbei.','Flieg auf das Wrack zu.'],RADIO_ANSWER,RADIO_ANSWER);
+        speakRadio();
+        return;
+      }
       if(coreFlight){coreFlight.age+=dt;if(coreFlight.age>=.2)coreFlight=null;}
       weaponTime=Math.max(0,weaponTime-dt);
       muzzleTime=Math.max(0,muzzleTime-dt);
@@ -533,11 +637,11 @@
       }
       if(pickup){
         pickup.age+=dt;
-        pickup.x=pickup.base+Math.sin(pickup.age*1.35)*9;
+        pickup.x=clamp(pickup.base+Math.sin(pickup.age*1.35)*9,pickup.width/2,W-pickup.width/2);
         pickup.y+=WORD_SPEED*dt;
         checkWord(ship.x,ship.y);
         if(state!=='play')return;
-        if(pickup&&pickup.y>H+WORD_HEIGHT/2){pickup=null;pickupDelay=.4}
+        if(pickup&&pickup.y+DOCK_Y>=H-15){pickup=null;pickupDelay=.23}
       }else{
         pickupDelay-=dt;
         if(pickupDelay<=0)spawnWord();
@@ -606,7 +710,8 @@
         hazard.x+=(hazard.vx??0)*dt;
         hazard.y+=(hazard.vy??155)*dt;
         if(Math.hypot(hazard.x-ship.x,hazard.y-ship.y)<17){
-          hazard.dead=true;takeHit();
+          hazard.dead=true;
+          if(clock>=passageUntil||Math.abs(ship.x-PASSAGE_X)>PASSAGE_RADIUS)takeHit();
           if(state!=='play')return;
         }
       }
@@ -628,19 +733,20 @@
     // Reihenfolge der Ebenen: Hintergrund, Gegner, Schüsse, Wortkapsel, Effekte, Schiff.
     function createView(){
       const add=scene.add;
+      const orbit=add.image(0,0,'orbit').setDepth(-3);
+      const debris=add.image(0,0,'debris').setDepth(-2);
       const back=add.graphics().setDepth(0),mid=add.graphics().setDepth(2),fx=add.graphics().setDepth(4);
-      const capsule=add.graphics(),frame=add.image(0,0,'frame'),dock=add.graphics();
-      const opening=[0,1].map(()=>add.image(0,0,'frame').setDepth(4).setVisible(false));
+      scene.textures.get('frame').add('shell',0,300,145,936,321);
+      const frame=add.image(0,0,'frame','shell'),dock=add.graphics();
+      const opening=[0,1].map(()=>add.image(0,0,'frame','shell').setDepth(4).setVisible(false));
       const core=add.image(0,0,'core').setDisplaySize(16,16).setDepth(4).setVisible(false);
       const label=add.text(0,0,'',{fontFamily:'system-ui',fontSize:'16px',fontStyle:'700',color:'#ffffff'}).setOrigin(.5);
-      capsule.fillStyle(0x252145,.65).fillRoundedRect(-WORD_WIDTH/2,-WORD_HEIGHT/2,WORD_WIDTH,WORD_HEIGHT,10);
-      capsule.lineStyle(1.5,0xc1a8ff,1).strokeRoundedRect(-WORD_WIDTH/2,-WORD_HEIGHT/2,WORD_WIDTH,WORD_HEIGHT,10);
-      const word=add.container(0,0,[capsule,frame,label,dock]).setDepth(3).setVisible(false);
+      const word=add.container(0,0,[dock,frame,label]).setDepth(3).setVisible(false);
       // Schiff aus getrennten Ebenen: Triebwerke, Waffen, Rumpf, Schäden.
       const flames=add.graphics(),cannons=[-1,1].map(()=>add.graphics());
       const hull=add.image(0,0,PLAYER_SHIPS[playerShip].sprite),damage=add.graphics();
       const player=add.container(ship.x,ship.y,[flames,...cannons,hull,damage]).setDepth(5);
-      return {back,mid,fx,word,label,capsule,frame,dock,core,opening,flames,cannons,hull,damage,player,enemies:[]};
+      return {orbit,debris,back,mid,fx,word,label,frame,dock,core,opening,flames,cannons,hull,damage,player,enemies:[]};
     }
     function drawPlayer(){
       const hull=PLAYER_SHIPS[playerShip],{flames,cannons,damage,player}=view;
@@ -680,8 +786,20 @@
       if(invul>.86)damage.lineStyle(2,0xffc279,.69).strokeCircle(0,0,24);
     }
     function draw(){
-      const {back,mid,fx,word,label,capsule,frame,dock}=view;
-      back.clear().fillGradientStyle(0x14283e,0x080e20,0x080e20,0x111d36,1).fillRect(0,0,W,H);
+      const {orbit,debris,back,mid,fx,word,label,frame,dock}=view;
+      const phase=clock%(2*SEGMENT_TIME);
+      const mix=clamp(Math.min((phase-SEGMENT_TIME)/TRANSITION_TIME,(2*SEGMENT_TIME-phase)/TRANSITION_TIME),0,1);
+      const height=Math.max(H*1.35,W*2);
+      const margin=(height-H)/2;
+      orbit.setDisplaySize(height/2,height).setPosition(W/2,H/2-margin*Math.cos(clock*.12));
+      debris.setDisplaySize(height/2,height).setPosition(W/2,H/2-margin*Math.cos(clock*.19))
+        .setAlpha(mix*mix*(3-2*mix));
+      back.clear();
+      if(clock<passageUntil){
+        const opacity=Math.min(1,passageUntil-clock);
+        back.fillStyle(0x35dec6,.14*opacity).fillRect(PASSAGE_X-PASSAGE_RADIUS,0,PASSAGE_RADIUS*2,H);
+        back.lineStyle(2,0x67ffe0,.65*opacity).strokeRect(PASSAGE_X-PASSAGE_RADIUS,0,PASSAGE_RADIUS*2,H);
+      }
       for(const star of stars){
         rect(back,star.x,(star.y*H+clock*star.speed)%H,star.r,star.r*1.65,star.speed>40?'#d8efff':'#8fafcb',.3+star.r*.35);
       }
@@ -711,12 +829,11 @@
         if(label.text!==pickup.label){
           label.setScale(1).setText(pickup.label);
         }
-        const width=Math.max(WORD_WIDTH,Math.min(W-24,label.width+34));
+        const width=pickup.width;
         label.setScale(Math.min(1,(width-34)/label.width),1);
-        word.x=clamp(pickup.x,width/2,W-width/2);
         frame.setDisplaySize(width,WORD_HEIGHT+4).setAlpha(.88+.12*Math.sin(clock*5));
-        capsule.clear().fillStyle(0x171427,.88).fillRoundedRect(-width/2+6,-WORD_HEIGHT/2+4,width-12,WORD_HEIGHT-8,5);
-        dock.clear().fillStyle(0xc9a8ff,1).fillCircle(0,19,4).lineStyle(1,0xc9a8ff,.8).strokeCircle(0,19,8);
+        dock.clear().fillStyle(0x152139,.65).fillCircle(0,DOCK_Y,DOCK_RADIUS)
+          .lineStyle(2,0x4af9ee,1).strokeCircle(0,DOCK_Y,DOCK_RADIUS);
       }
       view.core.setVisible(!!coreFlight);
       view.opening.forEach((part,i)=>{
@@ -731,6 +848,10 @@
         view.core.setPosition(Phaser.Math.Linear(coreFlight.x,ship.x,t),Phaser.Math.Linear(coreFlight.y,ship.y,t));
       }
       fx.clear();
+      if(dockEffect){
+        const scale=1-dockEffect.age/.22;
+        fx.lineStyle(2,0x78fff3,scale).strokeCircle(dockEffect.x,dockEffect.y,DOCK_RADIUS*scale);
+      }
       if(shockwave){
         const progress=1-shockwave.time/WAVE_TIME;
         const radius=12+progress*Math.hypot(W,H);
@@ -765,7 +886,9 @@
           });
         },
         update(time,delta){
-          if(state==='play')update(Math.min(.05,Math.max(0,delta/1000)));
+          const dt=Math.min(.05,Math.max(0,delta/1000));
+          if(dockEffect){dockEffect.age+=dt;if(dockEffect.age>=.22)dockEffect=null;}
+          if(state==='play')update(dt);
           draw();
         }
       }

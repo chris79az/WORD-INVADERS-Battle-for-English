@@ -29,5 +29,6 @@ embedTextures('assets');
 const script = '<script>window.wordInvadersTextures=' + JSON.stringify(textures) + ';</script>';
 const mobilePage = page.replace('<html lang="de">', '<html lang="de" class="iphone">')
   .replace('</head>', script + '\n<script src="flight.js"></script>\n</head>')
-  .replace('</style>\n  <div class="shell">', '</style>\n  <link rel="stylesheet" href="cockpit.css">\n  <div class="shell">');
+  .replace('</style>\n  <div class="shell">', '</style>\n  <link rel="stylesheet" href="cockpit.css">\n  <div class="shell">')
+  .replace('<header class="cockpit" aria-label="Word Invaders">', '<header class="cockpit" aria-label="Word Invaders">\n      <div class="ios-brand" aria-hidden="true"><span>WORD</span><strong>INVADERS</strong></div>');
 writeFileSync(html, mobilePage);

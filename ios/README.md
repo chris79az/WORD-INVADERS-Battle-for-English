@@ -1,6 +1,6 @@
 # Word Invaders · iPhone und TestFlight
 
-**Stand 27.12.2026.** [PR #23](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/pull/23) baut auf [PR #22](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/pull/22) auf. Der aktuelle Auftrag endet bei der Dokumentation. Christoph entscheidet die weitere Lösung mit dem nächsten Agenten. Siehe [Übergabe](../docs/UEBERGABE.md).
+**Stand 27.12.2026.** [PR #23](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/pull/23) baut auf [PR #22](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/pull/22) auf. Christoph hat einen einzigen Simulator-Lauf zum Ausgangsstand und anschließend die Cockpit-Überarbeitung freigegeben. Kein weiterer Test bzw. TestFlight-Upload ohne separate Freigabe. Siehe [Übergabe](../docs/UEBERGABE.md).
 
 ## Zielbild
 
@@ -36,7 +36,7 @@ Die Bildnamen beziehen sich auf Christophs lokale Dateien. Die Bildschirmfotos l
 ## Vorschlag für die Besprechung
 
 1. Architekturentscheidung mit Christoph abstimmen. Die bisherige Bildzerlegung durch einen transparenten Rahmen ohne eingebauten Sternenhimmel, Zahlen oder Wörter ersetzen. Das Spiel rendert die Welt durchgehend. Die Instrumente und Dialoge haben eigene dynamische Ebenen.
-2. Der getrennte Simulator-Workflow ist vorbereitet (siehe unten). Eine Ausführung oder Testfreigabe steht aus.
+2. Der getrennte Simulator-Workflow lieferte beim genehmigten Einzellauf auf dem iPhone 17 Pro Max zwei Screenshots des Ausgangsstands (siehe unten).
 3. Vor einem weiteren Upload die tatsächliche App mit der Vorschau vergleichen. Erst danach über ein neues TestFlight-Paket entscheiden.
 
 **Prüfumfang nach Freigabe:** Start, Flug, Pause und Wortkorrektur auf einem iPhone mit Dynamic Island und einem kleineren Display. Sichere Abstände, durchgehender Hintergrund, Radar ohne Wiederholung, sichtbare Streben, lange Wörter, Herzen, Schüsse und Andockring prüfen. Die Steuerung muss bis zu den sichtbaren Grenzen passen. Auch Übergänge ins Trümmerfeld, falsche Treffer, Wiederholung, Gastmodus, PIN-Anmeldung und gespeicherter Fortschritt sind offen. Keine produktiven Kinderprofile als Testdaten verwenden. Ein Simulator ersetzt die Geräteprüfung nicht.
@@ -48,9 +48,21 @@ Die Bildnamen beziehen sich auf Christophs lokale Dateien. Die Bildschirmfotos l
 - **Eine Änderung an `ios/submit-testflight.txt` auf `codex/ios-testflight` löst einen echten Upload aus.** Der manuelle Workflow kann ebenfalls hochladen. Beide Wege brauchen eine eigene ausdrückliche Freigabe. Die Signatur und Bundle-ID werden vor dem Export geprüft. GitHub-Status und Apples Verarbeitung getrennt kontrollieren.
 - Apple meldete die SDK-Warnung 90725 für künftige Uploads. Laut Apple wird ab April 2027 das iOS-27-SDK benötigt. Build 3.1 wurde akzeptiert. Kein öffentlicher App-Store-Release.
 
-## Simulator-Screenshots (vorbereitet, nicht ausgeführt)
+## Simulator-Screenshots (ein Ausgangslauf)
 
 - [GitHub-Actions-Workflow](../.github/workflows/ios-simulator.yml): ausschließlich `workflow_dispatch` mit zusätzlicher Freigabe-Eingabe, Simulator Action und Fastlane Snapshot. Kein Push-/PR-Trigger, keine Apple-Secrets, kein Signing, kein TestFlight. Die Workflow-Datei muss vor der manuellen Nutzung auf der Standardbranch vorhanden sein; kein Merge ohne Freigabe.
 - [Separates XcodeGen-Projekt](project-simulator.yml): nutzt dasselbe gepackte Spiel und dieselbe native Darstellung; eigener Simulator-Bundle-Identifier. Nur die API wird über [OfflineGameAPI](SimulatorSupport/OfflineGameAPI.swift) isoliert: Gastmodus und lokale Beispielwörter; keine produktiven Profile bzw. Lern-API-Zugriffe. Der TestFlight-Build ist unverändert.
-- [Snapfile](fastlane/Snapfile) und [Screenshot-Routine](SimulatorUITests/CaptureScreenshots.swift): Fastlane 2.241.2, Helper aus dem installierten Gem; zunächst Start und freier Flug. Auswahl iPhone 17 Pro Max / iPhone 17, PNGs und Fastlane-Bericht als GitHub-Artefakt. Modellverfügbarkeit und tatsächlicher Screenshot-Lauf sind noch nicht verifiziert.
-- Stand nach Einrichtung: **Kein Build, Simulator-Start, UI-Test oder Upload durchgeführt.** Pause, Wortkorrektur, Layout-Abnahme und weitere Prüfungen brauchen eigene Freigaben. Der Ablauf kann später pro Repo angepasst werden; kein BMW-Projekt wurde berührt.
+- [Snapfile](fastlane/Snapfile) und [Screenshot-Routine](SimulatorUITests/CaptureScreenshots.swift): Fastlane 2.241.2, Helper aus dem installierten Gem; zunächst Start und freier Flug. Auswahl iPhone 17 Pro Max / iPhone 17, PNGs und Fastlane-Bericht als GitHub-Artefakt. Der iPhone 17 Pro Max war beim Ausgangslauf vorhanden; der kleinere iPhone 17 wurde nicht gestartet.
+- [Einziger Simulator-Lauf 52113099657](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/actions/runs/52113099657) · Basis-Commit `6636057` · iPhone 17 Pro Max. Paket, XcodeGen, Boot, Fastlane-Aufnahme und [Artefakt mit Start/Flug](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/actions/runs/52113099657/artifacts/17977603623) erfolgreich. Der Job ist insgesamt rot, weil Simulator Action danach den bereits angehaltenen Simulator erneut herunterfahren wollte. Kein zweiter Lauf; redundanter Shutdown ist im neuen Workflow deaktiviert. Der einmalige Push-Trigger wurde entfernt; `main` bleibt unangetastet.
+
+## Cockpit-Überarbeitung nach dem Einzellauf
+
+**Ausgangsscreenshots:** Das Spiel startet im Gastmodus und die Wortkapsel, Schüsse, Spielerschiff, Zahlen und Herzen sind sichtbar. Das Radar ist nur einmal vorhanden. Oben entstand jedoch weiterhin ein breiter dunkler Kamerastreifen mit hartem Übergang zum Header. Um das Radar und die Streben herum ist der horizontale Übergang der getrennten Bildausschnitte sichtbar. Kapsel-Etikett und Projektilgrafik weisen ebenfalls Abweichungen zur Vorlage auf; Wortkorrektur und tatsächliche Dynamic-Island-/Geräteansicht wurden nicht aufgenommen.
+
+Umgesetzt, noch nicht visuell geprüft:
+- Die Phaser-Kamera bleibt bildschirmfüllend. Der obere Kamerabereich erhält keine flache Abdeckung mehr; `canopy.png` wird nur als ausgeschnittener Metallrahmen gezeichnet. Logo, Pause, Punkte, Herzen, XP, Frage und Antwortoptionen sind unabhängige dynamische bzw. CSS-Instrumente und beginnen unterhalb der nativen Safe Area.
+- Untere Streben und Radar werden aus **einer** durch ihre Kontur maskierten Grafik bei einheitlichem Maßstab bis zum Bildschirmrand gezeichnet. Fensterbereiche bleiben transparent und die untere Safe Area wird nur für die Rückmeldung berücksichtigt.
+- Dialoge verwenden eine örtlich begrenzte, halbtransparente Abdunklung und liegen hinter dem Rahmen. Der Spieler wird bei Bewegung und Größenwechsel im iOS-Modus von den unteren Streben ferngehalten; die Web-Steuerung behält ihre bisherigen Grenzen.
+- Keine neuen Bilddateien; vorhandene freigegebene Motive und die Schrift-/Farbgestaltung werden genutzt. Die Instrumente sind nun dynamisch gerendert, die obere Form daher bewusst nicht pixelidentisch zur Vorlage. Exakte Maskenkanten, lange Wörter, kleinere Displays, Kontrast, Pausen-/Korrekturdialog und die echte iPhone-Ansicht bleiben offen.
+
+**Keine weiteren Tests oder Builds nach der Überarbeitung.** Keine Veröffentlichung, kein TestFlight, kein Merge. Weitere visuelle Abnahme nur nach Christophs Freigabe.

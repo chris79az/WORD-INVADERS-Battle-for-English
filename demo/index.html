@@ -518,6 +518,13 @@
         .setZoom(width/W,height/screenHeight).setScroll(0,-screenTop);
       view.label.setResolution(width/W);
       ship.y=clamp(ship.y*H/previousHeight,SHIP_RADIUS,H-SHIP_RADIUS);
+      if(flight){
+        const halfWidth=playerShip==='scout'?48:SHIP_RADIUS;
+        const halfHeight=playerShip==='scout'?29:SHIP_RADIUS;
+        ship.y=clamp(ship.y,halfHeight,H-halfHeight);
+        const inset=flight.sideInset(ship.y,halfHeight,W,H);
+        ship.x=clamp(ship.x,halfWidth+inset,W-halfWidth-inset);
+      }
     }
     function nextQuestion(){
       if(queue.length===0)queue=shuffle(words).filter(word=>word!==current);
@@ -713,8 +720,9 @@
       lean=clamp(lean+dx*.012,-.32,.32);
       const halfWidth=flight&&playerShip==='scout'?48:SHIP_RADIUS;
       const halfHeight=flight&&playerShip==='scout'?29:SHIP_RADIUS;
-      ship.x=clamp(x+dx,halfWidth,W-halfWidth);
       ship.y=clamp(y+dy,halfHeight,H-halfHeight);
+      const inset=flight?.sideInset(ship.y,halfHeight,W,H)??0;
+      ship.x=clamp(x+dx,halfWidth+inset,W-halfWidth-inset);
       checkWord(x,y);
     }
     function beginDrag(id,x,y){

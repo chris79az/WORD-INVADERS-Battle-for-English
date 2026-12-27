@@ -43,6 +43,14 @@ window.iphoneFlight = {
     capsule.add('shell', 0, 0, 0, 410, 125);
   },
 
+  // Match the lower diagonal struts in cockpit.css. Keep the whole player
+  // sprite inside the visible windshield even in the bottom corners.
+  sideInset(y, halfHeight, width, height) {
+    const supportHeight = width * (59.4 - 32.4) / 100;
+    const depth = Math.max(0, Math.min(1, (y + halfHeight - (height - supportHeight)) / supportHeight));
+    return width * .15 * depth;
+  },
+
   // A full-screen camera looks through the cockpit. Gameplay coordinates start
   // immediately below the instruments and end at the radar.
   viewport(canvas, width) {

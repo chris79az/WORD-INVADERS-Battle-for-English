@@ -6,6 +6,6 @@
 
 - `codex/ios-testflight` baut auf V26 auf. Apple-Team Christoph Obenauer (`F2CT427XHH`), Bundle-ID `de.obenauer.WordInvaders`, App-ID `6852725085`, Gruppe „Word Invaders Intern“. [iOS-Ablauf](../ios/README.md) · Upload, Tests und Einladungen getrennt freigeben.
 
-- TestFlight 2.1 zeigte die Spielgrafiken wieder. Der nächste iPhone-Build enthält das Vollbild-Cockpit mit sicheren Abständen, durchgehendem Sternorbit, neuem Scout und neuer Kapsel. Sichtprüfung auf dem iPhone steht aus.
+- TestFlight 2.1 zeigte die Spielgrafiken wieder. Build 3.1 zeigte eine doppelte Radarunterkante und eine rechteckige Korrekturfläche. Im iOS-PR sind beide korrigiert und die obere Abdeckung überarbeitet. Sichtprüfung und neuer Upload stehen aus.
 
 **Tokens sparen:** Lies zuerst die Arbeitsregeln und aktuellen Pläne beider Repos. Beschränke weitere Lektüre auf die betroffenen Codeabschnitte und Dokumente. Halte Tool-Ausgaben kurz und frage den Veröffentlichungsstatus direkt bei Cloudflare in größeren Abständen ab. Vermeide wiederholte Abfragen und halte die nächste Übergabe knapp.

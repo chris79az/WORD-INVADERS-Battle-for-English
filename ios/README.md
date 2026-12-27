@@ -10,6 +10,8 @@ Build 1.1 zeigte auf dem iPhone grüne Ersatzgrafiken. Das iOS-Paket bettet die 
 
 Der iPhone-Build nutzt `ios/Artwork/flight.png` als Quelle für die Konsolen und die beweglichen Spielgrafiken. `space.png` ist der durchgehende Sternorbit. Die Kamera füllt den Bildschirm. Die obere und untere Konsole nutzen die Sicherheitsabstände des iPhones, einschließlich Dynamic Island und Home-Geste. Die native Ansicht übermittelt die Abstände zusätzlich an die Webansicht.
 
+Das Radar endet am Bildschirmrand. Die Home-Geste bleibt unterhalb der Rückmeldungen frei. Die obere Abdeckung verwendet `canopy.png`, und die Wortkorrektur dimmt die Szene zur Mitte hin ab.
+
 ## TestFlight
 
 - Persönliches Team Christoph Obenauer (`F2CT427XHH`), Bundle-ID `de.obenauer.WordInvaders`, Apple-App-ID `6852725085`, interne Gruppe „Word Invaders Intern“.

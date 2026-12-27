@@ -4,6 +4,8 @@ Diese Bibliothek sammelt eigene Grafiken für **WORD INVADERS – Battle for Eng
 
 ## Demo_V26
 
+[Obere Cockpit-Abdeckung](ios/Artwork/canopy.png) · 2172 × 724 px. Das iPhone zeigt den oberen Ausschnitt über der Wortanzeige im Bereich der Kamera.
+
 [Motiv für das iPhone-Cockpit](ios/Artwork/flight.png) und [Sternorbit](ios/Artwork/space.png) · jeweils 852 × 1846 px. Der iOS-Build verwendet die Instrumente und schneidet Scout, Gegner und Wortkapsel als bewegliche Grafiken aus dem Motiv aus. Der Orbit enthält keine fest eingezeichneten Spielobjekte.
 
 

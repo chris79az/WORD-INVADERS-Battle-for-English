@@ -18,7 +18,7 @@ function embedTextures(directory) {
     const path = directory + '/' + entry.name;
     if (entry.isDirectory()) {
       embedTextures(path);
-    } else if (entry.name.endsWith('.png') || entry.name.endsWith('.webp')) {
+    } else if (path !== 'assets/cockpit/canopy.png' && (entry.name.endsWith('.png') || entry.name.endsWith('.webp'))) {
       const type = entry.name.endsWith('.png') ? 'png' : 'webp';
       textures[path] = 'data:image/' + type + ';base64,' + readFileSync(join(game, path)).toString('base64');
     }

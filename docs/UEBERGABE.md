@@ -8,7 +8,7 @@
 - `main` bei `ed9ca6a`: [Live-Demo V25](https://word-invaders-battle-for-english.sjczg55sg8.workers.dev/) (zuletzt dokumentierter Live-Stand, nicht neu getestet).
 - [PR #22](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/pull/22), Entwurf: `codex/demo-v26` bei `9299530` → `main`. V26: zweites Trümmerfeld, Übergänge, Themenrätsel, Wortkorrektur. Web-PR ungeprüft.
 - [PR #23](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/pull/23), Entwurf: `codex/ios-testflight` → `codex/demo-v26`. Letzter Code-Commit [`6c996cb`](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/commit/6c996cb32287faa3d2d82bda84ed3e318d57f180) mit erfolgreichem [Einzellauf](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/actions/runs/52122994261). Alle vier visuellen Kriterien erfüllt. Einmal-Trigger entfernt.
-- TestFlight 1.0 (3.1) bleibt letzter ausgelieferter Stand. Ausschließlich Christophs persönliches Apple-Team; **AUTEC ausgeschlossen.** Nicht `ios/submit-testflight.txt` ändern: dadurch wird ein echter Upload ausgelöst.
+- Apple hat den internen Upload von 1.0 (4.1) in Christophs persönliches Team bestätigt. Installierbarkeit von 4.1 in TestFlight ist offen. **AUTEC ausgeschlossen.** Eine Änderung an `ios/submit-testflight.txt` löst einen echten Upload aus. [Upload](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/actions/runs/52126822533).
 - Learning-Backend, Walldorf und BMW bleiben unberührt. Learning-Backend-Stand vor Weiterarbeit lesen: [AGENTS.md](https://github.com/chris79az/Learning-Backend/blob/main/AGENTS.md), [Entwicklungsplan](https://github.com/chris79az/Learning-Backend/blob/main/ENTWICKLUNGSPLAN.md), [Übergabe](https://github.com/chris79az/Learning-Backend/blob/main/docs/UEBERGABE.md). 410 Schulvokabeln, PIN und Lernfortschritt live; keine produktiven Daten als Testdaten.
 
 ## 2. Was bereits erreicht ist
@@ -25,8 +25,8 @@
 | I1 | Regulärer Aufnahme- und Artefaktpfad erfolgreich. Fehlerpfad und Abweichung bei der Runtime-Auswahl siehe [Prüfbefund](../ios/README.md#sichtprüfung-der-simulator-reparatur--27122026). |
 | I2 | Start, Flug, Wortkorrektur und Feedback anhand der PNGs abgenommen. |
 | I3 | Im Sichtlauf keine abnahmerelevanten Grafikfehler festgestellt. |
-| I4 | Getrennt freigegebene Spiel-/Lernprüfung mit synthetischen Daten: Bewegung, Andocken, Feedback, XP/Wiederholung, Pause, kleine Geräte und echte Dynamic Island. |
-| I5 | Erst bei bestandener Abnahme und separater Freigabe TestFlight. |
+| I4 | Freigegebener Offline-Kurztest bestanden: Start, Touch-Ziehen, richtiges und falsches Andocken, Korrektur, Punkte, Gast-XP und Pause. Wiederholung, Backend, kleine Geräte und echte Dynamic Island sind offen. [Prüfbefund](../ios/README.md#kurze-ios-funktionsabnahme--27122026). |
+| I5 | Freigegebener interner Upload von 1.0 (4.1) durch Apple bestätigt. |
 
 ## 4. Technischer Einstieg
 

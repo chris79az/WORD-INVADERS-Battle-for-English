@@ -1,6 +1,6 @@
 # Word Invaders · iPhone und TestFlight
 
-**Stand 27.12.2026.** [PR #23](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/pull/23) baut auf [PR #22](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/pull/22) auf. TestFlight bleibt 1.0 (3.1). Der [Einzellauf nach der Simulator-Reparatur](#sichtprüfung-der-simulator-reparatur--27122026) war erfolgreich. Alle vier Gast-Szenen erfüllen die visuellen Abnahmekriterien. Die Funktionsabnahme braucht eine eigene Freigabe. Siehe [Übergabe](../docs/UEBERGABE.md).
+**Stand 27.12.2026.** [PR #23](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/pull/23) baut auf [PR #22](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/pull/22) auf. Apple hat den internen Upload von 1.0 (4.1) nach bestandener Simulator-Sichtprüfung und kurzer Funktionsabnahme bestätigt. Die Installierbarkeit in TestFlight ist noch offen. [Upload](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/actions/runs/52126822533) · [Übergabe](../docs/UEBERGABE.md).
 
 ## Zielbild
 
@@ -12,7 +12,8 @@ Die [freigegebene Vorschau](Artwork/flight.png) ist ein generierter Entwurf. Sie
 | --- | --- | --- |
 | 1.0 (1.1) | [81e48ab](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/commit/81e48ab) · [Build](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/actions/runs/52105349206) | Das Cockpit erschien. Hintergrund, Schiffe und Kapsel zeigten grüne Phaser-Ersatzgrafiken. Text und einfache Formen blieben sichtbar. Screenshot `IMG_3171.PNG`. |
 | 1.0 (2.1) | [49d4920](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/commit/49d4920) · [Build](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/actions/runs/52107377996) | Die Spielgrafiken waren wieder sichtbar. Dunkle Balken, harte horizontale Kanten, fehlende Streben und die alten kleinen Schiffe und Geschosse wichen vom Konzept ab. Screenshot `IMG_3173.PNG` zeigt die alte Gestaltung. Die Buildnummer ist darin nicht sichtbar. |
-| 1.0 (3.1) | [0f93c63](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/commit/0f93c63) · [Build](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/actions/runs/52110140395) | `IMG_3175.PNG` bestätigt 3.1 mit „Open“ im persönlichen Team. `IMG_3174.PNG` zeigt die Wortkorrektur. Oben sitzt eine breite, künstlich wirkende Abdeckung. Die dunkle rechteckige Fläche verdeckt das Spielfeld und die Streben. Unten wiederholt sich der Radarabschluss. Das ist der letzte ausgelieferte Build. |
+| 1.0 (3.1) | [0f93c63](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/commit/0f93c63) · [Build](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/actions/runs/52110140395) | `IMG_3175.PNG` bestätigt 3.1 mit „Open“ im persönlichen Team. `IMG_3174.PNG` zeigt die Wortkorrektur. Oben sitzt eine breite, künstlich wirkende Abdeckung. Die dunkle rechteckige Fläche verdeckt das Spielfeld und die Streben. Unten wiederholt sich der Radarabschluss. |
+| 1.0 (4.1) | [2a3264c](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/commit/2a3264c) · [Build](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/actions/runs/52126822533) | Apple hat den internen Upload bestätigt. Verarbeitung und Installierbarkeit sind offen. |
 
 Die Bildnamen beziehen sich auf Christophs lokale Dateien. Die Bildschirmfotos liegen außerhalb des Repos. Die frühere Vermutung, Christoph habe das Update nicht installiert, war unbegründet. Der Screenshot der Wortkorrektur zeigt keinen ungestörten Flug. Wie gut das freie Spielfeld in 3.1 aussieht, bleibt offen.
 
@@ -35,7 +36,7 @@ Die Bildnamen beziehen sich auf Christophs lokale Dateien. Die Bildschirmfotos l
 
 ## Nächster Schritt
 
-Nach separater Freigabe die Spiel- und Lernfunktionen abnehmen. Erst danach über ein neues TestFlight-Paket entscheiden. [Paketplan](../docs/ROADMAP.md#aktueller-ios-paketplan-vor-dem-modularen-engine-build) · [Abnahme](../docs/ABNAHME.md#ios-simulator-und-funktionsabnahme).
+Nach separater Freigabe die offenen Geräte- und Lernfunktionen prüfen. [Paketplan](../docs/ROADMAP.md#aktueller-ios-paketplan-vor-dem-modularen-engine-build) · [Abnahme](../docs/ABNAHME.md#ios-simulator-und-funktionsabnahme).
 
 **Prüfumfang nach Freigabe:** Start, Flug, Pause und Wortkorrektur auf einem iPhone mit Dynamic Island und einem kleineren Display. Sichere Abstände, durchgehender Hintergrund, Radar ohne Wiederholung, sichtbare Streben, lange Wörter, Herzen, Schüsse und Andockring prüfen. Die Steuerung muss bis zu den sichtbaren Grenzen passen. Auch Übergänge ins Trümmerfeld, falsche Treffer, Wiederholung, Gastmodus, PIN-Anmeldung und gespeicherter Fortschritt sind offen. Keine produktiven Kinderprofile als Testdaten verwenden. Ein Simulator ersetzt die Geräteprüfung nicht.
 
@@ -144,3 +145,9 @@ Ein erfolgreicher [GitHub-Actions-Lauf](https://github.com/chris79az/WORD-INVADE
 | 04-Korrektur-Feedback | Rückmeldung und „Weiterfliegen“ sind vollständig sichtbar und liegen im Cockpitfenster. |
 
 Alle vier visuellen Kriterien erfüllt. Der Fehlerpfad blieb im grünen Lauf offen. Touch-Steuerung, Spielablauf und Lernfunktionen sind separat zu prüfen. Einmal-Trigger entfernt.
+
+## Kurze iOS-Funktionsabnahme · 27.12.2026
+
+Ein XCTest auf iPhone 17 Pro Max mit iOS 26.5 war erfolgreich. Der Test startete mit synthetischen Gastdaten, zog das Schiff per Touch zur richtigen und zur falschen Kapsel und prüfte beide Andockfälle. Die richtige Kapsel ergab 50 Punkte und 10 Gast-XP. Die Wortkorrektur zeigte die Rückmeldungen zu beiden Antwortversuchen, vergab keine weiteren Punkte oder XP und erlaubte danach das Weiterfliegen. Pause und Fortsetzen funktionierten. [Einzellauf](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/actions/runs/52126448545) · [XCTest-Ergebnis](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/actions/runs/52126448545/artifacts/17981919875).
+
+Xcode 26.6 prüfte Optionen, Projekt, Schema und Simulatorziel vor dem XCTest. Der vorherige [Versuch](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/actions/runs/52125055550) endete wegen der ungültigen Option `-test-iterations 1` vor dem Spieltest. Der Einmal-Trigger und die temporären Testdaten sind entfernt. Echte Geräte, kleinere Displays, weitere Spielabläufe und das Learning-Backend blieben außerhalb des Kurztests.

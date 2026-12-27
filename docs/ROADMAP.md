@@ -27,8 +27,8 @@ Stand 27.12.2026: Demo_V25 live; Web-V26 in PR #22, iOS in PR #23. Die Tabelle g
 | I1 · Simulator zuverlässig | Regulärer Aufnahme- und Artefaktpfad für `6c996cb` erfolgreich. Fehlerpfad offen. |
 | I2 · Visuelle Abnahme | Vier PNGs mit der Cockpit-Vorlage verglichen und abgenommen. [Prüfbefund](../ios/README.md#sichtprüfung-der-simulator-reparatur--27122026). |
 | I3 · Grafik abschließen | Im Sichtlauf keine abnahmerelevanten Abweichungen festgestellt. |
-| I4 · Spiel/Lernen | Separat freigegebene Funktionsprüfung: Touch-Steuerung, Andocken, falsche Kapsel, Wiederholung, XP, Pause, Gerätegrenzen; keine produktiven Kinderprofile. |
-| I5 · TestFlight | Erst nach Sicht- und Funktionsabnahme sowie ausdrücklicher Upload-Freigabe; persönliches Apple-Team. Aktuell 1.0 (3.1). |
+| I4 · Spiel/Lernen | Kurzer Offline-Gasttest für Start, Touch-Ziehen, richtiges und falsches Andocken, Korrektur, Punkte, XP und Pause bestanden. Wiederholung, Gerätegrenzen und Lernen mit Backend sind offen. [Prüfbefund](../ios/README.md#kurze-ios-funktionsabnahme--27122026). |
+| I5 · TestFlight | Apple hat den freigegebenen internen Upload von 1.0 (4.1) ins persönliche Team bestätigt. Verarbeitung und Installierbarkeit sind offen. [Upload](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/actions/runs/52126822533). |
 
 [Aktueller Stand und Übergabe](UEBERGABE.md) · [Prüfkriterien](ABNAHME.md#ios-simulator-und-funktionsabnahme). Keine Arbeit am Learning-Backend, Walldorf, BMW oder AUTEC.
 

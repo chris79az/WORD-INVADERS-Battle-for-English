@@ -6,6 +6,8 @@ Hier stehen die veröffentlichten HTML-Demos, die Entscheidungen zwischen den Ve
 
 ## Demo_V26 · Zweites Trümmerfeld
 
+- Kurze iOS-Funktionsabnahme im Offline-Gastmodus bestanden. Apple hat den anschließenden internen Upload von 1.0 (4.1) ins persönliche Team bestätigt. Verarbeitung und Installierbarkeit offen. [Funktionsabnahme](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/actions/runs/52126448545) · [TestFlight-Upload](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/actions/runs/52126822533).
+
 - Ein freigegebener [Simulator-Sichtlauf](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/actions/runs/52122994261) der Reparatur `6c996cb` war erfolgreich. Start, Flug, Wortkorrektur und Feedback erfüllen die visuellen Kriterien. Ein Build, ein XCTest, vier PNGs und Fastlane-Log. [Prüfbefund](ios/README.md#sichtprüfung-der-simulator-reparatur--27122026).
 
 - Markdown-Dokumentation und Übergabe auf Stand der Simulator-Reparatur abgeglichen; iOS-Paketplan und Abnahmekriterien ergänzt. Keine Codeänderung, kein Test oder Upload.

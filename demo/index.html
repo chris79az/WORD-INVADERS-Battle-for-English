@@ -1092,9 +1092,9 @@
         dock.clear();
         if(flight){
           // The halo extends slightly beyond the same logical docking radius.
-          const ringWidth=DOCK_RADIUS*2+8;
+          const ringWidth=DOCK_RADIUS*2+14;
           view.ring.setVisible(true).setPosition(0,DOCK_Y)
-            .setDisplaySize(ringWidth,ringWidth*.48).setAlpha(.78+.22*glow);
+            .setDisplaySize(ringWidth,ringWidth*.60).setAlpha(.86+.14*glow);
         }else dock.fillStyle(0x152139,.65).fillCircle(0,DOCK_Y,DOCK_RADIUS)
           .lineStyle(7,0x4af9ee,.18*glow).strokeCircle(0,DOCK_Y,DOCK_RADIUS)
           .lineStyle(2+glow,0x4af9ee,1).strokeCircle(0,DOCK_Y,DOCK_RADIUS);

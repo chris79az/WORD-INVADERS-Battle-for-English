@@ -118,3 +118,7 @@ Die Tafeln enthalten eigene Arcade-Entwürfe und benannte Franchise-Motive. Für
 - [Energiekern, transparentes PNG, 64 × 64 px](assets/pickups/word-energy-core.png)
 
 Aus den vom Nutzer gelieferten Gemini-Vorlagen exportiert.
+
+## iOS-Andockring
+
+[Segmentierter transparenter Andockring](ios/Artwork/dock-ring.png): vorhandenes Originalmotiv bleibt unverändert. Die Darstellung ist jetzt 46 × 27,6 logische Einheiten statt 40 × 19,2; der logische Andockradius bleibt 16. Simulator-Sichtprüfung noch offen.

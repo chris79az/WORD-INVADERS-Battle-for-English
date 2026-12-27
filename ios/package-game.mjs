@@ -28,7 +28,7 @@ function embedTextures(directory) {
 embedTextures('assets');
 
 const script = '<script>window.wordInvadersTextures=' + JSON.stringify(textures) + ';</script>';
-const mobilePage = page.replace('<html lang="de">', '<html lang="de" class="iphone">')
+let mobilePage = page.replace('<html lang="de">', '<html lang="de" class="iphone">')
   .replace('</head>', script + '\n<script src="flight.js"></script>\n</head>')
   .replace('</style>\n  <div class="shell">', '</style>\n  <link rel="stylesheet" href="cockpit.css">\n  <div class="shell">')
   .replace('<header class="cockpit" aria-label="Word Invaders">', '<header class="cockpit" aria-label="Word Invaders">\n      <div class="ios-brand" aria-hidden="true"><span>WORD</span><strong>INVADERS</strong></div>')
@@ -36,4 +36,40 @@ const mobilePage = page.replace('<html lang="de">', '<html lang="de" class="ipho
   .replace('<button type="button" class="pause"', '</div>\n      <button type="button" class="pause"')
   .replace("Math.min(6.5,36/counter.textContent.length)+'cqw'", "Math.min(5.1,30/counter.textContent.length)+'cqw'")
   .replace("Math.min(8.7,Math.max(3.2,85/current[0].length))+'cqw'", "Math.min(6.5,Math.max(2.7,62/current[0].length))+'cqw'");
+// Fixture is injected exclusively into the dedicated simulator package.
+// Neither the Web demo nor the TestFlight package includes this control.
+if (process.env.WORD_INVADERS_SNAPSHOT === '1') {
+  function inject(anchor, replacement) {
+    if (!mobilePage.includes(anchor)) throw new Error('Snapshot fixture anchor missing: ' + anchor);
+    mobilePage = mobilePage.replace(anchor, replacement);
+  }
+  // With the stationary ship, keep the flight screenshot free of accidental docking.
+  inject('const base=lanes[Math.floor(random(lanes.length))];',
+    'const base=lanes.reduce((farthest,x)=>Math.abs(x-ship.x)>Math.abs(farthest-ship.x)?x:farthest);');
+  const pauseHandler = "el('pause').onclick=()=>state==='paused'?resume():pause();";
+  inject(pauseHandler, pauseHandler + `
+    const snapshotCorrection=document.createElement('button');
+    snapshotCorrection.type='button';
+    snapshotCorrection.textContent='Wortkorrektur anzeigen (Simulator)';
+    snapshotCorrection.hidden=true;
+    el('overlay').append(snapshotCorrection);
+    const ordinaryPause=el('pause').onclick;
+    el('pause').onclick=()=>{
+      ordinaryPause();
+      snapshotCorrection.hidden=state!=='paused';
+    };
+    snapshotCorrection.onclick=()=>{
+      if(state!=='paused'||profile)return;
+      snapshotCorrection.hidden=true;
+      el('overlay').hidden=true;
+      el('pause').ariaLabel='Pause';
+      current=exampleWords[0];
+      el('word').textContent=current[0];
+      state='play';
+      // Synthetic guest collision at the existing docking point.
+      pickup={label:'wall',width:WORD_WIDTH,x:ship.x,y:ship.y-DOCK_Y,base:ship.x,age:0};
+      checkWord(ship.x,ship.y);
+    };
+  `);
+}
 writeFileSync(html, mobilePage);

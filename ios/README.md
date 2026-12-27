@@ -119,3 +119,7 @@ Web-Demo, Kollisionen, Geschwindigkeiten, Lernlogik, HUD-/Spielfeldhöhe und Tes
 - Sichtprüfung von Start und Flug, keine vollständige Funktionsabnahme: Andocken, Wortkorrektur, Pause, cyanfarbene Effekte/Kanonenboot im Flug, kleinere Geräte und reale Dynamic Island bleiben offen.
 
 Nur Befunde dokumentiert; Einmal-Trigger entfernt, Workflow wieder manuell. Kein weiterer Lauf, keine App-Codeänderung, kein Merge/Upload.
+
+## Gebündelte Cockpit-Nacharbeit · 27.12.2026 (noch ungeprüft)
+
+Andockring optisch um 15 % verbreitert und höher dargestellt; Trefferpunkt/-radius bleiben unverändert. Wortkorrektur auf die zentrale Scheibe begrenzt, mit Scrollmöglichkeit oberhalb der unteren Streben. Ein künftiger Simulator-Lauf soll Start, Flug, Wortkorrektur und Korrektur-Feedback erfassen; dafür wird ausschließlich im separaten Simulator-Paket ein synthetischer Gast-Andockfall (Fenster/wall/Wand) über die vorhandene Kollisions- und Korrekturlogik ausgelöst. Die Startaufnahme wartet acht Sekunden auf kurzzeitige iOS-Systemmeldungen (keine Garantie). Keine Tests, kein Build, kein TestFlight; Web und Lernlogik unverändert.

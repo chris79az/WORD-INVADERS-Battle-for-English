@@ -50,7 +50,7 @@ jobs:
       - name: Package the game from this commit
         run: |
           node scripts/build.mjs
-          node ios/package-game.mjs
+          WORD_INVADERS_SNAPSHOT=1 node ios/package-game.mjs
       - name: Generate the isolated simulator project
         working-directory: ios
         run: |

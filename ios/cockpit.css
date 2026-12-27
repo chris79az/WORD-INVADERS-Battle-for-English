@@ -230,7 +230,17 @@ html.iphone body { padding: 0; overflow: hidden; }
   background: radial-gradient(ellipse 52% 64% at center,#050e1ac9 12%,#07162785 58%,transparent 100%);
   padding-inline: max(14px,10.5cqw);
 }
-.iphone #wi3 #w3-challenge { gap: 10px; padding-block: 12px; }
+/* Keep the correction inside the windshield, above the diagonal supports.
+   Scroll within this region on smaller screens instead of covering the frame. */
+.iphone #wi3 #w3-challenge {
+  inset: 0 auto 10.7cqw 50%;
+  transform: translateX(-50%);
+  width: min(76%,340px);
+  gap: 8px;
+  padding: 12px 8px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
 .iphone #wi3 #w3-challenge-title {
   color: #ffba37;
   font-size: clamp(17px,5cqw,23px);

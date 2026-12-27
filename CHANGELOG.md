@@ -6,6 +6,8 @@ Hier stehen die veröffentlichten HTML-Demos, die Entscheidungen zwischen den Ve
 
 ## Demo_V26 · Zweites Trümmerfeld
 
+- iOS: Endlosstrecke im exakten Seitenverhältnis **3:50**, zwölf unterschiedliche Bildabschnitte statt kurzer Spiegeltextur. Nahtüberblendung bis zum letzten/ersten Abschnitt, ungefähr 316 s pro Umlauf; schnellere separate Stern- und Objektebenen. Der lokale Vorabcheck (JS-Syntax, Test-Fixture-Injektion, Kachelabdeckung über zwei Umläufe bei drei Displayhöhen und Grafikmaße) ist bestanden. Ein umfangreicher freigegebener Simulatorlauf wird vorbereitet: zwölf Abschnitte, fünf Objekt-/Parallax-Szenen, zwei Umlaufgrenzen und die echte Touch-/Lerninteraktion. Noch keine Simulator-Abnahme dieses Pakets.
+
 - iOS-Endlosflug: neuer dunkler Nebel-Hintergrund (drei gespiegelte, nahtarm durchlaufende Kacheln), bewegte Sterne und getrennte, dekorative Großschiffe/Stationen/Wrackteile. Objektumlauf 108 s, Seitenwechsel je Umlauf, keine Kollisionen. Eigenständige Originalentwürfe statt nachgebauter Filmobjekte. Cockpit-Logo in kompakten Metallrahmen integriert; Schiffsauswahl in passendem Glasstil, keine zusätzliche Spielfeldreserve. Scout, Lernmechanik und Web-Demo unverändert. Sichtlauf mit sechs Zeitmarken inklusive Umlaufwechsel und Wortkorrektur, Feedback und Pause vorbereitet; noch ungeprüft.
 
 Die erweiterten Themengruppen ermöglichen lokal mit der gespeicherten Schulwortliste 410 von 410 Fragen. Jede Frage hat zwei Alternativen aus derselben Gruppe mit getrennten hinterlegten Bedeutungen. Die frühere Auswertung ergab 42 Fragen. Die Änderung steht im iOS-Branch und wartet auf die Spielprüfung.

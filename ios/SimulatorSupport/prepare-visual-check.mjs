@@ -19,14 +19,18 @@ replaceOnce("document.addEventListener('visibilitychange',()=>{if(document.hidde
   "document.addEventListener('visibilitychange',()=>{if(document.hidden&&!visualActive)pause()});");
 
 replaceOnce('    function draw(){', `
+    const skyStepTime=W*flight.skyTileRatio/flight.skySpeed;
+    const skyPeriod=flight.skyStripLength(W)/flight.skySpeed;
     const visualCheckpoints=[
-      [1,'01-Orbit',null],[11,'02-Grosskampfschiff','capital'],
-      [36,'03-Orbitalstation','station'],[68,'04-Forschungskreuzer','explorer'],
-      [89,'05-Truemmer','wreckage-c'],[119,'06-Neuer-Umlauf','capital']
+      ...Array.from({length:12},(_,i)=>[i*skyStepTime+1,'Strecke-'+String(i+1).padStart(2,'0'),null]),
+      [11,'Grosskampfschiff','capital'],[36,'Orbitalstation','station'],
+      [68,'Forschungskreuzer','explorer'],[89,'Truemmer','wreckage-c'],
+      [119,'Parallax-Seitenwechsel','capital'],
+      [skyPeriod-.1,'Umlauf-vorher',null],[skyPeriod+.1,'Umlauf-nachher',null]
     ];
-    let visualStep=0,visualActive=false,visualMarker=null;
+    let visualStep=0,visualActive=false,visualMarker=null,visualContinuity=null;
     function prepareVisualFlight(){
-      visualActive=true;visualStep=0;clock=visualCheckpoints[0][0];
+      visualActive=true;visualStep=0;visualContinuity=null;clock=visualCheckpoints[0][0];
       // The offline guest fixture keeps the foreground as in a real flight.
       current=exampleWords[0];el('word').textContent=current[0];
       candidates=['wall'];enemies=[];spawnWord();
@@ -39,19 +43,42 @@ replaceOnce('    function draw(){', `
       enemyDelay=fireDelay=pickupDelay=Infinity;
     }
     function skyCoversScreen(){
-      const ranges=view.sky.map(i=>[i.y-i.displayHeight/2,i.y+i.displayHeight/2]).sort((a,b)=>a[0]-b[0]);
+      const ranges=view.sky.filter(i=>i.visible).map(i=>[i.y-i.displayHeight/2,i.y+i.displayHeight/2]).sort((a,b)=>a[0]-b[0]);
       const top=-screenTop,bottom=screenHeight-screenTop;
-      return ranges[0][0]<=top+.1&&ranges.at(-1)[1]>=bottom-.1&&
+      return ranges.length>0&&ranges[0][0]<=top+.1&&ranges.at(-1)[1]>=bottom-.1&&
         ranges.every((r,i)=>i===0||r[0]<=ranges[i-1][1]+.1);
     }
     function checkSkyContinuity(){
-      const edge=flight.skyTileHeight(W,screenHeight)/7;
-      for(const sample of [edge-.01,edge+.01,flight.sceneryPeriod-.01,flight.sceneryPeriod+.01]){
-        flight.moveSky(view.sky,sample,screenTop,screenHeight,W);
-        if(!skyCoversScreen())return false;
+      if(visualContinuity!==null)return visualContinuity;
+      let valid=flight.skyTileCount===12&&Math.abs(flight.skyStripLength(W)/W-50/3)<1e-8;
+      const seen=new Set();
+      // Check every join (including the wrap), every segment midpoint and
+      // hundreds of intervening scroll positions in the actual Phaser scene.
+      for(let i=0;i<=12;i++){
+        for(const offset of [-.01,0,.01,skyStepTime/2]){
+          flight.moveSky(view.sky,i*skyStepTime+offset,screenTop,screenHeight,W);
+          valid=valid&&skyCoversScreen();
+          for(const image of view.sky.filter(i=>i.visible)){
+            seen.add(image.texture.key);
+            const source=image.texture.getSourceImage();
+            valid=valid&&source.width===540&&source.height===750&&!image.flipY;
+          }
+        }
       }
+      for(let time=0;time<=skyPeriod;time+=.75){
+        flight.moveSky(view.sky,time,screenTop,screenHeight,W);
+        valid=valid&&skyCoversScreen();
+      }
+      valid=valid&&seen.size===12&&Array.from({length:12},(_,i)=>flight.skyKey(i)).every(k=>seen.has(k));
       flight.moveSky(view.sky,clock,screenTop,screenHeight,W);
-      return true;
+      visualContinuity=valid;
+      return valid;
+    }
+    function prepareDragPickup(label,x){
+      enemies=[];hazards=[];candidates=[label];spawnWord();
+      if(!pickup)throw Error('Drag fixture capsule missing');
+      pickup.x=pickup.base=x;pickup.y=ship.y-DOCK_Y;
+      el('word').setAttribute('aria-label','Testkapsel bereit: '+label);
     }
     function reportVisualCheck(){
       if(!visualActive||visualMarker||state!=='play'||visualStep>=visualCheckpoints.length)return;
@@ -70,7 +97,7 @@ replaceOnce('    function draw(){', `
         const delta=prop.object.y-y;
         flight.moveScenery(view.scenery,time,screenTop,screenHeight,W);
         if(!visible||Math.abs(delta-prop.speed)>.1)error='Parallax-Bewegung fehlt: '+label;
-        else if(visualStep===5&&Math.abs(x-(W-prop.x))>.1)error='Nächster Umlauf fehlt';
+        else if(label==='Parallax-Seitenwechsel'&&Math.abs(x-(W-prop.x))>.1)error='Nächster Umlauf fehlt';
       }
       const marker=document.createElement('button');
       marker.type='button';
@@ -81,13 +108,18 @@ replaceOnce('    function draw(){', `
         if(error){visualStep=visualCheckpoints.length;return;}
         visualStep++;
         if(visualStep<visualCheckpoints.length){clock=visualCheckpoints[visualStep][0];return;}
-        // Actual game code produces the correction from the deliberately wrong pickup.
-        pickup.x=ship.x;pickup.y=ship.y-DOCK_Y;
-        checkWord(ship.x,ship.y);
+        // Switch to the actual touch/docking pathway (same drag as the prior
+        // passing functional test). Only the spawn positions are deterministic.
+        current=exampleWords[0];queue=[exampleWords[1]];
+        el('word').textContent=current[0];
+        placeShip(W/2,H*.8);
+        prepareDragPickup('window',260);
       };
       visualMarker=marker;document.body.appendChild(marker);
     }
     function draw(){`);
 replaceOnce("if(state==='play')update(dt);", "if(state==='play'&&!visualActive)update(dt);");
 replaceOnce('          draw();', '          draw();\n          reportVisualCheck();');
+replaceOnce("      hud();\n    }\n    function checkWord", "      hud();\n      if(visualActive&&visualStep===visualCheckpoints.length&&correct===1&&wrong===0)prepareDragPickup('room',100);\n    }\n    function checkWord");
+replaceOnce("el('xp').textContent=xp;", "el('xp').textContent=xp;el('xp').setAttribute('aria-label','Lern-XP: '+xp);el('score').setAttribute('aria-label','Punkte: '+score);");
 writeFileSync(path, html);

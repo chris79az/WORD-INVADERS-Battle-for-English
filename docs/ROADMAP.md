@@ -22,6 +22,8 @@ Stand 27.12.2026: Demo_V25 live; Web-V26 in PR #22, iOS in PR #23. Die Tabelle g
 
 ## Aktueller iOS-Paketplan (vor dem modularen Engine-Build)
 
+**Aktuelles Paket:** Lange iOS-Endlosstrecke 3:50 mit zwölf verschiedenen, nahtlos überblendeten Abschnitten, unabhängigem Parallax-Scrolling und ca. 316 s pro Umlauf. In PR #23; lokaler Vorabcheck bestanden, ein umfangreicher Simulatorlauf ausdrücklich freigegeben. Kein neuer TestFlight-Upload oder Merge. [Details](../ios/README.md#langstrecke-350--27122026).
+
 Die erweiterten Themengruppen ermöglichen lokal mit der gespeicherten Schulwortliste 410 von 410 Fragen. Jede Frage hat zwei Alternativen aus derselben Gruppe mit getrennten hinterlegten Bedeutungen. Die frühere Auswertung ergab 42 Fragen. Die Änderung steht im iOS-Branch und wartet auf die Spielprüfung.
 
 | Paket | Stand / nächster Schritt |

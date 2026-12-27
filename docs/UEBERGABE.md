@@ -1,6 +1,6 @@
 # Übergabe · WORD INVADERS – Battle for English
 
-**Stand 27.12.2026 · Christoph hat Parallax, Cockpit-Nacharbeit, zwei Sichtläufe und bei bestandener Abnahme internen TestFlight-Upload freigegeben.** Nächster Agent: zuerst Arbeitsregeln und Stand lesen, dann mit Christoph besprechen. Keine weiteren Änderungen, Tests, Simulator-Läufe, Builds, Uploads, Merges oder Veröffentlichungen ohne seine ausdrückliche Freigabe. Tokens sparen – nur betroffene Dateien und einen Lauf pro freigegebenem Prüfauftrag.
+**Stand 27.12.2026 · Christoph hat die Langstrecke 3:50, deren Integration, genau einen ausgiebigen Simulatorlauf und anschließende Fehlerkorrektur freigegeben.** Nächster Agent: zuerst Arbeitsregeln und Stand lesen. Keine weiteren Simulator-Läufe, Builds, Uploads, Merges oder Veröffentlichungen ohne ausdrückliche Freigabe. Tokens sparen – nur betroffene Dateien.
 
 ## 1. Einstieg und Git-Stand
 
@@ -51,3 +51,9 @@ Ausgangsbranch `5a5cd1f`: [Upload 5.2](https://github.com/chris79az/WORD-INVADER
 
 
 **Sichtlauf 1/2:** [GitHub Actions](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/actions/runs/52173551437) für Code `498fe0e` wurde gestartet, stand nach neun Minuten am 27.12.2026 um 21:32 UTC weiterhin auf `queued` (kein macOS-Runner zugeteilt). Der lokale Vorabcheck (JS-Syntax, Test-Fixture-Injektion, Kachel-Abdeckung und Prop-Bewegung) ist grün. Keine iPhone-Aufnahmen, kein Urteil über die tatsächliche Optik, kein zweiter Lauf und kein neuer TestFlight-Upload. Nach Abschluss genau dieses Laufs PNGs prüfen, begrenzte optische Nacharbeit bündeln, den zweiten freigegebenen Lauf starten und nur bei erfolgreicher Abnahme intern in Christophs persönliches Team hochladen. Keinen weiteren Lauf starten, solange der erste wartet.
+
+## Langstrecke 3:50 · 27.12.2026
+
+Auf Christophs Wunsch wurde die kurze gespiegelte Textur durch zwölf unterschiedliche Original-Weltraumabschnitte ersetzt. [Master 540 × 9000](../reference/long-sky-3x50.webp), [Spieltexturen 540 × 750](../ios/Artwork/long-sky/). Je 60 px Überblendung einschließlich letzter → erster Kachel. Vier Phaser-Bildobjekte, zwölf verschiedene Texturen, keine Spiegelung. Bei 360 logischen Einheiten Breite und 19 Einheiten/s dauert ein vollständiger Hintergrundumlauf ca. 316 s. Die getrennten Sterne, Großschiffe und Wracks bewegen sich schneller; Cockpit, Sichtfeld, Web-Version und Lernregeln bleiben unverändert.
+
+Lokaler Vorabcheck bestanden: JS-Syntax einschließlich injizierter Simulator-Fixture; lückenlose Kachelabdeckung über zwei Umläufe in drei Viewport-Höhen; alle 13 Grafikblobs per Git-SHA verifiziert. Genau ein ausführlicher XCTest ist freigegeben. Er prüft sämtliche zwölf Kacheln und Übergänge, fünf Objektszenen, den Zykluswechsel sowie Touch-Ziehen, richtiges/falsches Andocken, Punkte, 10 Gast-XP, Wortkorrektur und Pause. Die Zeitmarken sind deterministisch, keine fünfminütige ununterbrochene Echtzeitpartie. Kein TestFlight-Upload in diesem Auftrag. Simulator-Abnahme steht aus.

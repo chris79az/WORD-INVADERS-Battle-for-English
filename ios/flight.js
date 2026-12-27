@@ -11,7 +11,18 @@ window.iphoneFlight = {
     'flight-capital': 'assets/cockpit/capital.webp',
     'flight-station': 'assets/cockpit/station.webp',
     'flight-explorer': 'assets/cockpit/explorer.webp',
-    'flight-wreckage': 'assets/cockpit/wreckage.webp'
+    'flight-wreckage': 'assets/cockpit/wreckage.webp',
+    'sky-02': 'assets/cockpit/long-sky/02.webp',
+    'sky-03': 'assets/cockpit/long-sky/03.webp',
+    'sky-04': 'assets/cockpit/long-sky/04.webp',
+    'sky-05': 'assets/cockpit/long-sky/05.webp',
+    'sky-06': 'assets/cockpit/long-sky/06.webp',
+    'sky-07': 'assets/cockpit/long-sky/07.webp',
+    'sky-08': 'assets/cockpit/long-sky/08.webp',
+    'sky-09': 'assets/cockpit/long-sky/09.webp',
+    'sky-10': 'assets/cockpit/long-sky/10.webp',
+    'sky-11': 'assets/cockpit/long-sky/11.webp',
+    'sky-12': 'assets/cockpit/long-sky/12.webp'
   },
 
   prepare(scene) {
@@ -54,30 +65,42 @@ window.iphoneFlight = {
 
   sceneryPeriod: 108,
 
-  // Three reusable tiles. Adjacent tiles mirror vertically, so their shared
-  // edges carry exactly the same pixels. The scroll is independent of the
-  // scenery cycle; resetting a prop never resets the sky.
+  // Twelve distinct 540 × 750 textures form one cyclic 540 × 9000 strip.
+  // Crossfades are baked into the artwork, including the last-to-first join.
+  // Four pooled sprites scroll down at a constant speed, without mirroring.
+  skyTileRatio: 750 / 540,
+  skyTileCount: 12,
+  skySpeed: 19,
+
+  skyKey(index) {
+    return index === 0 ? 'orbit' : 'sky-' + String(index + 1).padStart(2, '0');
+  },
+
+  skyStripLength(width) {
+    return width * this.skyTileRatio * this.skyTileCount;
+  },
+
   createSky(scene, orbit) {
-    return [orbit, scene.add.image(0, 0, 'orbit'), scene.add.image(0, 0, 'orbit')]
+    return [orbit, ...Array.from({length: 3}, () => scene.add.image(0, 0, 'orbit'))]
       .map(image => image.setDepth(-3));
   },
 
-  skyTileHeight(width, height) {
-    return Math.max(width * 1.5, height * .54);
-  },
-
   moveSky(tiles, clock, top, height, width) {
-    const tileHeight = this.skyTileHeight(width, height);
-    const scroll = clock * 7;
-    const row = Math.floor(scroll / tileHeight);
-    const offset = scroll - row * tileHeight;
-    const displayWidth = Math.max(width + 1, tileHeight * 2 / 3);
-    tiles.forEach((image, i) => {
-      const lane = i - 1;
-      image.setFlipY(Math.abs(row - lane) % 2 === 1)
-        .setDisplaySize(displayWidth, tileHeight + .6)
-        .setPosition(width / 2, offset + (lane + .5) * tileHeight - top);
-    });
+    const segment = width * this.skyTileRatio;
+    const length = this.skyStripLength(width);
+    const local = ((-clock * this.skySpeed % length) + length) % length;
+    let index = Math.min(this.skyTileCount - 1, Math.floor(local / segment));
+    let cursor = index * segment - local;
+    for (const image of tiles) {
+      if (cursor > height + .5) { image.setVisible(false); continue; }
+      const key = this.skyKey(index);
+      if (image.texture.key !== key) image.setTexture(key);
+      // Subpixel overlap prevents hairline seams on non-integer device scales.
+      image.setDisplaySize(width + .6, segment + .6)
+        .setPosition(width / 2, cursor + segment / 2 - top).setVisible(true);
+      cursor += segment;
+      index = (index + 1) % this.skyTileCount;
+    }
   },
 
   // Decorative props only: no collision bodies, no obstruction of gameplay.

@@ -1,0 +1,10 @@
+# Word Invaders auf dem iPhone
+
+Die App enthält den Web-Build des jeweiligen Commits. Sie nutzt die vorhandenen Word-Invaders-Endpunkte für Wortliste, Anmeldung und Lernfortschritt. Die Web-Demo und das Backend haben eigene Veröffentlichungswege.
+
+## TestFlight
+
+- Persönliches Team Christoph Obenauer (`F2CT427XHH`), Bundle-ID `de.obenauer.WordInvaders`, Apple-App-ID `6852725085`, interne Gruppe „Word Invaders Intern“.
+- GitHub Actions benötigt die Repository-Secrets `ASC_KEY_ID`, `ASC_ISSUER_ID` und `ASC_KEY` (Inhalt der privaten .p8-Datei). Nur Zugangsdaten des persönlichen Teams verwenden.
+- Der Workflow läuft auf `codex/ios-testflight`. Eine Änderung an `ios/submit-testflight.txt` löst das Archivieren und Hochladen aus. Vor jedem Upload Christophs Freigabe einholen. Die Signatur und die Bundle-ID müssen zur persönlichen App passen.
+- Nach der Verarbeitung bei Apple den Build der internen Gruppe zuordnen. Tests und Einladungen brauchen eine eigene Freigabe.

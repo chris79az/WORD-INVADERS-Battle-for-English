@@ -20,3 +20,4 @@ for(const file of [
 
 cpSync('assets/pickups','dist/assets/pickups',{recursive:true});
 cpSync('assets/entwuerfe/demo-v22','dist/assets/v22',{recursive:true});
+cpSync('assets/entwuerfe/demo-v26','dist/assets/v26',{recursive:true});

@@ -3,25 +3,45 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>WORD INVADERS – Battle for English | Demo_V25</title>
-<style>body{box-sizing:border-box;margin:0;height:100vh;height:100dvh;padding:8px;padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(12px,env(safe-area-inset-bottom));padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right));background:#07101f;}</style>
+<title>WORD INVADERS – Battle for English | Demo_V26</title>
+<style>body{box-sizing:border-box;margin:0;height:100vh;height:100dvh;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);background:#040a10;}</style>
 </head>
 <body>
 <div id="wi3">
   <style>
-    #wi3{max-width:500px;height:100%;margin:auto;font:14px system-ui,-apple-system,sans-serif;color:#edf6ff;-webkit-user-select:none;user-select:none;box-sizing:border-box}
+    #wi3{max-width:500px;height:100%;margin:auto;container-type:inline-size;font:14px system-ui,-apple-system,sans-serif;color:#edf6ff;-webkit-user-select:none;user-select:none;box-sizing:border-box}
     #wi3 *{box-sizing:border-box}
-    #wi3 .shell{background:#0b1528;border:1px solid #293d56;border-radius:16px;overflow:hidden;padding:8px;display:flex;flex-direction:column;height:100%;min-height:0}
-    #wi3 .top{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:8px}
-    #wi3 .brand{font-weight:800;font-size:15px;letter-spacing:.7px;color:#75e7dc}
+    #wi3 .shell{background:#07101f;overflow:hidden;display:flex;flex-direction:column;height:100%;min-height:0}
+    #wi3 .cockpit,#wi3 .console{
+      position:relative;flex:none;background:url("assets/v26/cockpit.jpg") no-repeat;
+      background-size:100% auto;
+    }
+    #wi3 .cockpit{aspect-ratio:852/406;background-position:top}
+    #wi3 .console{aspect-ratio:852/276;background-position:bottom}
     #wi3 button{font:600 14px system-ui,-apple-system,sans-serif;min-height:44px;touch-action:manipulation;color:#edf6ff;border:1px solid #3c526f;background:#1a304a;border-radius:8px;padding:5px 8px;white-space:normal}
     #wi3 button:disabled{opacity:.6}
     #wi3 button:focus-visible,#wi3 input:focus-visible{outline:2px solid #fff;outline-offset:2px}
-    #wi3 .pause{min-width:55px;flex-shrink:0}
-    #wi3 .score{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;text-align:center;margin-bottom:8px}
-    #wi3 .score small{display:block;color:#a8bed2;font-size:10px;line-height:1.3}
-    #wi3 .score strong{display:block;font-size:17px;font-variant-numeric:tabular-nums;line-height:1.3}
-    #wi3 .field{position:relative;flex:1;min-height:0;background:#07101f;border:1px solid #30445e;border-radius:9px;overflow:hidden}
+    #wi3 .pause{
+      position:absolute;right:0;top:0;width:max(14cqw,44px);height:max(11cqw,44px);
+      border:0;background:transparent;color:transparent;padding:0;
+    }
+    #wi3 .pause[aria-label="Weiter"]::after{
+      content:"▶";position:absolute;inset:17% 18%;display:grid;place-items:center;
+      color:#b5ffff;background:#09191e;font-size:5cqw;
+    }
+    #wi3 .score{position:absolute;inset:0;text-align:center;font-variant-numeric:tabular-nums}
+    #wi3 .score strong{
+      position:absolute;top:39%;height:14%;width:28%;display:grid;place-items:center;
+      font-size:6.5cqw;line-height:1;color:#fff;background:linear-gradient(90deg,transparent,#061116 10% 90%,transparent);
+    }
+    #wi3 #w3-score{left:5.5%}
+    #wi3 #w3-xp{right:4%}
+    #wi3 #w3-life{left:37%;top:35%;width:26%;height:16%;display:flex;align-items:center;justify-content:center;
+      gap:1.3cqw;background:linear-gradient(90deg,transparent,#081013 6% 94%,transparent)}
+    #wi3 .heart{width:5.6cqw;height:5.3cqw;background:url("assets/v26/cockpit.jpg") 43.3% 24.5%/1775% auto no-repeat}
+    #wi3 .heart.empty{filter:grayscale(1);opacity:.38}
+    #wi3 .extra{font-size:3.4cqw;color:#76e9de}
+    #wi3 .field{position:relative;flex:1;min-height:0;background:#07101f;overflow:hidden}
     #wi3 .radio-warning{position:absolute;z-index:1;top:8px;right:8px;padding:4px 8px;border:1px solid #ff9a83;border-radius:6px;color:#ffe0dc;background:#592733;font-weight:700;pointer-events:none}
     #wi3 canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
     #wi3 canvas{width:100%!important;height:100%!important;margin:0!important}
@@ -41,27 +61,53 @@
     #wi3 .profile-options button[aria-pressed=true]{border-color:#77e9d2;background:#1d4a56}
     #wi3 .profile input{max-width:108px;padding:5px;border:1px solid #6d849b;border-radius:4px;font-size:16px}
     #wi3 .profile input[name=pin]{max-width:66px}
-    #wi3 .question{margin:8px 0 5px;min-height:42px;text-align:center;background:#142b41;border-radius:8px;padding:4px 6px}
-    #wi3 .question small{display:block;font-size:11px;color:#b6c8da;line-height:1.2}
-    #wi3 .question strong{font-size:20px;line-height:1.25;color:#fff}
+    #wi3 .question{
+      position:absolute;left:21%;width:58%;top:65.5%;height:28%;text-align:center;
+      display:flex;flex-direction:column;justify-content:center;align-items:center;
+      background:linear-gradient(90deg,transparent,#07171e 4% 96%,transparent);
+    }
+    #wi3 .question small{font-size:3.5cqw;font-weight:600;color:#b9f4f4;line-height:1.1}
+    #wi3 .question strong{font-size:8.7cqw;line-height:1.05;color:#fff;overflow-wrap:anywhere;max-width:100%}
     #wi3 .overlay{z-index:2;overflow-y:auto;justify-content:safe center}
     #wi3 .ships{display:flex;gap:10px}
     #wi3 .ships[hidden]{display:none}
     #wi3 .ships button{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:104px;font-size:12px}
     #wi3 .ships button[aria-pressed=true]{border:2px solid #77e9d2;background:#1d4a56}
     #wi3 .ships img{width:48px;height:48px;pointer-events:none}
-    #wi3 .feedback{height:28px;flex-shrink:0;font-size:12px;line-height:1.2;display:flex;align-items:center;justify-content:center;text-align:center;color:#abc0d5;padding:3px 0}
+    #wi3 .feedback{
+      position:absolute;bottom:0;left:0;right:0;text-align:center;color:#fff;
+      padding:3px 6px;font-size:clamp(11px,3cqw,14px);line-height:1.2;
+      background:linear-gradient(transparent,#030a10ed 35%);text-shadow:0 1px 3px #000;
+    }
+    @media (max-height:650px){
+      #wi3 .console{aspect-ratio:auto;height:32px;background-position:bottom}
+      #wi3 .feedback{background:#061119e6}
+    }
+    @media (max-height:480px){
+      #wi3 .shell{display:grid;grid-template-columns: min(42%,48dvh) 1fr;grid-template-rows:auto 1fr}
+      #wi3 .field{grid-area:1/2/3/3}
+      #wi3 .console{height:auto;aspect-ratio:auto;background-size:100% auto;background-position:bottom}
+      #wi3 .feedback{bottom:auto;top:0}
+      #wi3 .cockpit{container-type:inline-size}
+      #wi3 .pause{width:44px;height:44px}
+      #wi3 .question small{font-size:clamp(9px,3.5cqw,14px)}
+    }
+    #wi3 #w3-challenge-feedback{font-size:16px;font-weight:700}
+    #wi3 #w3-challenge-feedback[data-kind=good]{color:#86efac}
+    #wi3 #w3-challenge-feedback[data-kind=bad]{color:#ffc1ab}
     #wi3 .feedback[data-kind=good]{color:#86efac}
     #wi3 .feedback[data-kind=bad]{color:#ffc1ab}
   </style>
   <div class="shell">
-    <div class="top"><span class="brand">WORD INVADERS · Demo_V25</span><button type="button" class="pause" id="w3-pause" disabled>Pause</button></div>
-    <div class="score">
-      <div><small>PUNKTE</small><strong id="w3-score">0</strong></div>
-      <div><small>LEBEN</small><strong id="w3-life" style="color:#ff829b">♥♥♥</strong></div>
-      <div><small>LERN-XP</small><strong id="w3-xp" style="color:#86efac">0</strong></div>
-    </div>
-    <div class="question"><small>Sammle die englische Übersetzung für</small><strong id="w3-word">Bereit?</strong></div>
+    <header class="cockpit" aria-label="Word Invaders">
+      <div class="score">
+        <strong id="w3-score" aria-label="Punkte">0</strong>
+        <strong id="w3-life" aria-label="3 von 5 Leben"></strong>
+        <strong id="w3-xp" aria-label="Lern-XP">0</strong>
+      </div>
+      <div class="question"><strong id="w3-word">Bereit?</strong><small>Englisch gesucht</small></div>
+      <button type="button" class="pause" id="w3-pause" aria-label="Pause" disabled></button>
+    </header>
     <div class="field">
       <canvas id="w3-canvas" width="360" height="282" aria-label="Spielfeld. Ziehe mit dem Finger, um dein Schiff frei zu bewegen."></canvas>
       <div class="radio-warning" id="w3-radio-warning" hidden>Jäger von rechts →</div>
@@ -93,7 +139,9 @@
       </div>
     </div>
 
-    <div class="feedback" id="w3-feedback" aria-live="polite">Richtiges Wort einsammeln · falsches Wort meiden</div>
+    <footer class="console">
+      <div class="feedback" id="w3-feedback" aria-live="polite">Richtiges Wort einsammeln · falsches Wort meiden</div>
+    </footer>
   </div>
   <script src="vendor/phaser.min.js"></script>
   <script>
@@ -103,7 +151,7 @@
     const el=id=>root.querySelector('#w3-'+id);
     const canvas=el('canvas');
     const W=360,SHIP_RADIUS=14,WORD_WIDTH=86,WORD_HEIGHT=28,WORD_SPEED=106;
-    const DOCK_RADIUS=16,DOCK_Y=29,DOCK_GLOW_RANGE=48,DOCK_COLLAPSE=.12,SEGMENT_TIME=18,TRANSITION_TIME=3;
+    const DOCK_RADIUS=16,DOCK_Y=29,DOCK_GLOW_RANGE=48,DOCK_COLLAPSE=.12,SEGMENT_TIME=18,TRANSITION_TIME=5;
     const RADIO_ENABLED=false;
     const RADIO='A fighter is coming from the right.';
     const RADIO_ANSWER='Ein Jäger kommt von rechts.';
@@ -112,7 +160,7 @@
     const ENEMY_WAVES=[[0,4],[2],[1,3],[4],[0,2,4],[1],[2,4],[0]];
     const clamp=(n,min,max)=>Math.max(min,Math.min(max,n));
     const random=n=>Math.random()*n;
-    const exampleWords=[['Fenster','window','wall','door'],['Schule','school','street','station'],['Tasche','bag','box','book'],['Apfel','apple','orange','bread'],['Bleistift','pencil','paper','ruler'],['Garten','garden','kitchen','bedroom'],['Vogel','bird','fish','horse'],['Schlüssel','key','clock','phone'],['Wasser','water','milk','juice'],['Sonne','sun','moon','star'],['Stuhl','chair','table','bed'],['Freund','friend','teacher','brother']];
+    const exampleWords=[['Fenster','window','wall','door'],['Haus','house','room','building'],['Tasche','bag','notebook','book'],['Apfel','apple','orange','lemon'],['Bleistift','pencil','pen','ruler'],['Küche','kitchen','bathroom','bedroom'],['Vogel','bird','duck','chicken'],['Schlüssel','key','wallet','phone'],['Wasser','water','milk','juice'],['Sonne','sun','moon','star'],['Stuhl','chair','table','bed'],['Bruder','brother','sister','mother']];
     let words=exampleWords,catalogVersion=null,profile=null,questionId=null;
     let syncing=false,syncTimer,changingProfile=false,pendingAnswers=[];
     let profileOptions=[],selectedProfile='',profileReady=false;
@@ -171,10 +219,10 @@
     const roundQuestions=new Set();
     const translations=new Map([
       ...exampleWords.map(word=>[word[1],word[0]]),
-      ...Object.entries({wall:'Wand',door:'Tür',street:'Straße',station:'Bahnhof',box:'Schachtel',book:'Buch',
-        orange:'Orange',bread:'Brot',paper:'Papier',ruler:'Lineal',kitchen:'Küche',bedroom:'Schlafzimmer',
-        fish:'Fisch',horse:'Pferd',clock:'Uhr',phone:'Telefon',milk:'Milch',juice:'Saft',
-        moon:'Mond',star:'Stern',table:'Tisch',bed:'Bett',teacher:'Lehrer',brother:'Bruder'})
+      ...Object.entries({wall:'Wand',door:'Tür',room:'Zimmer',building:'Gebäude',notebook:'Notizbuch',book:'Buch',
+        orange:'Orange',lemon:'Zitrone',pen:'Stift',ruler:'Lineal',bathroom:'Badezimmer',bedroom:'Schlafzimmer',
+        duck:'Ente',chicken:'Huhn',wallet:'Geldbörse',phone:'Telefon',milk:'Milch',juice:'Saft',
+        moon:'Mond',star:'Stern',table:'Tisch',bed:'Bett',sister:'Schwester',mother:'Mutter'})
     ]);
 
     function shuffle(list){
@@ -315,6 +363,78 @@
         showProfileOptions();profileStatus();
       }
     });
+    // Sachgruppen ergänzen den Katalog. Die Antworten stammen aus der geladenen Wortliste.
+    const topics=[
+      'apple,orange,lemon,banana,pear,peach,grape,grapes,cherry,strawberry,pineapple,melon,plum,kiwi,mango',
+      'carrot,potato,tomato,cucumber,onion,pea,peas,pepper,salad,lettuce,cabbage',
+      'water,milk,juice,tea,coffee,lemonade,cola,hot chocolate,orange juice,apple juice',
+      'bread,toast,sandwich,roll,cake,biscuit,cookie,muffin,pancake',
+      'cheese,butter,egg,ham,sausage,bacon,chicken,fish,meat',
+      'breakfast,lunch,dinner,supper',
+      'dog,cat,rabbit,hamster,guinea pig,mouse,goldfish,pet',
+      'bird,duck,chicken,hen,goose,parrot,pigeon,owl,eagle',
+      'horse,cow,sheep,pig,goat,donkey,chicken',
+      'lion,tiger,elephant,monkey,giraffe,zebra,bear,crocodile,snake',
+      'mother,father,sister,brother,aunt,uncle,cousin,grandma,grandpa,grandmother,grandfather,parents',
+      'friend,classmate,pupil,student,teacher,headteacher,head teacher,caretaker',
+      'boy,girl,man,woman,child,baby,teenager',
+      'house,room,building,home,flat,apartment,cottage,hotel,office,garage,shop,school,library',
+      'school,library,station,hospital,supermarket,museum,cinema,theatre,park,shop,restaurant',
+      'classroom,hall,gym,playground,canteen,library,schoolyard,office',
+      'bag,schoolbag,backpack,book,exercise book,notebook,folder,pencil case',
+      'pen,pencil,ruler,rubber,eraser,sharpener,scissors,glue,crayon,felt tip',
+      'english,german,maths,math,history,geography,science,music,art,french,sport,pe',
+      'kitchen,bathroom,bedroom,living room,dining room,hall,toilet,attic,cellar',
+      'chair,table,desk,bed,sofa,cupboard,wardrobe,shelf,bookcase,armchair',
+      'window,door,wall,floor,ceiling,roof,stairs',
+      'key,wallet,phone,mobile phone,purse,watch,glasses',
+      'shirt,t-shirt,jumper,sweater,jacket,coat,dress,skirt,trousers,jeans,shorts,socks,shoes,trainers,boots,hat,cap',
+      'head,face,eye,ear,nose,mouth,hair,tooth,teeth,neck',
+      'arm,hand,finger,leg,foot,feet,knee,shoulder,elbow',
+      'red,blue,green,yellow,black,white,pink,purple,brown,grey,gray,orange',
+      'monday,tuesday,wednesday,thursday,friday,saturday,sunday',
+      'january,february,march,april,may,june,july,august,september,october,november,december',
+      'spring,summer,autumn,fall,winter',
+      'morning,afternoon,evening,night,midday,midnight',
+      'today,tomorrow,yesterday',
+      'sun,moon,star,planet,earth',
+      'rain,snow,wind,cloud,fog,storm,sunshine',
+      'sunny,rainy,windy,cloudy,foggy,snowy',
+      'hot,warm,cold,cool',
+      'happy,sad,angry,scared,nervous,excited,tired,bored,hungry,thirsty',
+      'big,small,little,tall,short,long,wide,high,low',
+      'old,young,new',
+      'car,bus,train,bike,bicycle,taxi,plane,boat,ship,motorbike,underground',
+      'football,basketball,tennis,volleyball,hockey,rugby,cricket,badminton,swimming',
+      'run,walk,jump,swim,climb,dance,ride,skate,ski',
+      'read,write,draw,paint,sing,listen,speak,talk,learn',
+      'eat,drink,cook,bake,wash,clean',
+      'buy,sell,pay,cost,spend',
+      'in,on,under,behind,between,next to,opposite,in front of,near,above,below',
+      'left,right,straight ahead,north,south,east,west',
+      'who,what,where,when,why,how,which,whose',
+      'i,you,he,she,it,we,they',
+      'my,your,his,her,its,our,their',
+      'one,two,three,four,five,six,seven,eight,nine,ten,eleven,twelve,thirteen,fourteen,fifteen,sixteen,seventeen,eighteen,nineteen,twenty',
+      'first,second,third,fourth,fifth,sixth,seventh,eighth,ninth,tenth'
+    ].map(group=>new Set(group.split(',')));
+
+    function relatedQuestions(entries){
+      return entries.flatMap(word=>{
+        const groups=topics.filter(topic=>topic.has(word.key));
+        for(const group of groups){
+          const choices=[word];
+          for(const other of shuffle(entries)){
+            if(!group.has(other.key)||choices.includes(other))continue;
+            if(choices.some(choice=>[...other.meanings].some(meaning=>choice.meanings.has(meaning))))continue;
+            choices.push(other);
+            if(choices.length===3)return [[word.de,...choices.map(choice=>choice.en)]];
+          }
+        }
+        return [];
+      });
+    }
+
     async function loadWords(){
       feedback('Wortliste wird geladen …');
       try{
@@ -334,18 +454,11 @@
           unique.set(key,{en,de,key,meanings});
         }
         const entries=[...unique.values()];
-        const questions=entries.flatMap(word=>{
-          const wrong=entries.filter(other=>other!==word&&
-            !(' '+other.key+' ').includes(' '+word.key+' ')&&
-            !(' '+word.key+' ').includes(' '+other.key+' ')&&
-            ![...other.meanings].some(meaning=>word.meanings.has(meaning)));
-          if(wrong.length<2)return [];
-          return [[word.de,word.en,...shuffle(wrong).slice(0,2).map(other=>other.en)]];
-        });
+        const questions=relatedQuestions(entries);
         if(questions.length<3)throw new Error('Zu wenige eindeutige Fragen');
         for(const entry of entries)translations.set(entry.en,entry.de);
         words=questions;catalogVersion=catalog.version;
-        feedback('Schulvokabeln geladen');
+        feedback(questions.length+' Schulvokabeln für Themenrätsel geladen');
       }catch{
         feedback('Wortliste nicht verfügbar · Beispielwörter aktiv');
       }
@@ -357,14 +470,24 @@
     function hud(){
       el('score').textContent=score;
       const hearts=el('life');
-      hearts.textContent='♥'.repeat(Math.min(life,3))+'♡'.repeat(Math.max(0,3-life));
-      if(life>3){
-        const bonus=document.createElement('span');bonus.style.color='#7cf4d7';
-        bonus.textContent='♥'.repeat(life-3);hearts.append(bonus);
+      hearts.replaceChildren();
+      for(let i=0;i<3;i++){
+        const heart=document.createElement('span');
+        heart.className=i<life?'heart':'heart empty';
+        hearts.append(heart);
+      }
+      if(life>3||shieldActive){
+        const extra=document.createElement('span');
+        extra.className='extra';
+        extra.textContent=(life>3?'+'+(life-3):'')+(shieldActive?'◈':'');
+        hearts.append(extra);
       }
       hearts.setAttribute('aria-label',life+' von 5 Leben'+(shieldActive?', Schild aktiv':''));
-      if(shieldActive){const shield=document.createElement('span');shield.style.color='#91deff';shield.textContent=' ◈';hearts.append(shield);}
       el('xp').textContent=xp;
+      for(const id of ['score','xp']){
+        const counter=el(id);
+        counter.style.fontSize=Math.min(6.5,36/counter.textContent.length)+'cqw';
+      }
     }
     function overlay(title,description,button){
       el('title').textContent=title;
@@ -392,7 +515,9 @@
       current=review>=0?reviews.splice(review,1)[0].word:queue.shift();
       questionId=profile&&catalogVersion?crypto.randomUUID():null;
       candidates=shuffle(current.slice(1));
-      el('word').textContent=current[0];
+      const target=el('word');
+      target.textContent=current[0];
+      target.style.fontSize=Math.min(8.7,Math.max(3.2,85/current[0].length))+'cqw';
     }
     function spawnWord(){
       const y=Math.min(75,H*.22);
@@ -424,7 +549,7 @@
       weaponTime=weaponDeploy=muzzleTime=lean=0;shieldActive=false;coreFlight=null;dockEffect=null;shockwave=null;explosions=[];
       queue=shuffle(words);resetInput();nextQuestion();spawnWord();hud();
       feedback('Flieg über die richtige Übersetzung.');
-      el('pause').disabled=false;el('pause').textContent='Pause';el('overlay').hidden=true;
+      el('pause').disabled=false;el('pause').ariaLabel='Pause';el('overlay').hidden=true;
     }
     function finish(){
       state='end';resetInput();el('pause').disabled=true;
@@ -437,11 +562,11 @@
     }
     function pause(){
       if(state!=='play')return;
-      state='paused';resetInput();el('pause').textContent='Weiter';
+      state='paused';resetInput();el('pause').ariaLabel='Weiter';
       overlay('Pause','Der Flug ist angehalten.','Weiter spielen');
     }
     function resume(){
-      state='play';el('pause').textContent='Pause';el('overlay').hidden=true;
+      state='play';el('pause').ariaLabel='Pause';el('overlay').hidden=true;
     }
     function speakRadio(){
       if(!window.speechSynthesis||!window.SpeechSynthesisUtterance)return;
@@ -464,6 +589,7 @@
       el('challenge-answers').replaceChildren(...buttons);
       el('challenge-answers').hidden=false;
       el('challenge-feedback').textContent='';
+      el('challenge-feedback').dataset.kind='';
       el('continue').hidden=true;
       el('hear').hidden=kind!=='radio'||!window.speechSynthesis;
       el('challenge').hidden=false;
@@ -471,10 +597,16 @@
     }
     function resolveChallenge(option){
       if(!challenge||challenge.solved)return;
-      challenge.solved=true;
       challenge.correct=option===challenge.solution;
+      const result=el('challenge-feedback');
+      result.dataset.kind=challenge.correct?'good':'bad';
+      if(challenge.kind==='word'&&!challenge.correct){
+        result.textContent='Noch nicht richtig. Versuch es noch einmal.';
+        return;
+      }
+      challenge.solved=true;
       el('challenge-answers').hidden=true;
-      el('challenge-feedback').textContent=challenge.explanation+
+      result.textContent=(challenge.correct?'Richtig! ':'Falsch. ')+challenge.explanation+
         (challenge.kind==='radio'&&challenge.correct?' Die Warnanzeige zeigt dir die Angriffsseite.':'');
       el('continue').hidden=false;el('continue').focus();
     }
@@ -553,9 +685,9 @@
         burst(x,y,'#ffaf93');
         reviews.push({word:current,after:answered+2});
         const meaning=translations.get(label);
-        const explanation=current[0]+' = '+current[1]+(meaning?' · '+label+' = '+meaning:'');
-        offerChallenge('word','Wortkorrektur','Was heißt „'+current[0]+'“ auf Englisch?',
-          current.slice(1),current[1],explanation);
+        const options=current.slice(1).map(english=>translations.get(english));
+        offerChallenge('word','Wortkorrektur','Was heißt „'+label+'“ auf Deutsch?',
+          options,meaning,label+' = '+meaning+' · '+current[0]+' = '+current[1]);
       }
       hud();
     }
@@ -759,11 +891,53 @@
     function rect(g,x,y,w,h,fill,alpha=1){
       g.fillStyle(rgba(fill)[0],rgba(fill)[1]*alpha).fillRect(x,y,w,h);
     }
+    // Das zweite Trümmerfeld nutzt dieselbe 1:2-Fläche wie die WebP-Hintergründe.
+    function drawSecondField(g){
+      rect(g,0,0,W,2*W,'#060d1b');
+      for(let i=0;i<420;i++){
+        const x=(i*137+i*i*17)%W;
+        const y=(i*109+i*i*13)%(2*W);
+        rect(g,x,y,i%9===0?2:1,1,'#b4d7ff',.15+(i%7)*.07);
+      }
+
+      // Der Mond ragt höchstens 76 Einheiten von rechts ins Bild.
+      for(let i=0;i<16;i++){
+        g.fillStyle(0x398ac4,.035).fillCircle(548,217,264+i);
+      }
+      g.fillStyle(0x74c9ed).fillCircle(548,217,264);
+      g.fillStyle(0x355b80).fillCircle(551,218,264);
+      g.fillStyle(0x182b48).fillCircle(562,220,264);
+      for(const [x,y,r] of [[308,171,8],[321,258,14],[303,232,4],[335,118,12]]){
+        g.fillStyle(0x12223b).fillCircle(x,y,r);
+      }
+
+      // Aufgerissener Stationsrumpf mit freiliegenden Streben und Solarzellen.
+      poly(g,[[0,274],[42,308],[67,407],[37,437],[0,416]],'#111b30');
+      poly(g,[[0,280],[42,308],[67,407],[55,395],[31,315],[0,298]],'#54728c');
+      poly(g,[[0,303],[29,325],[43,382],[16,365],[0,372]],'#283c56');
+      for(let i=0;i<5;i++){
+        rect(g,6+i*7,381+i*5,4,43,'#7891a4');
+        rect(g,6+i*7,381+i*5,4,3,'#ffb16b');
+      }
+      poly(g,[[0,436],[38,448],[59,514],[0,496]],'#3c5675');
+      for(let row=0;row<5;row++){
+        for(let col=0;col<4;col++){
+          rect(g,col*10+row*3,440+row*12+col*3,9,10,'#142d52');
+        }
+      }
+      for(const [x,y,size] of [[65,289,9],[42,223,6],[73,439,4],[67,537,8],
+        [25,565,12],[315,442,10],[290,480,5],[336,528,14],[305,574,6]]){
+        poly(g,[[x-size,y],[x,y-size],[x+size,y+3],[x-3,y+size]],'#30465e');
+        poly(g,[[x-size,y],[x,y-size],[x+size,y+3],[x,y-2]],'#68839c');
+      }
+      return g;
+    }
     // Reihenfolge der Ebenen: Hintergrund, Gegner, Schüsse, Wortkapsel, Effekte, Schiff.
     function createView(){
       const add=scene.add;
       const orbit=add.image(0,0,'orbit').setDepth(-3);
       const debris=add.image(0,0,'debris').setDepth(-2);
+      const secondField=drawSecondField(add.graphics().setDepth(-2));
       const back=add.graphics().setDepth(0),mid=add.graphics().setDepth(2),fx=add.graphics().setDepth(4);
       scene.textures.get('frame').add('shell',0,300,145,936,321);
       const frame=add.image(0,0,'frame','shell'),dock=add.graphics();
@@ -775,7 +949,7 @@
       const flames=add.graphics(),cannons=[-1,1].map(()=>add.graphics());
       const hull=add.image(0,0,PLAYER_SHIPS[playerShip].sprite),damage=add.graphics();
       const player=add.container(ship.x,ship.y,[flames,...cannons,hull,damage]).setDepth(5);
-      return {orbit,debris,back,mid,fx,word,label,frame,dock,core,opening,flames,cannons,hull,damage,player,enemies:[]};
+      return {orbit,debris,secondField,back,mid,fx,word,label,frame,dock,core,opening,flames,cannons,hull,damage,player,enemies:[]};
     }
     function drawPlayer(){
       const hull=PLAYER_SHIPS[playerShip],{flames,cannons,damage,player}=view;
@@ -815,14 +989,21 @@
       if(invul>.86)damage.lineStyle(2,0xffc279,.69).strokeCircle(0,0,24);
     }
     function draw(){
-      const {orbit,debris,back,mid,fx,word,frame,dock}=view;
+      const {orbit,debris,secondField,back,mid,fx,word,frame,dock}=view;
       const phase=clock%(2*SEGMENT_TIME);
-      const mix=clamp(Math.min((phase-SEGMENT_TIME)/TRANSITION_TIME,(2*SEGMENT_TIME-phase)/TRANSITION_TIME),0,1);
+      // Die Überblendung liegt mittig auf der Grenze zwischen zwei Abschnitten.
+      const distance=Math.abs(phase-SEGMENT_TIME);
+      const mix=clamp(.5+(SEGMENT_TIME/2-distance)/TRANSITION_TIME,0,1);
       const height=Math.max(H*1.35,W*2);
       const margin=(height-H)/2;
-      orbit.setDisplaySize(height/2,height).setPosition(W/2,H/2-margin*Math.cos(clock*.12));
-      debris.setDisplaySize(height/2,height).setPosition(W/2,H/2-margin*Math.cos(clock*.19))
-        .setAlpha(mix*mix*(3-2*mix));
+      const centerY=H/2-margin*Math.cos(clock*.12);
+      orbit.setDisplaySize(height/2,height).setPosition(W/2,centerY);
+      const alternate=Math.floor(clock/(2*SEGMENT_TIME))%2===1;
+      const alpha=mix*mix*(3-2*mix);
+      debris.setDisplaySize(height/2,height).setPosition(W/2,centerY)
+        .setAlpha(alternate?0:alpha);
+      secondField.setScale(height/(2*W)).setPosition(W/2-height/4,centerY-height/2)
+        .setAlpha(alternate?alpha:0);
       back.clear();
       for(const star of stars){
         rect(back,star.x,(star.y*H+clock*star.speed)%H,star.r,star.r*1.65,star.speed>40?'#d8efff':'#8fafcb',.3+star.r*.35);

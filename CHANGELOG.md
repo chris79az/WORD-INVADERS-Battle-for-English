@@ -6,7 +6,7 @@ Hier stehen die veröffentlichten HTML-Demos, die Entscheidungen zwischen den Ve
 
 ## Demo_V26 · Zweites Trümmerfeld
 
-- iOS-Kapsel, Andockring, Laser und Triebwerksflammen durch freigestellte Alpha-PNG-Sprites ersetzt; Scout-Vorschau angeglichen, Radarunterkante bündiger positioniert. Keine Änderung an Spielflächenhöhe, Lernen, Trefferfläche oder Web-Demo. Noch kein Build, Test, Simulator oder TestFlight. [Grafikpaket](ios/README.md)
+- iOS-Kapsel, Andockring, Laser und Triebwerksflammen durch freigestellte Alpha-PNG-Sprites ersetzt; Scout-Vorschau angeglichen, Radarunterkante bündiger positioniert. Keine Änderung an Spielflächenhöhe, Lernen, Trefferfläche oder Web-Demo. [Ein separat genehmigter Simulator-Sichtlauf](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/actions/runs/52117913062) grün (Start/Flug): bündiges Radar, passende Scout-Vorschau, Kapsel ohne Etikettkante und weiche orange Effekte sichtbar; kleiner Andockring, Systemmeldung verdeckt oberen HUD im Flug. [Screenshots](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/actions/runs/52117913062/artifacts/17978963704). Kein weiterer Lauf oder TestFlight. [Grafikpaket](ios/README.md)
 
 - Separat genehmigter [Simulator-Sichtlauf](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/actions/runs/52115571623) für die neuen Alpha-PNGs: grün, Start/Flug. Metallrahmen sichtbar, Anzeigen lesbar, zentral rund 69 % Displayhöhe sichtbar. Kleine Randabweichungen; Kapsel und Effekte weiterhin offen. Kein TestFlight oder weiterer Lauf. [Befunde](ios/README.md)
 

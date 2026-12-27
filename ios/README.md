@@ -103,8 +103,19 @@ Nach Christophs Freigabe wurde die geprüfte Ebenenarchitektur beibehalten, aber
 
 Nur Prüfbefund dokumentiert; kein Cockpit-Code nach dem Lauf geändert. Einmal-Trigger entfernt. Nächster Vorschlag: Wortkapsel, Schüsse, Triebwerksflamme und Schiffsvorschau angleichen, untere Rahmenkante bei Bedarf bündig machen – ausschließlich nach Freigabe.
 
-## Kapsel, Andockring und Flug-Effekte · 27.12.2026 (ungeprüft)
+## Kapsel, Andockring und Flug-Effekte · 27.12.2026 (Start/Flug geprüft)
 
 Christoph hat die offenen Grafikverbesserungen freigegeben. Sechs freigestellte, aus der eigenen Vorlage generierte Alpha-PNG-Sprites ersetzen im iOS-Modus die bisherige ausgeschnittene Wortkapsel mit dunklem Rechteck sowie gezeichnete Ring-/Schuss-/Triebwerkseffekte. Die Kapsel hat ein leeres violettes Glasfeld; Wörter sind dynamisch. Der cyanfarbene segmentierte Andockring wird am unveränderten Andockpunkt mit unveränderter Trefferfläche gezeichnet. Schüsse (orange/cyan) nutzen einen wiederverwendeten Bildpool, Triebwerksflammen (orange/cyan) bleiben animiert. Die Scout-Vorschau nutzt jetzt den tatsächlichen Scout-Sprite. Die Radargrafik wird geringfügig über den unteren Bildschirmrand gezogen, damit die Alpha-Randlücke verschwindet, ohne mehr Spielfeld zu reservieren.
 
-Web-Demo, Kollisionen, Geschwindigkeiten, Lernlogik, HUD-/Spielfeldhöhe und TestFlight bleiben unverändert. **Kein Build, Test, Simulator-Lauf oder Upload nach dieser Änderung.** Der letzte grüne Sichttest gilt für den vorherigen Alpha-PNG-Cockpitstand. Nächste Freigabe: visuelle Prüfung der neuen Effekte und Radarunterkante, ggf. danach Wortkorrektur/Bedienung.
+Web-Demo, Kollisionen, Geschwindigkeiten, Lernlogik, HUD-/Spielfeldhöhe und TestFlight bleiben unverändert. Keine Veröffentlichung. Anschließend wurde genau ein eigener Simulator-Sichtlauf freigegeben und ausgeführt; Befunde unten.
+
+
+## Simulator-Sichtprüfung der Flug-Effekte · 27.12.2026
+
+**Ein freigegebener Simulator-Sichtlauf, grün:** [GitHub Actions](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/actions/runs/52117913062) · Code `2ae219f`, Einmal-Trigger `8e878f8` · iPhone 17 Pro Max · [Start- und Flug-Screenshots](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/actions/runs/52117913062/artifacts/17978963704). Kein TestFlight.
+
+- Scout-Vorschau entspricht dem tatsächlichen Schiff; Wortkapsel mit dynamischem Wort ohne sichtbares aufgesetztes Rechteck; segmentierter cyanfarbener Andockring sichtbar, jedoch noch vergleichsweise klein/dünn. Orange Laserschüsse und Triebwerksflamme weich leuchtend statt dreieckig.
+- Radar bündig am unteren Rand, Streben reichen an die Seiten; zentrales Spielfeld weiterhin ca. 69 % der Displayhöhe. Die iOS-Systemmeldung „Ready for Apple Intelligence“ verdeckt im Flug-Screenshot einen Teil des oberen HUD; im Startbild sind Logo und Anzeigen sichtbar.
+- Sichtprüfung von Start und Flug, keine vollständige Funktionsabnahme: Andocken, Wortkorrektur, Pause, cyanfarbene Effekte/Kanonenboot im Flug, kleinere Geräte und reale Dynamic Island bleiben offen.
+
+Nur Befunde dokumentiert; Einmal-Trigger entfernt, Workflow wieder manuell. Kein weiterer Lauf, keine App-Codeänderung, kein Merge/Upload.

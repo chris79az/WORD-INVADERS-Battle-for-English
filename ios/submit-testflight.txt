@@ -1,1 +1,1 @@
-Demo_V26 · iOS-Texturen direkt eingebettet · interner TestFlight-Build für Christoph Obenauer
+Demo_V26 · Vollbild-Cockpit und Dynamic Island · interner TestFlight-Build für Christoph Obenauer

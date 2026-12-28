@@ -46,7 +46,7 @@ workflows:
           xcodebuild test -project ios/LB6Test/LB6Simulator.xcodeproj -scheme LB6Simulator \
             -destination "platform=iOS Simulator,id=$device" -parallel-testing-enabled NO \
             -resultBundlePath "$CM_BUILD_DIR/results/LB6.xcresult" \
-            CODE_SIGNING_ALLOWED=NO 2>&1 | tee results/xcodebuild.log
+            CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM= 2>&1 | tee results/xcodebuild.log
           [[ "$(curl -fsS http://127.0.0.1:18761/check)" == "passed" ]]
           echo "LB6: native bridge, restart, retry, profile isolation and reset passed"
     artifacts:

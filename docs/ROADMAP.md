@@ -1,5 +1,8 @@
 # Roadmap und Freigaben
 
+**LB12-App – Elternbereich im Spielmenü (implementiert, ungeprüft):** Menübutton auch bei Pause/Spielende, lokale schließbare Übersicht ohne zusätzliche Elternanmeldung. Gast: nur eigene aktuelle Übungsrunde; vorhandene Spielsession: ausschließlich bestätigte Lernwerte des aktuellen Profils, Lernkästen/Fälligkeiten, lokal freigeschaltete Wörter und Paketstatus; kein Abruf fremder Profile. Vollständiges Elternportal mit personenbezogenen Profil-/Verwaltungsfunktionen bleibt geschützt (Link). Keine neue API, keine PIN-/Sitzungsabschwächung, keine D1, kein Test oder Deployment. Gemini übernimmt Integration in native App und Build/Abnahme; Link zum geschützten Portal bei Bedarf im externen Browser öffnen. Keine iOS-/Codemagic-Dateien verändert.
+
+
 **LB12.1 – Arbeitsstand (nicht getestet, nicht veröffentlicht):** Persönlicher Spiel-Link aus dem Elternbereich mit `#profil=<Name>` (URL-kodiert), ohne PIN oder Sitzung. Die lokale Profilauswahl ergänzt statt ersetzt bisherige Namen; Server-Vorgaben überschreiben den Link nicht. Anmeldung weiterhin mit Spiel-PIN. Bereits angemeldete Kinder wechseln über Abmelden. Native Übergabe an Gemini nach Freigabe. Keine öffentlichen Profillisten.
 
 

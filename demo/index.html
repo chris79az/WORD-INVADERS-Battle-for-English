@@ -53,6 +53,23 @@
     #wi3 .feedback{height:28px;flex-shrink:0;font-size:12px;line-height:1.2;display:flex;align-items:center;justify-content:center;text-align:center;color:#abc0d5;padding:3px 0}
     #wi3 .feedback[data-kind=good]{color:#86efac}
     #wi3 .feedback[data-kind=bad]{color:#ffc1ab}
+    #wi3 .parent-view{z-index:3;align-items:stretch;justify-content:flex-start;text-align:left;gap:12px;padding:14px;background:#0b1528;overscroll-behavior:contain}
+    #wi3 .parent-view[hidden]{display:none}
+    #wi3 .parent-view p{max-width:none}
+    #wi3 .parent-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+    #wi3 .parent-view h2{font-size:21px}
+    #wi3 .parent-view h3{margin:0 0 7px;font-size:15px;color:#8bf4e4}
+    #wi3 .parent-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:10px 0}
+    #wi3 .parent-metric{border:1px solid #293d56;background:#142b41;border-radius:8px;padding:8px}
+    #wi3 .parent-metric strong{display:block;color:#8bf4e4;font-size:19px;font-variant-numeric:tabular-nums}
+    #wi3 .parent-metric small{color:#b6c8da}
+    #wi3 .parent-section{background:#101f33;border:1px solid #293d56;border-radius:9px;padding:10px;margin-bottom:8px}
+    #wi3 .parent-section summary{font-weight:700;cursor:pointer;padding:3px 0}
+    #wi3 .parent-section progress{width:100%;height:8px;accent-color:#77e9d2}
+    #wi3 .parent-section input{width:100%;margin:8px 0;padding:9px;border-radius:7px;border:1px solid #3c526f;background:#0b1528;color:#edf6ff;font-size:16px;user-select:text}
+    #wi3 .parent-row{border-top:1px solid #293d56;padding:7px 0;overflow-wrap:anywhere}
+    #wi3 .parent-row small{color:#b6c8da;display:block}
+    #wi3 .parent-view a{display:block;text-align:center;padding:11px 6px;border:1px solid #3c526f;border-radius:8px;color:#8bf4e4;text-decoration:none}
   </style>
   <div class="shell">
     <div class="top"><span class="brand">Word Invaders · Demo_V25</span><button type="button" class="pause" id="w3-pause" disabled>Pause</button></div>
@@ -83,6 +100,15 @@
           <button type="button" data-ship="heavy" aria-pressed="false"><img src="../assets/ships/variants/player-heavy.png" alt="">Kanonenboot</button>
         </div>
         <button type="button" class="primary" id="w3-start" disabled>Spiel starten</button>
+        <button type="button" id="w3-parent-open">Elternbereich</button>
+      </div>
+      <div class="overlay parent-view" id="w3-parents" role="dialog" aria-modal="true" aria-labelledby="w3-parent-title" hidden>
+        <div class="parent-head">
+          <h2 id="w3-parent-title">Elternbereich</h2>
+          <button type="button" id="w3-parent-close">Schließen</button>
+        </div>
+        <div id="w3-parent-data"></div>
+        <a href="https://learning-elternbereich.sjczg55sg8.workers.dev/" target="_blank" rel="noopener noreferrer">Vollständiger Elternbereich (geschützt)</a>
       </div>
       <div class="overlay" id="w3-challenge" role="dialog" aria-modal="true" aria-labelledby="w3-challenge-title" hidden>
         <h2 id="w3-challenge-title"></h2>
@@ -219,6 +245,7 @@
       const pending=profile&&pendingAnswers.length?' · '+pendingAnswers.length+' ausstehend':'';
       const note=message??syncNotice;
       el('profile-status').textContent=base+pending+(note?' · '+note:'');
+      if(!el('parents').hidden)renderParents();
     }
     function showProfileOptions(){
       const buttons=profileOptions.map(name=>{
@@ -271,6 +298,7 @@
       profile={...profile,xp:value.xp,words:value.words,generation:value.generation};
       discardOtherGenerations(value.generation);
       xp=profile.xp;hud();
+      if(!el('parents').hidden)renderParents();
     }
     async function verifySyncProfile(){
       const response=await api('session');
@@ -660,6 +688,7 @@
       el('word-source').textContent=parsed.expanded
         ? words.length+' spielbare Wörter · '+unlocked+'/'+total+' Pakete offen'+(next?' · '+next.mastered+'/'+next.required+' sicher':'')+(offline?' · offline':'')
         : 'Schulwortliste · '+words.length+' spielbare Wörter'+(offline?' · offline':'');
+      if(!el('parents').hidden)renderParents();
     }
     function useLegacy(){
       try{if(legacyCatalog){applyCatalog(legacyCatalog,legacyOffline);return}}catch{}
@@ -1012,6 +1041,95 @@
         for(const other of el('ships').querySelectorAll('button'))other.setAttribute('aria-pressed',String(other===button));
       };
     }
+    // Password-free local overview: never requests or exposes another child's data.
+    function parentNode(tag,text,className){
+      const node=document.createElement(tag);
+      if(text!==undefined)node.textContent=String(text);
+      if(className)node.className=className;
+      return node;
+    }
+    function renderParents(){
+      const panel=el('parents');if(panel.hidden)return;
+      const data=el('parent-data');
+      const p=profile;
+      const summary=parentNode('div',undefined,'parent-summary');
+      function metric(label,value){
+        const item=parentNode('div',undefined,'parent-metric');
+        item.append(parentNode('strong',value),parentNode('small',label));summary.append(item);
+      }
+      const standing=p?Object.entries(p.words):[];
+      const totals=standing.reduce((sum,[,word])=>({ok:sum.ok+(word.ok??0),bad:sum.bad+(word.bad??0),due:sum.due+Number(word.due<=Date.now())}),{ok:0,bad:0,due:0});
+      const content=[];
+      if(!p){
+        content.push(parentNode('p','Gastmodus – nur die aktuelle Übungsrunde auf diesem Gerät.'));
+        metric('Übungs-XP',roundSignedIn?0:roundXp);
+        metric('Richtige Antworten',roundSignedIn?0:correct);
+        metric('Falsche Antworten',roundSignedIn?0:wrong);
+        content.push(summary,parentNode('p','Für bestätigten Lernstand wähle im Spiel ein Kinderprofil. Die offene Ansicht benötigt keine zusätzliche Elternanmeldung.'));
+        data.replaceChildren(...content);return;
+      }
+      content.push(parentNode('p',p.name+' · bestätigter Lernstand des aktuell angemeldeten Spielprofils.'));
+      metric('Lern-XP',p.xp);metric('Geübte Wörter',standing.length);
+      metric('Richtige Antworten',totals.ok+totals.bad?Math.round(totals.ok/(totals.ok+totals.bad)*100)+' %':'–');
+      metric('Fällige Wörter',totals.due);
+      content.push(summary,parentNode('p',pendingAnswers.length?pendingAnswers.length+' Antworten warten auf Bestätigung.':'Nur bestätigte Antworten; zuletzt auf diesem Gerät verfügbarer Stand.'));
+      const boxes=parentNode('section',undefined,'parent-section');boxes.append(parentNode('h3','Lernkästen'));
+      for(let i=1;i<=5;i++){
+        const count=standing.filter(([,word])=>word.box===i).length;
+        boxes.append(parentNode('p','Kasten '+i+': '+count+' Wörter'));
+        const bar=parentNode('progress');bar.max=Math.max(1,standing.length);bar.value=count;
+        bar.setAttribute('aria-label','Lernkasten '+i);boxes.append(bar);
+      }
+      content.push(boxes);
+      const catalog=activeCatalog?.profileId===p.id&&activeCatalog.generation===p.generation?activeCatalog:null;
+      if(catalog){
+        const packages=parentNode('details',undefined,'parent-section');
+        packages.append(parentNode('summary','Lernpakete · '+catalog.packages.filter(x=>x.unlocked).length+'/'+catalog.packages.length+' offen'));
+        for(const pack of catalog.packages){
+          const row=parentNode('div',undefined,'parent-row');
+          row.append(parentNode('strong','Klasse '+pack.grade+' · '+pack.theme),
+            parentNode('small',(pack.unlocked?'Offen':'Gesperrt')+' · '+pack.mastered+'/'+pack.total+' Wörter · Ziel '+pack.required));
+          const bar=parentNode('progress');bar.max=Math.max(1,pack.total);bar.value=pack.mastered;
+          bar.setAttribute('aria-label',pack.theme+' · Paket '+pack.sequence);row.append(bar);packages.append(row);
+        }
+        content.push(packages);
+      }
+      const dictionary=parentNode('details',undefined,'parent-section');
+      dictionary.append(parentNode('summary','Wörterbuch · verfügbarer Lernstand'));
+      const search=parentNode('input');search.type='search';search.placeholder='Englisch oder Deutsch';search.setAttribute('aria-label','Vokabel suchen');
+      const weak=parentNode('button','Nur unsichere Wörter');weak.type='button';weak.setAttribute('aria-pressed','false');
+      const result=parentNode('div');
+      const names={1:'Unsicher',2:'Richtig',3:'Sicher',4:'Sicher',5:'Sicher'};
+      const rows=(catalog?.words??legacyCatalog?.words??[]).map(word=>({en:word.en,de:word.de,record:Object.hasOwn(p.words,word.en.toLowerCase())?p.words[word.en.toLowerCase()]:null}));
+      const known=new Set(rows.map(word=>word.en.toLowerCase()));
+      for(const [en,record] of standing)if(!known.has(en))rows.push({en,de:translations.get(en)??'',record});
+      let weakOnly=false;
+      function displayWords(){
+        const q=search.value.trim().toLowerCase();
+        const matches=rows.filter(w=>(!weakOnly||w.record?.box===1)&&(!q||w.en.toLowerCase().includes(q)||w.de.toLowerCase().includes(q)));
+        result.replaceChildren(parentNode('p',matches.length+' Wörter · maximal 50 Treffer'));
+        for(const word of matches.slice(0,50)){
+          const row=parentNode('div',undefined,'parent-row'),record=word.record;
+          row.append(parentNode('strong',word.en+(word.de?' · '+word.de:'')),parentNode('small',record?(names[record.box]??'Geübt')+' · '+record.ok+' richtig · '+record.bad+' falsch':'Neu'));result.append(row);
+        }
+      }
+      search.oninput=displayWords;weak.onclick=()=>{weakOnly=!weakOnly;weak.setAttribute('aria-pressed',String(weakOnly));displayWords()};
+      dictionary.append(search,weak,result);displayWords();content.push(dictionary);
+      content.push(parentNode('p','Vollständige Historie, alle Profile, Profilanlage, PIN-Verwaltung und Zurücksetzen bleiben im geschützten Elternbereich.'));
+      data.replaceChildren(...content);
+    }
+    function openParents(){
+      if(el('overlay').hidden||state==='play'||state==='challenge')return;
+      el('overlay').inert=true;el('pause').disabled=true;
+      el('parents').hidden=false;renderParents();el('parent-close').focus();
+    }
+    function closeParents(){
+      el('parents').hidden=true;el('parent-data').replaceChildren();el('overlay').inert=false;
+      el('pause').disabled=state!=='paused'&&state!=='play';el('parent-open').focus();
+    }
+    el('parent-open').onclick=openParents;
+    el('parent-close').onclick=closeParents;
+    el('parents').addEventListener('keydown',event=>{if(event.key==='Escape'){event.preventDefault();closeParents()}});
     el('start').onclick=()=>state==='paused'?resume():start();
     el('pause').onclick=()=>state==='paused'?resume():pause();
 

@@ -32,9 +32,12 @@ workflows:
           curl -fsS --retry 20 --retry-connrefused --retry-delay 1 http://127.0.0.1:18761/ready
           device=$(xcrun simctl list devices available -j | node -e '
             const devices = JSON.parse(require("fs").readFileSync(0)).devices;
-            const phone = Object.keys(devices).filter(k => k.includes(".iOS-")).reverse()
+            const runtimes = JSON.parse(require("child_process").execFileSync("xcrun", ["simctl","list","runtimes","-j"])).runtimes;
+            const stable = runtimes.filter(r => r.isAvailable && r.identifier.includes(".iOS-") && /^[0-9]+[A-Z][0-9]{1,4}$/.test(r.buildversion))
+              .sort((a,b) => b.version.localeCompare(a.version, "en", {numeric:true}));
+            const phone = stable.map(r => devices[r.identifier] || [])
               .flatMap(k => devices[k]).find(d => d.name.startsWith("iPhone") && d.isAvailable);
-            if (!phone) throw Error("No iOS simulator");
+            if (!phone) throw Error("No stable iOS simulator");
             console.log(phone.udid);
           ')
           xcodebuild test -project ios/LB6Test/LB6Simulator.xcodeproj -scheme LB6Simulator \

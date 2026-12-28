@@ -1,4 +1,8 @@
-# Übergabe · WORD INVADERS – Battle for English
+# Übergabe · Word Invaders – Battle for English
+
+**Aktueller Stand (28.12.2026):** Verbindliche Schreibweise: **Word Invaders – Battle for English**. App Store Connect (persönliches Team) gespeichert: Name „Word Invaders“, Untertitel „Battle for English“, Apple-ID 6852725085. Kein TestFlight-Upload. Technische Kennungen, Bundle-ID, API-Pfade und Repo-URL bleiben unverändert.
+
+**LB6 produktiv bestätigt:** Cloudflare am 28.12.2026: `learning-backend` Version `b689d1a0` (LB6 0762f8b), `learning-elternbereich` `fe64b8dc` (LB6 0762f8b) und `word-invaders-battle-for-english` `a190d4e4` (LB6 API 74632d5 auf V25 ed9ca6a), jeweils 100 % Ready. Der bereits veröffentlichte Sync-API-Code aus `69a0e29` ist inhaltlich identisch mit dem iOS-Branch und wird nun ebenfalls in main/V26 gesichert, damit spätere Web-Builds ihn nicht zurücksetzen. Keine Änderungen an D1, Bindings oder Walldorf. Codemagic 28/28 und isolierter Rückfall-/API-Test bestanden (historische Nachweise). Native End-to-End-Abnahme nach Neustart fehlt: bisheriger LB6-Simulatorlauf endete mit HTTP 401 beim lokalen Testcookie; abgesicherter Schlüsselbund-SessionStore aus `a7bd1e48` liegt bereits in PR #23. Kein neuer Test, kein Simulator, kein TestFlight. Nächste Abnahme nach gesonderter Freigabe: Anmeldung, Offline-Antworten, Neustart ohne erneute Anmeldung, einmalige XP-Buchung und Reset-Schutz.
 
 - `main` und [Live-Demo](https://word-invaders-battle-for-english.sjczg55sg8.workers.dev/) stehen auf Demo_V25. Andockanimation und Wortlesbarkeit sind ungeprüft. Funk ist aus.
 - `codex/demo-v26` enthält das Sternjäger-Cockpit, das zweite Trümmerfeld, längere Überblendungen und die deutsche Wortkorrektur mit Rückmeldung. Die Themenrätsel nutzen nur Wörter mit zwei passenden Alternativen. Die Zahl der spielbaren Wörter ist offen. Alles ist ungeprüft. Jeder Test, der Merge und die Veröffentlichung brauchen jeweils Christophs ausdrückliche Freigabe.

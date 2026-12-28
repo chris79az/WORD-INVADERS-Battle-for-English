@@ -9,8 +9,10 @@ const check = (condition, name) => { if (!condition) throw Error(name); };
 const saved = id => JSON.parse(localStorage.getItem(queueKey(id)) ?? '[]');
 async function login(name) {
   check((await api('session', 'POST', {name, pin:'0071'})).status === 204, 'login');
-  const snapshot = await (await api('session')).json();
-  check(validSnapshot(snapshot) && snapshot.name === name, 'native cookie');
+  const response = await api('session');
+  check(response.ok, 'session HTTP ' + response.status);
+  const snapshot = await response.json();
+  check(validSnapshot(snapshot) && snapshot.name === name, 'session profile');
   setProfile(snapshot);
 }
 function queue(answer) {
@@ -32,7 +34,9 @@ async function run() {
   } else if (stage === 'restart') {
     const id = localStorage.getItem('test-id');
     check(saved(id).length === 2, 'restart');
-    const snapshot = await (await api('session')).json();
+    const response = await api('session');
+    check(response.ok, 'session HTTP ' + response.status);
+    const snapshot = await response.json();
     check(snapshot.id === id && snapshot.xp === 0, 'restored session');
     setProfile(snapshot);
     check(pendingAnswers.length === 2, 'restore queue');

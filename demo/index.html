@@ -559,8 +559,27 @@
       }
     }
     function feedback(text,kind=''){
-      el('feedback').textContent=text;
-      el('feedback').dataset.kind=kind;
+      const display=el('feedback');
+      display.dataset.kind=kind;
+      if(!flight){
+        display.textContent=text;
+        return;
+      }
+      // A translation gets its own line; the complete points/bonus or
+      // correction message wraps below it. Never shorten the message.
+      const [headline,...details]=text.split(' · ');
+      display.replaceChildren();
+      if(headline){
+        const line=document.createElement('span');
+        line.textContent=headline;
+        display.append(line);
+      }
+      if(details.length){
+        const line=document.createElement('span');
+        line.className='message-detail';
+        line.textContent=details.join(' · ');
+        display.append(line);
+      }
     }
     function hud(){
       el('score').textContent=score;
@@ -866,6 +885,14 @@
     window.addEventListener('blur',pause);
     window.addEventListener('pagehide',pause);
     window.addEventListener('resize',fitField);
+    // The cockpit message area may grow for unusually long text. Refit the
+    // real play area when its measured size changes, rather than clipping.
+    if(flight&&window.ResizeObserver){
+      const fieldObserver=new ResizeObserver(()=>{
+        if(scene&&view)fitField();
+      });
+      fieldObserver.observe(canvas.parentElement);
+    }
     document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
     for(const button of el('ships').querySelectorAll('button')){
       button.onclick=()=>{

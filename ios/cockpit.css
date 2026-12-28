@@ -213,13 +213,17 @@ html.iphone body { padding: 0; overflow: hidden; }
   white-space: nowrap;
 }
 
-/* The free-standing lower alpha PNG contains both struts and the radar.
-   Only its central console height is reserved; the slim side struts overlap
-   the window. No borrowed sky, stretched strip or polygon cut through metal. */
+/* Radar and message screen form a single lower cockpit assembly. Keep the
+   original artwork at the bottom, reserving only the height the display needs. */
 .iphone #wi3 .console {
+  --radar-height: max(16.2cqw,var(--bottom));
   z-index: 4;
   position: relative;
-  height: max(16.2cqw,var(--bottom));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: auto;
+  padding-bottom: var(--radar-height);
   aspect-ratio: auto;
   background: none;
   isolation: isolate;
@@ -236,15 +240,57 @@ html.iphone body { padding: 0; overflow: hidden; }
   pointer-events: none;
 }
 .iphone #wi3 .feedback {
-  left: 16%;
-  right: 16%;
-  /* The footer's box is the radar. Anchor the transient message just above
-     it, within the centre of the windshield, not on the instruments. */
-  bottom: calc(100% + 1.5cqw);
-  padding: 4px 8px;
-  border-radius: 4px;
-  background: #07121bd9;
+  /* Permanent instrument, not a notification floating over the windshield.
+     The metal bezel joins the upper lip of the original radar artwork. */
+  position: relative;
+  inset: auto;
+  width: min(79%,520px);
+  min-height: max(56px,13.5cqw);
+  margin-bottom: -2px;
+  padding: 6px 16px 8px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: stretch;
+  gap: 2px;
+  isolation: isolate;
+  border-radius: 0;
+  clip-path: polygon(12px 0,calc(100% - 12px) 0,100% 12px,100% calc(100% - 12px),calc(100% - 12px) 100%,12px 100%,0 calc(100% - 12px),0 12px);
+  background: linear-gradient(160deg,#9aa9b0 0%,#26323a 20%,#495c68 47%,#16242e 74%,#6e8994 100%);
+  color: #bdebf1;
+  font-size: clamp(12px,3.55cqw,17px);
+  line-height: 1.18;
+  font-weight: 600;
+  text-shadow: 0 1px 4px #000;
+  white-space: normal;
+  overflow-wrap: anywhere;
   pointer-events: none;
+}
+.iphone #wi3 .feedback::before {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  z-index: -1;
+  clip-path: inherit;
+  background: linear-gradient(105deg,#469ea9,#122a35 17%,#112735 83%,#4bb7bf);
+}
+.iphone #wi3 .feedback::after {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  z-index: -1;
+  clip-path: inherit;
+  background: linear-gradient(170deg,#102b38,#07121c 75%);
+}
+.iphone #wi3 .feedback span {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.iphone #wi3 .feedback .message-detail {
+  font-size: .94em;
+  font-weight: 500;
 }
 .iphone #wi3 .ships button {
   min-width: max(90px,25cqw);
@@ -258,8 +304,8 @@ html.iphone body { padding: 0; overflow: hidden; }
   background: linear-gradient(150deg,#254752,#102530);
   box-shadow: inset 0 0 12px #42c8d126,0 0 8px #42c8d126;
 }
-.iphone #wi3 .feedback:not([data-kind]), .iphone #wi3 .feedback[data-kind=""] { opacity: 0; }
-.iphone #wi3 .feedback[data-kind="good"], .iphone #wi3 .feedback[data-kind="bad"] { opacity: 1; }
+.iphone #wi3 .feedback[data-kind="good"] { color: #86efac; }
+.iphone #wi3 .feedback[data-kind="bad"] { color: #ffc1ab; }
 
 /* Menus and correction use local, translucent glass; not a full-width panel.
    The metal frame stays in front of every menu. */

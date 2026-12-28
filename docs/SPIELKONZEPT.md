@@ -3,7 +3,17 @@
 
 ## Aktuelle HTML-Demo
 
+**28.12.2026 · iOS-Boss 1 – Großkampfschiff (nur PR #23):** Erster Boss nach 60 s aktiver Spielzeit, danach erneut 90 s nach jedem Sieg. Das originale [Großkampfschiff](../ios/Artwork/capital.webp) tritt groß und animiert ein; normale Gegner, Wortkapseln und Angriffe pausieren, das bereits offene Wort bleibt erhalten. Zweiteilige Schild-/Rumpfanzeige, ausweichbare telegraphierte Dreifachsalven, Kollision mit dem Boss verursacht regulären Schiffsschaden. 12 Schildtreffer öffnen den Schildcode mit drei unterschiedlichen Fragen aus der verfügbaren Schulwortliste (offline: Beispielwörter), Antwort jeweils einmal; richtige Lösung nach jeder Antwort lesbar. Nur 3/3 öffnet den Schild; sonst lädt er vollständig auf. Danach 24 Rumpftreffer bis zur animierten Zerstörung (+300 Spielpunkte); normaler Endlosflug setzt fort. Die Bossfragen sind ein Kampf-Gate ohne zusätzliche Lern-XP oder Backend-Änderung; reguläre Lern-XP unverändert. Separate transparente Schild-, Riss-, Treffer-, Feuer-, Rauch- und Explosionssprites werden durch Phaser bewegt, skaliert und ausgeblendet; kumulative Brandstellen, Schildimpulse, sequenzielle Explosionen und auseinanderfliegende Trümmer. Keine statische Bildumschaltung. Umfang/Schwellen sind Umsetzungsentscheidungen und noch nicht balanciert oder geprüft.
+
+**Cockpit-Nacharbeit:** Korrektur und Bossquiz sitzen in einem kompakten, metallisch eingefassten Glasdialog innerhalb des freien Sichtfelds. Bei der normalen Wortkorrektur werden die Übersetzung der gewählten Kapsel und das gesuchte Wort getrennt dargestellt. Der vollständige offizielle Titel „WORD INVADERS – Battle for English“ steht im iOS-Cockpit; der native Anzeigename wird ebenfalls gesetzt (keine Änderung an App Store Connect).
+
 **V26 im PR:** Das Sternjäger-Cockpit zeigt oben Punkte, Leben, Lern-XP und das gesuchte Wort. Die Spielrückmeldung steht am unteren Instrumentenfeld. Die Hintergründe bewegen sich gemeinsam und gehen über fünf Sekunden ineinander über. Bei jeder Rückkehr ins Trümmerfeld wechselt die Variante.
+
+Die erweiterten Themengruppen ermöglichen lokal mit der gespeicherten Schulwortliste 410 von 410 Fragen. Jede Frage hat zwei Alternativen aus derselben Gruppe mit getrennten hinterlegten Bedeutungen. Die frühere Auswertung ergab 42 Fragen. Die Änderung steht im iOS-Branch und wartet auf die Spielprüfung.
+
+**iOS-Korrektur nach Build 4.1.** Eine zusammenhängende Orbitkulisse trägt den Endlosflug. Sterne, Wracks und Trümmer bewegen sich in unterschiedlich schnellen Ebenen. Die beiden Trümmergruppen ziehen von oben durch die Randzonen und verlassen das Spielfeld unten.
+
+**iOS-V26 im PR #23:** Transparenter Cockpitrahmen um eine durchgehende Welt; kompakte Wortkorrektur im zentralen Fenster. Das Andockring-Motiv wurde optisch verbreitert, der logische Andockradius bleibt 16 Einheiten. Keine Änderung der Spiel-/XP-Regeln; finale Sicht- und Bedienungsabnahme offen. [iOS-Stand](../ios/README.md).
 
 **V25:** Der Andockring leuchtet bei Annäherung auf und zieht sich bei Kontakt sofort zusammen. Das Wort steht mittig im dunklen Feld. Die Kapsel passt ihre Breite an das Wort an.
 
@@ -78,7 +88,7 @@ Keine blinkenden Zwangseffekte, keine alleinige Rot/Grün-Codierung (Formen, Wö
 
 ## 5. Lernsystem
 ### Gemeinsame Datenbasis
-Das Learning-Backend liefert Word Invaders die 410 aktiven Schulvokabeln und verwaltet Profile, Antworten, Lern-XP und den Elternbereich. Word Invaders greift über seinen Worker und ein Service Binding auf die Lern-API zu. Fällt die Wortliste aus, bleiben zwölf Beispielwörter für Gastspiele nutzbar.
+Das Learning-Backend liefert Word Invaders den Katalog mit 410 aktiven Schulvokabeln und verwaltet Profile, Antworten, Lern-XP und den Elternbereich. Word Invaders greift über seinen Worker und ein Service Binding auf die Lern-API zu. Das Startmenü zeigt, wie viele geladene Wörter zwei eindeutige thematische Alternativen haben und im Spiel verwendet werden. Fällt die Wortliste aus, meldet das Menü die zwölf aktiven Beispielwörter. Neue Runden setzen die gemischte Wortfolge fort.
 
 Der Wortschlüssel ist das englische Wort in Kleinschreibung. Der Katalog enthält Übersetzungen, Bedeutungsvarianten, Units und eine Versionsmarke. Varianten derselben Bedeutung sollen bei der Fragenerzeugung nicht als falsche Optionen erscheinen.
 

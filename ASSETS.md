@@ -4,9 +4,32 @@ Diese Bibliothek sammelt eigene Grafiken für **WORD INVADERS – Battle for Eng
 
 ## Demo_V26
 
+**28.12.2026 · App-Icon / Name / Einstieg:** Christoph hat Variante 2 (mittlerer Entwurf) gewählt: rot-weißer Sternjäger, mehrschichtiger cyanfarbener Ring, orangefarbener Antrieb. Unverändertes Motiv aus dem Vergleichsbild ausgeschnitten und als RGB-PNG auf 1024 × 1024 px skaliert; keine eingemalte Eckmaske. Nativer Anzeigename `WORD INVADERS`, vollständiger Titel `WORD INVADERS – Battle for English` im Cockpit. Kurzer iOS-Flughinweis während Profil-/Schiffsauswahl: Steuerung und Auto-Feuer, Wortbonus/Korrektur sowie Boss-Schildcode; auf Pause ausgeblendet. Web-Ansicht und Spielregeln unverändert. Kein Simulatorlauf, Build oder TestFlight-Upload in diesem Auftrag. App Store Connect separat: Name `WORD INVADERS`, Untertitel `Battle for English` gewünscht; externer Status separat bestätigen. [App-Icon](ios/App/Assets.xcassets/AppIcon.appiconset/AppIcon.png).
+
+**Boss-Grafiken (28.12.2026):** Vorhandenes [capital.webp](ios/Artwork/capital.webp) 550 × 550 px mit Alpha; sechs neue freigestellte [Effekt-WebPs](ios/Artwork/boss-effects/) je 384 × 384 px: [Schild](ios/Artwork/boss-effects/shield.webp), [Schildrisse](ios/Artwork/boss-effects/shield-cracked.webp), [Treffer](ios/Artwork/boss-effects/impact.webp), [Feuer](ios/Artwork/boss-effects/fire.webp), [Rauch](ios/Artwork/boss-effects/smoke.webp), [Explosion](ios/Artwork/boss-effects/explosion.webp). Originalentwürfe, transparente Grafikebenen, Laufzeit-Animationen und vorhandene Wrackteile für Zerstörung in [ios/boss.js](ios/boss.js). Noch ungeprüft.
+
+**28.12.2026 · Unteres Cockpit-Display:** Festes, metallisch eingefasstes Glasdisplay als Bestandteil der Radarkonsole. Übersetzung steht separat vom Punkte-/Bonustext; alle Inhalte umbrechen vollständig, auch sehr lange Wörter. Normalerweise mindestens 56 CSS-Pixel Höhe (bzw. 13,5 % der Displaybreite), bei Bedarf wächst das Display ohne Abschneiden; das Spielgebiet wird automatisch an die gemessene Höhe angepasst. Bestehende Radar-Grafik und Streben bleiben unten verankert. Neutrale Meldungen erscheinen ebenfalls; bei einer leeren Meldung bleibt das Display leer sichtbar. Nur iOS, keine Lernregeländerung. Nach Christophs Gerätefeedback umgesetzt, noch nicht im Simulator geprüft und nicht hochgeladen. [CSS-Cockpitrahmen](ios/cockpit.css).
+
+**iOS-Langstrecke 3:50:** Zwölf eigenständige Weltraumabschnitte mit Planeten, Monden, Galaxien und mehrfarbigen Nebeln. Gesamtformat exakt 540 × 9.000 px ([zusammenhängende Vorlage](reference/long-sky-3x50.webp)), im Spiel zwölf [540 × 750-WebP-Kacheln](ios/Artwork/long-sky/) mit je 60 px eingerechneter Überblendung, auch am zyklischen Übergang. Keine Spiegelwiederholung. 19 Spieleinheiten/s, rund 316 s pro Strecke bei 360 Einheiten Breite. Vier wiederverwendete Bildobjekte, keine zusätzliche GUI. Die eigenständigen Großschiffe und Trümmer bleiben getrennte, schnellere Parallax-Ebenen. Die ursprüngliche Nebeltextur ist nicht mehr aktiv. Alle zwölf komprimierten Kachelnähte wurden gemessen (mittlerer Farbunterschied der angrenzenden Pixelzeilen jeweils unter 0,85 %) und alle zwölf Bildabschnitte im [bestandenen Simulatorlauf](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/actions/runs/52176198274) aufgenommen.
+
+**Neue iOS-Parallax-Kulisse (Originalentwürfe, ImageGen):** [Nebel](ios/Artwork/nebula.webp) 800 × 1200 px, [Großkampfschiff](ios/Artwork/capital.webp), [Orbitalstation](ios/Artwork/station.webp), [Forschungskreuzer](ios/Artwork/explorer.webp) und [Wrackteile](ios/Artwork/wreckage.webp), je 550 × 550 px mit Alpha. Die Objekte sind reine Hintergrunddekoration, keine Gegner/Hindernisse. Keine Franchise-Schiffe oder Logos. Die fünf komprimierten Assets belegen zusammen weniger als 320 KiB.
+
+**iOS-Flug-Effekte (eigene Vorlage, Alpha-PNG):** [Wortkapsel](ios/Artwork/word-capsule.png) 768 × 284, [Andockring](ios/Artwork/dock-ring.png) 384 × 158, [orange Laser](ios/Artwork/laser-orange.png) 86 × 192, [cyan Laser](ios/Artwork/laser-cyan.png) 85 × 192, [orange Triebwerk](ios/Artwork/exhaust-orange.png) 96 × 192 und [cyan Triebwerk](ios/Artwork/exhaust-cyan.png) 98 × 192. Echtes Alpha, keine eingebauten Wörter, keine Spielmechanikänderung. Wortkapsel, orange Effekte und ursprünglicher Ring waren im [letzten grünen Sichtlauf](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/actions/runs/52117913062) sichtbar. Cyan-Effekte, vergrößerter Ring und Wortkorrektur sind noch nicht abgenommen.
+
+[HUD-Rahmen iOS](ios/Artwork/hud-frame.png) · 1350 × 380 px, PNG mit Alpha. Neu aus der eigenen freigegebenen Cockpit-Vorlage generiert: realistische metallische Bezel mit drei leeren Anzeigen und leerem Wortfeld. Werte bleiben dynamisch.
+
+[Radarkonsole iOS](ios/Artwork/radar-frame.png) · 1749 × 470 px, PNG mit Alpha. Zusammenhängende, niedrige Radarkonsole und zwei seitliche Streben; echte transparente Fensterflächen. Beide PNGs werden lokal als CSS-Bilder genutzt; im [letzten grünen Sichtlauf](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/actions/runs/52117913062) waren sie sichtbar, Radar bündig und ca. 69 % der Displayhöhe als zentrales Sichtfeld frei.
+
+[Obere Cockpit-Abdeckung](ios/Artwork/canopy.png) · 2172 × 724 px. Das iPhone maskiert nur die Metallstreben des Motivs als transparenten oberen Rahmen. Die Geräteabstände werden unabhängig davon berücksichtigt.
+
+[Motiv für das iPhone-Cockpit](ios/Artwork/flight.png) und [Sternorbit](ios/Artwork/space.png) · jeweils 852 × 1846 px. Das ursprüngliche iOS-Motiv bleibt Referenz; Scout und Standardgegner werden als bewegliche Grafiken daraus ausgeschnitten; die Wortkapsel und Flug-Effekte nutzen die separaten Alpha-PNGs oben. Der iOS-Rahmen nutzt HUD-/Radar-PNGs und die obere Canopy-Maske. Der Orbit enthält keine fest eingezeichneten Spielobjekte.
+
+
 [Sternjäger-Cockpit](assets/entwuerfe/demo-v26/cockpit.jpg) · 852 × 682 px, JPEG. Obere Konsole und unteres Radar aus dem ausgewählten eigenen GUI-Entwurf. Die Demo zeigt beide Ausschnitte getrennt und überlagert die Anzeigen mit den aktuellen Spielwerten.
 
 [Zweites Trümmerfeld](demo/index.html) · Phaser zeichnet Sterne, Mondrand, Stationswrack und lose Trümmer auf einer Fläche von 360 × 720 Einheiten. Die großen Objekte liegen in den äußeren 80 Einheiten jeder Seite.
+
+Die iOS-Fassung zeichnet in [flight.js](ios/flight.js) zwei durchlaufende Wrack- und Trümmergruppen vor derselben Orbitkulisse. Die Sterne ziehen langsamer vorbei. Der Scout nutzt die vorhandene freigestellte Grafik in 46 × 28 Spieleinheiten.
 
 ## Entwürfe für Demo_V22
 
@@ -107,3 +130,7 @@ Die Tafeln enthalten eigene Arcade-Entwürfe und benannte Franchise-Motive. Für
 - [Energiekern, transparentes PNG, 64 × 64 px](assets/pickups/word-energy-core.png)
 
 Aus den vom Nutzer gelieferten Gemini-Vorlagen exportiert.
+
+## iOS-Andockring
+
+[Segmentierter transparenter Andockring](ios/Artwork/dock-ring.png): vorhandenes Originalmotiv bleibt unverändert. Die Darstellung ist jetzt 46 × 27,6 logische Einheiten statt 40 × 19,2; der logische Andockradius bleibt 16. Simulator-Sichtprüfung noch offen.

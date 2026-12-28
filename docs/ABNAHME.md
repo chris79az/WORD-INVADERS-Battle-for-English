@@ -5,6 +5,27 @@
 
 Nach entsprechender Freigabe sind für die nächsten Kapsel- und Weltvarianten zwei kurze Szenarien vorgesehen: Ein langes und ein kurzes Wort einhändig lesen und am Ring andocken. Danach bewusst vorbeifliegen und im Trümmerfeld prüfen, ob Ring, Wort und Geschosse erkennbar bleiben.
 
+## iOS-Simulator und Funktionsabnahme
+
+**Nur nach separater Freigabe:** genau ein Lauf auf iPhone 17 Pro Max, ein Build, ein XCTest; vier App-Starts in festen Offline-Gastzuständen. [Workflow](../.github/workflows/ios-simulator.yml), [Screenshot-Routine](../ios/SimulatorUITests/CaptureScreenshots.swift). Abnahme anhand der tatsächlichen PNGs, nicht allein anhand des Build-Status.
+
+| Aufnahme | Visuelles Kriterium |
+|---|---|
+| 01-Start | Logo, Pause und Instrumente unter sicheren Bildschirmabständen; lesbare Schiffsauswahl. |
+| 02-Flug | durchgehendes Spielfeld, kein doppeltes Radar, sichtbare Streben, Kapsel/Andockring/Schiff/Schüsse lesbar; rund 69 % zentrale Sichtfeldhöhe als bisheriger Vergleichswert, kein unnötiger Platzverlust. |
+| 03-Wortkorrektur | Deutsche Frage und drei lesbare Antworten, kein Überdecken der Streben. |
+| 04-Korrektur-Feedback | Rückmeldung und Weiterfliegen sichtbar, innerhalb des Fensters. |
+
+[Originalvorlage](../ios/Artwork/flight.png). Der [Einzellauf vom 27.12.2026](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/actions/runs/52122994261) der Reparatur `6c996cb` hat alle vier visuellen Kriterien erfüllt. Ein Build, ein XCTest ohne Fehler, vier PNGs und Fastlane-Log. Details zur Sichtprüfung und zum Wechsel von iOS 26.4.1 auf 26.5 stehen im [Prüfbefund](../ios/README.md#sichtprüfung-der-simulator-reparatur--27122026). [Aufnahmen und Log](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/actions/runs/52122994261/artifacts/17981641547).
+
+Bei Fehlern verfügbare Bilder und Log sichern, Ursache dokumentieren, keine automatische Wiederholung. Der Fehlerpfad wurde im erfolgreichen Einzellauf nicht ausgeführt.
+
+Für den iOS-Endloshintergrund ab `2554c5f` zusätzlich einen vollständigen Umlauf mit Orbit, rechter und linker Wrackpassage sowie Zyklusübergang abnehmen. Die Orbitkulisse muss durchgehend sichtbar bleiben. Die Wracks ziehen an den Seiten durchs Bild. Der Scout-Rumpf misst 46 × 28 Spieleinheiten. Der Einzellauf erreichte Start, Orbit und ersten rechten Wrackeinflug. Der erneute Zugriff auf den flüchtigen Zeitmarker brach den Test ab. Die vollständige Sichtabnahme steht aus. [Prüfbefund](../ios/README.md#endlosflug-scout-und-live-wortliste-nach-build-41)
+
+Die separate, lesende Live-Prüfung bestätigte HTTP 200 und 410 eindeutige Schulwörter. Die App-Auswahl ergab 42 spielbare Fragen. PIN-Anmeldung und gespeicherter Lernfortschritt waren außerhalb des Prüfumfangs.
+ 
+**Grenze:** Festgelegte Gast-Szenen prüfen Darstellung, nicht echte Touch-Bewegung, zeitabhängigen Spielablauf oder Backend. In einem später getrennt freizugebenden Funktionspaket werden Einhandsteuerung, Bewegungsgrenzen, Andockradius, Vorbeiflug, Treffer, Wortkorrektur ohne Extra-XP, Wiederholung, Pause, Trümmerfeld, lange Wörter und Lernfortschritt mit synthetischen Testdaten geprüft. Die echte Dynamic Island und kleinere Displays benötigen eigene Geräteprüfung. Kein TestFlight ohne ausdrückliche Freigabe.
+
 ## Historische Referenz und spätere Engine-Abnahme
 
 Die folgenden V3-Szenarien halten frühere Spielregeln und geplante Engine-Prüfungen fest. Die aktuelle Demo folgt dem [aktuellen Spielkonzept](SPIELKONZEPT.md#aktuelle-html-demo). Die historischen Prüfnachweise liegen im [Demo-Archiv](../reference/archive/README.md).

@@ -1,0 +1,46 @@
+# Used exclusively by the manually approved simulator workflow.
+# The existing TestFlight project.yml and its sources are not changed.
+include:
+  - project.yml
+name: WordInvadersSimulator
+targets:
+  WordInvaders:
+    sources:REPLACE:
+      - path: App
+        excludes:
+          - GameAPI.swift
+      - SimulatorSupport
+      - path: Game
+        type: folder
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: de.obenauer.WordInvaders.Snapshot
+        DEVELOPMENT_TEAM: ""
+        CODE_SIGNING_ALLOWED: NO
+  WordInvadersSnapshotTests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - SimulatorUITests/CheckFlight.swift
+    dependencies:
+      - target: WordInvaders
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: de.obenauer.WordInvaders.Snapshot.UITests
+        DEVELOPMENT_TEAM: ""
+        CODE_SIGNING_ALLOWED: NO
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: WordInvaders
+        TARGETED_DEVICE_FAMILY: "1"
+        SWIFT_VERSION: "5.9"
+schemes:
+  WordInvadersSimulator:
+    build:
+      targets:
+        WordInvaders: all
+        WordInvadersSnapshotTests: [test]
+    test:
+      config: Debug
+      targets:
+        - WordInvadersSnapshotTests

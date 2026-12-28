@@ -1,0 +1,2 @@
+Demo_V26 · Themengruppen für alle 410 Schulvokabeln · interner TestFlight-Build für Christoph Obenauer
+Freigegebener interner Build auf codex/ios-testflight (Basis e8405cb, Sichtprüfung Lauf 52133617563).

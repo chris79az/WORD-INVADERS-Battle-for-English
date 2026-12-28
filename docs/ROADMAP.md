@@ -1,5 +1,5 @@
 # Roadmap und Freigaben
-Stand: Demo_V25 live. Die Tabelle gibt den Rahmen für den späteren modularen Engine-Build vor.
+Stand 27.12.2026: Demo_V25 live; Web-V26 in PR #22, iOS in PR #23. Die Tabelle gibt den Rahmen für den späteren modularen Engine-Build vor.
 
 | Schritt | Umfang | Abnahme / Gate |
 |---|---|---|
@@ -19,6 +19,26 @@ Stand: Demo_V25 live. Die Tabelle gibt den Rahmen für den späteren modularen E
 [Demo_V25](../demo/index.html) verbessert die Rückmeldung beim Andocken und die Platzierung der Wörter. Die Live-Version enthält Wortkapseln mit Andockring, eine Multiple-Choice-Korrektur und den Wechsel zwischen Sternorbit und Trümmerfeld. Funksprüche sind für später zurückgestellt. Der modulare Engine-Build bleibt ein eigener Auftrag.
 
 **Demo_V26 im PR:** Das Sternjäger-Cockpit rahmt die Spielfläche mit Instrumenten und einer großen Wortanzeige ein. Bei jedem Eintritt ins Trümmerfeld wechselt die Variante. Das zweite Feld zeigt ein Wrack links, lose Trümmer an beiden Seiten und einen Mondrand rechts. Die Mitte bleibt für Wörter und Geschosse frei. Die Hintergründe bewegen sich gemeinsam und blenden fünf Sekunden lang ineinander über. Die Wortkorrektur fragt nach der deutschen Bedeutung der berührten Kapsel.
+
+## Aktueller iOS-Paketplan (vor dem modularen Engine-Build)
+
+**Boss 1 (28.12.):** Eigenständiger Schildcode-/Rumpfkampf mit sechs Alpha-Effekten und animierter Zerstörung; kompaktes Korrekturterminal und vollständiger Titel. Implementiert in PR #23, noch ungeprüft. Nächster Schritt: eine gebündelte, ausdrücklich freigegebene Simulator-Abnahme, kein Upload ohne separate Freigabe.
+
+**Aktuelles Paket:** Lange iOS-Endlosstrecke 3:50 mit zwölf verschiedenen, nahtlos überblendeten Abschnitten, unabhängigem Parallax-Scrolling und ca. 316 s pro Umlauf. In PR #23; lokaler Vorabcheck und [umfangreicher Simulatorlauf](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/actions/runs/52176198274) bestanden. Kleine optische Nacharbeit nach der Bildprüfung, ohne erneuten Simulatorlauf. Kein neuer TestFlight-Upload oder Merge. [Details](../ios/README.md#langstrecke-350--27122026).
+
+Die erweiterten Themengruppen ermöglichen lokal mit der gespeicherten Schulwortliste 410 von 410 Fragen. Jede Frage hat zwei Alternativen aus derselben Gruppe mit getrennten hinterlegten Bedeutungen. Die frühere Auswertung ergab 42 Fragen. Die Änderung steht im iOS-Branch und wartet auf die Spielprüfung.
+
+| Paket | Stand / nächster Schritt |
+|---|---|
+| I1 · Simulator zuverlässig | Vor neuem Lauf den flüchtigen XCTest-Zeitmarker absichern. Xcode-Parameter wie beim letzten Funktionslauf vorab prüfen. |
+| I2 · Visuelle Abnahme | Vier statische Ansichten vor Build 4.1 abgenommen. Der vollständige Umlauf der neuen iOS-Kulisse bleibt offen. [Prüfbefund](../ios/README.md#endlosflug-scout-und-live-wortliste-nach-build-41). |
+| I3 · Grafik abschließen | Durchlaufende Kulisse und kleinerer Scout implementiert. Scout-Maße im Simulator bestätigt. Beide Wrackpassagen und Zyklusübergang sind noch vollständig zu prüfen. |
+| I4 · Spiel/Lernen | Offline-Gasttest für Build 4.1 bestanden. Live-Katalog liefert 410 Wörter; der Themenfilter ergab im Prüflauf 42 Fragen. Wiederholung, Gerätegrenzen und PIN-/XP-Fluss sind offen. |
+| I5 · TestFlight | 1.0 (4.1) läuft intern. Neuer Upload nach bestandener Sichtabnahme und ausdrücklicher Freigabe. [Upload 4.1](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/actions/runs/52126822533). |
+
+[Aktueller Stand und Übergabe](UEBERGABE.md) · [Prüfkriterien](ABNAHME.md#ios-simulator-und-funktionsabnahme). Keine Arbeit am Learning-Backend, Walldorf, BMW oder AUTEC.
+
+**Aktuelles Paket:** Original-Parallax-Kulisse und kompakter Cockpit-Logo-Rahmen; nach zwei jeweils freigegebenen Sichtläufen und bestandener Abnahme neuer interner TestFlight-Build. Ausgangspunkt: Upload 1.0 (5.2), [GitHub](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/actions/runs/52134649557).
 
 ## Freigabepolitik
 - Tests nur nach ausdrücklicher Freigabe durch Christoph, auch nach einem Deployment. Die laufende Cloudflare-Bereitstellung kann über ihren Status verfolgt werden. [Arbeitsregeln](../AGENTS.md)

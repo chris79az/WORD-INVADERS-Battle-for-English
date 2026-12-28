@@ -1,0 +1,447 @@
+/* iOS cockpit: the Phaser camera is continuous. Only the opaque frame and
+   instruments obscure it; neither the safe areas nor the windshield is painted. */
+html.iphone {
+  --top: max(env(safe-area-inset-top, 0px), var(--native-top, 0px));
+  --bottom: max(env(safe-area-inset-bottom, 0px), var(--native-bottom, 0px));
+  --art: url("assets/cockpit/flight.png");
+  --bevel: linear-gradient(150deg,#8998a0 0%,#26323a 20%,#82959e 40%,#14232c 60%,#3b505b 100%);
+  --glass: linear-gradient(155deg,#102530 0%,#06131e 55%,#050d15 100%);
+}
+html.iphone body { padding: 0; overflow: hidden; }
+.iphone #wi3 { max-width: none; }
+.iphone #wi3 .shell {
+  position: relative;
+  display: flex;
+  padding: 0;
+  isolation: isolate;
+  background: #070d14;
+}
+.iphone #wi3 .field { overflow: visible; background: transparent; }
+.iphone #wi3 canvas { position: fixed; inset: 0; z-index: 0; }
+
+/* Upper frame: mask the blank canopy to metal only. The real sky is visible
+   behind the island; the title, pause control and HUD start below the inset. */
+.iphone #wi3 .cockpit {
+  display: grid;
+  gap: 0;
+  position: relative;
+  z-index: 3;
+  aspect-ratio: auto;
+  background: none;
+  padding: calc(var(--top) + 2px) 0 0;
+  isolation: isolate;
+  pointer-events: auto;
+}
+.iphone #wi3 .cockpit::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 33.333cqw;
+  background: url("assets/cockpit/canopy.png") center top / 100% auto no-repeat;
+  clip-path: polygon(0 0,7% 0,22% 78%,31% 91%,69% 91%,78% 78%,93% 0,100% 0,100% 100%,0 100%);
+  z-index: -1;
+  pointer-events: none;
+}
+.iphone #wi3 .ios-brand {
+  min-height: max(44px,9.5cqw);
+  position: relative;
+  isolation: isolate;
+  justify-self: center;
+  width: min(60%,260px);
+  padding: 3px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  font-style: italic;
+  font-size: clamp(15px,4.5cqw,21px);
+  line-height: .96;
+  color: #e7f2f7;
+  text-shadow: 0 2px 0 #53646f,0 3px 6px #000;
+  letter-spacing: -.035em;
+  pointer-events: none;
+}
+/* Connect the logo to the instrument frame with a compact metal/glass rail.
+   The safe area remains open; no additional height is reserved. */
+.iphone #wi3 .ios-brand::before,
+.iphone #wi3 .ios-brand::after {
+  content: "";
+  position: absolute;
+  clip-path: polygon(8% 0,92% 0,100% 34%,95% 100%,5% 100%,0 34%);
+  pointer-events: none;
+}
+.iphone #wi3 .ios-brand::before {
+  inset: 0 0 -2px;
+  background: linear-gradient(155deg,#718c9c 0%,#172b39 28%,#527285 52%,#26323a 78%,#54c3d1 100%);
+  z-index: -2;
+}
+.iphone #wi3 .ios-brand::after {
+  inset: 2px 3px 0;
+  background: linear-gradient(170deg,#10212c 0%,#06111a 60%,#0b2732 100%);
+  z-index: -1;
+}
+.iphone #wi3 .ios-brand strong {
+  color: #ffc43a;
+  font-size: 1.06em;
+  text-shadow: 0 2px 0 #9e5e07,0 3px 6px #000;
+}
+.iphone #wi3 .ios-brand small {
+  margin-top: 3px;
+  color: #cfebf3;
+  font-size: clamp(9px,2.55cqw,12px);
+  font-style: normal;
+  font-weight: 650;
+  letter-spacing: .035em;
+  white-space: nowrap;
+  text-shadow: 0 1px 3px #000;
+}
+.iphone #wi3 .pause {
+  position: absolute;
+  right: max(8px,2.4cqw);
+  top: calc(var(--top) + 2px);
+  width: max(44px,10cqw);
+  height: max(44px,9.5cqw);
+  background: linear-gradient(150deg,#9af7ff,#28677f 45%,#60e8ef);
+  clip-path: polygon(18% 0,82% 0,100% 23%,100% 77%,82% 100%,18% 100%,0 77%,0 23%);
+  border: 0;
+  color: #d3ffff;
+  isolation: isolate;
+  pointer-events: auto;
+}
+.iphone #wi3 .pause::before {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  clip-path: inherit;
+  background: var(--glass);
+  z-index: -1;
+}
+.iphone #wi3 .pause::after,
+.iphone #wi3 .pause[aria-label="Weiter"]::after {
+  content: "Ⅱ";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: none;
+  color: #d3ffff;
+  font-weight: 900;
+  font-size: clamp(19px,5.2cqw,25px);
+  text-shadow: 0 0 8px #61e9f4;
+}
+.iphone #wi3 .pause[aria-label="Weiter"]::after { content: "▶"; }
+
+/* The actual alpha PNG joins all four metal bezels. Dynamic text lives
+   on its blank glass areas; the reference values are not part of the art. */
+.iphone #wi3 .ios-hud {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1350 / 380;
+  background: url("assets/cockpit/hud-frame.png") center / 100% 100% no-repeat;
+  pointer-events: auto;
+}
+.iphone #wi3 .score {
+  position: absolute;
+  inset: 14% 7% 55% 7%;
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  align-items: stretch;
+  gap: 0;
+}
+.iphone #wi3 .score strong {
+  position: relative;
+  inset: auto;
+  width: auto;
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  padding: 0 4px;
+  background: none;
+  color: #f5fbff;
+  line-height: .96;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 1px 3px #000;
+}
+.iphone #wi3 #w3-score, .iphone #wi3 #w3-xp {
+  inset: auto;
+  font-size: clamp(16px,5.1cqw,24px);
+}
+.iphone #wi3 #w3-score::before, .iphone #wi3 #w3-xp::before {
+  font-size: clamp(9px,2.7cqw,12px);
+  font-weight: 800;
+  color: #ffc43a;
+  white-space: nowrap;
+}
+.iphone #wi3 #w3-score::before { content: "PUNKTE"; }
+.iphone #wi3 #w3-xp::before { content: "LERN-XP"; }
+.iphone #wi3 #w3-life {
+  inset: auto;
+  width: auto;
+  height: 100%;
+  flex-direction: row;
+  gap: clamp(1px,.7cqw,4px);
+  background: none;
+}
+.iphone #wi3 .heart {
+  width: auto;
+  height: auto;
+  background: none;
+  font-size: clamp(15px,5cqw,23px);
+  line-height: 1;
+}
+.iphone #wi3 .heart::before {
+  content: "♥";
+  color: #ff4548;
+  text-shadow: 0 -1px 0 #ffd2d2,0 0 8px #f7274166,0 2px 2px #420008;
+}
+.iphone #wi3 .heart.empty { filter: grayscale(1); opacity: .38; }
+.iphone #wi3 .extra { font-size: clamp(9px,2.7cqw,13px); }
+.iphone #wi3 .question {
+  position: absolute;
+  inset: 56% 21% 7%;
+  width: auto;
+  height: auto;
+  min-height: 0;
+  padding: 0;
+  gap: 1px;
+  background: none;
+}
+.iphone #wi3 .question strong {
+  max-width: 100%;
+  font-size: clamp(18px,6.5cqw,30px);
+  line-height: 1;
+  overflow-wrap: anywhere;
+  text-shadow: 0 2px 4px #000;
+}
+.iphone #wi3 .question small {
+  font-size: clamp(9px,2.8cqw,13px);
+  white-space: nowrap;
+}
+
+/* Radar and message screen form a single lower cockpit assembly. Keep the
+   original artwork at the bottom, reserving only the height the display needs. */
+.iphone #wi3 .console {
+  --radar-height: max(16.2cqw,var(--bottom));
+  z-index: 4;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: auto;
+  padding-bottom: var(--radar-height);
+  aspect-ratio: auto;
+  background: none;
+  isolation: isolate;
+  pointer-events: auto;
+}
+.iphone #wi3 .console::before {
+  content: "";
+  position: absolute;
+  /* Slight overscan covers the PNG's alpha margins without reserving more field. */
+  inset: auto -1% -1.5cqw;
+  height: 27.4cqw;
+  background: url("assets/cockpit/radar-frame.png") center bottom / 100% 100% no-repeat;
+  z-index: -1;
+  pointer-events: none;
+}
+.iphone #wi3 .feedback {
+  /* Permanent instrument, not a notification floating over the windshield.
+     The metal bezel joins the upper lip of the original radar artwork. */
+  position: relative;
+  inset: auto;
+  width: min(79%,520px);
+  min-height: max(56px,13.5cqw);
+  margin-bottom: -2px;
+  padding: 6px 16px 8px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: stretch;
+  gap: 2px;
+  isolation: isolate;
+  border-radius: 0;
+  clip-path: polygon(12px 0,calc(100% - 12px) 0,100% 12px,100% calc(100% - 12px),calc(100% - 12px) 100%,12px 100%,0 calc(100% - 12px),0 12px);
+  background: linear-gradient(160deg,#9aa9b0 0%,#26323a 20%,#495c68 47%,#16242e 74%,#6e8994 100%);
+  color: #bdebf1;
+  font-size: clamp(12px,3.55cqw,17px);
+  line-height: 1.18;
+  font-weight: 600;
+  text-shadow: 0 1px 4px #000;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  pointer-events: none;
+}
+.iphone #wi3 .feedback::before {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  z-index: -1;
+  clip-path: inherit;
+  background: linear-gradient(105deg,#469ea9,#122a35 17%,#112735 83%,#4bb7bf);
+}
+.iphone #wi3 .feedback::after {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  z-index: -1;
+  clip-path: inherit;
+  background: linear-gradient(170deg,#102b38,#07121c 75%);
+}
+.iphone #wi3 .feedback span {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.iphone #wi3 .feedback .message-detail {
+  font-size: .94em;
+  font-weight: 500;
+}
+.iphone #wi3 .ships button {
+  min-width: max(90px,25cqw);
+  border: 1px solid #527481;
+  border-radius: 4px;
+  background: linear-gradient(150deg,#1c3441c9,#071623ed);
+  box-shadow: inset 0 1px 0 #8ba0ae50;
+}
+.iphone #wi3 .ships button[aria-pressed=true] {
+  border: 2px solid #6be8eb;
+  background: linear-gradient(150deg,#254752,#102530);
+  box-shadow: inset 0 0 12px #42c8d126,0 0 8px #42c8d126;
+}
+.iphone #wi3 .feedback[data-kind="good"] { color: #86efac; }
+.iphone #wi3 .feedback[data-kind="bad"] { color: #ffc1ab; }
+
+/* Menus and correction use local, translucent glass; not a full-width panel.
+   The metal frame stays in front of every menu. */
+.iphone #wi3 .overlay {
+  z-index: 2;
+  background: radial-gradient(ellipse 52% 64% at center,#050e1ac9 12%,#07162785 58%,transparent 100%);
+  padding-inline: max(14px,10.5cqw);
+}
+/* Keep the correction inside the windshield, above the diagonal supports.
+   Scroll within this region on smaller screens instead of covering the frame. */
+.iphone #wi3 #w3-challenge {
+  inset: 50% auto auto 50%;
+  transform: translate(-50%,-50%);
+  width: min(84%,370px);
+  max-height: calc(100% - 24px);
+  gap: 10px;
+  padding: 15px 13px 17px;
+  border: 2px solid #527482;
+  border-radius: 12px;
+  background: linear-gradient(160deg,#102b39f5,#06131ef5 70%,#102631f5);
+  box-shadow: inset 0 0 0 2px #0c202a,inset 0 1px 0 #a1e2e8,0 5px 25px #0009;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.iphone #wi3 #w3-challenge-title {
+  color: #ffba37;
+  font-size: clamp(17px,5cqw,23px);
+  text-shadow: 0 2px 6px #000;
+}
+.iphone #wi3 #w3-challenge-prompt {
+  font-size: clamp(16px,4.6cqw,21px);
+  max-width: 100%;
+  color: #fff;
+  overflow-wrap: anywhere;
+  text-shadow: 0 2px 6px #000;
+}
+.iphone #wi3 .answers { width: min(100%,320px); gap: 10px; }
+.iphone #wi3 .answers button, .iphone #wi3 .overlay .primary {
+  min-height: 48px;
+  padding: 10px 24px;
+  border: 0;
+  border-radius: 0;
+  color: #fff;
+  background: linear-gradient(180deg,#5ff7ff,#0b8d9c);
+  clip-path: polygon(15px 0,calc(100% - 15px) 0,100% 50%,calc(100% - 15px) 100%,15px 100%,0 50%);
+  position: relative;
+  isolation: isolate;
+  font-size: 17px;
+  overflow-wrap: anywhere;
+}
+.iphone #wi3 .answers button::before, .iphone #wi3 .overlay .primary::before {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  z-index: -1;
+  clip-path: inherit;
+  background: linear-gradient(180deg,#13354a,#081521);
+}
+.iphone #wi3 .answers button:active::before { background: #104c5d; }
+.iphone #wi3 .overlay .primary { background: #ffae26; }
+.iphone #wi3 .overlay .primary::before { background: #302006; }
+.iphone #wi3 #w3-challenge-feedback:empty { display: none; }
+.iphone #wi3 #w3-challenge-feedback:not(:empty) {
+  width: 100%;
+  max-width: 100%;
+  padding: 10px 9px;
+  border: 1px solid #39616c;
+  border-radius: 6px;
+  background: #081821;
+  font-size: clamp(14px,3.8cqw,17px);
+  line-height: 1.28;
+  overflow-wrap: anywhere;
+}
+.iphone #wi3 #w3-challenge-feedback strong,
+.iphone #wi3 #w3-challenge-feedback small,
+.iphone #wi3 #w3-challenge-feedback span { display: block; }
+.iphone #wi3 #w3-challenge-feedback small {
+  margin-top: 8px;
+  padding-top: 7px;
+  border-top: 1px solid #344d59;
+  color: #a5bfc9;
+  font-weight: 500;
+  font-size: .79em;
+}
+.iphone #wi3 #w3-challenge-feedback span {
+  margin-top: 2px;
+  color: #edf5f8;
+  font-weight: 650;
+}
+.iphone #wi3 #w3-challenge .primary {
+  width: min(100%,320px);
+  background: #ffae26;
+}
+.iphone #wi3 #w3-challenge .primary::before { background: #302006; }
+
+/* Boss questions use the same accessible three-button dialog, with a dark
+   local glass mask and gold accent; the cockpit and boss remain visible. */
+.iphone #wi3 #w3-challenge[data-kind="boss"] {
+  border-color: #bd9852;
+  box-shadow: inset 0 0 0 2px #242719,inset 0 1px 0 #f4d18c,0 5px 25px #0009;
+}
+.iphone #wi3 #w3-challenge[data-kind="boss"] #w3-challenge-title {
+  color: #ffd178;
+  letter-spacing: .025em;
+}
+.iphone #wi3 #w3-challenge[data-kind="boss"] .answers button {
+  min-height: 48px;
+}
+
+/* Compact flight briefing remains visible during profile / ship selection. */
+.iphone #wi3 .ios-briefing:not([hidden]) {
+  width: min(100%,310px);
+  display: grid;
+  gap: 5px;
+  padding: 8px 10px;
+  border: 1px solid #416575;
+  border-radius: 6px;
+  background: linear-gradient(155deg,#102b38e8,#071522eb);
+  text-align: left;
+}
+.iphone #wi3 .ios-briefing p {
+  margin: 0;
+  max-width: none;
+  font-size: clamp(11px,3.2cqw,14px);
+  line-height: 1.28;
+  color: #e5eef5;
+}
+.iphone #wi3 .ios-briefing strong { color: #88e7ec; font-weight: 700; }
+.iphone #wi3 #w3-desc[hidden],.iphone #wi3 .ios-briefing[hidden] { display: none; }

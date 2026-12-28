@@ -12,7 +12,13 @@ final class GameAPI: NSObject, WKScriptMessageHandlerWithReply, URLSessionTaskDe
         "/api/answers": ["POST"],
         "/api/sync": ["POST"]
     ]
-    private lazy var session = URLSession(configuration: .default, delegate: self, delegateQueue: nil)
+    private lazy var store = SessionStore(origin: origin)
+    private lazy var session: URLSession = {
+        let config = URLSessionConfiguration.ephemeral
+        config.httpShouldSetCookies = false
+        config.httpCookieStorage = nil
+        return URLSession(configuration: config, delegate: self, delegateQueue: nil)
+    }()
 
     static let script = """
     const originalFetch = window.fetch.bind(window);
@@ -50,13 +56,42 @@ final class GameAPI: NSObject, WKScriptMessageHandlerWithReply, URLSessionTaskDe
             request.httpBody = Data(body.utf8)
             request.setValue("application/json", forHTTPHeaderField: "Content-Type")
         }
+        let credentials = store
+        let sent: SessionCookie?
+        do {
+            sent = try credentials.read()
+            if let sent {
+                request.setValue(sent.requestHeader, forHTTPHeaderField: "Cookie")
+            }
+        } catch {
+            replyHandler(nil, "Session unavailable")
+            return
+        }
         session.dataTask(with: request) { data, response, error in
             guard error == nil, let http = response as? HTTPURLResponse,
                   let data, let text = String(data: data, encoding: .utf8) else {
                 replyHandler(nil, "Network error")
                 return
             }
-            replyHandler(["status": http.statusCode, "body": text], nil)
+            do {
+                if path == "/api/session" && method == "POST" && http.statusCode == 204 {
+                    guard let header = http.value(forHTTPHeaderField: "Set-Cookie"),
+                          let cookie = SessionCookie(header: header) else {
+                        replyHandler(nil, "Invalid session")
+                        return
+                    }
+                    try credentials.save(cookie)
+                } else if let sent, http.statusCode == 401 ||
+                            (path == "/api/session" && method == "DELETE" && http.statusCode == 204) {
+                    // A late reply for an old profile must never erase a newer login.
+                    if try credentials.read()?.value == sent.value {
+                        try credentials.clear()
+                    }
+                }
+                replyHandler(["status": http.statusCode, "body": text], nil)
+            } catch {
+                replyHandler(nil, "Session unavailable")
+            }
         }.resume()
     }
 

@@ -33,11 +33,12 @@ workflows:
           device=$(xcrun simctl list devices available -j | node -e '
             const devices = JSON.parse(require("fs").readFileSync(0)).devices;
             const runtimes = JSON.parse(require("child_process").execFileSync("xcrun", ["simctl","list","runtimes","-j"])).runtimes;
-            const stable = runtimes.filter(r => r.isAvailable && r.identifier.includes(".iOS-") && /^[0-9]+[A-Z][0-9]{1,4}$/.test(r.buildversion))
-              .sort((a,b) => b.version.localeCompare(a.version, "en", {numeric:true}));
-            const phone = stable.map(r => devices[r.identifier] || [])
-              .flatMap(k => devices[k]).find(d => d.name.startsWith("iPhone") && d.isAvailable);
-            if (!phone) throw Error("No stable iOS simulator");
+            const isStable = r => /^[0-9]+[A-Z][0-9]{1,4}$/.test(r.buildversion);
+            const ios = runtimes.filter(r => r.isAvailable && r.identifier.includes(".iOS-"))
+              .sort((a,b) => Number(isStable(b)) - Number(isStable(a)) || b.version.localeCompare(a.version, "en", {numeric:true}));
+            const phone = ios.flatMap(r => devices[r.identifier] || [])
+              .find(d => d.name.startsWith("iPhone") && d.isAvailable);
+            if (!phone) throw Error("No available iOS simulator");
             console.log(phone.udid);
           ')
           xcodebuild test -project ios/LB6Test/LB6Simulator.xcodeproj -scheme LB6Simulator \

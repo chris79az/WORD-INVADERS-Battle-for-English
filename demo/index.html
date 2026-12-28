@@ -76,6 +76,7 @@
           </form>
           <button type="button" id="w3-logout" hidden>Abmelden</button>
           <p id="w3-profile-status" role="status">Spielerprofile werden geladen …</p>
+          <p id="w3-word-source" role="status">Schulwortliste wird geladen …</p>
         </div>
         <div class="ships" id="w3-ships" role="group" aria-label="Spielerschiff wählen">
           <button type="button" data-ship="scout" aria-pressed="true"><img src="../assets/ships/variants/player-scout.png" alt="">Scout</button>
@@ -114,7 +115,7 @@
     const random=n=>Math.random()*n;
     const exampleWords=[['Fenster','window','wall','door'],['Schule','school','street','station'],['Tasche','bag','box','book'],['Apfel','apple','orange','bread'],['Bleistift','pencil','paper','ruler'],['Garten','garden','kitchen','bedroom'],['Vogel','bird','fish','horse'],['Schlüssel','key','clock','phone'],['Wasser','water','milk','juice'],['Sonne','sun','moon','star'],['Stuhl','chair','table','bed'],['Freund','friend','teacher','brother']];
     let words=exampleWords,catalogVersion=null,profile=null,questionId=null;
-    let syncing=false,syncTimer,changingProfile=false,pendingAnswers=[];
+    let syncing=false,syncTimer,changingProfile=false,pendingAnswers=[],syncNotice='',syncDelay=5000,questionOwner=null;
     let profileOptions=[],selectedProfile='',profileReady=false;
     const profileStorage='word-invaders:profile-options';
     function rememberProfiles(names){
@@ -190,17 +191,35 @@
       ...(body===undefined?{}:{headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
     });
     const queueKey=id=>'word-invaders:answers:'+id;
+    const validAttempt=a=>a&&typeof a.questionId==='string'&&
+      /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(a.questionId)&&
+      a.kind==='practice'&&typeof a.word==='string'&&a.word.length>0&&a.word.length<=80&&
+      typeof a.answer==='string'&&a.answer.length<=80&&typeof a.catalogVersion==='string'&&
+      a.catalogVersion.length>0&&a.catalogVersion.length<=80&&Number.isSafeInteger(a.occurredAt)&&
+      a.occurredAt>=0&&Number.isSafeInteger(a.generation)&&a.generation>=0;
     function savePending(){
+      if(!profile)return;
       try{
         if(pendingAnswers.length)localStorage.setItem(queueKey(profile.id),JSON.stringify(pendingAnswers));
         else localStorage.removeItem(queueKey(profile.id));
-      }catch{}
+      }catch{syncNotice='Lokales Speichern fehlgeschlagen. Spiel geöffnet lassen.'}
+    }
+    function discardOtherGenerations(generation){
+      const dropped=pendingAnswers.filter(a=>a.generation!==generation);
+      if(!dropped.length)return;
+      for(const a of dropped)roundQuestions.delete(a.questionId);
+      pendingAnswers=pendingAnswers.filter(a=>a.generation===generation);
+      syncNotice='Alte Antworten nach Lernreset verworfen.';
+      savePending();
     }
     function profileStatus(message){
       const practiced=profile?Object.keys(profile.words).length:0;
-      el('profile-status').textContent=message??(profile
+      const base=profile
         ? profile.name+' · '+profile.xp+' Lern-XP · '+practiced+(practiced===1?' Wort geübt':' Wörter geübt')
-        : profileOptions.length?'Profil antippen und PIN eingeben.':'Als Gast spielen.');
+        : profileOptions.length?'Profil antippen und PIN eingeben.':'Als Gast spielen.';
+      const pending=profile&&pendingAnswers.length?' · '+pendingAnswers.length+' ausstehend':'';
+      const note=message??syncNotice;
+      el('profile-status').textContent=base+pending+(note?' · '+note:'');
     }
     function showProfileOptions(){
       const buttons=profileOptions.map(name=>{
@@ -220,55 +239,129 @@
       el('login').querySelector('button').disabled=!profileReady||changingProfile;
     }
     function setProfile(value){
-      profile=value;pendingAnswers=[];
+      const previous=profile;
+      if(previous?.id!==value?.id||previous?.generation!==value?.generation){
+        resetCatalog(previous);
+      }
+      profile=value;pendingAnswers=[];syncNotice='';
       if(value){
         rememberProfiles([...profileOptions,value.name]);
-        try{pendingAnswers=JSON.parse(localStorage.getItem(queueKey(value.id)))??[]}catch{}
-        if(!Array.isArray(pendingAnswers))pendingAnswers=[];
-        xp=value.xp;
-      }else {xp=0;selectedProfile=''}
+        let saved=[];
+        try{saved=JSON.parse(localStorage.getItem(queueKey(value.id)))??[]}catch{syncNotice='Lokale Antworten konnten nicht gelesen werden.'}
+        if(Array.isArray(saved)){
+          const seen=new Set();
+          pendingAnswers=saved.filter(a=>{
+            if(!validAttempt(a)||seen.has(a.questionId.toLowerCase())||Object.keys(a).length!==7)return false;
+            seen.add(a.questionId.toLowerCase());return true;
+          });
+          if(pendingAnswers.length!==saved.length)syncNotice='Ungültige lokale Antworten wurden verworfen.';
+        }
+        discardOtherGenerations(value.generation);
+        savePending();xp=value.xp;
+      }else {xp=0;selectedProfile='';questionId=null;questionOwner=null}
       el('logout').hidden=!value;
       showProfileOptions();
       hud();profileStatus();
     }
+    const validSnapshot=value=>value&&typeof value.id==='string'&&typeof value.name==='string'&&
+      Number.isSafeInteger(value.generation)&&value.generation>=0&&Number.isFinite(value.xp)&&
+      value.words&&typeof value.words==='object'&&!Array.isArray(value.words);
+    function applySnapshot(value){
+      if(!validSnapshot(value)||!profile||value.id!==profile.id)throw new Error('profile mismatch');
+      if(value.generation!==profile.generation)resetCatalog(profile);
+      profile={...profile,xp:value.xp,words:value.words,generation:value.generation};
+      discardOtherGenerations(value.generation);
+      xp=profile.xp;hud();
+    }
+    async function verifySyncProfile(){
+      const response=await api('session');
+      if(response.status===401){setProfile(null);syncNotice='Bitte erneut anmelden, um ausstehende Antworten zu speichern.';return false}
+      if(!response.ok)throw new Error('retry');
+      const value=await response.json();
+      if(!validSnapshot(value))throw new Error('invalid snapshot');
+      if(value.id!==profile?.id){setProfile(null);syncNotice='Profil gewechselt. Bitte das ursprüngliche Profil erneut anmelden.';return false}
+      applySnapshot(value);
+      return true;
+    }
+    function retrySync(delay=syncDelay){
+      clearTimeout(syncTimer);
+      syncTimer=setTimeout(flushAnswers,delay);
+      syncDelay=Math.min(syncDelay*2,60000);
+    }
     async function flushAnswers(){
       if(syncing||changingProfile||!profile||!pendingAnswers.length)return;
-      clearTimeout(syncTimer);
-      syncing=true;
-      let notice;
+      clearTimeout(syncTimer);syncing=true;
+      let limit=5,refresh=false;
       try{
+        if(!await verifySyncProfile())return;
         while(profile&&pendingAnswers.length){
-          const attempt=pendingAnswers[0];
-          const response=await api('answers','POST',attempt);
+          const batch=pendingAnswers.slice(0,limit);
+          const response=await api('sync','POST',{profileId:profile.id,attempts:batch});
           if(response.status===401){
-            setProfile(null);
-            notice='Bitte erneut anmelden, um ausstehende Antworten zu speichern.';
-            break;
+            setProfile(null);syncNotice='Bitte erneut anmelden, um ausstehende Antworten zu speichern.';break;
           }
-          if(response.status===429||response.status>=500)throw new Error('retry');
-          if(response.ok){
+          if(response.status===429){
+            syncNotice='Antworten warten auf die nächste Synchronisierung.';retrySync(300000);break;
+          }
+          if(response.status===409){
             const result=await response.json();
-            if(roundQuestions.delete(attempt.questionId))roundXp+=result.earnedXp??0;
-            profile={...profile,xp:result.xp,words:result.words,generation:result.generation};
-            xp=profile.xp;hud();
-          }else {
-            roundQuestions.delete(attempt.questionId);
-            notice='Eine Antwort konnte nicht gespeichert werden.';
+            if(result.error==='profile_mismatch'){
+              setProfile(null);syncNotice='Profil gewechselt. Ausstehende Antworten bleiben gespeichert.';break;
+            }
+            if(result.error==='stale_generation'){
+              const old=profile.generation;
+              if(!await verifySyncProfile())break;
+              if(profile.generation===old)throw new Error('retry');
+              refresh=true;
+              continue;
+            }
+            throw new Error('sync conflict');
           }
+          if(response.status===400||response.status===413){
+            if(batch.length>1){limit=1;continue}
+            // Invalid single envelope: retain it for recovery instead of silently losing an answer.
+            syncNotice='Eine gespeicherte Antwort blockiert den Abgleich. Bitte melden.';break;
+          }
+          if(!response.ok)throw new Error('retry');
+          const result=await response.json();
+          if(!validSnapshot(result)||result.id!==profile.id||!Array.isArray(result.results)||
+            result.results.length!==batch.length)throw new Error('invalid receipts');
+          const receipts=new Map(result.results.map(r=>[r.questionId,r]));
+          if(receipts.size!==batch.length||!batch.every(a=>{
+            const r=receipts.get(a.questionId);
+            return r&&(r.status==='rejected'&&typeof r.error==='string'||
+              r.status==='accepted'&&typeof r.correct==='boolean'&&Number.isFinite(r.earnedXp)&&r.earnedXp>=0);
+          }))throw new Error('invalid receipts');
+          let rejected=0;
+          for(const a of batch){
+            const receipt=receipts.get(a.questionId);
+            if(roundQuestions.delete(a.questionId)&&receipt.status==='accepted')roundXp+=receipt.earnedXp;
+            if(receipt.status==='rejected')rejected++;
+          }
+          const completed=new Set(batch.map(a=>a.questionId));
+          pendingAnswers=pendingAnswers.filter(a=>!completed.has(a.questionId));
+          if(rejected)syncNotice='Antworten nicht übernommen (Reset, Katalog oder Alter).';
+          else if(syncNotice==='Antworten warten auf die Verbindung.'||syncNotice==='Antworten warten auf die nächste Synchronisierung.')syncNotice='';
+          applySnapshot(result);savePending();refresh=true;
           if(state==='end')el('desc').textContent=roundResult();
-          pendingAnswers.shift();savePending();
+          syncDelay=5000;limit=5;
         }
       }catch{
-        notice='Antworten warten auf die Verbindung.';
-        syncTimer=setTimeout(flushAnswers,5000);
+        syncNotice='Antworten warten auf die Verbindung.';
+        retrySync();
       }finally{
-        syncing=false;profileStatus(notice);
+        if(refresh&&profile)await refreshCatalog();
+        syncing=false;profileStatus();
+        if(state==='end')el('desc').textContent=roundResult();
       }
     }
     async function restoreProfile(){
       try{
         const response=await api('session');
-        if(response.ok){setProfile(await response.json());void flushAnswers()}
+        if(response.ok){
+          const value=await response.json();
+          if(validSnapshot(value)){setProfile(value);await refreshCatalog();void flushAnswers()}
+        }
       }catch{}
     }
     async function loadProfileOptions(){
@@ -308,47 +401,336 @@
       if(!(await api('session','DELETE')).ok)throw new Error('logout');
       setProfile(null);
     });
-    window.addEventListener('online',()=>void flushAnswers());
+    async function reconnect(){
+      if(syncing||changingProfile)return;
+      if(!profile){await restoreProfile();return}
+      try{
+        if(await verifySyncProfile()){await refreshCatalog();void flushAnswers()}
+      }catch{void flushAnswers()}
+    }
+    window.addEventListener('online',()=>void reconnect());
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden&&profileReady)void reconnect()});
     window.addEventListener('hashchange',()=>{
       if(loadLinkedProfiles()){
         el('login').elements.pin.value='';
         showProfileOptions();profileStatus();
       }
     });
-    async function loadWords(){
-      feedback('Wortliste wird geladen …');
-      try{
-        const response=await fetch('/api/vocabulary',{signal:AbortSignal.timeout(3000)});
-        if(!response.ok)throw new Error('Wortliste nicht verfügbar');
-        const catalog=await response.json();
-        if(typeof catalog.version!=='string'||!catalog.version)throw new Error('Katalogversion fehlt');
-        const unique=new Map();
-        for(const word of catalog.words){
-          if(typeof word?.en!=='string'||typeof word.de!=='string')continue;
-          const en=word.en.trim(),de=word.de.trim();
-          if(!en||!de)continue;
-          const key=en.toLowerCase();
-          const translations=[de,...(Array.isArray(word.means)?word.means:[])];
-          const meanings=new Set(translations.filter(value=>typeof value==='string')
-            .flatMap(value=>value.split(/[,;/]/)).map(value=>value.trim().toLowerCase()).filter(Boolean));
-          unique.set(key,{en,de,key,meanings});
+    // Sachgruppen ergänzen den Katalog. Die Antworten stammen aus der geladenen Wortliste.
+    const topics=[
+      // Schulwortliste: feste Gruppen mit passenden Alternativen aus dem Katalog.
+      "first,next,best,worst",
+      "talk to,chat,meet,make friends,say goodbye,tell,say",
+      "think about,think,compare,choose,check",
+      "interesting,exciting,difficult,special,interested",
+      "get,give,bring,take,collect",
+      "of course,no way,probably,be right,congratulations,welcome",
+      "by bus,walk,by bike,ride,run,fly,go",
+      "together,lonely,make friends,meet",
+      "timetable,lesson,subject,break,project,test,grade",
+      "german,english,maths,geography,domestic science,technology,history,biology,art",
+      "before,after,then,until,later,one day",
+      "lunch,meal,dinner,breakfast",
+      "afternoon,evening,lunchtime",
+      "notice board,gym,corridor,bell,school club",
+      "badminton,in-line skates,go skiing,racing",
+      "cook,take out,put,cut,clean",
+      "older,better,worse,strong,short,high,deep",
+      "make-up,new look,look good,look like,glasses,go with",
+      "against,between,to,over,through,near,around,towards,across",
+      "rule,traffic rules,sign,mustn't,have to",
+      "add,complete,use,answer,ask for,question",
+      "terrific,fantastic,beautiful,famous,special",
+      "be lucky,be unlucky,win,lose",
+      "headmaster,ms,detective,assistant,president",
+      "ring,shout,creak,laugh,cry",
+      "line,letter,write,read,article,word,diary",
+      "would,could,can,needn't,have to,mustn't",
+      "end,begin,come out,happen",
+      "knife,fork,spoon,teaspoon,bowl,plate",
+      "need,have,be,do,make",
+      "salt,tomato,carrot,onion,potatoes,vegetables",
+      "mum,uncle,aunt,girlfriend",
+      "fridge,cooker,sink",
+      "hot,cold,icy,dark,foggy,windy",
+      "salad,chocolate pudding,starter,fish fingers,dessert,soup,main course,chicken,chicken curry",
+      "menu,waiter,waitress,starter,main course,dessert,indian,as a",
+      "something,anybody,somebody,everything,other",
+      "stand,fall,fall over,balance,hold",
+      "empty,missing,complete",
+      "mobile phone,dial,operator,call,caller",
+      "wait for,come,be late,forget,late,leave,stay",
+      "bag,watch,glasses,binoculars,torch",
+      "policewoman,butcher,baker,grocer,doctor,park ranger",
+      "take photos,paint,draw,write",
+      "pedestrian zone,department store,flea market,shop window,bus stop",
+      "bread,roll,fish fingers,soup",
+      "shopping list,offer,special offer,pocket money,cheap",
+      "yesterday,christmas,calendar,date,holidays",
+      "a pair of,a few,a little,a lot,half of,more than,thousand,lots of,much,a day",
+      "look around,see,notice,visit",
+      "sell,buy,save,book",
+      "unhappy,embarrassed,thirsty,be scared,lonely",
+      "winner,prize,result,round",
+      "accident,run into,hurt,fire,ambulance,hospital",
+      "head,leg,knee,elbow,foot",
+      "fog,rain,ice,snow,sun,temperature",
+      "elbow pad,knee pad,bandage,helmet",
+      "put on,wear,put down,hang up,jacket,shirt,boots",
+      "hit,bump,throw,hurt",
+      "silly,bad,brave,strong",
+      "instead,almost,really,well,even,usually",
+      "motor bike,train,plane",
+      "adventure,outlaw,fight,steal,shoot",
+      "rich,poor,cheap",
+      "cloak,tights,boots,cap,jacket,shirt,socks,trainers,dress,shoes",
+      "rehearsal,practise,scene,performance,play",
+      "bridge,city,area,sight,building,north west,theme park,castle,place",
+      "middle,piece,jigsaw puzzle,collection",
+      "stick,torch,binoculars,remote control",
+      "than,more than,better,worse",
+      "match,player,league,playoffs,runner,coach",
+      "quiz show,programme,news,charts,movie",
+      "soap,clean,sink,water",
+      "school trip,camp,hike,go camping,camping site,holiday flat",
+      "website,brochure,address,attraction",
+      "download,click,type,delete",
+      "keyboard,capital letters,key,return key,shift key,mouse",
+      "outside,tent,campfire,bear,fir tree,falcon,sea",
+      "eat,feed,cook",
+      "further,near,across",
+      "reason,excuse,tip,question",
+      "bulb,battery,connection,plug,socket",
+      "hinge,oil,fit in,change parts,recharge,check",
+      "spooky,shadow,dark,be scared",
+      "exhibition,visit,sight",
+      'apple,orange,lemon,banana,pear,peach,grape,grapes,cherry,strawberry,pineapple,melon,plum,kiwi,mango',
+      'carrot,potato,tomato,cucumber,onion,pea,peas,pepper,salad,lettuce,cabbage',
+      'water,milk,juice,tea,coffee,lemonade,cola,hot chocolate,orange juice,apple juice',
+      'bread,toast,sandwich,roll,cake,biscuit,cookie,muffin,pancake',
+      'cheese,butter,egg,ham,sausage,bacon,chicken,fish,meat',
+      'breakfast,lunch,dinner,supper',
+      'dog,cat,rabbit,hamster,guinea pig,mouse,goldfish,pet',
+      'bird,duck,chicken,hen,goose,parrot,pigeon,owl,eagle',
+      'horse,cow,sheep,pig,goat,donkey,chicken',
+      'lion,tiger,elephant,monkey,giraffe,zebra,bear,crocodile,snake',
+      'mother,father,sister,brother,aunt,uncle,cousin,grandma,grandpa,grandmother,grandfather,parents',
+      'friend,classmate,pupil,student,teacher,headteacher,head teacher,caretaker',
+      'boy,girl,man,woman,child,baby,teenager',
+      'house,room,building,home,flat,apartment,cottage,hotel,office,garage,shop,school,library',
+      'school,library,station,hospital,supermarket,museum,cinema,theatre,park,shop,restaurant',
+      'classroom,hall,gym,playground,canteen,library,schoolyard,office',
+      'bag,schoolbag,backpack,book,exercise book,notebook,folder,pencil case',
+      'pen,pencil,ruler,rubber,eraser,sharpener,scissors,glue,crayon,felt tip',
+      'english,german,maths,math,history,geography,science,music,art,french,sport,pe',
+      'kitchen,bathroom,bedroom,living room,dining room,hall,toilet,attic,cellar',
+      'chair,table,desk,bed,sofa,cupboard,wardrobe,shelf,bookcase,armchair',
+      'window,door,wall,floor,ceiling,roof,stairs',
+      'key,wallet,phone,mobile phone,purse,watch,glasses',
+      'shirt,t-shirt,jumper,sweater,jacket,coat,dress,skirt,trousers,jeans,shorts,socks,shoes,trainers,boots,hat,cap',
+      'head,face,eye,ear,nose,mouth,hair,tooth,teeth,neck',
+      'arm,hand,finger,leg,foot,feet,knee,shoulder,elbow',
+      'red,blue,green,yellow,black,white,pink,purple,brown,grey,gray,orange',
+      'monday,tuesday,wednesday,thursday,friday,saturday,sunday',
+      'january,february,march,april,may,june,july,august,september,october,november,december',
+      'spring,summer,autumn,fall,winter',
+      'morning,afternoon,evening,night,midday,midnight',
+      'today,tomorrow,yesterday',
+      'sun,moon,star,planet,earth',
+      'rain,snow,wind,cloud,fog,storm,sunshine',
+      'sunny,rainy,windy,cloudy,foggy,snowy',
+      'hot,warm,cold,cool',
+      'happy,sad,angry,scared,nervous,excited,tired,bored,hungry,thirsty',
+      'big,small,little,tall,short,long,wide,high,low',
+      'old,young,new',
+      'car,bus,train,bike,bicycle,taxi,plane,boat,ship,motorbike,underground',
+      'football,basketball,tennis,volleyball,hockey,rugby,cricket,badminton,swimming',
+      'run,walk,jump,swim,climb,dance,ride,skate,ski',
+      'read,write,draw,paint,sing,listen,speak,talk,learn',
+      'eat,drink,cook,bake,wash,clean',
+      'buy,sell,pay,cost,spend',
+      'in,on,under,behind,between,next to,opposite,in front of,near,above,below',
+      'left,right,straight ahead,north,south,east,west',
+      'who,what,where,when,why,how,which,whose',
+      'i,you,he,she,it,we,they',
+      'my,your,his,her,its,our,their',
+      'one,two,three,four,five,six,seven,eight,nine,ten,eleven,twelve,thirteen,fourteen,fifteen,sixteen,seventeen,eighteen,nineteen,twenty',
+      'first,second,third,fourth,fifth,sixth,seventh,eighth,ninth,tenth'
+    ].map(group=>new Set(group.split(',')));
+
+    function relatedQuestions(entries){
+      return entries.flatMap(word=>{
+        const groups=topics.filter(topic=>topic.has(word.key));
+        for(const group of groups){
+          const choices=[word];
+          for(const other of shuffle(entries)){
+            if(!group.has(other.key)||choices.includes(other))continue;
+            if(choices.some(choice=>[...other.meanings].some(meaning=>choice.meanings.has(meaning))))continue;
+            choices.push(other);
+            if(choices.length===3)return [[word.de,...choices.map(choice=>choice.en)]];
+          }
         }
-        const entries=[...unique.values()];
-        const questions=entries.flatMap(word=>{
-          const wrong=entries.filter(other=>other!==word&&
-            !(' '+other.key+' ').includes(' '+word.key+' ')&&
-            !(' '+word.key+' ').includes(' '+other.key+' ')&&
-            ![...other.meanings].some(meaning=>word.meanings.has(meaning)));
-          if(wrong.length<2)return [];
-          return [[word.de,word.en,...shuffle(wrong).slice(0,2).map(other=>other.en)]];
-        });
-        if(questions.length<3)throw new Error('Zu wenige eindeutige Fragen');
-        for(const entry of entries)translations.set(entry.en,entry.de);
-        words=questions;catalogVersion=catalog.version;
-        feedback('Schulvokabeln geladen');
-      }catch{
-        feedback('Wortliste nicht verfügbar · Beispielwörter aktiv');
+        return [];
+      });
+    }
+
+    // LB11: only server-confirmed, unlocked vocabulary enters the question pool.
+    const catalogCache='word-invaders:school-catalog:v1';
+    const expandedVersion='wi-3000-v1';
+    let legacyCatalog=null,legacyOffline=false,activeCatalog=null,catalogSignature='',catalogRequest=0;
+    let frontier='',questionVersion=null,questionByKey=new Map(),relationsByKey=new Map();
+    const exampleTranslations=new Map(translations);
+    const normalized=value=>value.normalize('NFKC').trim().toLowerCase().replace(/\s+/g,' ');
+    const personalCache=p=>'word-invaders:catalog:lb11:'+p.id+':'+p.generation;
+    function parseCatalog(catalog,owner=null){
+      if(!catalog||typeof catalog.version!=='string'||!catalog.version||!Array.isArray(catalog.words)||catalog.words.length>3000)throw Error('catalog');
+      const expanded=catalog.version===expandedVersion;
+      if(expanded&&(!owner||catalog.profileId!==owner.id||catalog.generation!==owner.generation||
+          !Array.isArray(catalog.packages)||!Array.isArray(catalog.relations)))throw Error('catalog owner');
+      if(!expanded&&owner)throw Error('catalog version');
+      const packages=expanded?catalog.packages:[];
+      if(packages.some(p=>!p||typeof p.id!=='string'||typeof p.unlocked!=='boolean'||!Number.isSafeInteger(p.sequence)||
+          !Number.isSafeInteger(p.mastered)||!Number.isSafeInteger(p.required)||!Number.isSafeInteger(p.total)))throw Error('packages');
+      const open=new Set(packages.filter(p=>p.unlocked).map(p=>p.id));
+      const unique=new Map();
+      for(const row of catalog.words){
+        if(typeof row?.en!=='string'||typeof row.de!=='string')throw Error('word');
+        const en=row.en.trim(),de=row.de.trim(),key=normalized(en);
+        if(!en||!de||en.length>80||unique.has(key)||expanded&&!open.has(row.package))throw Error('word scope');
+        const meanings=new Set([de,...(Array.isArray(row.means)?row.means:[])].filter(v=>typeof v==='string')
+          .flatMap(v=>[v,...v.split(/[,;/]/)]).map(normalized).filter(Boolean));
+        unique.set(key,{en,de,key,meanings,package:row.package,theme:row.theme});
       }
+      const related=new Map();
+      for(const r of expanded?catalog.relations:[]){
+        if(typeof r?.word_a!=='string'||typeof r.word_b!=='string')throw Error('relation');
+        const a=normalized(r.word_a),b=normalized(r.word_b);
+        if(!unique.has(a)||!unique.has(b))throw Error('relation scope');
+        if(!related.has(a))related.set(a,new Set());
+        if(!related.has(b))related.set(b,new Set());
+        related.get(a).add(b);related.get(b).add(a);
+      }
+      return {expanded,packages,entries:[...unique.values()],related};
+    }
+    function makeQuestions(entries,related){
+      const pool=shuffle(entries),groups=new Map();
+      for(const w of pool){
+        for(const tag of [w.package&&'p:'+w.package,w.theme&&'t:'+w.theme].filter(Boolean)){
+          if(!groups.has(tag))groups.set(tag,[]);
+          groups.get(tag).push(w);
+        }
+      }
+      const compatible=(a,b)=>a!==b&&!related.get(a.key)?.has(b.key)&&
+        !(' '+a.key+' ').includes(' '+b.key+' ')&&!(' '+b.key+' ').includes(' '+a.key+' ')&&
+        ![...a.meanings].some(m=>b.meanings.has(m));
+      const result=[];
+      for(const w of entries){
+        const choices=[w];
+        const lists=[groups.get('p:'+w.package),groups.get('t:'+w.theme),
+          ...topics.filter(t=>t.has(w.key)).map(t=>pool.filter(x=>t.has(x.key))),pool].filter(Boolean);
+        for(const list of lists){
+          const offset=Math.floor(random(list.length));
+          for(let i=0;i<list.length&&choices.length<3;i++){
+            const x=list[(i+offset)%list.length];
+            if(choices.every(c=>compatible(c,x)))choices.push(x);
+          }
+          if(choices.length===3)break;
+        }
+        if(choices.length===3)result.push([w.de,...choices.map(c=>c.en)]);
+      }
+      return result;
+    }
+    function applyCatalog(catalog,offline=false,owner=null){
+      const parsed=parseCatalog(catalog,owner);
+      const signature=catalog.version+'|'+parsed.entries.map(w=>w.key).sort().join('|');
+      if(signature!==catalogSignature){
+        const questions=makeQuestions(parsed.entries,parsed.related);
+        if(questions.length<3)throw Error('not enough distinct questions');
+        for(const w of parsed.entries)translations.set(w.en,w.de);
+        words=questions;queue=[];
+        questionByKey=new Map(questions.map(q=>[normalized(q[1]),q]));
+        relationsByKey=parsed.related;
+        // Keep only reviews still eligible, with current safe distractors.
+        reviews=reviews.flatMap(r=>{const word=questionByKey.get(normalized(r.word[1]));return word?[{...r,word}]:[]});
+        catalogSignature=signature;
+      }
+      catalogVersion=catalog.version;activeCatalog=parsed.expanded?catalog:null;
+      const next=parsed.packages.find(p=>p.sequence>0&&p.unlocked&&p.mastered<p.required);
+      frontier=next?.id??'';
+      const total=parsed.packages.length,unlocked=parsed.packages.filter(p=>p.unlocked).length;
+      el('word-source').textContent=parsed.expanded
+        ? words.length+' spielbare Wörter · '+unlocked+'/'+total+' Pakete offen'+(next?' · '+next.mastered+'/'+next.required+' sicher':'')+(offline?' · offline':'')
+        : 'Schulwortliste · '+words.length+' spielbare Wörter'+(offline?' · offline':'');
+    }
+    function useLegacy(){
+      try{if(legacyCatalog){applyCatalog(legacyCatalog,legacyOffline);return}}catch{}
+      words=exampleWords;catalogVersion=null;activeCatalog=null;catalogSignature='';frontier='';
+      questionByKey=new Map();relationsByKey=new Map();queue=[];reviews=[];
+      el('word-source').textContent='Beispielwörter aktiv · ohne bestätigte Lern-XP';
+    }
+    function resetCatalog(previous){
+      catalogRequest++;
+      if(previous)try{localStorage.removeItem(personalCache(previous))}catch{}
+      translations.clear();for(const [en,de] of exampleTranslations)translations.set(en,de);
+      catalogSignature='';useLegacy();
+      questionId=null;questionOwner=null;questionVersion=null;queue=[];reviews=[];
+      // A reset or lost session must not leave the previous profile's locked words visible.
+      if(current){
+        pickup=null;current=null;candidates=[];challenge=null;
+        if(typeof boss!=='undefined'){boss=null;bossQuiz=null}
+        el('challenge').hidden=true;el('word').textContent='–';feedback('');
+        if(state==='play'||state==='paused'||state==='challenge'){
+          state='end';resetInput();el('pause').disabled=true;
+          overlay('Lernprofil aktualisiert','Starte eine neue Runde.','Weiter spielen');
+        }
+      }
+    }
+    async function loadWords(){
+      try{
+        const response=await api('vocabulary');
+        if(!response.ok)throw Error('legacy unavailable');
+        const catalog=await response.json();parseCatalog(catalog);
+        legacyCatalog=catalog;legacyOffline=false;
+        try{localStorage.setItem(catalogCache,JSON.stringify(catalog))}catch{}
+      }catch{
+        try{const c=JSON.parse(localStorage.getItem(catalogCache)??'null');parseCatalog(c);legacyCatalog=c;legacyOffline=true}catch{}
+      }
+      useLegacy();
+    }
+    async function refreshCatalog(){
+      if(!profile)return;
+      const owner={id:profile.id,generation:profile.generation},request=++catalogRequest;
+      const same=()=>request===catalogRequest&&profile?.id===owner.id&&profile.generation===owner.generation;
+      try{
+        const response=await api('catalog');
+        if(!same())return;
+        if(response.status===401){setProfile(null);return}
+        if(response.status===409){if(await verifySyncProfile())useLegacy();return}
+        if(response.status===404){if(activeCatalog)resetCatalog(owner);else useLegacy();return}
+        if(!response.ok)throw Error('catalog unavailable');
+        const catalog=await response.json();
+        if(!same())return;
+        applyCatalog(catalog,false,owner);
+        try{localStorage.setItem(personalCache(owner),JSON.stringify(catalog))}catch{}
+      }catch{
+        if(!same())return;
+        try{applyCatalog(JSON.parse(localStorage.getItem(personalCache(owner))??'null'),true,owner)}
+        catch{if(!activeCatalog)useLegacy()}
+      }
+    }
+    function refillQueue(){
+      const prioritized=new Set(activeCatalog?.words.filter(w=>w.package===frontier).map(w=>normalized(w.en))??[]);
+      const first=shuffle(words.filter(w=>prioritized.has(normalized(w[1]))));
+      const rest=shuffle(words.filter(w=>!prioritized.has(normalized(w[1]))));
+      const deck=[];
+      while(first.length||rest.length){if(first.length)deck.push(first.pop());if(rest.length)deck.push(rest.pop())}
+      if(deck.length>1&&current&&deck[0][1]===current[1])deck.push(deck.shift());
+      return deck;
+    }
+    function reviewRelated(word){
+      const neighbors=[...(relationsByKey.get(normalized(word[1]))??[])];
+      const related=shuffle(neighbors).map(k=>questionByKey.get(k)).find(q=>q&&!reviews.some(r=>r.word[1]===q[1]));
+      if(related)reviews.push({word:related,after:answered+3});
     }
     function feedback(text,kind=''){
       el('feedback').textContent=text;
@@ -387,10 +769,15 @@
       ship.y=clamp(ship.y*H/previousHeight,SHIP_RADIUS,H-SHIP_RADIUS);
     }
     function nextQuestion(){
-      if(queue.length===0)queue=shuffle(words).filter(word=>word!==current);
       const review=reviews.findIndex(item=>item.after<=answered);
-      current=review>=0?reviews.splice(review,1)[0].word:queue.shift();
+      if(review>=0)current=reviews.splice(review,1)[0].word;
+      else{
+        if(!queue.length)queue=refillQueue();
+        current=queue.shift();
+      }
       questionId=profile&&catalogVersion?crypto.randomUUID():null;
+      questionOwner=questionId?{id:profile.id,generation:profile.generation}:null;
+      questionVersion=questionId?catalogVersion:null;
       candidates=shuffle(current.slice(1));
       el('word').textContent=current[0];
     }
@@ -416,7 +803,7 @@
     function resetInput(){drag=null;keys.clear()}
     function start(){
       state='play';clock=0;score=correct=wrong=invul=0;xp=profile?.xp??0;life=3;
-      roundXp=answered=0;roundQuestions.clear();reviews=[];roundSignedIn=!!profile;
+      roundXp=answered=0;roundQuestions.clear();reviews=[];queue=[];roundSignedIn=!!profile;
       challenge=null;radioOffered=false;radioArrival=Infinity;
       el('challenge').hidden=true;el('radio-warning').hidden=true;
       ship={x:W/2,y:H*.8};spawned=0;wave=0;picked={standard:0,elite:0,boss:0};enemies=[];shots=[];hazards=[];particles=[];
@@ -520,11 +907,11 @@
       pickup=null;pickupDelay=.65;
       answered++;
       dockEffect={x,y:y+DOCK_Y,age:0};
-      if(profile&&questionId){
+      if(profile&&questionId&&questionOwner?.id===profile.id&&questionOwner.generation===profile.generation){
         roundQuestions.add(questionId);
         pendingAnswers.push({questionId,kind:'practice',word:current[1].toLowerCase(),answer:label,
-          catalogVersion,occurredAt:Date.now(),generation:profile.generation});
-        questionId=null;savePending();void flushAnswers();
+          catalogVersion:questionVersion,occurredAt:Date.now(),generation:profile.generation});
+        questionId=null;questionOwner=null;questionVersion=null;savePending();void flushAnswers();
       }
       if(label===current[1]){
         score+=50;
@@ -551,7 +938,7 @@
       }else{
         wrong++;
         burst(x,y,'#ffaf93');
-        reviews.push({word:current,after:answered+2});
+        reviews.push({word:current,after:answered+2});reviewRelated(current);
         const meaning=translations.get(label);
         const explanation=current[0]+' = '+current[1]+(meaning?' · '+label+' = '+meaning:'');
         offerChallenge('word','Wortkorrektur','Was heißt „'+current[0]+'“ auf Englisch?',
@@ -905,7 +1292,7 @@
         },
         create(){
           scene=this;view=createView();fitField();
-          void Promise.all([loadWords(),restoreProfile()]).finally(()=>{
+          void loadWords().then(restoreProfile).finally(()=>{
             profileReady=true;el('start').disabled=false;showProfileOptions();profileStatus();
           });
         },

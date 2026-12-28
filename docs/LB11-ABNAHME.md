@@ -1,0 +1,16 @@
+# LB11 – Übergabe und Abnahme (28.12.2026)
+
+**28.12.2026 · LB11 – Word Invaders (Code-Anbindung, noch nicht live abgenommen):** Die zentrale D1 enthält bereits 3.000 Vokabeln, 77 Lernpakete und 2.107 Wortbeziehungen. Der authentisierte `/api/catalog`-Proxy liefert freigeschaltete Wörter und Paketfortschritt; Client bindet Cache an Profil-ID und Reset-Generation. Automatische serverseitige Freischaltung nach 70 % zweifach richtig an getrennten Bestätigungstagen. Aktives Lernpaket wird bei Fragen priorisiert; bekannte Bedeutungsüberschneidungen und Wortbeziehungen werden nicht als falsche Optionen verwendet; verwandte offene Wörter können nach Fehlern als reguläre Wiederholungsfragen folgen. Bestehende Spielpunkte und Lern-XP-Regeln bleiben unverändert. Gast/alte API behält 410 Wörter bzw. Beispielwörter. Offline ohne zuvor verifizierte Sitzung startet nur öffentliches Gastlernen. Keine neue D1-Migration. LB10 = spätere gemeinsame Integrationsabnahme ohne Migration alter Demo-Daten. Walldorf bleibt außen vor. Keine iOS-Tests, Signierung oder TestFlight durch Codex; Gemini erhält die Code-Übergabe.
+
+## API und Testfälle
+- GET /api/catalog → /v1/word-invaders/catalog; bestehendes HttpOnly-Cookie in Bearer umwandeln, keine zusätzliche Authentifizierung oder Signaturänderung.
+- Login: Katalog, Profil-ID und Generation prüfen, nur freigegebene Wörter verwenden. Logout, 401 und Reset: personalisierten Cache und Quiz-Pool verwerfen, ausstehende Versuche mit ursprünglicher Version behalten bzw. alte Generation verwerfen.
+- Sync/Retry: nach bestätigtem Batch Katalog aktualisieren, neu offene Pakete anzeigen und neue Fragen priorisieren. Laufende Frage sendet ihre ursprüngliche Katalogversion. Offline nach bestätigter Anmeldung nutzt nur Cache derselben Identität/Generation. Ohne bestätigte Sitzung Gastmodus.
+- In lokaler synthetischer Umgebung `node --test tests/lb11-catalog.test.mjs` (Proxy, Profilbindung, Katalog/Relations-Filter, sichere Fragen, Reset). Backend: `npm run check`. Kein Test gegen echte Kinderprofile.
+- Antigravity/Gemini: iOS-Simulator mit synthetischem LB11-Katalog (kein Produktionsdatum), Login, Paketfreigabe nach SDK-gültigen bestätigten Events, App-Neustart, Offline-Outbox, Fehler/Retry, Reset, Profilwechsel, Legacy-/Gast-Fallback, Prüfung auf fehlende/mehrdeutige Fragen und Text im Cockpit. Kein automatischer Upload aus diesem Branch.
+
+## Produktionsgate
+Zuerst Learning-Backend LB11 (ohne D1-Migration), danach freigegebene Word-Invaders-Web-API. Nicht vor gesonderter Freigabe und grünem Test lokal veröffentlichen. Alten LB6-Worker als Rückfall erhalten. Nicht vor der Integration im Spiel behaupten, dass alle 3.000 Wörter sofort offen sind. V26-PR #22 muss den LB11-Code übernehmen, bevor er main/Live ersetzt; kein unkontrollierter Merge.
+
+## Lokale Abnahme 28.12.2026
+Ein gemeinsamer freigegebener lokaler Lauf: Learning-Backend TypeScript und 30/30 Vitest-Tests grün (sechs Dateien, synthetische D1), Web-Spielcode und gemeinsamer Spielcode des iOS-Branches je 2/2 Node-Tests grün (Katalog-/Profilbindung, Beziehungen, Proxy, Reset). Kein iOS-Simulator, nativer Build, Codemagic oder TestFlight. Produktionsprüfung/Gemini-Abnahme separat.

@@ -5,7 +5,14 @@ options:
 settings:
   base:
     SWIFT_VERSION: "5.0"
-    CODE_SIGNING_ALLOWED: NO
+    # Ad-hoc "Sign to Run Locally": the simulator app needs a code signature with
+    # entitlements, otherwise every Keychain call fails with errSecMissingEntitlement
+    # (-34018) and the native bridge reports "Session unavailable".
+    CODE_SIGNING_ALLOWED: YES
+    CODE_SIGNING_REQUIRED: YES
+    CODE_SIGN_IDENTITY: "-"
+    CODE_SIGN_STYLE: Manual
+    DEVELOPMENT_TEAM: ""
     TARGETED_DEVICE_FAMILY: "1"
 targets:
   LB6App:
@@ -21,6 +28,11 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: de.obenauer.WordInvaders.LB6Test
+    entitlements:
+      path: Generated/LB6App.entitlements
+      properties:
+        keychain-access-groups:
+          - "$(AppIdentifierPrefix)de.obenauer.WordInvaders.LB6Test"
     info:
       path: Generated/Info.plist
       properties:

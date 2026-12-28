@@ -37,3 +37,8 @@ Diese Regeln gelten für alle Agenten und Mitwirkenden im Repository chris79az/W
 
 ## 5. Aktuelle Grenze
 Jede neue Iteration baut auf der aktuellen HTML-Demo auf. Das Archiv dokumentiert frühere Mechaniken. Claude und Codex verwenden die beschriebenen PR-, Dokumentations- und Freigaberegeln gemeinsam.
+
+## Zuständigkeit iOS-Builds, Codemagic und TestFlight (Nutzerentscheidung 28.12.2026)
+- **Codemagic, iOS-Builds (inkl. Simulator-Läufe) und TestFlight-Uploads** liegen ausschließlich bei **Antigravity (Gemini)**.
+- **ChatGPT/Codex** bearbeitet nur Spielentwicklung und Backend-Anbindung. Codex startet **keine** Codemagic-Builds, keine GitHub-Actions-Läufe für iOS und keine TestFlight-Uploads und ändert codemagic.yaml, ios/submit-testflight.txt und .github/workflows/ios-*.yml nicht.
+- Braucht eine Änderung einen iOS-Test oder neuen TestFlight-Build, wird das in der Übergabe notiert; Antigravity übernimmt den Lauf.

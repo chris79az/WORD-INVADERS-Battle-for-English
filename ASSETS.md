@@ -1,6 +1,6 @@
 # Grafikbibliothek
 
-Diese Bibliothek sammelt eigene Grafiken für **WORD INVADERS – Battle for English**. Die erste Lieferung richtet sich nach der [aktuellen HTML-Demo](demo/index.html) mit freier Schiffssteuerung, Wortboni und dem Räum-Effekt.
+Diese Bibliothek sammelt eigene Grafiken für **Word Invaders – Battle for English**. Die erste Lieferung richtet sich nach der [aktuellen HTML-Demo](demo/index.html) mit freier Schiffssteuerung, Wortboni und dem Räum-Effekt.
 
 ## Entwürfe für Demo_V22
 

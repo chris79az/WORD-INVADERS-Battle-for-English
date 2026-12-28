@@ -1,5 +1,5 @@
 # Spiel- und Lernkonzept
-**WORD INVADERS – Battle for English**
+**Word Invaders – Battle for English**
 
 ## Aktuelle HTML-Demo
 

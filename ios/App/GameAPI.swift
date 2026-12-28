@@ -7,6 +7,7 @@ final class GameAPI: NSObject, WKScriptMessageHandlerWithReply, URLSessionTaskDe
     private let origin = "https://word-invaders-battle-for-english.sjczg55sg8.workers.dev"
     private let allowed: [String: Set<String>] = [
         "/api/vocabulary": ["GET"],
+        "/api/catalog": ["GET"],
         "/api/profile-options": ["GET"],
         "/api/session": ["GET", "POST", "DELETE"],
         "/api/answers": ["POST"],

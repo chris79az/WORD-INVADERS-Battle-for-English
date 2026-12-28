@@ -26,6 +26,22 @@ Die separate, lesende Live-Prüfung bestätigte HTTP 200 und 410 eindeutige Schu
  
 **Grenze:** Festgelegte Gast-Szenen prüfen Darstellung, nicht echte Touch-Bewegung, zeitabhängigen Spielablauf oder Backend. In einem später getrennt freizugebenden Funktionspaket werden Einhandsteuerung, Bewegungsgrenzen, Andockradius, Vorbeiflug, Treffer, Wortkorrektur ohne Extra-XP, Wiederholung, Pause, Trümmerfeld, lange Wörter und Lernfortschritt mit synthetischen Testdaten geprüft. Die echte Dynamic Island und kleinere Displays benötigen eigene Geräteprüfung. Kein TestFlight ohne ausdrückliche Freigabe.
 
+### Nächste visuelle Abnahme (28.12.2026)
+
+Aktuelles Grafikpaket PR #23; noch keine Laufprüfung. Die alten vier Screenshot-Szenen allein sind keine Abnahme der neuen Animationsabläufe. Nach Christophs ausdrücklicher Freigabe in **einem** gebündelten Simulatorlauf mit Offline-Gastprofil prüfen:
+
+| Bereich | Erwartung |
+|---|---|
+| Unteres Display | Text innerhalb der realen Metallkonsole, kein altes Radar, kein frei schwebender Rahmen; beide Seiten bündig, keine Naht zwischen Slices, Sockel bis zum unteren Rand; Home-Geste unverdeckt. |
+| Textfälle | kurze und lange Übersetzungen, zweizeilige Punkte/Bonus-Meldung, lange Korrektur/Statusmeldung, leeres Display; kein Abschneiden, kein Überlagern des Textes durch Streben, keine unnötig stehende GUI-Fläche. |
+| Steuerung | Scout bis in beide unteren Ecken ziehen; nicht hinter Streben/Display gelangen, Sichtfeld-/Touch-Zuordnung bleibt korrekt wenn das Display wächst. |
+| Abschüsse & Wortbonus | mehrere normale sowie Elite-Gegner nacheinander abschießen, anschließend mehrere gleichzeitig durch korrekte Wortwahl räumen. Unterschiedliche Explosionen mit Flash, Expansion, Rauch und bewegten Funken beobachten. Effekte verschwinden, verdecken keine Kapsel; keine neuen Treffer, Punkte/XP unverändert. |
+| Passives Wrack | Kreuzer, Ringstation und Frachter aus beiden Richtungen im Hintergrund erkennen (Zeitmarken oder normale Partie); deutlich kalt und zerstört, kein Leuchteffekt/Target-HUD, Schüsse/Kollisionen haben keine Auswirkung. Boss als einziges intaktes Großschiff klar unterscheidbar. |
+| Boss | bestehende Schild-/Quiz-/Rumpf- und Zerstörungsanimation unverändert; normales Spiel setzt nach dem Boss fort. |
+| Langstrecke | fortlaufende 3:50-Kulisse mit 12 Kacheln; kein Sprung, keine statische Bildumschaltung, keine sichtbare Objekt-Teleportation. |
+
+Ausgangsbild war Christophs Gerät: Rückmeldung schwebte oberhalb des Radars; neue Screenshots erst nach Freigabe. Bei der späteren TestFlight-Installation auf echtem Gerät nochmals Home-Inset und Textpassung prüfen. Kein Upload ohne separate Freigabe; Gemini ist für Upload zuständig.
+
 ## Historische Referenz und spätere Engine-Abnahme
 
 Die folgenden V3-Szenarien halten frühere Spielregeln und geplante Engine-Prüfungen fest. Die aktuelle Demo folgt dem [aktuellen Spielkonzept](SPIELKONZEPT.md#aktuelle-html-demo). Die historischen Prüfnachweise liegen im [Demo-Archiv](../reference/archive/README.md).

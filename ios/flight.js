@@ -9,8 +9,17 @@ window.iphoneFlight = {
     'flight-exhaust-orange': 'assets/cockpit/exhaust-orange.png',
     'flight-exhaust-cyan': 'assets/cockpit/exhaust-cyan.png',
     'flight-capital': 'assets/cockpit/capital.webp',
-    'flight-station': 'assets/cockpit/station.webp',
-    'flight-explorer': 'assets/cockpit/explorer.webp',
+    // Living capital ship is reserved for the boss. Scenery uses separate cold wrecks.
+    'wreck-cruiser': 'assets/cockpit/wrecks/cruiser.webp',
+    'wreck-ring': 'assets/cockpit/wrecks/ring.webp',
+    'wreck-freighter': 'assets/cockpit/wrecks/freighter.webp',
+    'wreck-fragments': 'assets/cockpit/wrecks/fragments.webp',
+    'enemy-fireball': 'assets/cockpit/enemy-effects/fireball.webp',
+    'enemy-shrapnel': 'assets/cockpit/enemy-effects/shrapnel.webp',
+    'enemy-plasma': 'assets/cockpit/enemy-effects/plasma.webp',
+    'enemy-secondary': 'assets/cockpit/enemy-effects/secondary.webp',
+    'enemy-ring': 'assets/cockpit/enemy-effects/ring.webp',
+    'enemy-smoke': 'assets/cockpit/enemy-effects/smoke.webp',
     'flight-wreckage': 'assets/cockpit/wreckage.webp',
     'sky-02': 'assets/cockpit/long-sky/02.webp',
     'sky-03': 'assets/cockpit/long-sky/03.webp',
@@ -103,47 +112,122 @@ window.iphoneFlight = {
     }
   },
 
-  // Decorative props only: no collision bodies, no obstruction of gameplay.
-  // Large slow ships pass on alternating edges; loose wreckage is faster.
-  // Each object is recycled only beyond the visible screen and mirrored on
-  // alternate cycles, so the flight has no full-screen cuts or obvious loop.
+  // Cold, visibly broken silhouettes only. Not targets: no collision bodies,
+  // threat marks, weapon glow, engine flames, HUD, or movement towards the player.
   createScenery(scene, width) {
     const entries = [
-      ['capital', 'flight-capital', 2, .14, .59, 52, .78, -2],
-      ['station', 'flight-station', 25, .88, .66, 35, .72, -2],
-      ['explorer', 'flight-explorer', 59, .15, .55, 48, .82, -2],
-      ['wreckage-a', 'flight-wreckage', 16, .91, .27, 85, .72, -1.7],
-      ['wreckage-b', 'flight-wreckage', 45, .08, .23, 91, .68, -1.7],
-      ['wreckage-c', 'flight-wreckage', 83, .87, .43, 74, .82, -1.7],
-      ['wreckage-d', 'flight-wreckage', 95, .09, .20, 92, .68, -1.7]
+      ['cruiser', 'wreck-cruiser', 2, .15, .55, 39, .76, -2, -.09],
+      ['ring', 'wreck-ring', 25, .86, .59, 31, .70, -2, .08],
+      ['freighter', 'wreck-freighter', 59, .16, .52, 36, .76, -2, -.14],
+      ['wreckage-a', 'wreck-fragments', 16, .88, .22, 75, .73, -1.7, .27],
+      ['wreckage-b', 'wreck-fragments', 45, .11, .19, 83, .67, -1.7, -.34],
+      ['wreckage-c', 'wreck-fragments', 83, .88, .31, 66, .72, -1.7, -.22],
+      ['wreckage-d', 'wreck-fragments', 95, .09, .18, 87, .68, -1.7, .36]
     ];
-    return entries.map(([id, key, arrival, lane, size, speed, opacity, depth]) => {
+    return entries.map(([id, key, arrival, lane, size, speed, opacity, depth, spin]) => {
       const object = scene.add.image(0, 0, key).setDepth(depth).setAlpha(opacity);
       const w = width * size, h = w * object.height / object.width;
+      const extent = Math.hypot(w,h)/2+4; // rotation cannot reveal an early respawn
       object.setDisplaySize(w, h).setVisible(false);
-      return { id, object, x: width * lane, arrival, speed, extent: h / 2 + 3 };
+      return { id, object, x: width * lane, arrival, speed, extent, spin };
     });
   },
 
   moveScenery(objects, clock, top, height, width) {
-    const period = this.sceneryPeriod;
-    for (const { object, x, arrival, speed, extent } of objects) {
+    for (const { object, x, arrival, speed, extent, spin } of objects) {
+      // Even at an unusually tall aspect ratio, fully leave the screen before recycling.
+      const period = Math.max(this.sceneryPeriod,(height+2*extent)/speed+2);
       const cycle = Math.floor((clock - arrival) / period);
       const age = clock - arrival - cycle * period;
       const y = age * speed - extent;
       const mirrored = Math.abs(cycle) % 2 === 1;
+      const sign = mirrored ? -1 : 1;
       object.setFlipX(mirrored)
+        .setRotation(sign*(spin*age*.19 + .18*Math.sin(age*.22)))
         .setVisible(y < height + extent)
         .setPosition(mirrored ? width - x : x, y - top);
     }
   },
 
+  // The boss' high-quality impact/explosion/smoke textures also appear on
+  // normal enemies, combined with new burst textures. VFX only: no hitboxes.
+  explosionLimit: 12,
+
+  makeExplosion(x,y,size) {
+    const random = () => Math.random();
+    const choose = list => list[Math.floor(random()*list.length)];
+    const main = choose(['boss-explosion','enemy-fireball','enemy-shrapnel','enemy-plasma','enemy-secondary']);
+    const second = choose(['enemy-fireball','enemy-shrapnel','enemy-secondary','boss-explosion'].filter(k=>k!==main));
+    const time = .65+random()*.38;
+    return {
+      x,y,size:Math.max(28,size)*(.92+random()*.22),time,duration:time,main,second,
+      smoke:choose(['enemy-smoke','boss-smoke']),angle:random()*Math.PI*2,
+      side:random()<.5?-1:1,delay:.13+random()*.14,ring:random()<.74,
+      sparks:Array.from({length:6+Math.floor(random()*5)},()=>({
+        a:random()*Math.PI*2,speed:30+random()*84,life:.34+random()*.38,
+        heat:random()<.35,weight:.7+random()*1.25
+      }))
+    };
+  },
+
+  createExplosionView(scene) {
+    const sprite=(key,depth)=>scene.add.image(0,0,key).setDepth(depth).setVisible(false);
+    return {
+      sparks:scene.add.graphics().setDepth(2.55),
+      pool:Array.from({length:this.explosionLimit},()=>({
+        smoke:sprite('boss-smoke',1.45), ring:sprite('enemy-ring',1.55),
+        main:sprite('boss-explosion',2.12), second:sprite('enemy-secondary',2.13),
+        flash:sprite('boss-impact',2.14)
+      }))
+    };
+  },
+
+  drawExplosions(view,explosions) {
+    const g=view.sparks;
+    g.clear();
+    const clamp=n=>Math.max(0,Math.min(1,n));
+    const show=(sprite,key,x,y,size,alpha,rotation)=>{
+      if(alpha<=0)return;
+      if(sprite.texture.key!==key)sprite.setTexture(key);
+      sprite.setPosition(x,y).setDisplaySize(size,size).setAlpha(clamp(alpha))
+        .setRotation(rotation).setVisible(true);
+    };
+    view.pool.forEach((v,i)=>{
+      Object.values(v).forEach(s=>s.setVisible(false));
+      const e=explosions[i];
+      if(!e)return;
+      const {x,y,size,angle,side}=e;
+      const age=e.duration-e.time, p=clamp(age/e.duration);
+      // Fast white impact, then two volumes of hot expanding gas, a thin
+      // optional shock front, slower smoke and independently moving fragments.
+      const hot=1-Math.pow(p,.84);
+      show(v.main,e.main,x,y,size*(.58+1.24*p),Math.min(1,.48+age*18)*hot,angle+side*p*.4);
+      const sub=clamp((age-e.delay)/(e.duration-e.delay));
+      if(age>=e.delay)show(v.second,e.second,x+side*size*.18,y-size*.10,
+        size*(.36+.84*sub),Math.min(1,sub*9+.15)*(1-sub)*.84,-angle+sub*.7);
+      if(age<.15)show(v.flash,'boss-impact',x,y,size*(.55+age*2.7),1-age/.15,angle);
+      if(e.ring&&p<.65)show(v.ring,'enemy-ring',x,y,size*(.52+p*2.1),(1-p/.65)*.64,angle*.5);
+      if(p>.12)show(v.smoke,e.smoke,x+side*p*size*.22,y-p*size*.28,
+        size*(.62+1.15*p),Math.min(1,(p-.12)*5)*(1-p)*.70,angle*.5+side*p);
+      for(const s of e.sparks){
+        if(age>=s.life)continue;
+        const t=age/s.life,alpha=(1-t)*.85;
+        const dx=Math.cos(s.a),dy=Math.sin(s.a),r=s.speed*age*(1-.28*t);
+        const px=x+dx*r,py=y+dy*r,tail=3+6*(1-t)*s.weight;
+        g.lineStyle(s.weight,s.heat?0xffba57:0xffe6bf,alpha)
+          .beginPath().moveTo(px-dx*tail,py-dy*tail).lineTo(px,py).strokePath();
+        g.fillStyle(s.heat?0xff9b35:0x929da5,alpha)
+          .fillRect(px-s.weight/2,py-s.weight/2,s.weight,s.weight);
+      }
+    });
+  },
+
   // Match the lower diagonal struts in cockpit.css. Keep the whole player
   // sprite inside the visible windshield even in the bottom corners.
   sideInset(y, halfHeight, width, height) {
-    const supportHeight = width * (26.87 - 16.2) / 100;
+    const supportHeight = width * .145;
     const depth = Math.max(0, Math.min(1, (y + halfHeight - (height - supportHeight)) / supportHeight));
-    return width * .15 * depth;
+    return width * .155 * depth;
   },
 
   // A full-screen camera looks through the cockpit. Gameplay coordinates start

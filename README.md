@@ -23,7 +23,7 @@ Cloudflare Workers Builds baut aus diesem Repo (`wrangler.jsonc`, `scripts/build
 
 ## Status
 
-**Arbeitsstand (27.12.2026):** V26 als Web-Entwurf in [PR #22](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/pull/22); iOS-Aufbau und Simulator in [PR #23](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/pull/23) darauf. TestFlight bleibt 1.0 (3.1). Die zuletzt vorbereitete Screenshot-Routine ist noch ungeprüft. [Aktuelle Übergabe](docs/UEBERGABE.md) · [iOS-Details](ios/README.md).
+**Arbeitsstand (28.12.2026):** main/Live zuletzt dokumentiert V25; Web-V26 in [PR #22](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/pull/22), iOS in [PR #23](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/pull/23). Aktuelles iOS-Paket: bündige integrierte Displaykonsole, animierte variable Gegner-Explosionen, passive Großwracks. Noch nicht abgenommen; Gemini übernimmt den nächsten TestFlight-Upload. Christoph meldet bereits einen zwischenzeitlichen Upload von Gemini, genaue Buildnummer hier nicht bestätigt. [Aktuelle Übergabe](docs/UEBERGABE.md) · [iOS-Details](ios/README.md).
 
 Demo_V25 läuft mit Phaser 4. Der Endlosflug wechselt zwischen Sternorbit und Trümmerfeld. Eine falsche Wortkapsel führt zur kurzen Multiple-Choice-Korrektur. Der Funk ist zurückgestellt.
 

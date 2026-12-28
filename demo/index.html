@@ -959,7 +959,13 @@
         particles.push({x,y,vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed,color,life:.45});
       }
     }
-    function explode(x,y){
+    function explode(x,y,size=38){
+      if(flight){
+        // Keep the explosion fully separate from enemy collision/scoring.
+        if(explosions.length>=flight.explosionLimit)explosions.shift();
+        explosions.push(flight.makeExplosion(x,y,size));
+        return;
+      }
       burst(x,y,'#b4e987',12);
       burst(x,y,'#ffb25d',8);
       explosions.push({x,y,time:.36});
@@ -988,7 +994,7 @@
         if(!roundSignedIn){xp+=10;roundXp+=10}
         correct++;
         burst(x,y,'#73f8cc');
-        for(const enemy of enemies)explode(enemy.x,enemy.y);
+        for(const enemy of enemies)explode(enemy.x,enemy.y,ENEMY_GROUPS[enemy.group].size);
         shockwave={x,y,time:WAVE_TIME};
         coreFlight={x,y,age:0,width};
         const choices=[];
@@ -1218,7 +1224,7 @@
           continue;
         }
         const target=enemies.find(enemy=>!enemy.dead&&Math.abs(shot.x-enemy.x)<ENEMY_GROUPS[enemy.group].hitX&&oldY>=enemy.y-ENEMY_GROUPS[enemy.group].hitY&&shot.y<=enemy.y+ENEMY_GROUPS[enemy.group].hitY);
-        if(target){target.dead=true;shot.dead=true;score+=25;explode(target.x,target.y)}
+        if(target){target.dead=true;shot.dead=true;score+=25;explode(target.x,target.y,ENEMY_GROUPS[target.group].size)}
       }
       shots=shots.filter(shot=>!shot.dead&&shot.y>-10);
       enemies=enemies.filter(enemy=>!enemy.dead&&enemy.y<H+35);
@@ -1317,7 +1323,8 @@
       const hull=add.image(0,0,PLAYER_SHIPS[playerShip].sprite),damage=add.graphics();
       const player=add.container(ship.x,ship.y,[flames,...exhaust,...cannons,hull,damage]).setDepth(5);
       const bossView=bossSystem?bossSystem.createView(scene):null;
-      return {orbit,sky,debris,secondField,scenery,back,mid,fx,word,label,frame,dock,ring,core,opening,flames,exhaust,cannons,hull,damage,player,bossView,enemies:[],shotSprites:[]};
+      const explosionView=flight?.createExplosionView(scene);
+      return {explosionView,orbit,sky,debris,secondField,scenery,back,mid,fx,word,label,frame,dock,ring,core,opening,flames,exhaust,cannons,hull,damage,player,bossView,enemies:[],shotSprites:[]};
     }
     function drawPlayer(){
       const hull=PLAYER_SHIPS[playerShip],{flames,cannons,damage,player}=view;
@@ -1372,7 +1379,6 @@
       if(flight){
         flight.moveSky(sky,clock,screenTop,screenHeight,W);
         flight.moveScenery(scenery,clock,screenTop,screenHeight,W);
-        if(boss)for(const prop of scenery)if(prop.id==='capital')prop.object.setVisible(false);
       }else{
         const phase=clock%(2*SEGMENT_TIME);
         // Die Überblendung liegt mittig auf der Grenze zwischen zwei Abschnitten.
@@ -1476,7 +1482,8 @@
           fx.lineStyle(width,value,alpha*(1-progress)*.9).strokeCircle(shockwave.x,shockwave.y,radius);
         }
       }
-      for(const explosion of explosions){
+      if(flight)flight.drawExplosions(view.explosionView,explosions);
+      else for(const explosion of explosions){
         const p=1-explosion.time/.36;
         fx.fillStyle(p<.28?0xfff5ce:0xf4a052,(1-p)*.85).fillCircle(explosion.x,explosion.y,4+p*15);
       }

@@ -4,6 +4,21 @@ Diese Bibliothek sammelt eigene Grafiken für **WORD INVADERS – Battle for Eng
 
 ## Demo_V26
 
+### 28.12.2026 – Integrierte Konsole, Gegner-VFX und Wracks (iOS)
+Eigene generierte Originalmotive; Alpha-WebP, passend zur vorhandenen Cyan-/Metallästhetik. Die neue Konsole ist eine zusammenhängende Bildkomposition mit drei horizontalen Slices. Keine eingebrannten Wörter, Punkte oder Werte. Das alte Radar-PNG und die alten intakten Hintergrundschiffe bleiben als historische Referenzen, werden im neuen iOS-Lauf nicht gezeichnet.
+
+| Grafik | Maße | Zweck |
+|---|---|---|
+| [console-top.webp](ios/Artwork/console-top.webp) | 1500 × 370 | Seitliche Streben und obere abgeschrägte Displayeinfassung |
+| [console-glass.webp](ios/Artwork/console-glass.webp) | 1500 × 55 | Gerade Glaszone inkl. Metallseiten; dynamisch in der Höhe anpassbar |
+| [console-base.webp](ios/Artwork/console-base.webp) | 1500 × 75 | Untere Displayeinfassung und bündiger Metallsockel |
+| [enemy-effects](ios/Artwork/enemy-effects/) | 6 × 384 × 384 | Feuerball, Splitterexplosion, Plasma, Sekundärblitz, Schockring und Rauch |
+| [wrecks](ios/Artwork/wrecks/) | 4 × 550 × 543 | Zerbrochener Kreuzer, zerstörte Ringstation, aufgerissener Frachter, lose Rumpftrümmer |
+
+Die CSS-Slices werden lokal als Bilddateien eingebunden ([cockpit.css](ios/cockpit.css)). [flight.js](ios/flight.js) lädt und animiert die Effekt-/Wrack-Texturen inklusive vorhandener Boss-Assets; [package-game.mjs](ios/package-game.mjs) bindet sie automatisch mit Alpha in die WKWebView ein (CSS-Slices nicht als Daten-URL doppeln). Weder die bestehende Boss-Grafik noch die Langstreckenbilder wurden ersetzt. Gestaltung im Simulator noch nicht abgenommen.
+
+### Bisherige Grafikpakete (historisch)
+
 **28.12.2026 · App-Icon / Name / Einstieg:** Christoph hat Variante 2 (mittlerer Entwurf) gewählt: rot-weißer Sternjäger, mehrschichtiger cyanfarbener Ring, orangefarbener Antrieb. Unverändertes Motiv aus dem Vergleichsbild ausgeschnitten und als RGB-PNG auf 1024 × 1024 px skaliert; keine eingemalte Eckmaske. Nativer Anzeigename `WORD INVADERS`, vollständiger Titel `WORD INVADERS – Battle for English` im Cockpit. Kurzer iOS-Flughinweis während Profil-/Schiffsauswahl: Steuerung und Auto-Feuer, Wortbonus/Korrektur sowie Boss-Schildcode; auf Pause ausgeblendet. Web-Ansicht und Spielregeln unverändert. Kein Simulatorlauf, Build oder TestFlight-Upload in diesem Auftrag. App Store Connect separat: Name `WORD INVADERS`, Untertitel `Battle for English` gewünscht; externer Status separat bestätigen. [App-Icon](ios/App/Assets.xcassets/AppIcon.appiconset/AppIcon.png).
 
 **Boss-Grafiken (28.12.2026):** Vorhandenes [capital.webp](ios/Artwork/capital.webp) 550 × 550 px mit Alpha; sechs neue freigestellte [Effekt-WebPs](ios/Artwork/boss-effects/) je 384 × 384 px: [Schild](ios/Artwork/boss-effects/shield.webp), [Schildrisse](ios/Artwork/boss-effects/shield-cracked.webp), [Treffer](ios/Artwork/boss-effects/impact.webp), [Feuer](ios/Artwork/boss-effects/fire.webp), [Rauch](ios/Artwork/boss-effects/smoke.webp), [Explosion](ios/Artwork/boss-effects/explosion.webp). Originalentwürfe, transparente Grafikebenen, Laufzeit-Animationen und vorhandene Wrackteile für Zerstörung in [ios/boss.js](ios/boss.js). Noch ungeprüft.

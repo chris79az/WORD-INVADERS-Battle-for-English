@@ -223,74 +223,75 @@ html.iphone body { padding: 0; overflow: hidden; }
   white-space: nowrap;
 }
 
-/* Radar and message screen form a single lower cockpit assembly. Keep the
-   original artwork at the bottom, reserving only the height the display needs. */
+/* One physical message instrument, not a floating HUD. Horizontal slices
+   share the same scale: only the straight glass section changes height.
+   The struts project into the windshield without reserving that space. */
 .iphone #wi3 .console {
-  --radar-height: max(16.2cqw,var(--bottom));
+  --frame-cap: 14.5cqw;
+  --frame-top: 25.42cqw;
+  --frame-base: 5.12cqw;
+  --deck-safe: max(0px,calc(var(--bottom) - var(--frame-base)));
   z-index: 4;
   position: relative;
   display: flex;
+  flex: none;
   flex-direction: column;
   align-items: center;
+  width: 100%;
   height: auto;
-  padding-bottom: var(--radar-height);
+  padding: calc(var(--frame-top) - var(--frame-cap)) 0 calc(var(--frame-base) + var(--deck-safe));
   aspect-ratio: auto;
-  background: none;
+  /* Continue the dark metal base beneath the Home indicator. */
+  background: linear-gradient(180deg,#1d2022 0%,#111619 35%,#101418 100%) center bottom / 100% var(--deck-safe) no-repeat;
   isolation: isolate;
-  pointer-events: auto;
+  pointer-events: none;
 }
-.iphone #wi3 .console::before {
+.iphone #wi3 .console::before,
+.iphone #wi3 .console::after {
   content: "";
   position: absolute;
-  /* Slight overscan covers the PNG's alpha margins without reserving more field. */
-  inset: auto -1% -1.5cqw;
-  height: 27.4cqw;
-  background: url("assets/cockpit/radar-frame.png") center bottom / 100% 100% no-repeat;
+  /* Same slight overscan as the glass slice: no pale/transparent edge gaps. */
+  left: -1.5%;
+  width: 103%;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
   z-index: -1;
   pointer-events: none;
 }
+.iphone #wi3 .console::before {
+  top: calc(-1 * var(--frame-cap));
+  height: calc(var(--frame-top) + .5px);
+  background-image: url("assets/cockpit/console-top.webp");
+}
+.iphone #wi3 .console::after {
+  bottom: var(--deck-safe);
+  height: calc(var(--frame-base) + .5px);
+  background-image: url("assets/cockpit/console-base.webp");
+}
 .iphone #wi3 .feedback {
-  /* Permanent instrument, not a notification floating over the windshield.
-     The metal bezel joins the upper lip of the original radar artwork. */
+  /* Text sits entirely inside the blank glass. Only this straight section
+     grows for long feedback; neither the chamfer nor struts are distorted. */
   position: relative;
   inset: auto;
-  width: min(79%,520px);
-  min-height: max(56px,13.5cqw);
-  margin-bottom: -2px;
-  padding: 6px 16px 8px;
+  width: 103%;
+  min-height: max(40px,10.5cqw);
+  margin: 0;
+  padding: 3px 17.4%;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: stretch;
   gap: 2px;
-  isolation: isolate;
   border-radius: 0;
-  clip-path: polygon(12px 0,calc(100% - 12px) 0,100% 12px,100% calc(100% - 12px),calc(100% - 12px) 100%,12px 100%,0 calc(100% - 12px),0 12px);
-  background: linear-gradient(160deg,#9aa9b0 0%,#26323a 20%,#495c68 47%,#16242e 74%,#6e8994 100%);
+  background: url("assets/cockpit/console-glass.webp") center / 100% 100% no-repeat;
   color: #bdebf1;
   font-size: clamp(12px,3.55cqw,17px);
-  line-height: 1.18;
+  line-height: 1.16;
   font-weight: 600;
   text-shadow: 0 1px 4px #000;
   white-space: normal;
   overflow-wrap: anywhere;
   pointer-events: none;
-}
-.iphone #wi3 .feedback::before {
-  content: "";
-  position: absolute;
-  inset: 3px;
-  z-index: -1;
-  clip-path: inherit;
-  background: linear-gradient(105deg,#469ea9,#122a35 17%,#112735 83%,#4bb7bf);
-}
-.iphone #wi3 .feedback::after {
-  content: "";
-  position: absolute;
-  inset: 5px;
-  z-index: -1;
-  clip-path: inherit;
-  background: linear-gradient(170deg,#102b38,#07121c 75%);
 }
 .iphone #wi3 .feedback span {
   display: block;

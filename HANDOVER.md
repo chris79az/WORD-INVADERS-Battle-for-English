@@ -32,3 +32,9 @@
 - **Do-Not-Touch für Codex:** `codemagic.yaml`, `ios/submit-testflight.txt`, `.github/workflows/ios-*.yml` (iOS/TestFlight nur `antigravity-googlemail`).
 - **Apple-Zertifikate:** Keine neuen Distribution-Zertifikate auf Codemagic erzeugen (`word_invaders_distribution` wiederverwenden).
 - **Branch-Warnung:** `demo/index.html` auf `codex/ios-testflight` nicht blind mit `main` überschreiben.
+
+## Übergabe claude-gmail (2026-12-28T22:30+01:00)
+- **Aktiv durch:** niemand
+- **Erledigt:** XCTest-Zeitmarke im iOS-Stand korrigiert (PR #23, `codex/ios-testflight`); freigegebener Simulator-Check bestanden. Build und Upload liegen jetzt bei `antigravity-googlemail`.
+- **Offen:** keine eigene Aufgabe.
+- **Zuletzt getestet:** der genannte Simulator-Check (Stand aus früherem Chat, heute nicht erneut geprüft).

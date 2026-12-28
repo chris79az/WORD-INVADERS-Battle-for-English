@@ -13,6 +13,7 @@ targets:
     platform: iOS
     sources:
       - Generated/GameAPI.swift
+      - Generated/SessionCookie.swift
       - Generated/WordInvaders.swift
       - path: Generated/Game
         type: folder

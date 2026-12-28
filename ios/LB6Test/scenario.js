@@ -35,15 +35,10 @@ async function run() {
     const id = localStorage.getItem('test-id');
     check(saved(id).length === 2, 'restart');
     const response = await api('session');
-    if (response.status === 401) {
-      // The game requires a fresh login when the session is unavailable.
-      await login('Alpha');
-    } else {
-      check(response.ok, 'session HTTP ' + response.status);
-      const snapshot = await response.json();
-      check(validSnapshot(snapshot), 'restored snapshot');
-      setProfile(snapshot);
-    }
+    check(response.ok, 'restart HTTP ' + response.status);
+    const snapshot = await response.json();
+    check(validSnapshot(snapshot), 'restored snapshot');
+    setProfile(snapshot);
     check(profile.id === id && profile.xp === 0, 'restored session');
     check(pendingAnswers.length === 2, 'restore queue');
     await login('Beta');
@@ -58,6 +53,8 @@ async function run() {
     queue('compass');
     await flushAnswers();
     check(profile.generation === 1 && xp === 0 && !saved(id).length, 'reset');
+    check((await api('session', 'DELETE')).status === 204, 'logout');
+    check((await api('session')).status === 401, 'session still active');
   } else throw Error('invalid phase');
   clearTimeout(syncTimer);
   el('status').textContent = 'PASS-' + stage;

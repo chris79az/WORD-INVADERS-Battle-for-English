@@ -15,10 +15,20 @@ function replace(source, anchor, text) {
 const dir = 'ios/LB6Test/Generated';
 mkdirSync(dir + '/Game', {recursive:true});
 // Build a separate simulator app. Release sources and assets are untouched.
+writeFileSync(dir + '/SessionCookie.swift', read('ios/App/SessionCookie.swift'));
 const api = replace(read('ios/App/GameAPI.swift'),
   'https://word-invaders-battle-for-english.sjczg55sg8.workers.dev', 'http://127.0.0.1:18761');
 writeFileSync(dir + '/GameAPI.swift', replace(api, 'request.httpMethod = method', `request.httpMethod = method
         request.setValue(ProcessInfo.processInfo.environment["LB6_PHASE"], forHTTPHeaderField: "X-LB6-Phase")`));
+const generated = replace(read(dir + '/GameAPI.swift'), 'private lazy var store', 'private var firstRead = true\n    private lazy var store');
+writeFileSync(dir + '/GameAPI.swift', replace(generated, 'sent = try credentials.read()', `sent = try credentials.read()
+            let initialRead = firstRead
+            firstRead = false
+            if initialRead && sent == nil && method == "GET" && path == "/api/session" &&
+                ProcessInfo.processInfo.environment["LB6_PHASE"] == "restart" {
+                replyHandler(nil, "Missing keychain session")
+                return
+            }`));
 const app = read('ios/App/WordInvaders.swift');
 writeFileSync(dir + '/WordInvaders.swift', replace(app, 'source: GameAPI.script,',
   `source: GameAPI.script + "\\nwindow.phase = '" + (ProcessInfo.processInfo.environment["LB6_PHASE"] ?? "") + "';",`));

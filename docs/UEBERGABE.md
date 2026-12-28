@@ -114,3 +114,9 @@ Der HTTP-Testserver entfernte Secure und behielt den Präfix __Host- bei. Das ka
 - [1aa0006](https://codemagic.io/app/6b32160716e04cddb5bddb7c/build/6b3232d42ec2fb6a1d4679e0) nutzte Xcode 26.5, iOS 26.5 und iPhone 17 Pro. Anmeldung und Offline-Phase bestanden. Zwei gespeicherte Antworten waren nach Neustart vorhanden. Der lokale HTTP-Sitzungsabruf erhielt ohne Cookie HTTP 401. Die native Prüfung endete vor dem Abgleich. Der Befund betrifft das lokale Test-Cookie.
 
 Der Test meldet Alpha bei HTTP 401 neu an und prüft Profil-ID und Warteschlange erneut. Beide Phasen bestanden lokal mit simuliertem Cookie-Verlust. Native Wiederholung offen. Die drei freigegebenen Versuche sind ausgeschöpft. Kein TestFlight.
+
+### Native Sitzung nach App-Neustart
+
+Der dritte Lauf belegt die fehlende Cookie-Übertragung beim lokalen HTTP-Test. Das Protokoll kann die Ursache innerhalb von URLSession und den Zustand der produktiven HTTPS-Verbindung nicht bestimmen. Der native Änderungsvorschlag e3d5722 liegt getrennt von PR #23 unter codex/lb6-native-session. Die App speichert ausschließlich das validierte Sitzungs-Cookie mit Ablaufzeit im gerätegebundenen Schlüsselbund. URLSession verwendet keine automatische Cookie-Verwaltung. Der native Code sendet das Cookie an den festen API-Ursprung und entfernt die passende Sitzung bei Abmeldung, Ablauf oder HTTP 401. Die PIN bleibt ungespeichert.
+
+Der Simulatorzweig enthält dieselbe Änderung. Der lokale Testserver reicht das originale Set-Cookie unverändert durch. Der erste Abruf nach Neustart muss ohne erneute Anmeldung gelingen. Fehlender Schlüsselbundeintrag und HTTP 401 werden separat ausgewiesen. Nach dem Abgleich prüft der Test die Abmeldung und einen weiteren Abruf ohne Cookie. Die Generierung und JavaScript-Syntaxprüfung liefen erfolgreich. Swift-Kompilierung, iOS-Schlüsselbund und native Abnahme stehen aus. Keine zusätzlichen Simulatorläufe.

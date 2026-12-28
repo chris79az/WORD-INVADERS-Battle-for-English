@@ -43,16 +43,16 @@ async function parent(path, data) {
 const a = await parent('profiles', {name:'Alpha', pin:'0071'});
 const b = await parent('profiles', {name:'Beta', pin:'0071'});
 const ledger = async () => (await db.prepare('SELECT player,ok FROM answers ORDER BY n').all()).results;
-let sync = 0, offlineRead = false, reset = false;
+let sync = 0, offlineRead = false, reset = false, loggedOut = false;
 const origin = 'http://127.0.0.1:18761';
 const secureName = '__Host-word-invaders=';
-const localName = 'lb6-loopback=';
+
 const server = createServer(async (req, res) => {
   try {
     if (req.url === '/ready') return res.end('ready');
     if (req.url === '/check') {
       assert.equal(sync, 2);
-      assert.ok(offlineRead && reset);
+      assert.ok(offlineRead && reset && loggedOut);
       assert.deepEqual(await ledger(), []);
       return res.end('passed');
     }
@@ -71,7 +71,7 @@ const server = createServer(async (req, res) => {
     const body = Buffer.concat(parts);
     const headers = new Headers(req.headers);
     const received = headers.get('cookie') ?? '';
-    if (received.includes(localName)) headers.set('cookie', received.replace(localName, secureName));
+
     const reply = await game.fetch(new Request(origin + req.url, {
       method: req.method, headers, body: body.length ? body : undefined
     }), { LEARNING_BACKEND: upstream });
@@ -89,14 +89,19 @@ const server = createServer(async (req, res) => {
       if (session.id === b.id) assert.equal(session.xp, 0);
     }
     const cookie = reply.headers.get('set-cookie');
-    // __Host- requires HTTPS and Secure. Use an HTTP-only alias on this isolated loopback
-    // server and translate it back before the real BFF sees the request.
+    // Pass the exact cookie to the native bridge. Only the test target uses loopback.
     if (cookie) {
       assert.ok(cookie.startsWith(secureName) && cookie.includes('; Secure') && cookie.includes('; HttpOnly'));
-      res.setHeader('Set-Cookie', cookie.replace(secureName, localName).replace('; Secure',''));
+      res.setHeader('Set-Cookie', cookie);
     }
-    console.log(stage, req.method, req.url, reply.status, 'session-cookie:', received.includes(localName));
-
+    const hasCookie = received.includes(secureName);
+    console.log(stage, req.method, req.url, reply.status, 'session-cookie:', hasCookie);
+    if (stage === 'restart' && req.url === '/api/session' && req.method === 'GET' && reset) {
+      if (reply.status === 401) {
+        assert.equal(hasCookie, false);
+        loggedOut = true;
+      }
+    }
     res.writeHead(reply.status);
     res.end(await reply.text());
   } catch (error) {

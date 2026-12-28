@@ -22,8 +22,7 @@ targets:
     type: bundle.ui-testing
     platform: iOS
     sources:
-      - SimulatorUITests/CaptureScreenshots.swift
-      - SimulatorUITests/SnapshotHelper.swift
+      - SimulatorUITests/CheckFlight.swift
     dependencies:
       - target: WordInvaders
     settings:

@@ -5,7 +5,7 @@ workflows:
     instance_type: mac_mini_m2
     max_build_duration: 18
     environment:
-      xcode: latest
+      xcode: "26.5"
       node: "24.24.0"
       vars:
         CI: "true"
@@ -41,6 +41,8 @@ workflows:
             if (!phone) throw Error("No available iOS simulator");
             console.log(phone.udid);
           ')
+          xcrun simctl bootstatus "$device" -b
+          xcrun simctl list devices booted
           xcodebuild test -project ios/LB6Test/LB6Simulator.xcodeproj -scheme LB6Simulator \
             -destination "platform=iOS Simulator,id=$device" -parallel-testing-enabled NO \
             -resultBundlePath "$CM_BUILD_DIR/results/LB6.xcresult" \

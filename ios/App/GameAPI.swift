@@ -60,7 +60,7 @@ final class GameAPI: NSObject, WKScriptMessageHandlerWithReply, URLSessionTaskDe
         let sent: SessionCookie?
         do {
             sent = try credentials.read()
-            if let sent {
+            if let sent = sent {
                 request.setValue(sent.requestHeader, forHTTPHeaderField: "Cookie")
             }
         } catch {
@@ -75,18 +75,15 @@ final class GameAPI: NSObject, WKScriptMessageHandlerWithReply, URLSessionTaskDe
             }
             do {
                 if path == "/api/session" && method == "POST" && http.statusCode == 204 {
-                    guard let header = http.value(forHTTPHeaderField: "Set-Cookie"),
-                          let cookie = SessionCookie(header: header) else {
+                    guard let cookie = SessionCookie(response: http, url: url) else {
                         replyHandler(nil, "Invalid session")
                         return
                     }
                     try credentials.save(cookie)
-                } else if let sent, http.statusCode == 401 ||
+                } else if let sent = sent, http.statusCode == 401 ||
                             (path == "/api/session" && method == "DELETE" && http.statusCode == 204) {
                     // A late reply for an old profile must never erase a newer login.
-                    if try credentials.read()?.value == sent.value {
-                        try credentials.clear()
-                    }
+                    try credentials.clearIfMatching(sent.value)
                 }
                 replyHandler(["status": http.statusCode, "body": text], nil)
             } catch {

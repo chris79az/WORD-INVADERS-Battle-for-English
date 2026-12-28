@@ -18,7 +18,11 @@ mkdirSync(dir + '/Game', {recursive:true});
 writeFileSync(dir + '/SessionCookie.swift', read('ios/App/SessionCookie.swift'));
 const api = replace(read('ios/App/GameAPI.swift'),
   'https://word-invaders-battle-for-english.sjczg55sg8.workers.dev', 'http://127.0.0.1:18761');
-writeFileSync(dir + '/GameAPI.swift', replace(api, 'request.httpMethod = method', `request.httpMethod = method
+// The transport is loopback-only; parse the unmodified Secure cookie in
+// its real HTTPS origin context, not as though production used HTTP.
+const parsedAPI = replace(api, 'SessionCookie(response: http, url: url)',
+  'SessionCookie(response: http, url: URL(string: "https://127.0.0.1:18761")!)');
+writeFileSync(dir + '/GameAPI.swift', replace(parsedAPI, 'request.httpMethod = method', `request.httpMethod = method
         request.setValue(ProcessInfo.processInfo.environment["LB6_PHASE"], forHTTPHeaderField: "X-LB6-Phase")`));
 const generated = replace(read(dir + '/GameAPI.swift'), 'private lazy var store', 'private var firstRead = true\n    private lazy var store');
 writeFileSync(dir + '/GameAPI.swift', replace(generated, 'sent = try credentials.read()', `sent = try credentials.read()

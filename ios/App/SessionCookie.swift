@@ -7,28 +7,38 @@ struct SessionCookie: Codable {
     let value: String
     let expires: Date
 
-    init?(header: String, now: Date = Date()) {
-        let fields = header.split(separator: ";").map { $0.trimmingCharacters(in: .whitespaces) }
-        let prefix = Self.name + "="
-        guard let first = fields.first, first.hasPrefix(prefix) else { return nil }
-        let token = String(first.dropFirst(prefix.count))
-        guard token.utf8.count == 64,
-              token.utf8.allSatisfy({ (48...57).contains($0) || (97...102).contains($0) }),
-              fields.contains("Path=/"), fields.contains("Secure"), fields.contains("HttpOnly"),
-              fields.contains("SameSite=Strict"),
-              !fields.contains(where: { $0.lowercased().hasPrefix("domain=") }),
-              let age = fields.first(where: { $0.hasPrefix("Max-Age=") }),
-              let seconds = Int(age.dropFirst("Max-Age=".count)),
-              (1...30 * 24 * 60 * 60).contains(seconds) else { return nil }
-        value = token
-        expires = now.addingTimeInterval(TimeInterval(seconds))
+    init?(response: HTTPURLResponse, url: URL, now: Date = Date()) {
+        var headers: [String: String] = [:]
+        for (key, val) in response.allHeaderFields {
+            if let k = key as? String, let v = val as? String {
+                headers[k] = v
+            }
+        }
+        let cookies = HTTPCookie.cookies(withResponseHeaderFields: headers, for: url)
+        guard let cookie = cookies.first(where: { $0.name == Self.name }),
+              cookie.value.utf8.count == 64,
+              cookie.value.utf8.allSatisfy({ (48...57).contains($0) || (97...102).contains($0) }),
+              cookie.path == "/",
+              cookie.isSecure,
+              cookie.isHTTPOnly,
+              cookie.sameSitePolicy == .sameSiteStrict,
+              let host = url.host?.lowercased(),
+              cookie.domain.lowercased() == host,
+              let expiry = cookie.expiresDate,
+              expiry > now,
+              expiry <= now.addingTimeInterval(30 * 24 * 60 * 60 + 60) else {
+            return nil
+        }
+        value = cookie.value
+        expires = expiry
     }
 
     var requestHeader: String { Self.name + "=" + value }
 }
 
-struct SessionStore {
+final class SessionStore {
     private let query: [String: Any]
+    private let queue = DispatchQueue(label: "de.obenauer.WordInvaders.sessionStore")
     enum Failure: Error { case keychain }
 
     init(origin: String) {
@@ -37,9 +47,43 @@ struct SessionStore {
             kSecAttrService as String: "de.obenauer.WordInvaders.session",
             kSecAttrAccount as String: origin
         ]
+        clearAfterReinstallIfNeeded()
     }
 
     func read() throws -> SessionCookie? {
+        try queue.sync { try readLocked() }
+    }
+
+    func save(_ cookie: SessionCookie) throws {
+        try queue.sync { try saveLocked(cookie) }
+    }
+
+    func clear() throws {
+        try queue.sync { try clearLocked() }
+    }
+
+    func clearIfMatching(_ token: String) throws {
+        try queue.sync {
+            if try readLocked()?.value == token {
+                try clearLocked()
+            }
+        }
+    }
+
+    private func clearAfterReinstallIfNeeded() {
+        queue.sync {
+            guard let dir = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first else {
+                return
+            }
+            let marker = dir.appendingPathComponent("session-store.marker")
+            guard !FileManager.default.fileExists(atPath: marker.path) else { return }
+            _ = try? clearLocked()
+            try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+            try? Data("1".utf8).write(to: marker, options: .atomic)
+        }
+    }
+
+    private func readLocked() throws -> SessionCookie? {
         var request = query
         request[kSecReturnData as String] = true
         request[kSecMatchLimit as String] = kSecMatchLimitOne
@@ -49,15 +93,18 @@ struct SessionStore {
         guard status == errSecSuccess, let bytes = item as? Data else { throw Failure.keychain }
         guard let cookie = try? JSONDecoder().decode(SessionCookie.self, from: bytes),
               cookie.expires > Date() else {
-            try clear()
+            try clearLocked()
             return nil
         }
         return cookie
     }
 
-    func save(_ cookie: SessionCookie) throws {
+    private func saveLocked(_ cookie: SessionCookie) throws {
         let bytes = try JSONEncoder().encode(cookie)
-        let changes = [kSecValueData as String: bytes]
+        let changes: [String: Any] = [
+            kSecValueData as String: bytes,
+            kSecAttrAccessible as String: kSecAttrAccessibleWhenUnlockedThisDeviceOnly
+        ]
         let status = SecItemUpdate(query as CFDictionary, changes as CFDictionary)
         if status == errSecSuccess { return }
         guard status == errSecItemNotFound else { throw Failure.keychain }
@@ -67,7 +114,7 @@ struct SessionStore {
         guard SecItemAdd(item as CFDictionary, nil) == errSecSuccess else { throw Failure.keychain }
     }
 
-    func clear() throws {
+    private func clearLocked() throws {
         let status = SecItemDelete(query as CFDictionary)
         guard status == errSecSuccess || status == errSecItemNotFound else { throw Failure.keychain }
     }

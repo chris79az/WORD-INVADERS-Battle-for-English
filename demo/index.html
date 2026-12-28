@@ -313,6 +313,10 @@
       el('login').querySelector('button').disabled=!profileReady||changingProfile;
     }
     function setProfile(value){
+      const previous=profile;
+      if(previous?.id!==value?.id||previous?.generation!==value?.generation){
+        resetCatalog(previous);
+      }
       profile=value;pendingAnswers=[];syncNotice='';
       if(value){
         rememberProfiles([...profileOptions,value.name]);
@@ -338,6 +342,7 @@
       value.words&&typeof value.words==='object'&&!Array.isArray(value.words);
     function applySnapshot(value){
       if(!validSnapshot(value)||!profile||value.id!==profile.id)throw new Error('profile mismatch');
+      if(value.generation!==profile.generation)resetCatalog(profile);
       profile={...profile,xp:value.xp,words:value.words,generation:value.generation};
       discardOtherGenerations(value.generation);
       xp=profile.xp;hud();
@@ -360,7 +365,7 @@
     async function flushAnswers(){
       if(syncing||changingProfile||!profile||!pendingAnswers.length)return;
       clearTimeout(syncTimer);syncing=true;
-      let limit=5;
+      let limit=5,refresh=false;
       try{
         if(!await verifySyncProfile())return;
         while(profile&&pendingAnswers.length){
@@ -381,6 +386,7 @@
               const old=profile.generation;
               if(!await verifySyncProfile())break;
               if(profile.generation===old)throw new Error('retry');
+              refresh=true;
               continue;
             }
             throw new Error('sync conflict');
@@ -410,7 +416,7 @@
           pendingAnswers=pendingAnswers.filter(a=>!completed.has(a.questionId));
           if(rejected)syncNotice='Antworten nicht übernommen (Reset, Katalog oder Alter).';
           else if(syncNotice==='Antworten warten auf die Verbindung.'||syncNotice==='Antworten warten auf die nächste Synchronisierung.')syncNotice='';
-          applySnapshot(result);savePending();
+          applySnapshot(result);savePending();refresh=true;
           if(state==='end')el('desc').textContent=roundResult();
           syncDelay=5000;limit=5;
         }
@@ -418,6 +424,7 @@
         syncNotice='Antworten warten auf die Verbindung.';
         retrySync();
       }finally{
+        if(refresh&&profile)await refreshCatalog();
         syncing=false;profileStatus();
         if(state==='end')el('desc').textContent=roundResult();
       }
@@ -427,7 +434,7 @@
         const response=await api('session');
         if(response.ok){
           const value=await response.json();
-          if(validSnapshot(value)){setProfile(value);void flushAnswers()}
+          if(validSnapshot(value)){setProfile(value);await refreshCatalog();void flushAnswers()}
         }
       }catch{}
     }
@@ -468,8 +475,15 @@
       if(!(await api('session','DELETE')).ok)throw new Error('logout');
       setProfile(null);
     });
-    window.addEventListener('online',()=>void flushAnswers());
-    document.addEventListener('visibilitychange',()=>{if(!document.hidden)void flushAnswers()});
+    async function reconnect(){
+      if(syncing||changingProfile)return;
+      if(!profile){await restoreProfile();return}
+      try{
+        if(await verifySyncProfile()){await refreshCatalog();void flushAnswers()}
+      }catch{void flushAnswers()}
+    }
+    window.addEventListener('online',()=>void reconnect());
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden&&profileReady)void reconnect()});
     window.addEventListener('hashchange',()=>{
       if(loadLinkedProfiles()){
         el('login').elements.pin.value='';
@@ -634,41 +648,163 @@
       });
     }
 
+    // LB11: only server-confirmed, unlocked vocabulary enters the question pool.
     const catalogCache='word-invaders:school-catalog:v1';
-    function useCatalog(catalog,offline=false){
-        if(typeof catalog.version!=='string'||!catalog.version)throw new Error('Katalogversion fehlt');
-        const unique=new Map();
-        for(const word of catalog.words){
-          if(typeof word?.en!=='string'||typeof word.de!=='string')continue;
-          const en=word.en.trim(),de=word.de.trim();
-          if(!en||!de)continue;
-          const key=en.toLowerCase();
-          const translations=[de,...(Array.isArray(word.means)?word.means:[])];
-          const meanings=new Set(translations.filter(value=>typeof value==='string')
-            .flatMap(value=>value.split(/[,;/]/)).map(value=>value.trim().toLowerCase()).filter(Boolean));
-          unique.set(key,{en,de,key,meanings});
+    const expandedVersion='wi-3000-v1';
+    let legacyCatalog=null,legacyOffline=false,activeCatalog=null,catalogSignature='',catalogRequest=0;
+    let frontier='',questionVersion=null,questionByKey=new Map(),relationsByKey=new Map();
+    const exampleTranslations=new Map(translations);
+    const normalized=value=>value.normalize('NFKC').trim().toLowerCase().replace(/\s+/g,' ');
+    const personalCache=p=>'word-invaders:catalog:lb11:'+p.id+':'+p.generation;
+    function parseCatalog(catalog,owner=null){
+      if(!catalog||typeof catalog.version!=='string'||!catalog.version||!Array.isArray(catalog.words)||catalog.words.length>3000)throw Error('catalog');
+      const expanded=catalog.version===expandedVersion;
+      if(expanded&&(!owner||catalog.profileId!==owner.id||catalog.generation!==owner.generation||
+          !Array.isArray(catalog.packages)||!Array.isArray(catalog.relations)))throw Error('catalog owner');
+      if(!expanded&&owner)throw Error('catalog version');
+      const packages=expanded?catalog.packages:[];
+      if(packages.some(p=>!p||typeof p.id!=='string'||typeof p.unlocked!=='boolean'||!Number.isSafeInteger(p.sequence)||
+          !Number.isSafeInteger(p.mastered)||!Number.isSafeInteger(p.required)||!Number.isSafeInteger(p.total)))throw Error('packages');
+      const open=new Set(packages.filter(p=>p.unlocked).map(p=>p.id));
+      const unique=new Map();
+      for(const row of catalog.words){
+        if(typeof row?.en!=='string'||typeof row.de!=='string')throw Error('word');
+        const en=row.en.trim(),de=row.de.trim(),key=normalized(en);
+        if(!en||!de||en.length>80||unique.has(key)||expanded&&!open.has(row.package))throw Error('word scope');
+        const meanings=new Set([de,...(Array.isArray(row.means)?row.means:[])].filter(v=>typeof v==='string')
+          .flatMap(v=>[v,...v.split(/[,;/]/)]).map(normalized).filter(Boolean));
+        unique.set(key,{en,de,key,meanings,package:row.package,theme:row.theme});
+      }
+      const related=new Map();
+      for(const r of expanded?catalog.relations:[]){
+        if(typeof r?.word_a!=='string'||typeof r.word_b!=='string')throw Error('relation');
+        const a=normalized(r.word_a),b=normalized(r.word_b);
+        if(!unique.has(a)||!unique.has(b))throw Error('relation scope');
+        if(!related.has(a))related.set(a,new Set());
+        if(!related.has(b))related.set(b,new Set());
+        related.get(a).add(b);related.get(b).add(a);
+      }
+      return {expanded,packages,entries:[...unique.values()],related};
+    }
+    function makeQuestions(entries,related){
+      const pool=shuffle(entries),groups=new Map();
+      for(const w of pool){
+        for(const tag of [w.package&&'p:'+w.package,w.theme&&'t:'+w.theme].filter(Boolean)){
+          if(!groups.has(tag))groups.set(tag,[]);
+          groups.get(tag).push(w);
         }
-        const entries=[...unique.values()];
-        const questions=relatedQuestions(entries);
-        if(questions.length<3)throw new Error('Zu wenige eindeutige Fragen');
-        for(const entry of entries)translations.set(entry.en,entry.de);
-        words=questions;catalogVersion=catalog.version;
-        el('word-source').textContent='Schulwortliste'+(offline?' offline':'')+' · '+questions.length+' von '+entries.length+' Wörtern im Spiel';
+      }
+      const compatible=(a,b)=>a!==b&&!related.get(a.key)?.has(b.key)&&
+        !(' '+a.key+' ').includes(' '+b.key+' ')&&!(' '+b.key+' ').includes(' '+a.key+' ')&&
+        ![...a.meanings].some(m=>b.meanings.has(m));
+      const result=[];
+      for(const w of entries){
+        const choices=[w];
+        const lists=[groups.get('p:'+w.package),groups.get('t:'+w.theme),
+          ...topics.filter(t=>t.has(w.key)).map(t=>pool.filter(x=>t.has(x.key))),pool].filter(Boolean);
+        for(const list of lists){
+          const offset=Math.floor(random(list.length));
+          for(let i=0;i<list.length&&choices.length<3;i++){
+            const x=list[(i+offset)%list.length];
+            if(choices.every(c=>compatible(c,x)))choices.push(x);
+          }
+          if(choices.length===3)break;
+        }
+        if(choices.length===3)result.push([w.de,...choices.map(c=>c.en)]);
+      }
+      return result;
+    }
+    function applyCatalog(catalog,offline=false,owner=null){
+      const parsed=parseCatalog(catalog,owner);
+      const signature=catalog.version+'|'+parsed.entries.map(w=>w.key).sort().join('|');
+      if(signature!==catalogSignature){
+        const questions=makeQuestions(parsed.entries,parsed.related);
+        if(questions.length<3)throw Error('not enough distinct questions');
+        for(const w of parsed.entries)translations.set(w.en,w.de);
+        words=questions;queue=[];
+        questionByKey=new Map(questions.map(q=>[normalized(q[1]),q]));
+        relationsByKey=parsed.related;
+        // Keep only reviews still eligible, with current safe distractors.
+        reviews=reviews.flatMap(r=>{const word=questionByKey.get(normalized(r.word[1]));return word?[{...r,word}]:[]});
+        catalogSignature=signature;
+      }
+      catalogVersion=catalog.version;activeCatalog=parsed.expanded?catalog:null;
+      const next=parsed.packages.find(p=>p.sequence>0&&p.unlocked&&p.mastered<p.required);
+      frontier=next?.id??'';
+      const total=parsed.packages.length,unlocked=parsed.packages.filter(p=>p.unlocked).length;
+      el('word-source').textContent=parsed.expanded
+        ? words.length+' spielbare Wörter · '+unlocked+'/'+total+' Pakete offen'+(next?' · '+next.mastered+'/'+next.required+' sicher':'')+(offline?' · offline':'')
+        : 'Schulwortliste · '+words.length+' spielbare Wörter'+(offline?' · offline':'');
+    }
+    function useLegacy(){
+      try{if(legacyCatalog){applyCatalog(legacyCatalog,legacyOffline);return}}catch{}
+      words=exampleWords;catalogVersion=null;activeCatalog=null;catalogSignature='';frontier='';
+      questionByKey=new Map();relationsByKey=new Map();queue=[];reviews=[];
+      el('word-source').textContent='Beispielwörter aktiv · ohne bestätigte Lern-XP';
+    }
+    function resetCatalog(previous){
+      catalogRequest++;
+      if(previous)try{localStorage.removeItem(personalCache(previous))}catch{}
+      translations.clear();for(const [en,de] of exampleTranslations)translations.set(en,de);
+      catalogSignature='';useLegacy();
+      questionId=null;questionOwner=null;questionVersion=null;queue=[];reviews=[];
+      // A reset or lost session must not leave the previous profile's locked words visible.
+      if(current){
+        pickup=null;current=null;candidates=[];challenge=null;
+        if(typeof boss!=='undefined'){boss=null;bossQuiz=null}
+        el('challenge').hidden=true;el('word').textContent='–';feedback('');
+        if(state==='play'||state==='paused'||state==='challenge'){
+          state='end';resetInput();el('pause').disabled=true;
+          overlay('Lernprofil aktualisiert','Starte eine neue Runde.','Weiter spielen');
+        }
+      }
     }
     async function loadWords(){
-      const source=el('word-source');
       try{
-        const response=await fetch('/api/vocabulary',{signal:AbortSignal.timeout(3000)});
-        if(!response.ok)throw new Error('Wortliste nicht verfügbar');
-        const catalog=await response.json();
-        useCatalog(catalog);
+        const response=await api('vocabulary');
+        if(!response.ok)throw Error('legacy unavailable');
+        const catalog=await response.json();parseCatalog(catalog);
+        legacyCatalog=catalog;legacyOffline=false;
         try{localStorage.setItem(catalogCache,JSON.stringify(catalog))}catch{}
       }catch{
-        try{
-          const catalog=JSON.parse(localStorage.getItem(catalogCache)??'null');
-          useCatalog(catalog,true);
-        }catch{source.textContent='Schulwortliste nicht verfügbar · '+exampleWords.length+' Beispielwörter aktiv'}
+        try{const c=JSON.parse(localStorage.getItem(catalogCache)??'null');parseCatalog(c);legacyCatalog=c;legacyOffline=true}catch{}
       }
+      useLegacy();
+    }
+    async function refreshCatalog(){
+      if(!profile)return;
+      const owner={id:profile.id,generation:profile.generation},request=++catalogRequest;
+      const same=()=>request===catalogRequest&&profile?.id===owner.id&&profile.generation===owner.generation;
+      try{
+        const response=await api('catalog');
+        if(!same())return;
+        if(response.status===401){setProfile(null);return}
+        if(response.status===409){if(await verifySyncProfile())useLegacy();return}
+        if(response.status===404){if(activeCatalog)resetCatalog(owner);else useLegacy();return}
+        if(!response.ok)throw Error('catalog unavailable');
+        const catalog=await response.json();
+        if(!same())return;
+        applyCatalog(catalog,false,owner);
+        try{localStorage.setItem(personalCache(owner),JSON.stringify(catalog))}catch{}
+      }catch{
+        if(!same())return;
+        try{applyCatalog(JSON.parse(localStorage.getItem(personalCache(owner))??'null'),true,owner)}
+        catch{if(!activeCatalog)useLegacy()}
+      }
+    }
+    function refillQueue(){
+      const prioritized=new Set(activeCatalog?.words.filter(w=>w.package===frontier).map(w=>normalized(w.en))??[]);
+      const first=shuffle(words.filter(w=>prioritized.has(normalized(w[1]))));
+      const rest=shuffle(words.filter(w=>!prioritized.has(normalized(w[1]))));
+      const deck=[];
+      while(first.length||rest.length){if(first.length)deck.push(first.pop());if(rest.length)deck.push(rest.pop())}
+      if(deck.length>1&&current&&deck[0][1]===current[1])deck.push(deck.shift());
+      return deck;
+    }
+    function reviewRelated(word){
+      const neighbors=[...(relationsByKey.get(normalized(word[1]))??[])];
+      const related=shuffle(neighbors).map(k=>questionByKey.get(k)).find(q=>q&&!reviews.some(r=>r.word[1]===q[1]));
+      if(related)reviews.push({word:related,after:answered+3});
     }
     function feedback(text,kind=''){
       const display=el('feedback');
@@ -747,14 +883,12 @@
       const review=reviews.findIndex(item=>item.after<=answered);
       if(review>=0)current=reviews.splice(review,1)[0].word;
       else{
-        if(queue.length===0){
-          queue=shuffle(words);
-          if(queue[0]===current)queue.push(queue.shift());
-        }
+        if(!queue.length)queue=refillQueue();
         current=queue.shift();
       }
       questionId=profile&&catalogVersion?crypto.randomUUID():null;
       questionOwner=questionId?{id:profile.id,generation:profile.generation}:null;
+      questionVersion=questionId?catalogVersion:null;
       candidates=shuffle(current.slice(1));
       showCurrentWord();
     }
@@ -792,7 +926,7 @@
     function resetInput(){drag=null;keys.clear()}
     function start(){
       state='play';clock=0;score=correct=wrong=invul=0;xp=profile?.xp??0;life=3;
-      roundXp=answered=0;roundQuestions.clear();reviews=[];roundSignedIn=!!profile;
+      roundXp=answered=0;roundQuestions.clear();reviews=[];queue=[];roundSignedIn=!!profile;
       challenge=null;radioOffered=false;radioArrival=Infinity;
       boss=null;bossQuiz=null;nextBossAt=bossSystem?bossSystem.RULES.firstAt:Infinity;
       el('challenge').hidden=true;el('radio-warning').hidden=true;
@@ -993,8 +1127,8 @@
       if(profile&&questionId&&questionOwner?.id===profile.id&&questionOwner.generation===profile.generation){
         roundQuestions.add(questionId);
         pendingAnswers.push({questionId,kind:'practice',word:current[1].toLowerCase(),answer:label,
-          catalogVersion,occurredAt:Date.now(),generation:profile.generation});
-        questionId=null;questionOwner=null;savePending();void flushAnswers();
+          catalogVersion:questionVersion,occurredAt:Date.now(),generation:profile.generation});
+        questionId=null;questionOwner=null;questionVersion=null;savePending();void flushAnswers();
       }
       if(label===current[1]){
         score+=50;
@@ -1021,7 +1155,7 @@
       }else{
         wrong++;
         burst(x,y,'#ffaf93');
-        reviews.push({word:current,after:answered+2});
+        reviews.push({word:current,after:answered+2});reviewRelated(current);
         const meaning=translations.get(label);
         const options=current.slice(1).map(english=>translations.get(english));
         offerChallenge('word','Wortkorrektur','Was heißt „'+label+'“ auf Deutsch?',
@@ -1527,7 +1661,7 @@
             return;
           }
           scene=this;view=createView();fitField();
-          void Promise.all([loadWords(),restoreProfile()]).finally(()=>{
+          void loadWords().then(restoreProfile).finally(()=>{
             profileReady=true;el('start').disabled=false;showProfileOptions();profileStatus();
           });
         },

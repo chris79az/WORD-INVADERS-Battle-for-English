@@ -99,7 +99,7 @@
     #wi3 .feedback[data-kind=bad]{color:#ffc1ab}
   </style>
   <div class="shell">
-    <header class="cockpit" aria-label="Word Invaders">
+    <header class="cockpit" aria-label="WORD INVADERS – Battle for English">
       <div class="score">
         <strong id="w3-score" aria-label="Punkte">0</strong>
         <strong id="w3-life" aria-label="3 von 5 Leben"></strong>
@@ -152,6 +152,7 @@
     const el=id=>root.querySelector('#w3-'+id);
     const canvas=el('canvas');
     const flight=window.iphoneFlight;
+    const bossSystem=flight&&window.iphoneBoss;
     const W=360,SHIP_RADIUS=14,WORD_WIDTH=flight?132:86,WORD_HEIGHT=flight?40:28,WORD_SPEED=106;
     const HULL_SIZE=46,SCOUT_HEIGHT=28;
     const DOCK_RADIUS=16,DOCK_Y=flight?43:29,DOCK_GLOW_RANGE=48,DOCK_COLLAPSE=.12,SEGMENT_TIME=18,TRANSITION_TIME=5;
@@ -195,7 +196,7 @@
     if(flight){
       IMAGES['flight-art']='assets/cockpit/flight.png';
       IMAGES.orbit='assets/cockpit/long-sky/01.webp';
-      Object.assign(IMAGES,flight.images);
+      Object.assign(IMAGES,flight.images,bossSystem?.images);
     }else IMAGES.debris='assets/v22/truemmerfeld.webp';
     const sprite=name=>{IMAGES[name]='../assets/ships/variants/'+name+'.png';return name};
     // Nur die Optik unterscheidet sich: Treffer- und Schussregeln sind für beide Schiffe gleich.
@@ -221,6 +222,7 @@
     const WAVE_TIME=.65,WEAPON_TIME=6;
     let scene,view,shieldActive=false,coreFlight=null,dockEffect=null,weaponTime=0,weaponDeploy=0,muzzleTime=0,lean=0,shockwave=null,explosions=[];
     let screenTop=0,screenHeight=540;
+    let boss=null,bossQuiz=null,nextBossAt=Infinity;
     let H=540,state='idle',clock=0,score=0,life=3,xp=0,correct=0,wrong=0,invul=0;
     let ship={x:180,y:420},drag=null,keys=new Set(),enemyDelay=.4,fireDelay=0,attackDelay=2.8;
     let enemies=[],shots=[],hazards=[],particles=[],queue=[],current=null,candidates=[],pickup=null,pickupDelay=0;
@@ -641,9 +643,19 @@
       }
       questionId=profile&&catalogVersion?crypto.randomUUID():null;
       candidates=shuffle(current.slice(1));
+      showCurrentWord();
+    }
+    function showCurrentWord(){
       const target=el('word');
       target.textContent=current[0];
       target.style.fontSize=Math.min(8.7,Math.max(3.2,85/current[0].length))+'cqw';
+      target.nextElementSibling.textContent='Englisch gesucht';
+    }
+    function bossHeader(title,detail){
+      const target=el('word');
+      target.textContent=title;
+      target.style.fontSize=Math.min(6.5,Math.max(3.2,62/title.length))+'cqw';
+      target.nextElementSibling.textContent=detail;
     }
     function spawnWord(){
       const y=Math.min(75,H*.22);
@@ -669,6 +681,7 @@
       state='play';clock=0;score=correct=wrong=invul=0;xp=profile?.xp??0;life=3;
       roundXp=answered=0;roundQuestions.clear();reviews=[];roundSignedIn=!!profile;
       challenge=null;radioOffered=false;radioArrival=Infinity;
+      boss=null;bossQuiz=null;nextBossAt=bossSystem?bossSystem.RULES.firstAt:Infinity;
       el('challenge').hidden=true;el('radio-warning').hidden=true;
       ship={x:W/2,y:H*.8};spawned=0;wave=0;picked={standard:0,elite:0,boss:0};enemies=[];shots=[];hazards=[];particles=[];
       enemyDelay=.65;fireDelay=0;attackDelay=2.8;pickupDelay=0;
@@ -679,6 +692,7 @@
     }
     function finish(){
       state='end';resetInput();el('pause').disabled=true;
+      if(boss){boss=null;bossQuiz=null;showCurrentWord();}
       overlay('Schiff zerstört',roundResult(),'Nochmal spielen');
     }
     function roundResult(){
@@ -704,7 +718,9 @@
     }
     function offerChallenge(kind,title,prompt,options,solution,explanation){
       state='challenge';resetInput();el('pause').disabled=true;
-      if(flight&&kind==='word')feedback('');
+      if(flight&&(kind==='word'||kind==='boss'))feedback('');
+      el('challenge').dataset.kind=kind;
+      el('continue').textContent=kind==='boss'?(bossQuiz.index<2?'Nächste Frage':'Kampf fortsetzen'):'Weiterfliegen';
       challenge={kind,solution,explanation,solved:false};
       const buttons=shuffle(options).map(option=>{
         const button=document.createElement('button');
@@ -734,14 +750,34 @@
       }
       challenge.solved=true;
       el('challenge-answers').hidden=true;
-      result.textContent=(challenge.correct?'Richtig! ':'Falsch. ')+challenge.explanation+
-        (challenge.kind==='radio'&&challenge.correct?' Die Warnanzeige zeigt dir die Angriffsseite.':'');
+      if(flight&&challenge.kind==='word'){
+        // Separate the capsule that was touched from the requested word.
+        // Never present two unrelated translations as one long sentence.
+        const [pickedWord,...requested]=challenge.explanation.split(' · ');
+        const first=document.createElement('strong');
+        first.textContent=(challenge.correct?'Richtig! ':'Falsch. ')+pickedWord;
+        result.replaceChildren(first);
+        if(requested.length){
+          const caption=document.createElement('small');
+          caption.textContent='Gesuchtes Wort';
+          const word=document.createElement('span');
+          word.textContent=requested.join(' · ');
+          result.append(caption,word);
+        }
+      }else{
+        result.textContent=(challenge.correct?'Richtig! ':'Falsch. ')+challenge.explanation+
+          (challenge.kind==='radio'&&challenge.correct?' Die Warnanzeige zeigt dir die Angriffsseite.':'');
+      }
       el('continue').hidden=false;el('continue').focus();
     }
     el('hear').onclick=speakRadio;
     el('continue').onclick=()=>{
       if(!challenge?.solved)return;
       const resolved=challenge;challenge=null;
+      if(resolved.kind==='boss'){
+        continueBossQuiz(resolved.correct);
+        return;
+      }
       if(resolved.kind==='radio')window.speechSynthesis?.cancel();
       el('challenge').hidden=true;el('pause').disabled=false;
       state='play';
@@ -756,6 +792,61 @@
         feedback(resolved.explanation,resolved.correct?'good':'');
       }
     };
+    // The full-size boss is a separate encounter. Normal pickups and
+    // spawning pause, then the unanswered word and regular flight resume.
+    function enterBoss(){
+      if(pickup)candidates.unshift(pickup.label);
+      pickup=null;enemies=[];hazards=[];shots=[];
+      coreFlight=null;dockEffect=null;shockwave=null;
+      boss=bossSystem.create(W,H);
+      bossHeader('Bosskampf','Schild durch Treffer schwächen');
+      feedback('Großkampfschiff im Anflug · Schild schwächen','bad');
+    }
+    function beginBossQuiz(){
+      shots=[];hazards=[];boss.hits=[];
+      // Use three distinct current-catalog words, or the existing offline
+      // examples. Every question permits exactly one answer.
+      const unique=[...new Map(words.map(w=>[w[1].toLowerCase(),w])).values()];
+      const pool=unique.length>=3?unique:exampleWords;
+      bossQuiz={questions:shuffle(pool).slice(0,3),index:0,correct:0};
+      showBossQuestion();
+    }
+    function showBossQuestion(){
+      const word=bossQuiz.questions[bossQuiz.index];
+      const number=bossQuiz.index+1;
+      bossHeader('Schildcode','Frage '+number+' von 3');
+      offerChallenge('boss','Schildcode · '+number+'/3','Was heißt „'+word[0]+'“ auf Englisch?',
+        word.slice(1),word[1],word[0]+' = '+word[1]);
+    }
+    function continueBossQuiz(right){
+      if(!boss||!bossQuiz)return;
+      if(right)bossQuiz.correct++;
+      bossQuiz.index++;
+      if(bossQuiz.index<3){showBossQuestion();return;}
+      const passed=bossQuiz.correct===3;
+      const result=bossQuiz.correct+'/3 richtig';
+      bossQuiz=null;challenge=null;
+      el('challenge').hidden=true;el('pause').disabled=false;
+      state='play';resetInput();shots=[];hazards=[];
+      boss.aim=null;boss.attack=1.6;invul=Math.max(invul,.65);
+      if(passed){
+        boss.phase='hull';boss.shieldBreak=.65;
+        bossHeader('Bosskampf','Rumpf angreifbar');
+        feedback('3/3 richtig · Schild deaktiviert','good');
+      }else{
+        boss.phase='shield';boss.shield=bossSystem.RULES.shield;
+        bossHeader('Bosskampf','Schild durch Treffer schwächen');
+        feedback(result+' · Schild wieder aufgeladen','bad');
+      }
+    }
+    function completeBoss(){
+      score+=bossSystem.RULES.points;boss=null;bossQuiz=null;
+      nextBossAt=clock+bossSystem.RULES.repeatAfter;
+      shots=[];hazards=[];enemyDelay=1.5;attackDelay=2;pickupDelay=.6;
+      showCurrentWord();
+      feedback('Großkampfschiff zerstört · +'+bossSystem.RULES.points+' Punkte','good');
+      hud();
+    }
     function burst(x,y,color,count=9){
       for(let i=0;i<count;i++){
         const angle=random(Math.PI*2),speed=25+random(75);
@@ -912,6 +1003,10 @@
     }
     function update(dt){
       clock+=dt;invul=Math.max(0,invul-dt);
+      if(bossSystem&&!boss&&clock>=nextBossAt)enterBoss();
+      if(boss&&bossSystem.advance(boss,dt,W,H,ship,hazards)){
+        completeBoss();return;
+      }
       if(RADIO_ENABLED&&!radioOffered&&clock>=SEGMENT_TIME+TRANSITION_TIME){
         radioOffered=true;
         offerChallenge('radio','Funk im Trümmerfeld',RADIO,
@@ -934,14 +1029,19 @@
         moveShip(dx*speed,dy*speed);
         if(state!=='play')return;
       }
-      if(pickup){
+      if(bossSystem?.collides(boss,ship)){
+        takeHit();
+        if(state!=='play')return;
+        placeShip(ship.x,boss.y+bossSystem.radius(boss)+24);
+      }
+      if(!boss&&pickup){
         pickup.age+=dt;
         pickup.x=clamp(pickup.base+Math.sin(pickup.age*1.35)*9,pickup.width/2,W-pickup.width/2);
         pickup.y+=WORD_SPEED*dt;
         checkWord(ship.x,ship.y);
         if(state!=='play')return;
         if(pickup&&pickup.y+DOCK_Y>=H-15){pickup=null;pickupDelay=.23}
-      }else{
+      }else if(!boss){
         pickupDelay-=dt;
         if(pickupDelay<=0)spawnWord();
       }
@@ -954,19 +1054,20 @@
         fireDelay=powered?.17:.23;muzzleTime=.07;
       }
       enemyDelay-=dt;
-      if(clock>=radioArrival&&enemies.length<8){
+      if(!boss&&clock>=radioArrival&&enemies.length<8){
         spawnEnemy(ENEMY_LANES.at(-1),'elite',true);
         radioArrival=Infinity;
         el('radio-warning').hidden=true;
         enemyDelay=Math.max(enemyDelay,.7);
       }
       const enemyLimit=Number.isFinite(radioArrival)?7:8;
-      if(enemyDelay<=0&&enemies.length<enemyLimit){
+      if(!boss&&enemyDelay<=0&&enemies.length<enemyLimit){
         const safe=lane=>(!pickup||Math.abs(lane-pickup.x)>=62)
           && !enemies.some(enemy=>enemy.base===lane&&enemy.y<80);
         const lanes=ENEMY_WAVES[wave%ENEMY_WAVES.length].map(i=>ENEMY_LANES[i]).filter(safe).slice(0,enemyLimit-enemies.length);
         if(lanes.length){
-          const group=GROUP_ORDER[spawned++%GROUP_ORDER.length];
+          const waveGroup=GROUP_ORDER[spawned++%GROUP_ORDER.length];
+          const group=bossSystem&&waveGroup==='boss'?'elite':waveGroup;
           lanes.forEach((lane,i)=>{
             const stagger=lanes.length===3&&i===1?20:0;
             const flank=wave%3===0&&(lane===ENEMY_LANES[0]||lane===ENEMY_LANES.at(-1));
@@ -998,13 +1099,25 @@
       for(const shot of shots){
         const oldY=shot.y;
         shot.y-=415*dt;
+        if(bossSystem?.shotHits(boss,shot,oldY)){
+          shot.dead=true;
+          const event=bossSystem.hit(boss,shot);
+          if(event==='quiz'){beginBossQuiz();return;}
+          if(event==='destroying'){
+            hazards=[];shots=[];
+            bossHeader('Bosskampf','Reaktor zerstört');
+            feedback('Reaktor getroffen · Großkampfschiff zerbricht','good');
+            break;
+          }
+          continue;
+        }
         const target=enemies.find(enemy=>!enemy.dead&&Math.abs(shot.x-enemy.x)<ENEMY_GROUPS[enemy.group].hitX&&oldY>=enemy.y-ENEMY_GROUPS[enemy.group].hitY&&shot.y<=enemy.y+ENEMY_GROUPS[enemy.group].hitY);
         if(target){target.dead=true;shot.dead=true;score+=25;explode(target.x,target.y)}
       }
       shots=shots.filter(shot=>!shot.dead&&shot.y>-10);
       enemies=enemies.filter(enemy=>!enemy.dead&&enemy.y<H+35);
       attackDelay-=dt;
-      if(attackDelay<=0){
+      if(!boss&&attackDelay<=0){
         const attacker=enemies.find(enemy=>!enemy.flank&&enemy.y<ship.y-45&&enemy.y>12);
         if(attacker){hazards.push({x:attacker.x,y:attacker.y+12});attackDelay=1.2}
         else attackDelay=.25;
@@ -1097,7 +1210,8 @@
       const exhaust=flight?[0,1].map(()=>add.image(0,0,'flight-exhaust-orange').setOrigin(.5,0).setVisible(false)):[];
       const hull=add.image(0,0,PLAYER_SHIPS[playerShip].sprite),damage=add.graphics();
       const player=add.container(ship.x,ship.y,[flames,...exhaust,...cannons,hull,damage]).setDepth(5);
-      return {orbit,sky,debris,secondField,scenery,back,mid,fx,word,label,frame,dock,ring,core,opening,flames,exhaust,cannons,hull,damage,player,enemies:[],shotSprites:[]};
+      const bossView=bossSystem?bossSystem.createView(scene):null;
+      return {orbit,sky,debris,secondField,scenery,back,mid,fx,word,label,frame,dock,ring,core,opening,flames,exhaust,cannons,hull,damage,player,bossView,enemies:[],shotSprites:[]};
     }
     function drawPlayer(){
       const hull=PLAYER_SHIPS[playerShip],{flames,cannons,damage,player}=view;
@@ -1152,6 +1266,7 @@
       if(flight){
         flight.moveSky(sky,clock,screenTop,screenHeight,W);
         flight.moveScenery(scenery,clock,screenTop,screenHeight,W);
+        if(boss)for(const prop of scenery)if(prop.id==='capital')prop.object.setVisible(false);
       }else{
         const phase=clock%(2*SEGMENT_TIME);
         // Die Überblendung liegt mittig auf der Grenze zwischen zwei Abschnitten.
@@ -1206,8 +1321,13 @@
         mid.lineStyle(1.5,0xff7796,.55).beginPath().moveTo(enemy.x,enemy.y)
           .lineTo(enemy.aim.x,enemy.aim.y).strokePath();
       }
-      mid.fillStyle(0xff7796,1);
-      for(const h of hazards)mid.fillCircle(h.x,h.y,4.7);
+      for(const h of hazards){
+        if(h.boss){
+          mid.fillStyle(0xff5c30,.17).fillCircle(h.x,h.y,11);
+          mid.fillStyle(0xff703c,.49).fillCircle(h.x,h.y,7);
+          mid.fillStyle(0xffe6af,1).fillCircle(h.x,h.y,3.8);
+        }else mid.fillStyle(0xff7796,1).fillCircle(h.x,h.y,4.7);
+      }
       word.setVisible(!!pickup);
       if(pickup){
         word.setPosition(pickup.x,pickup.y);
@@ -1255,6 +1375,7 @@
         fx.fillStyle(p<.28?0xfff5ce:0xf4a052,(1-p)*.85).fillCircle(explosion.x,explosion.y,4+p*15);
       }
       for(const p of particles)rect(fx,p.x,p.y,3,3,p.color,p.life/.45);
+      if(bossSystem)bossSystem.draw(view.bossView,boss,W);
       drawPlayer();
     }
 

@@ -6,6 +6,7 @@ const game = join('ios', 'Game');
 cpSync('dist', game, { recursive: true });
 cpSync('ios/cockpit.css', join(game, 'cockpit.css'));
 cpSync('ios/flight.js', join(game, 'flight.js'));
+cpSync('ios/boss.js', join(game, 'boss.js'));
 cpSync('ios/Artwork', join(game, 'assets', 'cockpit'), { recursive: true });
 const html = join(game, 'index.html');
 const page = readFileSync(html, 'utf8').replaceAll('../assets/', 'assets/');
@@ -29,9 +30,9 @@ embedTextures('assets');
 
 const script = '<script>window.wordInvadersTextures=' + JSON.stringify(textures) + ';</script>';
 let mobilePage = page.replace('<html lang="de">', '<html lang="de" class="iphone">')
-  .replace('</head>', script + '\n<script src="flight.js"></script>\n</head>')
+  .replace('</head>', script + '\n<script src="flight.js"></script>\n<script src="boss.js"></script>\n</head>')
   .replace('</style>\n  <div class="shell">', '</style>\n  <link rel="stylesheet" href="cockpit.css">\n  <div class="shell">')
-  .replace('<header class="cockpit" aria-label="Word Invaders">', '<header class="cockpit" aria-label="Word Invaders">\n      <div class="ios-brand" aria-hidden="true"><span>WORD</span><strong>INVADERS</strong></div>')
+  .replace('<header class="cockpit" aria-label="WORD INVADERS – Battle for English">', '<header class="cockpit" aria-label="WORD INVADERS – Battle for English">\n      <div class="ios-brand" aria-hidden="true"><span>WORD</span><strong>INVADERS</strong><small>Battle for English</small></div>')
   .replace('<div class="score">', '<div class="ios-hud">\n      <div class="score">')
   .replace('<button type="button" class="pause"', '</div>\n      <button type="button" class="pause"')
   .replace("Math.min(6.5,36/counter.textContent.length)+'cqw'", "Math.min(5.1,30/counter.textContent.length)+'cqw'")

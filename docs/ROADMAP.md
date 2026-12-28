@@ -22,6 +22,8 @@ Stand 27.12.2026: Demo_V25 live; Web-V26 in PR #22, iOS in PR #23. Die Tabelle g
 
 ## Aktueller iOS-Paketplan (vor dem modularen Engine-Build)
 
+**Boss 1 (28.12.):** Eigenständiger Schildcode-/Rumpfkampf mit sechs Alpha-Effekten und animierter Zerstörung; kompaktes Korrekturterminal und vollständiger Titel. Implementiert in PR #23, noch ungeprüft. Nächster Schritt: eine gebündelte, ausdrücklich freigegebene Simulator-Abnahme, kein Upload ohne separate Freigabe.
+
 **Aktuelles Paket:** Lange iOS-Endlosstrecke 3:50 mit zwölf verschiedenen, nahtlos überblendeten Abschnitten, unabhängigem Parallax-Scrolling und ca. 316 s pro Umlauf. In PR #23; lokaler Vorabcheck und [umfangreicher Simulatorlauf](https://github.com/chris79az/WORD-INVADERS-Battle-for-English/actions/runs/52176198274) bestanden. Kleine optische Nacharbeit nach der Bildprüfung, ohne erneuten Simulatorlauf. Kein neuer TestFlight-Upload oder Merge. [Details](../ios/README.md#langstrecke-350--27122026).
 
 Die erweiterten Themengruppen ermöglichen lokal mit der gespeicherten Schulwortliste 410 von 410 Fragen. Jede Frage hat zwei Alternativen aus derselben Gruppe mit getrennten hinterlegten Bedeutungen. Die frühere Auswertung ergab 42 Fragen. Die Änderung steht im iOS-Branch und wartet auf die Spielprüfung.

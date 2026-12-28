@@ -55,7 +55,7 @@ html.iphone body { padding: 0; overflow: hidden; }
   justify-content: center;
   font-weight: 900;
   font-style: italic;
-  font-size: clamp(16px,5cqw,23px);
+  font-size: clamp(15px,4.5cqw,21px);
   line-height: .96;
   color: #e7f2f7;
   text-shadow: 0 2px 0 #53646f,0 3px 6px #000;
@@ -85,6 +85,16 @@ html.iphone body { padding: 0; overflow: hidden; }
   color: #ffc43a;
   font-size: 1.06em;
   text-shadow: 0 2px 0 #9e5e07,0 3px 6px #000;
+}
+.iphone #wi3 .ios-brand small {
+  margin-top: 3px;
+  color: #cfebf3;
+  font-size: clamp(9px,2.55cqw,12px);
+  font-style: normal;
+  font-weight: 650;
+  letter-spacing: .035em;
+  white-space: nowrap;
+  text-shadow: 0 1px 3px #000;
 }
 .iphone #wi3 .pause {
   position: absolute;
@@ -317,11 +327,16 @@ html.iphone body { padding: 0; overflow: hidden; }
 /* Keep the correction inside the windshield, above the diagonal supports.
    Scroll within this region on smaller screens instead of covering the frame. */
 .iphone #wi3 #w3-challenge {
-  inset: 0 auto 10.7cqw 50%;
-  transform: translateX(-50%);
-  width: min(76%,340px);
-  gap: 8px;
-  padding: 12px 8px;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%,-50%);
+  width: min(84%,370px);
+  max-height: calc(100% - 24px);
+  gap: 10px;
+  padding: 15px 13px 17px;
+  border: 2px solid #527482;
+  border-radius: 12px;
+  background: linear-gradient(160deg,#102b39f5,#06131ef5 70%,#102631f5);
+  box-shadow: inset 0 0 0 2px #0c202a,inset 0 1px 0 #a1e2e8,0 5px 25px #0009;
   overflow-y: auto;
   overscroll-behavior: contain;
 }
@@ -331,7 +346,7 @@ html.iphone body { padding: 0; overflow: hidden; }
   text-shadow: 0 2px 6px #000;
 }
 .iphone #wi3 #w3-challenge-prompt {
-  font-size: clamp(17px,5.2cqw,24px);
+  font-size: clamp(16px,4.6cqw,21px);
   max-width: 100%;
   color: #fff;
   overflow-wrap: anywhere;
@@ -362,10 +377,50 @@ html.iphone body { padding: 0; overflow: hidden; }
 .iphone #wi3 .answers button:active::before { background: #104c5d; }
 .iphone #wi3 .overlay .primary { background: #ffae26; }
 .iphone #wi3 .overlay .primary::before { background: #302006; }
+.iphone #wi3 #w3-challenge-feedback:empty { display: none; }
 .iphone #wi3 #w3-challenge-feedback:not(:empty) {
+  width: 100%;
   max-width: 100%;
-  padding: 8px 12px;
-  border-radius: 8px;
-  background: #081522c9;
+  padding: 10px 9px;
+  border: 1px solid #39616c;
+  border-radius: 6px;
+  background: #081821;
+  font-size: clamp(14px,3.8cqw,17px);
+  line-height: 1.28;
   overflow-wrap: anywhere;
+}
+.iphone #wi3 #w3-challenge-feedback strong,
+.iphone #wi3 #w3-challenge-feedback small,
+.iphone #wi3 #w3-challenge-feedback span { display: block; }
+.iphone #wi3 #w3-challenge-feedback small {
+  margin-top: 8px;
+  padding-top: 7px;
+  border-top: 1px solid #344d59;
+  color: #a5bfc9;
+  font-weight: 500;
+  font-size: .79em;
+}
+.iphone #wi3 #w3-challenge-feedback span {
+  margin-top: 2px;
+  color: #edf5f8;
+  font-weight: 650;
+}
+.iphone #wi3 #w3-challenge .primary {
+  width: min(100%,320px);
+  background: #ffae26;
+}
+.iphone #wi3 #w3-challenge .primary::before { background: #302006; }
+
+/* Boss questions use the same accessible three-button dialog, with a dark
+   local glass mask and gold accent; the cockpit and boss remain visible. */
+.iphone #wi3 #w3-challenge[data-kind="boss"] {
+  border-color: #bd9852;
+  box-shadow: inset 0 0 0 2px #242719,inset 0 1px 0 #f4d18c,0 5px 25px #0009;
+}
+.iphone #wi3 #w3-challenge[data-kind="boss"] #w3-challenge-title {
+  color: #ffd178;
+  letter-spacing: .025em;
+}
+.iphone #wi3 #w3-challenge[data-kind="boss"] .answers button {
+  min-height: 48px;
 }

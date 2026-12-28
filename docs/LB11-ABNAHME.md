@@ -11,3 +11,6 @@
 
 ## Produktionsgate
 Zuerst Learning-Backend LB11 (ohne D1-Migration), danach freigegebene Word-Invaders-Web-API. Nicht vor gesonderter Freigabe und grünem Test lokal veröffentlichen. Alten LB6-Worker als Rückfall erhalten. Nicht vor der Integration im Spiel behaupten, dass alle 3.000 Wörter sofort offen sind. V26-PR #22 muss den LB11-Code übernehmen, bevor er main/Live ersetzt; kein unkontrollierter Merge.
+
+## Lokale Abnahme 28.12.2026
+Ein gemeinsamer freigegebener lokaler Lauf: Learning-Backend TypeScript und 30/30 Vitest-Tests grün (sechs Dateien, synthetische D1), Web-Spielcode und gemeinsamer Spielcode des iOS-Branches je 2/2 Node-Tests grün (Katalog-/Profilbindung, Beziehungen, Proxy, Reset). Kein iOS-Simulator, nativer Build, Codemagic oder TestFlight. Produktionsprüfung/Gemini-Abnahme separat.

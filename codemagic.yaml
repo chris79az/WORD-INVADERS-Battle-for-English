@@ -9,9 +9,6 @@ workflows:
     environment:
       xcode: latest
       node: "22"
-      ios_signing:
-        distribution_type: app_store
-        bundle_identifier: de.obenauer.WordInvaders
       vars:
         APP_STORE_APPLE_ID: "6852725085"
         EXPECTED_TEAM: F2CT427XHH
@@ -40,6 +37,13 @@ workflows:
           #!/bin/bash
           set -euo pipefail
           cd "$CM_BUILD_DIR"
+          keychain initialize
+          openssl genrsa -out /tmp/cert.key 2048
+          app-store-connect fetch-signing-files "$EXPECTED_BUNDLE" \
+            --type IOS_APP_STORE \
+            --certificate-key @file:/tmp/cert.key \
+            --create
+          keychain add-certificates
           xcode-project use-profiles --custom-export-options='{"testFlightInternalTestingOnly":true,"teamID":"F2CT427XHH"}'
       - name: Archive and export
         script: |

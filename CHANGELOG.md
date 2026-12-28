@@ -1,5 +1,8 @@
 # Changelog
 
+**LB12.1 – Arbeitsstand (nicht getestet, nicht veröffentlicht):** Persönlicher Spiel-Link aus dem Elternbereich mit `#profil=<Name>` (URL-kodiert), ohne PIN oder Sitzung. Die lokale Profilauswahl ergänzt statt ersetzt bisherige Namen; Server-Vorgaben überschreiben den Link nicht. Anmeldung weiterhin mit Spiel-PIN. Bereits angemeldete Kinder wechseln über Abmelden. Native Übergabe an Gemini nach Freigabe. Keine öffentlichen Profillisten.
+
+
 **28.12.2026 · LB11 – Word Invaders (Code-Anbindung, noch nicht live abgenommen):** Die zentrale D1 enthält bereits 3.000 Vokabeln, 77 Lernpakete und 2.107 Wortbeziehungen. Der authentisierte `/api/catalog`-Proxy liefert freigeschaltete Wörter und Paketfortschritt; Client bindet Cache an Profil-ID und Reset-Generation. Automatische serverseitige Freischaltung nach 70 % zweifach richtig an getrennten Bestätigungstagen. Aktives Lernpaket wird bei Fragen priorisiert; bekannte Bedeutungsüberschneidungen und Wortbeziehungen werden nicht als falsche Optionen verwendet; verwandte offene Wörter können nach Fehlern als reguläre Wiederholungsfragen folgen. Bestehende Spielpunkte und Lern-XP-Regeln bleiben unverändert. Gast/alte API behält 410 Wörter bzw. Beispielwörter. Offline ohne zuvor verifizierte Sitzung startet nur öffentliches Gastlernen. Keine neue D1-Migration. LB10 = spätere gemeinsame Integrationsabnahme ohne Migration alter Demo-Daten. Walldorf bleibt außen vor. Keine iOS-Tests, Signierung oder TestFlight durch Codex; Gemini erhält die Code-Übergabe.
 
 

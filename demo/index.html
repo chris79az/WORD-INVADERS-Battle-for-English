@@ -120,23 +120,22 @@
     const profileStorage='word-invaders:profile-options';
     function rememberProfiles(names){
       profileOptions=[...new Set(names.filter(name=>typeof name==='string').map(name=>name.trim())
-        .filter(name=>name&&name.length<=40))].slice(0,8);
+        .filter(name=>name&&name.length<=40))].slice(0,40);
       try{localStorage.setItem(profileStorage,JSON.stringify(profileOptions))}catch{}
     }
     function loadLinkedProfiles(){
       const profileLinks=new URLSearchParams(location.hash.slice(1)).getAll('profil');
       if(!profileLinks.length)return false;
-      rememberProfiles(profileLinks);
+      rememberProfiles([...profileLinks,...profileOptions]);
       history.replaceState(null,'',location.pathname+location.search);
       selectedProfile='';
       return true;
     }
-    if(!loadLinkedProfiles()){
-      try{
-        const saved=JSON.parse(localStorage.getItem(profileStorage)??'[]');
-        if(Array.isArray(saved))rememberProfiles(saved);
-      }catch{}
-    }
+    try{
+      const saved=JSON.parse(localStorage.getItem(profileStorage)??'[]');
+      if(Array.isArray(saved))rememberProfiles(saved);
+    }catch{}
+    loadLinkedProfiles();
     const directions={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};
     const stars=Array.from({length:85},(_,i)=>({x:random(W),y:random(1),r:.45+(i%3)*.52,speed:9+(i%3)*23}));
     // Bildschlüssel → Datei; Phaser lädt alle vor dem ersten Start.
@@ -370,7 +369,7 @@
         if(!response.ok)return;
         const {names}=await response.json();
         if(!Array.isArray(names)||!names.length)return;
-        rememberProfiles(names);
+        rememberProfiles([...profileOptions,...names]);
         showProfileOptions();profileStatus();
       }catch{}
     }

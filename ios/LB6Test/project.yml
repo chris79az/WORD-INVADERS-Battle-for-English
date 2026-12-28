@@ -1,0 +1,53 @@
+name: LB6Simulator
+options:
+  deploymentTarget:
+    iOS: "16.2"
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    CODE_SIGNING_ALLOWED: NO
+    TARGETED_DEVICE_FAMILY: "1"
+targets:
+  LB6App:
+    type: application
+    platform: iOS
+    sources:
+      - Generated/GameAPI.swift
+      - Generated/WordInvaders.swift
+      - path: Generated/Game
+        type: folder
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: de.obenauer.WordInvaders.LB6Test
+    info:
+      path: Generated/Info.plist
+      properties:
+        UILaunchScreen: {}
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+          NSExceptionDomains:
+            "127.0.0.1":
+              NSExceptionAllowsInsecureHTTPLoads: true
+  LB6Tests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - SyncTest.swift
+    dependencies:
+      - target: LB6App
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: de.obenauer.WordInvaders.LB6Test.UITests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: LB6App
+schemes:
+  LB6Simulator:
+    build:
+      targets:
+        LB6App: all
+        LB6Tests: [test]
+    test:
+      config: Debug
+      targets:
+        - LB6Tests

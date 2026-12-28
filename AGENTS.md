@@ -46,7 +46,7 @@ Jede neue Iteration baut auf der aktuellen HTML-Demo auf. Das Archiv dokumentier
 
 ## Übergabe & Agenten-IDs (/HANDOVER.md)
 - **Einstieg:** Zu Beginn nur /AGENTS.md und /HANDOVER.md lesen; weitere Fachdateien erst bei Bedarf öffnen. Bei Widerspruch zwischen /HANDOVER.md und Git gilt **immer Git**.
-- **Agenten-IDs (keine echten E-Mail-Adressen ins Repo!):** Bekannte IDs im Schema <ki>-<konto>: codex-martha, codex-autec, codex-icloud, codex-gmail, codex-googlemail, claude-<konto>, gemini-<konto>, ntigravity-googlemail.
+- **Agenten-IDs (keine echten E-Mail-Adressen ins Repo!):** Bekannte IDs im Schema <ki>-<konto>: codex-martha, codex-autec, codex-icloud, codex-gmail, codex-googlemail, claude-<konto>, gemini-<konto>, `antigravity-googlemail.
 - **Nachfrage-Regel:** Kennst du deine eigene Agenten-ID bereits, nutze sie direkt **ohne nachzufragen**. Frage Christoph **nur**, wenn du deine ID vergessen hast oder nicht eindeutig weißt.
 - **Aktualisierung:** Zu Beginn einer Aufgabe Aktiv durch (ID, Branch, Thema) in /HANDOVER.md eintragen. Nach Teilschritten, vor Unterbrechungen und am Ende /HANDOVER.md mit ISO-8601-Zeitstempel aktualisieren – **niemals** fremde Einträge blind überschreiben. Beim Merge auf main den Stand konsolidieren.
 - **Kurz & vollständig:** Kein festes Zeilenlimit, aber kein Tagebuch. Unter Erledigt stehen nur die letzten **3 Meilensteine**; ältere Historie liegt in Git / CHANGELOG.md bzw. Archivdateien.

@@ -73,3 +73,8 @@ Aktueller Gerätebeleg: Christophs TestFlight zeigt Build 1.0 (5.2). Die bereits
 
 **Abnahme:** keine Tests, keine Builds, kein TestFlight-Upload in diesem Auftrag. Der Boss und die neue Darstellung sind umgesetzt, aber noch nicht im Simulator oder auf dem iPhone geprüft. Letzter TestFlight-Stand weiterhin 1.0 (5.2); main/Web live V25, Web-V26 PR #22, iOS PR #23.
 Nächste Abnahme nach ausdrücklicher Freigabe: Boss-Einflug, Schildtreffer, falscher Schildcode mit vollständigem Reset, korrekter Schildcode, Rumpftreffer/Explosion, Rückkehr zur vorherigen Wortaufgabe, Pause/Verlust/Neustart; Sichtprüfung langer Wörter, kleine iPhones, Titel und Meldungsdisplay. Kein zusätzlicher Simulatorlauf oder Upload ohne Freigabe.
+
+## Aktuell · Icon und Einstieg (28.12.2026)
+
+**28.12.2026 · App-Icon / Name / Einstieg:** Christoph hat Variante 2 (mittlerer Entwurf) gewählt: rot-weißer Sternjäger, mehrschichtiger cyanfarbener Ring, orangefarbener Antrieb. Unverändertes Motiv aus dem Vergleichsbild ausgeschnitten und als RGB-PNG auf 1024 × 1024 px skaliert; keine eingemalte Eckmaske. Nativer Anzeigename `WORD INVADERS`, vollständiger Titel `WORD INVADERS – Battle for English` im Cockpit. Kurzer iOS-Flughinweis während Profil-/Schiffsauswahl: Steuerung und Auto-Feuer, Wortbonus/Korrektur sowie Boss-Schildcode; auf Pause ausgeblendet. Web-Ansicht und Spielregeln unverändert. Kein Simulatorlauf, Build oder TestFlight-Upload in diesem Auftrag. App Store Connect separat: Name `WORD INVADERS`, Untertitel `Battle for English` gewünscht; externer Status separat bestätigen.
+TestFlight weiterhin 1.0 (5.2), main/Web live V25, PR #22 Web V26 und PR #23 iOS.

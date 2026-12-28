@@ -424,3 +424,24 @@ html.iphone body { padding: 0; overflow: hidden; }
 .iphone #wi3 #w3-challenge[data-kind="boss"] .answers button {
   min-height: 48px;
 }
+
+/* Compact flight briefing remains visible during profile / ship selection. */
+.iphone #wi3 .ios-briefing:not([hidden]) {
+  width: min(100%,310px);
+  display: grid;
+  gap: 5px;
+  padding: 8px 10px;
+  border: 1px solid #416575;
+  border-radius: 6px;
+  background: linear-gradient(155deg,#102b38e8,#071522eb);
+  text-align: left;
+}
+.iphone #wi3 .ios-briefing p {
+  margin: 0;
+  max-width: none;
+  font-size: clamp(11px,3.2cqw,14px);
+  line-height: 1.28;
+  color: #e5eef5;
+}
+.iphone #wi3 .ios-briefing strong { color: #88e7ec; font-weight: 700; }
+.iphone #wi3 #w3-desc[hidden],.iphone #wi3 .ios-briefing[hidden] { display: none; }

@@ -124,6 +124,11 @@
           <p id="w3-profile-status" role="status">Spielerprofile werden geladen …</p>
           <p id="w3-word-source" role="status">Schulwortliste wird geladen …</p>
         </div>
+        <div id="w3-briefing" class="ios-briefing" hidden>
+          <p><strong>Steuern:</strong> Ziehe dein Schiff – es feuert automatisch.</p>
+          <p><strong>Wörter:</strong> Richtige Kapsel andocken: +50 Punkte und Bonus. Falsch: Wortkorrektur.</p>
+          <p><strong>Boss:</strong> Schild schwächen, 3 Fragen richtig lösen, dann den Rumpf zerstören.</p>
+        </div>
         <div class="ships" id="w3-ships" role="group" aria-label="Spielerschiff wählen">
           <button type="button" data-ship="scout" aria-pressed="true"><img src="../assets/ships/variants/player-scout.png" alt="">Scout</button>
           <button type="button" data-ship="heavy" aria-pressed="false"><img src="../assets/ships/variants/player-heavy.png" alt="">Kanonenboot</button>
@@ -153,6 +158,10 @@
     const canvas=el('canvas');
     const flight=window.iphoneFlight;
     const bossSystem=flight&&window.iphoneBoss;
+    if(flight){
+      el('desc').hidden=true;
+      el('briefing').hidden=false;
+    }
     const W=360,SHIP_RADIUS=14,WORD_WIDTH=flight?132:86,WORD_HEIGHT=flight?40:28,WORD_SPEED=106;
     const HULL_SIZE=46,SCOUT_HEIGHT=28;
     const DOCK_RADIUS=16,DOCK_Y=flight?43:29,DOCK_GLOW_RANGE=48,DOCK_COLLAPSE=.12,SEGMENT_TIME=18,TRANSITION_TIME=5;
@@ -608,6 +617,8 @@
     function overlay(title,description,button){
       el('title').textContent=title;
       el('desc').textContent=description;
+      el('desc').hidden=false;
+      el('briefing').hidden=!flight||state==='paused';
       el('start').textContent=button;
       el('ships').hidden=state==='paused';
       el('profile').hidden=state==='paused';
@@ -1401,6 +1412,8 @@
             el('start').hidden=true;
             el('title').textContent='Spielgrafiken fehlen';
             el('desc').textContent='Schließe das Spiel und öffne es erneut.';
+            el('desc').hidden=false;
+            el('briefing').hidden=true;
             feedback('Die Runde kann nicht starten.','bad');
             return;
           }

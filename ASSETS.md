@@ -1,6 +1,6 @@
 # Grafikbibliothek
 
-Diese Bibliothek sammelt eigene Grafiken für **WORD INVADERS – Battle for English**. Die erste Lieferung richtet sich nach der [aktuellen HTML-Demo](demo/index.html) mit freier Schiffssteuerung, Wortboni und dem Räum-Effekt.
+Diese Bibliothek sammelt eigene Grafiken für **Word Invaders – Battle for English**. Die erste Lieferung richtet sich nach der [aktuellen HTML-Demo](demo/index.html) mit freier Schiffssteuerung, Wortboni und dem Räum-Effekt.
 
 ## Demo_V26
 
@@ -19,7 +19,7 @@ Die CSS-Slices werden lokal als Bilddateien eingebunden ([cockpit.css](ios/cockp
 
 ### Bisherige Grafikpakete (historisch)
 
-**28.12.2026 · App-Icon / Name / Einstieg:** Christoph hat Variante 2 (mittlerer Entwurf) gewählt: rot-weißer Sternjäger, mehrschichtiger cyanfarbener Ring, orangefarbener Antrieb. Unverändertes Motiv aus dem Vergleichsbild ausgeschnitten und als RGB-PNG auf 1024 × 1024 px skaliert; keine eingemalte Eckmaske. Nativer Anzeigename `WORD INVADERS`, vollständiger Titel `WORD INVADERS – Battle for English` im Cockpit. Kurzer iOS-Flughinweis während Profil-/Schiffsauswahl: Steuerung und Auto-Feuer, Wortbonus/Korrektur sowie Boss-Schildcode; auf Pause ausgeblendet. Web-Ansicht und Spielregeln unverändert. Kein Simulatorlauf, Build oder TestFlight-Upload in diesem Auftrag. App Store Connect separat: Name `WORD INVADERS`, Untertitel `Battle for English` gewünscht; externer Status separat bestätigen. [App-Icon](ios/App/Assets.xcassets/AppIcon.appiconset/AppIcon.png).
+**28.12.2026 · App-Icon / Name / Einstieg:** Christoph hat Variante 2 (mittlerer Entwurf) gewählt: rot-weißer Sternjäger, mehrschichtiger cyanfarbener Ring, orangefarbener Antrieb. Unverändertes Motiv aus dem Vergleichsbild ausgeschnitten und als RGB-PNG auf 1024 × 1024 px skaliert; keine eingemalte Eckmaske. Nativer Anzeigename `Word Invaders`, vollständiger Titel `Word Invaders – Battle for English` im Cockpit. Kurzer iOS-Flughinweis während Profil-/Schiffsauswahl: Steuerung und Auto-Feuer, Wortbonus/Korrektur sowie Boss-Schildcode; auf Pause ausgeblendet. Web-Ansicht und Spielregeln unverändert. Kein Simulatorlauf, Build oder TestFlight-Upload in diesem Auftrag. App Store Connect separat: Name `Word Invaders`, Untertitel `Battle for English` gewünscht; externer Status separat bestätigen. [App-Icon](ios/App/Assets.xcassets/AppIcon.appiconset/AppIcon.png).
 
 **Boss-Grafiken (28.12.2026):** Vorhandenes [capital.webp](ios/Artwork/capital.webp) 550 × 550 px mit Alpha; sechs neue freigestellte [Effekt-WebPs](ios/Artwork/boss-effects/) je 384 × 384 px: [Schild](ios/Artwork/boss-effects/shield.webp), [Schildrisse](ios/Artwork/boss-effects/shield-cracked.webp), [Treffer](ios/Artwork/boss-effects/impact.webp), [Feuer](ios/Artwork/boss-effects/fire.webp), [Rauch](ios/Artwork/boss-effects/smoke.webp), [Explosion](ios/Artwork/boss-effects/explosion.webp). Originalentwürfe, transparente Grafikebenen, Laufzeit-Animationen und vorhandene Wrackteile für Zerstörung in [ios/boss.js](ios/boss.js). Noch ungeprüft.
 

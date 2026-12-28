@@ -1,5 +1,5 @@
 # Spiel- und Lernkonzept
-**WORD INVADERS – Battle for English**
+**Word Invaders – Battle for English**
 
 ## Aktuelle HTML-Demo
 
@@ -7,7 +7,7 @@
 
 **28.12.2026 · iOS-Boss 1 – Großkampfschiff (nur PR #23):** Erster Boss nach 60 s aktiver Spielzeit, danach erneut 90 s nach jedem Sieg. Das originale [Großkampfschiff](../ios/Artwork/capital.webp) tritt groß und animiert ein; normale Gegner, Wortkapseln und Angriffe pausieren, das bereits offene Wort bleibt erhalten. Zweiteilige Schild-/Rumpfanzeige, ausweichbare telegraphierte Dreifachsalven, Kollision mit dem Boss verursacht regulären Schiffsschaden. 12 Schildtreffer öffnen den Schildcode mit drei unterschiedlichen Fragen aus der verfügbaren Schulwortliste (offline: Beispielwörter), Antwort jeweils einmal; richtige Lösung nach jeder Antwort lesbar. Nur 3/3 öffnet den Schild; sonst lädt er vollständig auf. Danach 24 Rumpftreffer bis zur animierten Zerstörung (+300 Spielpunkte); normaler Endlosflug setzt fort. Die Bossfragen sind ein Kampf-Gate ohne zusätzliche Lern-XP oder Backend-Änderung; reguläre Lern-XP unverändert. Separate transparente Schild-, Riss-, Treffer-, Feuer-, Rauch- und Explosionssprites werden durch Phaser bewegt, skaliert und ausgeblendet; kumulative Brandstellen, Schildimpulse, sequenzielle Explosionen und auseinanderfliegende Trümmer. Keine statische Bildumschaltung. Umfang/Schwellen sind Umsetzungsentscheidungen und noch nicht balanciert oder geprüft.
 
-**Cockpit-Nacharbeit:** Korrektur und Bossquiz sitzen in einem kompakten, metallisch eingefassten Glasdialog innerhalb des freien Sichtfelds. Bei der normalen Wortkorrektur werden die Übersetzung der gewählten Kapsel und das gesuchte Wort getrennt dargestellt. Der vollständige offizielle Titel „WORD INVADERS – Battle for English“ steht im iOS-Cockpit; der native Anzeigename wird ebenfalls gesetzt (keine Änderung an App Store Connect).
+**Cockpit-Nacharbeit:** Korrektur und Bossquiz sitzen in einem kompakten, metallisch eingefassten Glasdialog innerhalb des freien Sichtfelds. Bei der normalen Wortkorrektur werden die Übersetzung der gewählten Kapsel und das gesuchte Wort getrennt dargestellt. Der vollständige offizielle Titel „Word Invaders – Battle for English“ steht im iOS-Cockpit; der native Anzeigename wird ebenfalls gesetzt (keine Änderung an App Store Connect).
 
 **V26 im PR:** Das Sternjäger-Cockpit zeigt oben Punkte, Leben, Lern-XP und das gesuchte Wort. Die Spielrückmeldung steht am unteren Instrumentenfeld. Die Hintergründe bewegen sich gemeinsam und gehen über fünf Sekunden ineinander über. Bei jeder Rückkehr ins Trümmerfeld wechselt die Variante.
 

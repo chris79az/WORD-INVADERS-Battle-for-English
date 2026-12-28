@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>WORD INVADERS – Battle for English | Demo_V26</title>
+<title>Word Invaders – Battle for English | Demo_V26</title>
 <style>body{box-sizing:border-box;margin:0;height:100vh;height:100dvh;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);background:#040a10;}</style>
 </head>
 <body>
@@ -17,6 +17,12 @@
       background-size:100% auto;
     }
     #wi3 .cockpit{aspect-ratio:852/406;background-position:top}
+    /* Keep the V26 reference graphic; cover its old baked title with live typography. */
+    #wi3 .web-brand{position:absolute;left:32%;right:27%;top:0;height:27%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#ffca58;font-style:italic;background:linear-gradient(160deg,#111e26,#071218 75%);clip-path:polygon(0 0,100% 0,95% 100%,5% 100%);pointer-events:none}
+    #wi3 .web-brand strong{font-size:4.7cqw;line-height:1;font-weight:900;white-space:nowrap}
+    #wi3 .web-brand small{color:#d8eaf0;font:600 2.6cqw system-ui,sans-serif;white-space:nowrap}
+    html.iphone #wi3 .web-brand{display:none}
+
     #wi3 .console{aspect-ratio:852/276;background-position:bottom}
     #wi3 button{font:600 14px system-ui,-apple-system,sans-serif;min-height:44px;touch-action:manipulation;color:#edf6ff;border:1px solid #3c526f;background:#1a304a;border-radius:8px;padding:5px 8px;white-space:normal}
     #wi3 button:disabled{opacity:.6}
@@ -99,7 +105,8 @@
     #wi3 .feedback[data-kind=bad]{color:#ffc1ab}
   </style>
   <div class="shell">
-    <header class="cockpit" aria-label="WORD INVADERS – Battle for English">
+    <header class="cockpit" aria-label="Word Invaders – Battle for English">
+      <div class="web-brand" aria-hidden="true"><strong>Word Invaders</strong><small>Battle for English</small></div>
       <div class="score">
         <strong id="w3-score" aria-label="Punkte">0</strong>
         <strong id="w3-life" aria-label="3 von 5 Leben"></strong>

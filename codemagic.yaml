@@ -1,7 +1,7 @@
 # Manual internal TestFlight distribution; never a push-triggered release.
 workflows:
   word-invaders-testflight:
-    name: WORD INVADERS - internal TestFlight
+    name: Word Invaders - internal TestFlight
     instance_type: mac_mini_m2
     max_build_duration: 30
     integrations:

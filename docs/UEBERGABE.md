@@ -1,5 +1,11 @@
 # Übergabe · WORD INVADERS – Battle for English
 
+> **Aktueller Stand (28.12.2026, Antigravity):**
+> - **Zuständigkeit (AGENTS.md auf main):** Codemagic, iOS-Builds und TestFlight liegen ausschließlich bei Antigravity (WORD-INVADERS-Battle-for-English Commit `f6f6e8b`, Learning-Backend Commit `1d41e68`). Einmalige Übergaben nur mit ausdrücklicher Freigabe von Christoph.
+> - **LB6-Fix auf codex/lb6-simulator:** Ursache für FAIL-Session unavailable in Build #5 war CODE_SIGNING_ALLOWED=NO (iOS blockiert dann den Schlüsselbund mit errSecMissingEntitlement). Behoben mit Ad-hoc-Signatur und Keychain-Entitlements in ios/LB6Test/project.yml (`ce4b83b`) und codemagic.yaml (`234c13e`).
+> - **Codemagic-Testlauf #6:** Gestartet auf codex/lb6-simulator (`234c13e`): https://codemagic.io/app/6b32160716e04cddb5bddb7c/build/6b327c1d2ec2fb6a1d46a359 – Ergebnis noch nicht geprüft (Browser-Assistent lief in ein Quota-Limit 429).
+> - **TestFlight-Release-Branch:** codex/ios-testflight steht unverändert auf `06bb5fe` (noch kein neuer Upload nach Build #6).
+
 **Stand 27.12.2026 · Christoph hat die Langstrecke 3:50, deren Integration, genau einen ausgiebigen Simulatorlauf und anschließende Fehlerkorrektur freigegeben.** Nächster Agent: zuerst Arbeitsregeln und Stand lesen. Keine weiteren Simulator-Läufe, Builds, Uploads, Merges oder Veröffentlichungen ohne ausdrückliche Freigabe. Tokens sparen – nur betroffene Dateien.
 
 ## 1. Einstieg und Git-Stand

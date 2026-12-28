@@ -42,3 +42,12 @@ Jede neue Iteration baut auf der aktuellen HTML-Demo auf. Das Archiv dokumentier
 - **Codemagic, iOS-Builds (inkl. Simulator-Läufe) und TestFlight-Uploads** liegen ausschließlich bei **Antigravity (Gemini)**.
 - **ChatGPT/Codex** bearbeitet nur Spielentwicklung und Backend-Anbindung. Codex startet **keine** Codemagic-Builds, keine GitHub-Actions-Läufe für iOS und keine TestFlight-Uploads und ändert codemagic.yaml, ios/submit-testflight.txt und .github/workflows/ios-*.yml nicht.
 - Braucht eine Änderung einen iOS-Test oder neuen TestFlight-Build, wird das in der Übergabe notiert; Antigravity übernimmt den Lauf.
+
+
+## Übergabe & Agenten-IDs (/HANDOVER.md)
+- **Einstieg:** Zu Beginn nur /AGENTS.md und /HANDOVER.md lesen; weitere Fachdateien erst bei Bedarf öffnen. Bei Widerspruch zwischen /HANDOVER.md und Git gilt **immer Git**.
+- **Agenten-IDs (keine echten E-Mail-Adressen ins Repo!):** Bekannte IDs im Schema <ki>-<konto>: codex-martha, codex-autec, codex-icloud, codex-gmail, codex-googlemail, claude-<konto>, gemini-<konto>, ntigravity-googlemail.
+- **Nachfrage-Regel:** Kennst du deine eigene Agenten-ID bereits, nutze sie direkt **ohne nachzufragen**. Frage Christoph **nur**, wenn du deine ID vergessen hast oder nicht eindeutig weißt.
+- **Aktualisierung:** Zu Beginn einer Aufgabe Aktiv durch (ID, Branch, Thema) in /HANDOVER.md eintragen. Nach Teilschritten, vor Unterbrechungen und am Ende /HANDOVER.md mit ISO-8601-Zeitstempel aktualisieren – **niemals** fremde Einträge blind überschreiben. Beim Merge auf main den Stand konsolidieren.
+- **Kurz & vollständig:** Kein festes Zeilenlimit, aber kein Tagebuch. Unter Erledigt stehen nur die letzten **3 Meilensteine**; ältere Historie liegt in Git / CHANGELOG.md bzw. Archivdateien.
+- **Reine Doku-Commits:** Mit [skip ci] committen, damit keine unnötigen Builds/Deployments starten.

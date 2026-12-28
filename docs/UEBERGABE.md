@@ -106,3 +106,11 @@ Lokale Vorprüfung unter Node 24 bestanden. Das Testskript mit simuliertem Speic
 [Codemagic-Lauf](https://codemagic.io/app/6b32160716e04cddb5bddb7c/build/6b322c8e2ec2fb6a1d4676f0) auf 60be005, iOS 27.2. Xcode kompilierte App und XCTest. Der Test scheiterte beim ersten Sitzungsabruf nach erfolgreichem Login (HTTP 204, FAIL-native cookie, Exit 65). Offline-Warteschlange und Neustart wurden im Simulator noch nicht erreicht. Das Serverprotokoll bestätigte den D1-Start, enthielt aber keine Details zum Sitzungsabruf.
 
 Der HTTP-Testserver entfernte Secure und behielt den Präfix __Host- bei. Das kann zur Ablehnung des Cookies führen. Der Testserver verwendet nun ausschließlich für Loopback einen eigenen Namen und prüft das originale Secure- und HttpOnly-Cookie vor der Übersetzung. Die Diagnose protokolliert HTTP-Status und Vorhandensein des Cookies ohne Werte. Beide Phasen bestanden erneut lokal mit dem simulierten Client. Die Ursache bleibt bis zur nativen Wiederholungsprüfung eine Vermutung. Für einen weiteren Simulatorlauf ist eine neue Freigabe erforderlich.
+
+### Drei weitere Codemagic-Versuche am 28.12.2026
+
+- [63eaf0b](https://codemagic.io/app/6b32160716e04cddb5bddb7c/build/6b32304b2ec2fb6a1d4678b3) scheiterte vor dem Start an einer doppelten Zuordnung der Simulatorgeräte.
+- [3598182](https://codemagic.io/app/6b32160716e04cddb5bddb7c/build/6b3230c12ec2fb6a1d4678e9) korrigierte die Auswahl. Xcode 27.2 kompilierte die App, der XCTest-Runner brach bei der Vorbereitung mit SIGABRT ab.
+- [1aa0006](https://codemagic.io/app/6b32160716e04cddb5bddb7c/build/6b3232d42ec2fb6a1d4679e0) nutzte Xcode 26.5, iOS 26.5 und iPhone 17 Pro. Anmeldung und Offline-Phase bestanden. Zwei gespeicherte Antworten waren nach Neustart vorhanden. Der lokale HTTP-Sitzungsabruf erhielt ohne Cookie HTTP 401. Die native Prüfung endete vor dem Abgleich. Der Befund betrifft das lokale Test-Cookie.
+
+Der Test meldet Alpha bei HTTP 401 neu an und prüft Profil-ID und Warteschlange erneut. Beide Phasen bestanden lokal mit simuliertem Cookie-Verlust. Native Wiederholung offen. Die drei freigegebenen Versuche sind ausgeschöpft. Kein TestFlight.

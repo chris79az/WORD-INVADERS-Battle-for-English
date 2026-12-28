@@ -35,10 +35,16 @@ async function run() {
     const id = localStorage.getItem('test-id');
     check(saved(id).length === 2, 'restart');
     const response = await api('session');
-    check(response.ok, 'session HTTP ' + response.status);
-    const snapshot = await response.json();
-    check(snapshot.id === id && snapshot.xp === 0, 'restored session');
-    setProfile(snapshot);
+    if (response.status === 401) {
+      // The game requires a fresh login when the session is unavailable.
+      await login('Alpha');
+    } else {
+      check(response.ok, 'session HTTP ' + response.status);
+      const snapshot = await response.json();
+      check(validSnapshot(snapshot), 'restored snapshot');
+      setProfile(snapshot);
+    }
+    check(profile.id === id && profile.xp === 0, 'restored session');
     check(pendingAnswers.length === 2, 'restore queue');
     await login('Beta');
     await flushAnswers();

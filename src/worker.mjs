@@ -1,5 +1,6 @@
 const routes = new Map([
   ["/api/vocabulary", ["/v1/words", ["GET"]]],
+  ["/api/catalog", ["/v1/word-invaders/catalog", ["GET"]]],
   ["/api/session", ["/v1/word-invaders/session", ["GET", "POST", "DELETE"]]],
   ["/api/answers", ["/v1/word-invaders/answers", ["POST"]]],
   ["/api/sync", ["/v1/word-invaders/sync", ["POST"]]],

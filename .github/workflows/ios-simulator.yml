@@ -1,6 +1,9 @@
 name: Word Invaders · iPhone Simulator Screenshots
 
 on:
+  push:
+    branches: [codex/ios-testflight]
+    paths: [ios/run-simulator-once.txt]
   workflow_dispatch:
     inputs:
       device:
@@ -25,11 +28,11 @@ concurrency:
 
 jobs:
   screenshots:
-    if: github.repository == 'chris79az/WORD-INVADERS-Battle-for-English' && inputs.approved
+    if: github.repository == 'chris79az/WORD-INVADERS-Battle-for-English' && ((github.event_name == 'workflow_dispatch' && inputs.approved) || (github.event_name == 'push' && github.ref == 'refs/heads/codex/ios-testflight'))
     runs-on: macos-26
     timeout-minutes: 30
     env:
-      SNAPSHOT_DEVICE: ${{ inputs.device }}
+      SNAPSHOT_DEVICE: ${{ inputs.device || 'iPhone 17 Pro Max' }}
       FASTLANE_SKIP_UPDATE_CHECK: "1"
       FASTLANE_OPT_OUT_USAGE: "1"
       CI: "true"
@@ -62,7 +65,7 @@ jobs:
         id: simulator
         uses: futureware-tech/simulator-action@v5
         with:
-          model: ${{ inputs.device }}
+          model: ${{ inputs.device || 'iPhone 17 Pro Max' }}
           os: iOS
           wait_for_boot: true
           erase_before_boot: true
@@ -85,6 +88,7 @@ jobs:
         run: |
           set -o pipefail
           mkdir -p "$RUNNER_TEMP/word-invaders-screenshots"
+          cp App/Assets.xcassets/AppIcon.appiconset/AppIcon.png "$RUNNER_TEMP/word-invaders-screenshots/AppIcon.png"
           fastlane snapshot 2>&1 | tee "$RUNNER_TEMP/word-invaders-snapshot.log"
           for name in 01-Start 02-Flug 03-Wortkorrektur 04-Korrektur-Feedback; do
             if ! find "$RUNNER_TEMP/word-invaders-screenshots" -type f -name "*-$name.png" -print -quit | grep -q .; then
@@ -104,7 +108,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: word-invaders-${{ inputs.device }}-screenshots
+          name: word-invaders-${{ inputs.device || 'iPhone 17 Pro Max' }}-screenshots
           path: |
             ${{ runner.temp }}/word-invaders-screenshots/
             ${{ runner.temp }}/word-invaders-snapshot.log

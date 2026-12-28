@@ -1,11 +1,11 @@
 # AGENTS.md – Word Invaders – Battle for English
 
-Diese Regeln gelten für alle Agenten und Mitwirkenden im Repository chris79az/WORD-INVADERS-Battle-for-English. Stand: 26.12.2026.
+Diese Regeln gelten für alle Agenten und Mitwirkenden im Repository chris79az/WORD-INVADERS-Battle-for-English. Stand: 28.12.2026.
 
 ## 1. Auftrag und Grenzen
 - Eigenständiger, originaler Arcade-Weltraum-Shooter mit integriertem Englischtraining für Kinder von 11–14 Jahren. Kein Nachbau fremder Spiele, keine fremden Grafiken, Musik, Level oder Quelltexte ohne nachgewiesene Rechte.
 - Vollständiger Projekttitel: **Word Invaders – Battle for English**.
-- Walldorf Adventure bleibt eigenständig. Word Invaders bindet zuerst die Schulwortliste des Learning-Backends an (LB9). Das Learning-Backend übernimmt nach dem Datenumzug die gemeinsamen Lerndaten. Word Invaders greift über die API zu. Änderungen am Walldorf-Repository sowie produktive Datenbank-, Worker-, API- und Deployment-Änderungen brauchen jeweils eine eigene Freigabe. Lokal mit Mock und synthetischen Testdaten prüfen. [Entwicklungsplan](https://github.com/chris79az/Learning-Backend/blob/main/ENTWICKLUNGSPLAN.md)
+- Walldorf Adventure bleibt eigenständig. Word Invaders nutzt das Learning-Backend (LB6/LB11) für neue bestätigte Lerndaten; keine Migration alter Demo-Daten. Word Invaders greift über die API zu. Änderungen am Walldorf-Repository sowie produktive Datenbank-, Worker-, API- und Deployment-Änderungen brauchen jeweils eine eigene Freigabe. Lokal mit Mock und synthetischen Testdaten prüfen. [Entwicklungsplan](https://github.com/chris79az/Learning-Backend/blob/main/ENTWICKLUNGSPLAN.md)
 - Aktuell iterieren wir an der eigenständigen HTML-Demo unter [`demo/index.html`](demo/index.html). Seit Demo_V13 zeichnet sie mit Phaser 4 (Nutzerentscheidung 26.12.2026, zunächst als Vorschau). Der vollständige Engine-Build laut Architektur und die produktive Walldorf-Anbindung sind spätere Schritte mit eigenem Auftrag.
 - Für Arbeit an der Demo gelten die ausdrücklichen Nutzerentscheidungen und der Abschnitt [Aktuelle HTML-Demo](docs/SPIELKONZEPT.md#aktuelle-html-demo). Architektur, Abnahmeplan und Roadmap unterscheiden den Prototyp vom späteren Engine-Build. Frühere Spielvarianten stehen im Changelog und im Archiv.
 

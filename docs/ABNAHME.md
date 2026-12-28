@@ -1,4 +1,6 @@
 # Prüf- und Abnahmeplan
+
+**Zusätzliche LB12-Abnahme (geplant, nicht ausgeführt):** Menübutton Gast/Spielprofil, Pause und Schließen, Profilwechsel/Abmeldung und Reset, kein Fremdprofilzugriff, Paket-/Wortübersicht, geschützter Portal-Link. Native Prüfung ausschließlich Gemini nach Testfreigabe. LB12-Web-/Backend-Abnahme siehe Learning-Backend-Entwicklungsplan.
 ## Kurztest für die aktuelle HTML-Demo
 
 [Demo_V25](../demo/index.html) ist für die Veröffentlichung ohne Tests freigegeben. Tests starten ausschließlich nach ausdrücklicher Freigabe durch Christoph, auch nach einem Update oder Deployment. Ein simulierter Touch-Test und eine echte iPhone-Safari-Abnahme werden getrennt im [Changelog](../CHANGELOG.md) ausgewiesen. Für V24 wurde kein Spieltest gestartet.

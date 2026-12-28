@@ -98,7 +98,7 @@ Answer command flow: UI valid press → Controller verifies session/question/pha
 MissionConfig { id, durationSec, initialLives, waves, actionDifficulty, attackSlowFactor }; EnemyConfig { id, health, movement, firePattern, score }; WeaponConfig { id, rate, speed, duration }; LearningConfig { itemCount, choices, feedbackSec, repeatGap, mode, rewardPolicy }. Values from V3 reference (60 s, 3 lives, 25 normal points, 10 Demo-XP (ohne Tagesgrenze; produktiv Walldorf-Regel), 8 s Doppellaser, 2.15 s feedback) initial test fixtures, not production balancing. No dynamically evaluated remote code. Validate finite ranges and references before starting a mission.
 
 ## 5. Gemeinsames Lernsystem / Datenhoheit (Schritt 8)
-**Aktueller Stand:** Word Invaders nutzt die Ziel-D1 des Learning-Backends mit 410 Schulvokabeln. Der Worker liefert die freigegebenen Profilvornamen über `GET /api/profile-options`. Anmeldung und Antwortspeicherung laufen über `/api/session` und `/api/answers`. Der Elternbereich nutzt ein eigenes Service Binding. Walldorf und seine Daten bleiben zurückgestellt.
+**Aktueller Stand:** Word Invaders Web nutzt den LB11-Katalog (3.000 Wörter, 77 Pakete) über `/api/catalog`, Legacy/Gast über `/api/vocabulary` (410 Wörter). `/api/session`, `/api/answers`, `/api/sync` nutzen das interne Service Binding; kein direktes D1-Binding. Lokale LB12-App-Übersicht liest ausschließlich bereits verfügbaren aktuellen Gast-/Spielprofilstand. Vollständiges Elternportal bleibt geschützt, eigener Worker/Service Binding. Walldorf bleibt zurückgestellt.
 
 ```mermaid
 flowchart TD

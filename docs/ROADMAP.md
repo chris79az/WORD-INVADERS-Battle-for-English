@@ -1,12 +1,14 @@
 # Roadmap und Freigaben
 
+**Produktivstand (28.12.2026):** Word Invaders Web `7f41bdbb`, 100 % Ready, main `98df521` (PR #27); Learning-Backend LB11 `4ffd836f`; Elternportal LB6 `fe64b8dc`. Kein authentisierter Live-Profiltest oder nativer iOS-Test. Die LB12-Arbeitsbranches sind nicht veröffentlicht.
+
 **LB12-App – Elternbereich im Spielmenü (implementiert, ungeprüft):** Menübutton auch bei Pause/Spielende, lokale schließbare Übersicht ohne zusätzliche Elternanmeldung. Gast: nur eigene aktuelle Übungsrunde; vorhandene Spielsession: ausschließlich bestätigte Lernwerte des aktuellen Profils, Lernkästen/Fälligkeiten, lokal freigeschaltete Wörter und Paketstatus; kein Abruf fremder Profile. Vollständiges Elternportal mit personenbezogenen Profil-/Verwaltungsfunktionen bleibt geschützt (Link). Keine neue API, keine PIN-/Sitzungsabschwächung, keine D1, kein Test oder Deployment. Gemini übernimmt Integration in native App und Build/Abnahme; Link zum geschützten Portal bei Bedarf im externen Browser öffnen. Keine iOS-/Codemagic-Dateien verändert.
 
 
 **LB12.1 – Arbeitsstand (nicht getestet, nicht veröffentlicht):** Persönlicher Spiel-Link aus dem Elternbereich mit `#profil=<Name>` (URL-kodiert), ohne PIN oder Sitzung. Die lokale Profilauswahl ergänzt statt ersetzt bisherige Namen; Server-Vorgaben überschreiben den Link nicht. Anmeldung weiterhin mit Spiel-PIN. Bereits angemeldete Kinder wechseln über Abmelden. Native Übergabe an Gemini nach Freigabe. Keine öffentlichen Profillisten.
 
 
-**28.12.2026 · LB11 – Word Invaders (Code-Anbindung, noch nicht live abgenommen):** Die zentrale D1 enthält bereits 3.000 Vokabeln, 77 Lernpakete und 2.107 Wortbeziehungen. Der authentisierte `/api/catalog`-Proxy liefert freigeschaltete Wörter und Paketfortschritt; Client bindet Cache an Profil-ID und Reset-Generation. Automatische serverseitige Freischaltung nach 70 % zweifach richtig an getrennten Bestätigungstagen. Aktives Lernpaket wird bei Fragen priorisiert; bekannte Bedeutungsüberschneidungen und Wortbeziehungen werden nicht als falsche Optionen verwendet; verwandte offene Wörter können nach Fehlern als reguläre Wiederholungsfragen folgen. Bestehende Spielpunkte und Lern-XP-Regeln bleiben unverändert. Gast/alte API behält 410 Wörter bzw. Beispielwörter. Offline ohne zuvor verifizierte Sitzung startet nur öffentliches Gastlernen. Keine neue D1-Migration. LB10 = spätere gemeinsame Integrationsabnahme ohne Migration alter Demo-Daten. Walldorf bleibt außen vor. Keine iOS-Tests, Signierung oder TestFlight durch Codex; Gemini erhält die Code-Übergabe.
+**28.12.2026 · LB11 – Word Invaders (Web produktiv, authentisierte Live-/native Abnahme ausstehend):** Die zentrale D1 enthält bereits 3.000 Vokabeln, 77 Lernpakete und 2.107 Wortbeziehungen. Der authentisierte `/api/catalog`-Proxy liefert freigeschaltete Wörter und Paketfortschritt; Client bindet Cache an Profil-ID und Reset-Generation. Automatische serverseitige Freischaltung nach 70 % zweifach richtig an getrennten Bestätigungstagen. Aktives Lernpaket wird bei Fragen priorisiert; bekannte Bedeutungsüberschneidungen und Wortbeziehungen werden nicht als falsche Optionen verwendet; verwandte offene Wörter können nach Fehlern als reguläre Wiederholungsfragen folgen. Bestehende Spielpunkte und Lern-XP-Regeln bleiben unverändert. Gast/alte API behält 410 Wörter bzw. Beispielwörter. Offline ohne zuvor verifizierte Sitzung startet nur öffentliches Gastlernen. Keine neue D1-Migration. LB10 = spätere gemeinsame Integrationsabnahme ohne Migration alter Demo-Daten. Walldorf bleibt außen vor. Keine iOS-Tests, Signierung oder TestFlight durch Codex; Gemini erhält die Code-Übergabe.
 
 
 LB6 produktiv bestätigt, native Neustart-/Sync-Abnahme noch offen. Name: Word Invaders – Battle for English. Siehe Übergabe/Changelog.
@@ -21,7 +23,7 @@ Stand: Demo_V25 live. Die Tabelle gibt den Rahmen für den späteren modularen E
 | 5 | Entwicklungsumgebung aufbauen | Node-LTS/Phaser/TypeScript/Vite nach aktuellem Stand festschreiben, Lockfile, Git-Workflow, Vitest/Playwright, minimale CI; kein Grafikaufwand |
 | 6 | Cloudflare-Testumgebung | Staging separat mit Testdaten; kein Live-Deployment. Vorher Kosten-/Berechtigungsprüfung |
 | 7 | Modulare Action-Engine | Erst Input/Spielzustand, dann Gegner/Kollisionen, dann Wort-Grenze/Feedback/Bonus; kleiner vertikaler Durchstich, Tests |
-| 8 | Learning-Backend integrieren | 410 Schulvokabeln, PIN-Anmeldung und gespeicherter Lernfortschritt sind in Word Invaders live. Vollständiger Offline-Abgleich und Lernreset bleiben offen. Walldorf bleibt zurückgestellt. |
+| 8 | Learning-Backend integrieren | LB6/LB11 sind im Web produktiv: PIN, Offline-Sync/Reset und Katalog mit 3.000 Wörtern. Native Abnahme offen; Walldorf bleibt zurückgestellt. |
 | 9 | Spielbare Alpha | Echtes iPhone (Safari) und Laptop, Abnahme der Touch- und Lernlogik, Performanceprofil, wiederholte Spielrunden |
 | 10 | Weitere Grafiken/Spielwelten/Bosse/Modi | Erst nach Abnahme der Grundlagen. Multiplayer in separatem Teilprojekt mit Protokoll und serverautoritativer Simulation |
 
@@ -49,7 +51,7 @@ Nächster Vorschlag, noch offen:
 | D03 | Feste Wortoptionen, separater Steuerbereich; keine unbeabsichtigte Antwort | Historischer Entwurf, für die aktuelle HTML-Demo durch D14 ersetzt |
 | D04 | iPhone zuerst, Laptop ebenfalls | Aktuell HTML-Demo, Engine später |
 | D05 | TypeScript, Phaser 4, Vite, Cloudflare Workers/D1, später Durable Objects | Architekturvorschlag aus Gespräch; Versionswahl in Schritt 5 |
-| D06 | 410 Schulvokabeln aus dem Learning-Backend, falsche Antworten 0 XP | In Word Invaders live |
+| D06 | 3.000 LB11-Wörter (410 Legacy), falsche Antworten 0 Lern-XP | Web produktiv |
 | D07 | 60 s / 3 Leben / 10 Startwörter / 10 Lern-XP / 25 Action-Punkte | Historische V3-Referenz, heutige Runde ohne Limit |
 | D08 | Schreibaufgaben zwischen Missionen; gemeinsame Walldorf-Lernstufen und XP-Regel (Üben bis 10 je Wort/Tag) | 20 Schreib-XP zurückgestellt; keine abweichende Lernlogik |
 | D09 | Elternkontrolle, Offline-Einzelspieler, kein öffentliches Leaderboard im ersten Release | Architektur-/Sicherheitsannahme, vor Release konkretisieren |

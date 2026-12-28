@@ -9,7 +9,8 @@ final class GameAPI: NSObject, WKScriptMessageHandlerWithReply, URLSessionTaskDe
         "/api/vocabulary": ["GET"],
         "/api/profile-options": ["GET"],
         "/api/session": ["GET", "POST", "DELETE"],
-        "/api/answers": ["POST"]
+        "/api/answers": ["POST"],
+        "/api/sync": ["POST"]
     ]
     private lazy var session = URLSession(configuration: .default, delegate: self, delegateQueue: nil)
 
@@ -37,7 +38,7 @@ final class GameAPI: NSObject, WKScriptMessageHandlerWithReply, URLSessionTaskDe
               let input = message.body as? [String: String],
               let path = input["path"], let method = input["method"],
               allowed[path]?.contains(method) == true,
-              let body = input["body"], body.utf8.count <= 2000,
+              let body = input["body"], body.utf8.count <= (path == "/api/sync" ? 24000 : 2000),
               let url = URL(string: origin + path) else {
             replyHandler(nil, "Invalid request")
             return

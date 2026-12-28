@@ -2,6 +2,7 @@ const routes = new Map([
   ["/api/vocabulary", ["/v1/words", ["GET"]]],
   ["/api/session", ["/v1/word-invaders/session", ["GET", "POST", "DELETE"]]],
   ["/api/answers", ["/v1/word-invaders/answers", ["POST"]]],
+  ["/api/sync", ["/v1/word-invaders/sync", ["POST"]]],
 ]);
 const cookie = "__Host-word-invaders";
 const noCache = { "Cache-Control": "no-store" };
@@ -44,7 +45,7 @@ export default {
       }
       const reader = request.body?.getReader();
       if (!reader) return fail("invalid_request", 400);
-      const buffer = new Uint8Array(2000);
+      const buffer = new Uint8Array(url.pathname === "/api/sync" ? 24000 : 2000);
       let offset = 0;
       while (true) {
         const { done, value } = await reader.read();

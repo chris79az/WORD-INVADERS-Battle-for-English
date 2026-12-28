@@ -1,0 +1,74 @@
+# Manual internal TestFlight distribution; never a push-triggered release.
+workflows:
+  word-invaders-testflight:
+    name: WORD INVADERS - internal TestFlight
+    instance_type: mac_mini_m2
+    max_build_duration: 30
+    integrations:
+      app_store_connect: WordInvadersPersonal
+    environment:
+      xcode: latest
+      node: "22"
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: de.obenauer.WordInvaders
+      vars:
+        APP_STORE_APPLE_ID: "6852725085"
+        EXPECTED_TEAM: F2CT427XHH
+        EXPECTED_BUNDLE: de.obenauer.WordInvaders
+    scripts:
+      - name: Prepare the current iOS game
+        script: |
+          #!/bin/bash
+          set -euo pipefail
+          [[ "${CM_BRANCH:-}" == "codex/ios-testflight" ]]
+          cd "$CM_BUILD_DIR"
+          unset WORD_INVADERS_SNAPSHOT
+          command -v xcodegen >/dev/null || brew install xcodegen
+          node scripts/build.mjs
+          node ios/package-game.mjs
+          latest=$(app-store-connect get-latest-testflight-build-number "$APP_STORE_APPLE_ID")
+          [[ "$latest" =~ ^[0-9]+(\.[0-9]+){0,2}$ ]]
+          major="${latest%%.*}"
+          next=$((10#$major + 1))
+          sed -i '' "s/CURRENT_PROJECT_VERSION: \"1\"/CURRENT_PROJECT_VERSION: \"$next\"/" ios/project.yml
+          grep -F "CURRENT_PROJECT_VERSION: \"$next\"" ios/project.yml
+          cd ios
+          xcodegen generate
+      - name: Apply personal distribution profiles (internal only)
+        script: |
+          #!/bin/bash
+          set -euo pipefail
+          cd "$CM_BUILD_DIR"
+          xcode-project use-profiles --custom-export-options='{"testFlightInternalTestingOnly":true,"teamID":"F2CT427XHH"}'
+      - name: Archive and export
+        script: |
+          #!/bin/bash
+          set -euo pipefail
+          cd "$CM_BUILD_DIR"
+          xcode-project build-ipa --project ios/WordInvaders.xcodeproj --scheme WordInvaders
+      - name: Verify exported app identity before publishing
+        script: |
+          #!/bin/bash
+          set -euo pipefail
+          cd "$CM_BUILD_DIR"
+          shopt -s nullglob
+          ipas=(build/ios/ipa/*.ipa)
+          [[ "${#ipas[@]}" == 1 ]]
+          check_dir=$(mktemp -d)
+          trap 'rm -rf "$check_dir"' EXIT
+          unzip -q "${ipas[0]}" -d "$check_dir"
+          apps=("$check_dir"/Payload/*.app)
+          [[ "${#apps[@]}" == 1 ]]
+          app="${apps[0]}"
+          [[ "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$app/Info.plist")" == "$EXPECTED_BUNDLE" ]]
+          codesign -dv --verbose=4 "$app" 2>&1 | grep -Fx "TeamIdentifier=$EXPECTED_TEAM"
+          codesign --verify --deep --strict "$app"
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: false
+        submit_to_app_store: false

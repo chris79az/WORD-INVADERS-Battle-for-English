@@ -1,4 +1,6 @@
 # Roadmap und Freigaben
+
+LB6 produktiv bestätigt, native Neustart-/Sync-Abnahme noch offen. Name: Word Invaders – Battle for English. Siehe Übergabe/Changelog.
 Stand: Demo_V25 live. Die Tabelle gibt den Rahmen für den späteren modularen Engine-Build vor.
 
 | Schritt | Umfang | Abnahme / Gate |
@@ -33,7 +35,7 @@ Nächster Vorschlag, noch offen:
 ## Entscheidungsregister
 | ID | Entscheidung | Status |
 |---|---|---|
-| D01 | Projekttitel WORD INVADERS – Battle for English | Nutzerentscheidung |
+| D01 | Projekttitel Word Invaders – Battle for English | Nutzerentscheidung |
 | D02 | Normales Auto-Feuer unabhängig von Wortzielen | Nutzerkritik und überarbeitetes Konzept |
 | D03 | Feste Wortoptionen, separater Steuerbereich; keine unbeabsichtigte Antwort | Historischer Entwurf, für die aktuelle HTML-Demo durch D14 ersetzt |
 | D04 | iPhone zuerst, Laptop ebenfalls | Aktuell HTML-Demo, Engine später |

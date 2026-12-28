@@ -1,2 +1,3 @@
 Demo_V26 · Themengruppen für alle 410 Schulvokabeln · interner TestFlight-Build für Christoph Obenauer
 Freigegebener interner Build auf codex/ios-testflight (Basis e8405cb, Sichtprüfung Lauf 52133617563).
+28.12.2026: einmalige TestFlight-Freigabe für Release 06bb5fe; LB6 Codemagic #6: SyncTest.testOfflineRestartAndRetry bestanden (1 Test, 0 Fehler). Nur persönliches Apple-Team.

@@ -65,3 +65,8 @@
 - **Offen / Nächste Schritte:** Nächste iOS-Builds/TestFlight-Uploads ausschließlich durch `antigravity-googlemail` (GitHub Actions → Fallback Codemagic).
 - **Wartet auf Christophs Ja / Do-Not-Touch:** Keine neuen Apple-Distribution-Zertifikate erzeugen; bei Fragen nichts ungefragt starten.
 - **Zuletzt getestet:** In dieser Übergabe keine neuen Tests gestartet. Frühere iOS-Nachweise siehe oben.
+
+## Abschluss-Nachtrag (2026-12-29T11:19+01:00)
+- **claude-gmail (2026-12-29T11:01+01:00):** keine uncommitteten Änderungen (kein Stash); keine eigene Aufgabe offen.
+- **codex-martha (2026-12-29T11:00+01:00):** nur `AGENTS.md` lokal vorgemerkt; keine Tests ausgeführt; keine weitere Aufgabe.
+- **codex-autec (2026-12-29T10:02:51Z):** Abschlussstand bestätigt; keine neuen Tests/Deployments.

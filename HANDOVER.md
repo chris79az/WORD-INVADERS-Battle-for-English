@@ -56,3 +56,12 @@
 - **Verify-Befehl / Einstiegspunkt:** git show HEAD -- HANDOVER.md
 - **Offen / Nächste Schritte:** Dokumentation am 29.12.2026 auf `main` zusammengeführt. Keine eigene fachliche Aufgabe offen.
 - **Wartet auf Christophs Ja / Do-Not-Touch:** Übernahme in main. iOS, Codemagic und TestFlight liegen bei antigravity-googlemail.
+
+## Übergabe antigravity-googlemail (2026-12-29T11:03+01:00)
+- **Aktiv durch:** niemand
+- **Stand / Branch / Commit:** `antigravity/handover-googlemail-20261229` (Basis `main @ 4986abc`)
+- **Uncommittete Änderungen:** iOS TestFlight 1.0 (7) live; AGENTS.md/HANDOVER.md eingerichtet und konsolidiert; keine lokalen Code-Änderungen offen.
+- **Erledigt:** `/AGENTS.md` und `/HANDOVER.md` eingerichtet, Tippfehler behoben und alle Übergabe-Branches verlustfrei auf `main` zusammengeführt (15 temporäre Branches gelöscht).
+- **Offen / Nächste Schritte:** Nächste iOS-Builds/TestFlight-Uploads ausschließlich durch `antigravity-googlemail` (GitHub Actions → Fallback Codemagic).
+- **Wartet auf Christophs Ja / Do-Not-Touch:** Keine neuen Apple-Distribution-Zertifikate erzeugen; bei Fragen nichts ungefragt starten.
+- **Zuletzt getestet:** In dieser Übergabe keine neuen Tests gestartet. Frühere iOS-Nachweise siehe oben.

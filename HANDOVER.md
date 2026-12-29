@@ -6,6 +6,7 @@
 - **Live / TestFlight:** Web LB11 `7f41bdbb` (100 % Ready) · iOS TestFlight `1.0 (7)` **Im Test** (Gruppe `WI – Word Invaders Intern`, gültig 90 Tage)
 
 ## Aktueller Stand
+- **Doku-Stand (2026-12-29T14:27:07.877+00:00, codex-icloud):** Verbindliche Abschluss- und Dokumentationscheckliste in `AGENTS.md` ergänzt; keine fachlichen Änderungen, keine neuen Tests/Builds. Aktueller Doku-Commit siehe Git.
 - Zentrale D1 enthält 3.000 Vokabeln, 77 Lernpakete und 2.107 Wortbeziehungen (LB11 produktiv).
 - iOS-Build `1.0 (7)` enthält LB11 (`/api/catalog`-Allowlist) + LB12/LB12.1 (Elternbereich im Menü & `#profil=<Name>`-Links).
 

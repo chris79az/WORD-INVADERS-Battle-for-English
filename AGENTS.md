@@ -51,3 +51,10 @@ Jede neue Iteration baut auf der aktuellen HTML-Demo auf. Das Archiv dokumentier
 - **Aktualisierung:** Zu Beginn einer Aufgabe Aktiv durch (ID, Branch, Thema) in /HANDOVER.md eintragen. Nach Teilschritten, vor Unterbrechungen und am Ende /HANDOVER.md mit ISO-8601-Zeitstempel aktualisieren – **niemals** fremde Einträge blind überschreiben. Beim Merge auf main den Stand konsolidieren.
 - **Kurz & vollständig:** Kein festes Zeilenlimit, aber kein Tagebuch. Unter Erledigt stehen nur die letzten **3 Meilensteine**; ältere Historie liegt in Git / CHANGELOG.md bzw. Archivdateien.
 - **Reine Doku-Commits:** Mit [skip ci] committen, damit keine unnötigen Builds/Deployments starten.
+
+## Verbindlicher Aufgabenabschluss (Definition of Done)
+- **Start:** Auf `main` zuerst `/AGENTS.md` und `/HANDOVER.md` lesen, aktuellen Git-Stand prüfen; erst danach gezielt weitere Dateien öffnen.
+- **Auftrag & Aufwand:** Vor größeren Arbeiten Umfang, Zeit und geschätzten Token-Verbrauch mit Christoph absprechen. Bei Mehrbedarf stoppen und erneut Freigabe einholen; keine eigenmächtigen Zusatzentwicklungen.
+- **Abschluss:** Vereinbarten Umfang umsetzen und prüfen, betroffene MD-Dateien sofort mitpflegen (inkl. vorhandener Skill-Anleitungen, wenn sich deren Ablauf ändert), `/HANDOVER.md` mit Agenten-ID, ISO-8601-Zeitstempel, Stand, offenen Punkten und tatsächlichem Prüfergebnis aktualisieren. Fremde Einträge bewahren. Keine Tests, Builds oder Deployments außerhalb der jeweiligen Freigabe.
+- **GitHub:** Doku mit dem Arbeitspaket committen und pushen (reine Doku: `[skip ci]`). Commit und Branch auf GitHub prüfen. Nach freigegebenem Merge auch `main` verifizieren; sonst offen gebliebenen Merge ausdrücklich melden.
+- **Fertigmeldung:** Erst nach dieser Checkliste; kurz Ergebnis, Doku, Commit/PR, Prüfstatus und offene Punkte nennen. Niemals unerledigte Arbeit oder einen nicht erfolgten Merge als abgeschlossen melden.

@@ -1,5 +1,5 @@
 # HANDOVER · Word Invaders – Battle for English
-- **Agent / Zeit:** antigravity-googlemail | 2026-12-28T22:06+01:00
+- **Agent / Zeit:** antigravity-googlemail | 2026-12-29T10:51+01:00 (Übergaben zusammengeführt)
 - **Aktiv durch:** niemand (Stand gesichert)
 - **Repo / Branch / Commit:** `main @ 98df521` (Web/LB11) · `codex/ios-testflight @ 24161f7` (iOS/TestFlight)
 - **Uncommittete Änderungen:** keine bekannt
@@ -38,3 +38,21 @@
 - **Erledigt:** XCTest-Zeitmarke im iOS-Stand korrigiert (PR #23, `codex/ios-testflight`); freigegebener Simulator-Check bestanden. Build und Upload liegen jetzt bei `antigravity-googlemail`.
 - **Offen:** keine eigene Aufgabe.
 - **Zuletzt getestet:** der genannte Simulator-Check (Stand aus früherem Chat, heute nicht erneut geprüft).
+
+## Übergabe codex-autec (2026-12-29T09:15:59Z)
+- **Aktiv durch:** niemand
+- **Doku-Basis:** `main @ 20d01c6`; Übergabebranch `codex/handover-autec-20261228`. Git-Stand am 29.12.2026 abgeglichen; fachlicher Stand unverändert.
+- **Arbeitsstand:** Web-LB11 in main (PR #27, `98df521`, Live `7f41bdbb`); eigener LB12-Spielcode `7be9e6a` auf `codex/lb12-profile-links` (Doku-HEAD `9852a6f`); nachfolgende iOS-Integration und TestFlight siehe oben (Antigravity).
+- **Erledigt (letzte 3 eigene Meilensteine):** LB6/Lernprofile und Offline-Abgleich angebunden; LB11-Katalog-/Paketlogik inkl. Web-Freigabe; LB12.1-Profillinks und lokale Elternansicht ohne zusätzliche Anmeldung für das aktuelle Spielprofil bzw. Gast (kein Zugriff auf fremde Profile).
+- **Offen:** LB12-Spielansicht fachlich abnehmen; PR #26 und V26/PR #22 vor Merge mit main/iOS abgleichen; authentisierter Live-Profiltest nur nach Freigabe. Geschütztes zentrales Elternportal bleibt getrennt; iOS-Builds ausschließlich antigravity-googlemail.
+- **Zuletzt getestet:** 28.12.2026 freigegebene lokale LB11-Abnahme (4/4 Spielcode-Tests; Backend 30/30); LB12-Code selbst nicht lokal getestet. Bei dieser Übergabe keine Tests oder Deployments.
+
+## Übergabe codex-martha (2026-12-29T10:11:25+01:00)
+- **Aktiv durch:** niemand
+- **Repo / Branch / Commit:** WORD-INVADERS-Battle-for-English | codex/arbeitsregeln | Stand vor dieser Ergänzung: 920070f
+- **Uncommittete Änderungen:** AGENTS.md lokal vorgemerkt.
+- **Erledigt:** Arbeitsregeln vereinheitlicht, Übergabe dokumentiert und Git-Stand mit den vorhandenen Einträgen abgeglichen.
+- **Zuletzt getestet:** Keine eigenen Fachtests. Git-Stand und beide Dokumente geprüft.
+- **Verify-Befehl / Einstiegspunkt:** git show HEAD -- HANDOVER.md
+- **Offen / Nächste Schritte:** Dokumentation am 29.12.2026 auf `main` zusammengeführt. Keine eigene fachliche Aufgabe offen.
+- **Wartet auf Christophs Ja / Do-Not-Touch:** Übernahme in main. iOS, Codemagic und TestFlight liegen bei antigravity-googlemail.

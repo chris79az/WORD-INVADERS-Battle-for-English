@@ -71,3 +71,31 @@
 - **claude-gmail (2026-12-29T11:01+01:00):** keine uncommitteten Änderungen (kein Stash); keine eigene Aufgabe offen.
 - **codex-martha (2026-12-29T11:00+01:00):** nur `AGENTS.md` lokal vorgemerkt; keine Tests ausgeführt; keine weitere Aufgabe.
 - **codex-autec (2026-12-29T10:02:51Z):** Abschlussstand bestätigt; keine neuen Tests/Deployments.
+
+## Übergabe codex-icloud – Lernkonzept v2 (2026-12-30T13:04:29.610Z)
+- **Aktiv durch:** niemand (Doku-Auftrag abgeschlossen).
+- **Basis / Branch:** `main @ a656a28`; `codex/wi-lernkonzept-v2-20261230`; Konzept-Commit `67dd11c`.
+- **Erledigt:** Acht pädagogische Verbesserungen in `docs/SPIELKONZEPT.md` als v2-Soll-Konzept dokumentiert, inkl. Neuwortbudget (Startwert 4 appübergreifend, bekannte Wörter ohne Tagesobergrenze), API-Richtungs-/Hilfen-Abgleich, Offline/Datenschutz und Abnahmekriterien.
+- **Prüfstatus:** reine Doku; keine Tests, Builds, Deployments oder produktiven Änderungen gestartet.
+- **Offen:** WI-Entwickler erarbeitet Umsetzungsplan; Backend/Colibra klären adaptive Formel, Zählzeitpunkt, Eltern-/Prüfungslisten, Offline-Zuteilung und WI-Auswahlrichtung. Übernahme in main erst nach Freigabe. Keine Änderung der Live-Version oder iOS-Branches.
+
+## Übergabe codex-autec (2026-12-30T13:08:16.703Z) – Acht Lernziele, PR #30
+- **Aktiv durch:** niemand – Analyse und Plan abgeschlossen, Antwort/Freigabe ausstehend.
+- **Branch / Basis:** `codex/wi-lernkonzept-v2-20261230 @ 7a18dbd` vor diesem Doku-Commit; Web `a656a28`, iOS `e8eb8ac`, Backend `7f21b78`, Colibra `84282b5` gelesen. Keine uncommitteten Änderungen.
+- **Erledigt:** Acht Ziele gegen Code/API abgeglichen; [Umsetzungsplan WI-V2-P0 bis P6](docs/UMSETZUNGSPLAN-V2.md), konkrete Lücken (u. a. Wortkorrektur ruft takeHit, Boss ohne Lernbuchung, ungekoppelte Namensauswahl, Neuwortbudget-Reservierung), [Backend #29](https://github.com/chris79az/Learning-Backend/issues/29#issuecomment-8221848544) und [Colibra #15](https://github.com/chris79az/Colibra/issues/15) informiert.
+- **Offen / wartet auf Christoph:** API-Rückmeldungen und Entscheidungen: Colibra Start 2/max 4 für Carlos, keine Tagesgrenze für bekannte Wörter, Boss-Ausweg bei kleinem/leeren Vorrat, optionaler Funkcheck. Keine Umsetzung, kein Merge ohne Freigabe.
+- **Zuletzt getestet:** Keine Tests, Builds oder Deployments. Ausschließlich Markdown und GitHub-Abstimmung. V1/iOS/Codemagic/TestFlight/Walldorf unangetastet.
+
+## Übergabe codex-autec (2026-12-30T13:15:10.168Z) – Verbindliche Lernregeln Colibra 1935042
+- **Aktiv durch:** niemand – Doku und Abstimmung abgeschlossen; Umsetzung wartet.
+- **Branch:** `codex/wi-lernkonzept-v2-20261230` (vor Doku-Commit `c2c0c0c`); reine MD-Änderungen, keine uncommitteten Änderungen.
+- **Erledigt:** Colibra [1935042](https://github.com/chris79az/Colibra/blob/1935042680125b926711af512820db653eb4251f/docs/KONZEPT.md#verbindliche-lernregeln-für-lernspiele-zielstand-draft13) gelesen und [Spielkonzept](docs/SPIELKONZEPT.md) / [Umsetzungsplan](docs/UMSETZUNGSPLAN-V2.md) vereinheitlicht. 1/3 XP, 70%-Pakete auch Auswahl, Kontexte, langfristiges Wiedererkennen 3 Tage/28/7, 60/25/15, Boss rein Action möglich, freiwilliges Hören. Colibra führt allein Pädagogik; [Backend informiert](https://github.com/chris79az/Learning-Backend/issues/29#issuecomment-8222051991).
+- **Offen:** Technischer Draft13-Vertrag/Mock, Varianten/Kontexte und DE→EN-Mapping; Christophs Umsetzungsgenehmigung. Keine Änderungen an v1, Walldorf, Code, iOS oder TestFlight.
+- **Prüfstatus:** nur Quelltext-/Dokuabgleich, keine Tests, Builds oder Deployments. Merge erst nach Freigabe.
+
+## Übergabe codex-autec (2026-12-30T13:22:19.657Z) – Colibra 81e3def
+- **Aktiv durch:** niemand – Dokuabgleich abgeschlossen, API-Vertrag/Freigabe ausstehend.
+- **Branch:** `codex/wi-lernkonzept-v2-20261230` (vor Doku-Commit `0a1d4f6`); keine uncommitteten Änderungen. Web `a656a28`, iOS `e8eb8ac` unverändert, Backend `9b5cf7f` weiterhin draft.12.
+- **Erledigt:** vier Colibra-Dokumente gelesen, gemeinsame Semantik (Nachweisstufe, Elternziel Mi Tiempo, kein eigener Skill) in [Spielkonzept](docs/SPIELKONZEPT.md) und [Umsetzungsplan](docs/UMSETZUNGSPLAN-V2.md) präzisiert. WI-Lernregeln aus 1935042 bleiben unverändert. [Backend #29](https://github.com/chris79az/Learning-Backend/issues/29#issuecomment-8222243858) über Differenz zum alten Draft13-Entwurf informiert.
+- **Offen:** technischer Draft13-Vertrag/Mock, Reservierung, Skill-/Kontext-Mapping und Reward-Vertrag; Umsetzung erst nach Freigabe. Walldorf nicht geändert.
+- **Prüfstatus:** keine Tests, Builds, Deployments, kein Code; Merge nicht erfolgt.

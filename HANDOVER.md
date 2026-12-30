@@ -71,3 +71,10 @@
 - **claude-gmail (2026-12-29T11:01+01:00):** keine uncommitteten Änderungen (kein Stash); keine eigene Aufgabe offen.
 - **codex-martha (2026-12-29T11:00+01:00):** nur `AGENTS.md` lokal vorgemerkt; keine Tests ausgeführt; keine weitere Aufgabe.
 - **codex-autec (2026-12-29T10:02:51Z):** Abschlussstand bestätigt; keine neuen Tests/Deployments.
+
+## Übergabe codex-autec (2026-12-30T12:50:57.357Z) – Lernkonzept v2
+- **Aktiv durch:** niemand; Konzept fertig, keine Umsetzung.
+- **Branch / Basis:** `codex/lernkonzept-v2` / `main @ a656a28`; Commit siehe Git. Keine uncommitteten Änderungen.
+- **Erledigt:** Colibra-Konzept, Mi Tiempo, Backend-Gesamtkonzept und API draft.12 abgeglichen; [Lernkonzept v2](docs/LERNKONZEPT-V2.md) mit unveränderter Action, adaptiver Auswahl, Wiederholung, XP, Paketen und Neustart; [Backend-Abstimmung](https://github.com/chris79az/Learning-Backend/issues/29).
+- **Offen:** Antwort des Backend-Entwicklers und Christophs Freigabe zur finalen Konzeption/Umsetzung. Kein Merge ohne Freigabe. API v1, Walldorf, iOS, Codemagic und TestFlight bleiben unangetastet.
+- **Zuletzt getestet:** Keine Tests, Builds oder Deployments. Nur Dokumentation und Schnittstellenabgleich.

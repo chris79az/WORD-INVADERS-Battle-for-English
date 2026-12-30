@@ -85,3 +85,10 @@
 - **Erledigt:** Acht Ziele gegen Code/API abgeglichen; [Umsetzungsplan WI-V2-P0 bis P6](docs/UMSETZUNGSPLAN-V2.md), konkrete Lücken (u. a. Wortkorrektur ruft takeHit, Boss ohne Lernbuchung, ungekoppelte Namensauswahl, Neuwortbudget-Reservierung), [Backend #29](https://github.com/chris79az/Learning-Backend/issues/29#issuecomment-8221848544) und [Colibra #15](https://github.com/chris79az/Colibra/issues/15) informiert.
 - **Offen / wartet auf Christoph:** API-Rückmeldungen und Entscheidungen: Colibra Start 2/max 4 für Carlos, keine Tagesgrenze für bekannte Wörter, Boss-Ausweg bei kleinem/leeren Vorrat, optionaler Funkcheck. Keine Umsetzung, kein Merge ohne Freigabe.
 - **Zuletzt getestet:** Keine Tests, Builds oder Deployments. Ausschließlich Markdown und GitHub-Abstimmung. V1/iOS/Codemagic/TestFlight/Walldorf unangetastet.
+
+## Übergabe codex-autec (2026-12-30T13:15:10.168Z) – Verbindliche Lernregeln Colibra 1935042
+- **Aktiv durch:** niemand – Doku und Abstimmung abgeschlossen; Umsetzung wartet.
+- **Branch:** `codex/wi-lernkonzept-v2-20261230` (vor Doku-Commit `c2c0c0c`); reine MD-Änderungen, keine uncommitteten Änderungen.
+- **Erledigt:** Colibra [1935042](https://github.com/chris79az/Colibra/blob/1935042680125b926711af512820db653eb4251f/docs/KONZEPT.md#verbindliche-lernregeln-für-lernspiele-zielstand-draft13) gelesen und [Spielkonzept](docs/SPIELKONZEPT.md) / [Umsetzungsplan](docs/UMSETZUNGSPLAN-V2.md) vereinheitlicht. 1/3 XP, 70%-Pakete auch Auswahl, Kontexte, langfristiges Wiedererkennen 3 Tage/28/7, 60/25/15, Boss rein Action möglich, freiwilliges Hören. Colibra führt allein Pädagogik; [Backend informiert](https://github.com/chris79az/Learning-Backend/issues/29#issuecomment-8222051991).
+- **Offen:** Technischer Draft13-Vertrag/Mock, Varianten/Kontexte und DE→EN-Mapping; Christophs Umsetzungsgenehmigung. Keine Änderungen an v1, Walldorf, Code, iOS oder TestFlight.
+- **Prüfstatus:** nur Quelltext-/Dokuabgleich, keine Tests, Builds oder Deployments. Merge erst nach Freigabe.

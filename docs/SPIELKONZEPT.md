@@ -20,6 +20,37 @@ Der Endlosflug führt durch Sternorbit und Trümmerfeld. Andocken zählt innerha
 - Flankenjäger zeigen eine Warnlinie vor dem ersten gezielten Schuss. Maximal acht Gegner sind gleichzeitig aktiv.
 - Die [Grafikbibliothek](../ASSETS.md) beschreibt Schiffe, Kapsel und Weltgrafiken. Die [Roadmap](ROADMAP.md#aktuelle-html-demo-und-nächste-schritte) sammelt die Vorschläge für die nächste Iteration.
 
+## Pädagogisches Zielkonzept für die Umstellung auf API v2 (30.12.2026)
+
+**Status:** Entwicklungsauftrag / Soll-Zustand, noch nicht implementiert oder getestet. Die Regeln der aktuellen V25/LB11-Demo oben beschreiben weiterhin den Ist-Stand. Bei der künftigen v2-Umstellung gelten die folgenden Ziele; frühere Lernregeln (insbesondere v1-XP und öffentliche Profilauswahl) sind dafür keine Vorgabe. Verbindlicher technischer Vertrag: [Learning-Backend API v2](https://github.com/chris79az/Learning-Backend/blob/main/docs/api/README.md).
+
+Word Invaders bleibt ein eigenständiges, schnelles Actionspiel. Der pädagogische Lernstand wird gemeinsam mit Colibra geführt; Educador verwaltet Kinderprofile und Elternvorgaben. Keine Migration alter Demo-Profile, Lern-XP oder Fortschritte; vorhandene Altdaten nicht verändern. Die 3.000 Vokabeln, 77 Lernpakete und 2.107 Wortbeziehungen einschließlich Klassenstufen und Themen bleiben als gemeinsamer Bestand erhalten.
+
+| Bereich | Ziel für die nächste Lernsystem-Generation |
+|---|---|
+| Wortauswahl | Individuell aus gemeinsamen Lernzuständen planen, fällige/unsichere Wörter zuerst; passende bekannte Wörter als Spielvorrat. Zufall nur innerhalb der pädagogischen Auswahl. |
+| Neue Wörter | Adaptive, appübergreifende Obergrenze pro Kind und Berliner Kalendertag; anfangs höchstens vier neue Bedeutungen insgesamt (nicht vier je App). Der gemeinsame Server bestimmt die Grenze; keine eigene WI-Quote. |
+| Fehler | Sprachfehler kosten weder Leben noch Spielpunkte und verbrauchen auch keinen Schild. Kurze wertschätzende Korrektur; normale Gegner-/Kollisionsschäden bleiben unabhängig. Vorbeifliegen oder Abbruch ist kein Sprachfehler. |
+| Wiederholung | Zeitlich verteilte Wiederholungen über mehrere Tage anhand der zentralen Fälligkeit; kurze spielinterne Korrektur ersetzt keine spätere selbstständige Wiederholung. |
+| Lern-XP | Gemeinsame Bewertung nach API v2. Auswahlantworten als `help: choices` melden, gemäß aktuellem Vertrag Lernstand ja, Lern-XP nein. Spielpunkte und Waffenboni bleiben davon unabhängig. |
+| Lernpakete | Freischaltungen nach differenziertem gemeinsamen Lernfortschritt, unter Berücksichtigung anderer angebundener Apps; bloße Spielpunkte oder wiederholte Antworten genügen nicht. |
+| Hörverstehen | Optionale kurze englische Funksprüche als spätere Erweiterung, ohne Mikrofonpflicht oder Spielzwang. Echte Hör-Aufgaben dürfen den vorgelesenen Zieltext nicht gleichzeitig anzeigen; nur tatsächlich unterstützte/korrekt gemeldete Aufgaben zählen als Lernnachweis. |
+| Datenschutz | Keine Kindernamen oder Profillisten auf der öffentlich erreichbaren Startseite. Erst nach gültiger Gerätekopplung erlaubte Profile anzeigen; tatsächliche Kindsitzung per PIN. Gastspiel ohne personenbezogene Daten bleibt möglich. |
+
+### Appübergreifende Wortplanung und Dauer des Spiels
+
+- Die Obergrenze betrifft **nur neue Bedeutungen**, nicht bekannte, bereits eingeführte oder fällige Vokabeln. Bekannte Wörter dürfen ohne pädagogische Tagesobergrenze wiederholt werden. Damit kann das Spiel auch bei null verbleibenden neuen Wörtern als Endlosflug weiterlaufen.
+- Keine erzwungene Einführung neuer Wörter zum Auffüllen einer Spielrunde. Bei ausgeschöpftem Budget auf bereits eingeführte/bekannte Übungswörter zurückgreifen; ohne geeigneten Bestand Gast-/Actionmodus anbieten, keine ungeplanten neuen Wörter als personalisiertes Lernen verbuchen.
+- Vier neue Bedeutungen sind der vorgeschlagene Anfangswert, **kein bereits implementierter API-Vertrag**. Anpassungsformel, Minimum/Maximum, Zählzeitpunkt der Einführung, Behandlung von Elternlisten und Prüfungswörtern sowie konfliktfreie Offline-Zuteilung sind gemeinsam mit Colibra und Learning-Backend zu spezifizieren. Rückstand, Fehlerrate, Hilfebedarf und Klassenstufe sind mögliche Anpassungsfaktoren. Vorgeschlagen: `GET /v2/me/next` liefert `newToday {limit, used, remaining}`; erst nach abgestimmter Vertragsfreigabe darauf bauen.
+- Offline weiterhin spielbar: personalisiertes Lernen nur mit zuvor legitimiertem Profil und sicherem, vom Backend bereitgestelltem Bestand; keine offline erfundene Neuwort-Zuteilung. Ereignisse mit stabiler ID und ursprungstreuen Versionsangaben profilgebunden puffern, nach Wiederverbindung idempotent senden und serverbestätigte Zustände übernehmen.
+
+### API-Anbindung und fachliche Abnahme
+
+- Die bestehende deutsche Frage mit englischen Auswahlkapseln muss mit dem Backend ausdrücklich als geeigneter Aufgabentyp samt Richtung, Fähigkeit und Hilfe abgestimmt werden. Keine Auswahlantwort als freie Erinnerung/Schreibfähigkeit oder als `help: none` melden. Die in draft.12 dokumentierte `choose_meaning`-Aufgabe (read) verwendet fremdsprachiges Wort und Bedeutungswahl; nicht ungeprüft auf die umgekehrte WI-Richtung übertragen.
+- Nur tatsächlich unterstützte Aufgaben planen und passende Antworten gemäß dem freigegebenen v2-Vertrag senden; freie Eingaben ggf. separat und freiwillig außerhalb schneller Action-Phasen, keine Pflicht zum Schreibtrainer. Keine eigenen XP-/Gedächtnismodell-Regeln. Korrekturen mit Bezug zum Erstversuch melden, ohne zusätzliche XP oder Gedächtnisfortschritt; Mi Tiempo ausschließlich serverseitig nach gemeinsamen Regeln.
+- Akzeptanzkriterien für die spätere, gesondert freizugebende Abnahme: (1) Wechsel Colibra ↔ WI überschreitet das gemeinsame Neuwortbudget nicht; WI läuft mit bekannten Wörtern weiter. (2) Falsche Antwort löst Korrektur statt Lebens-/Schildverlust aus. (3) Zeitlich fällige Wörter und gemeinsame Paketfortschritte werden berücksichtigt. (4) Auswahl und Korrektur werden korrekt klassifiziert und erzeugen keine unzulässigen XP, Korrekturen keine zusätzlichen Mi-Tiempo-Aufgaben. (5) Profilnamen sind vor Kopplung nicht öffentlich abrufbar oder sichtbar; Offline-Ereignisse werden exakt einmal dem richtigen Kind zugeordnet. (6) Action-Score, Waffen, Leben durch echte Gegner und Endlosflug bleiben unabhängig vom Lernbudget.
+- Nächster Schritt: WI-Entwickler gleicht die Anforderungen mit dem aktuellen v2-Vertrag ab, klärt die offenen Backend-Punkte mit den zuständigen Entwicklern und legt einen Umsetzungsplan vor. Keine Produktivmigration oder Veröffentlichung ohne gesonderte Freigabe; Tests nur nach ausdrücklicher Testfreigabe.
+
 ## Produktziel und ursprüngliche Grundlagen
 
 Die folgenden Abschnitte halten den früheren Entwurf und die weiterführende Produktplanung fest. Für Steuerung, Treffer und Zeitlimit der aktuellen Demo gilt der Abschnitt oben.

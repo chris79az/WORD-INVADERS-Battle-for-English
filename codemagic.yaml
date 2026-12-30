@@ -10,8 +10,10 @@ workflows:
       xcode: latest
       node: "22"
       ios_signing:
-        distribution_type: app_store
-        bundle_identifier: de.obenauer.WordInvaders
+        provisioning_profiles:
+          - word_invaders_app_store
+        certificates:
+          - word_invaders_distribution
       vars:
         APP_STORE_APPLE_ID: "6852725085"
         EXPECTED_TEAM: F2CT427XHH
@@ -35,12 +37,90 @@ workflows:
           grep -F "CURRENT_PROJECT_VERSION: \"$next\"" ios/project.yml
           cd ios
           xcodegen generate
-      - name: Apply personal distribution profiles (internal only)
+      - name: Create App Store provisioning profile for word_invaders_distribution
         script: |
           #!/bin/bash
           set -euo pipefail
           cd "$CM_BUILD_DIR"
-          xcode-project use-profiles --custom-export-options='{"testFlightInternalTestingOnly":true,"teamID":"F2CT427XHH"}'
+          ASC_PY=$(head -n 1 "$(which app-store-connect)" | sed 's/^#!//')
+          "$ASC_PY" - << 'PYEOF'
+          import os, time, json, base64, pathlib, subprocess, urllib.request, urllib.parse
+          import jwt
+
+          cert_pem = subprocess.check_output(
+              ["security", "find-certificate", "-c", "Apple Distribution", "-p"]
+          )
+          serial_out = subprocess.check_output(
+              ["openssl", "x509", "-noout", "-serial"], input=cert_pem
+          ).decode().strip()
+          local_serial = serial_out.split("=")[-1].lstrip("0").upper()
+          print("Local Distribution cert serial:", local_serial)
+
+          raw_key = os.environ["APP_STORE_CONNECT_PRIVATE_KEY"].strip()
+          if raw_key.startswith("@file:"):
+              private_key = pathlib.Path(raw_key[6:].strip()).read_text(encoding="utf-8")
+          elif os.path.isfile(raw_key):
+              private_key = pathlib.Path(raw_key).read_text(encoding="utf-8")
+          else:
+              private_key = raw_key.replace("\\n", "\n")
+
+          now = int(time.time())
+          token = jwt.encode(
+              {"iss": os.environ["APP_STORE_CONNECT_ISSUER_ID"], "iat": now, "exp": now + 600, "aud": "appstoreconnect-v1"},
+              private_key,
+              algorithm="ES256",
+              headers={"kid": os.environ["APP_STORE_CONNECT_KEY_IDENTIFIER"], "typ": "JWT"},
+          )
+          if isinstance(token, bytes):
+              token = token.decode()
+
+          def asc_req(method, path, body=None):
+              url = "https://api.appstoreconnect.apple.com" + path
+              data = json.dumps(body).encode() if body is not None else None
+              req = urllib.request.Request(url, data=data, method=method)
+              req.add_header("Authorization", f"Bearer {token}")
+              req.add_header("Content-Type", "application/json")
+              with urllib.request.urlopen(req) as resp:
+                  return json.loads(resp.read().decode())
+
+          certs = asc_req("GET", "/v1/certificates?limit=200")["data"]
+          cert_id = next(
+              (c["id"] for c in certs if (c["attributes"].get("serialNumber") or "").lstrip("0").upper() == local_serial),
+              None,
+          )
+          if not cert_id:
+              raise SystemExit(f"Could not match local serial {local_serial} in App Store Connect")
+          print("Matched ASC certificate ID:", cert_id)
+
+          prof_dir = pathlib.Path.home() / "Library/MobileDevice/Provisioning Profiles"
+          prof_dir.mkdir(parents=True, exist_ok=True)
+          ts = time.strftime("%Y%m%d%H%M%S")
+          bundle_id = os.environ["EXPECTED_BUNDLE"]
+          bids = asc_req("GET", f"/v1/bundleIds?filter[identifier]={urllib.parse.quote(bundle_id)}&limit=50")["data"]
+          bid_obj = next((b for b in bids if b["attributes"]["identifier"] == bundle_id), None)
+          if not bid_obj:
+              raise SystemExit(f"Bundle ID not found in ASC: {bundle_id}")
+          payload = {
+              "data": {
+                  "type": "profiles",
+                  "attributes": {
+                      "name": f"CM {bundle_id} {ts}",
+                      "profileType": "IOS_APP_STORE",
+                  },
+                  "relationships": {
+                      "bundleId": {"data": {"type": "bundleIds", "id": bid_obj["id"]}},
+                      "certificates": {"data": [{"type": "certificates", "id": cert_id}]},
+                  },
+              }
+          }
+          prof = asc_req("POST", "/v1/profiles", payload)["data"]
+          uuid = prof["attributes"]["uuid"]
+          content = base64.b64decode(prof["attributes"]["profileContent"])
+          out_path = prof_dir / f"{uuid}.mobileprovision"
+          out_path.write_bytes(content)
+          print(f"Installed profile for {bundle_id}: {out_path}")
+          PYEOF
+          xcode-project use-profiles --project ios/WordInvaders.xcodeproj --custom-export-options='{"testFlightInternalTestingOnly":true,"teamID":"F2CT427XHH"}'
       - name: Archive and export
         script: |
           #!/bin/bash

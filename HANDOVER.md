@@ -92,3 +92,10 @@
 - **Erledigt:** Colibra [1935042](https://github.com/chris79az/Colibra/blob/1935042680125b926711af512820db653eb4251f/docs/KONZEPT.md#verbindliche-lernregeln-für-lernspiele-zielstand-draft13) gelesen und [Spielkonzept](docs/SPIELKONZEPT.md) / [Umsetzungsplan](docs/UMSETZUNGSPLAN-V2.md) vereinheitlicht. 1/3 XP, 70%-Pakete auch Auswahl, Kontexte, langfristiges Wiedererkennen 3 Tage/28/7, 60/25/15, Boss rein Action möglich, freiwilliges Hören. Colibra führt allein Pädagogik; [Backend informiert](https://github.com/chris79az/Learning-Backend/issues/29#issuecomment-8222051991).
 - **Offen:** Technischer Draft13-Vertrag/Mock, Varianten/Kontexte und DE→EN-Mapping; Christophs Umsetzungsgenehmigung. Keine Änderungen an v1, Walldorf, Code, iOS oder TestFlight.
 - **Prüfstatus:** nur Quelltext-/Dokuabgleich, keine Tests, Builds oder Deployments. Merge erst nach Freigabe.
+
+## Übergabe codex-autec (2026-12-30T13:22:19.657Z) – Colibra 81e3def
+- **Aktiv durch:** niemand – Dokuabgleich abgeschlossen, API-Vertrag/Freigabe ausstehend.
+- **Branch:** `codex/wi-lernkonzept-v2-20261230` (vor Doku-Commit `0a1d4f6`); keine uncommitteten Änderungen. Web `a656a28`, iOS `e8eb8ac` unverändert, Backend `9b5cf7f` weiterhin draft.12.
+- **Erledigt:** vier Colibra-Dokumente gelesen, gemeinsame Semantik (Nachweisstufe, Elternziel Mi Tiempo, kein eigener Skill) in [Spielkonzept](docs/SPIELKONZEPT.md) und [Umsetzungsplan](docs/UMSETZUNGSPLAN-V2.md) präzisiert. WI-Lernregeln aus 1935042 bleiben unverändert. [Backend #29](https://github.com/chris79az/Learning-Backend/issues/29#issuecomment-8222243858) über Differenz zum alten Draft13-Entwurf informiert.
+- **Offen:** technischer Draft13-Vertrag/Mock, Reservierung, Skill-/Kontext-Mapping und Reward-Vertrag; Umsetzung erst nach Freigabe. Walldorf nicht geändert.
+- **Prüfstatus:** keine Tests, Builds, Deployments, kein Code; Merge nicht erfolgt.

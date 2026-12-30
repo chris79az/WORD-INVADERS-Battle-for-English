@@ -78,3 +78,10 @@
 - **Erledigt:** Acht pädagogische Verbesserungen in `docs/SPIELKONZEPT.md` als v2-Soll-Konzept dokumentiert, inkl. Neuwortbudget (Startwert 4 appübergreifend, bekannte Wörter ohne Tagesobergrenze), API-Richtungs-/Hilfen-Abgleich, Offline/Datenschutz und Abnahmekriterien.
 - **Prüfstatus:** reine Doku; keine Tests, Builds, Deployments oder produktiven Änderungen gestartet.
 - **Offen:** WI-Entwickler erarbeitet Umsetzungsplan; Backend/Colibra klären adaptive Formel, Zählzeitpunkt, Eltern-/Prüfungslisten, Offline-Zuteilung und WI-Auswahlrichtung. Übernahme in main erst nach Freigabe. Keine Änderung der Live-Version oder iOS-Branches.
+
+## Übergabe codex-autec (2026-12-30T13:08:16.703Z) – Acht Lernziele, PR #30
+- **Aktiv durch:** niemand – Analyse und Plan abgeschlossen, Antwort/Freigabe ausstehend.
+- **Branch / Basis:** `codex/wi-lernkonzept-v2-20261230 @ 7a18dbd` vor diesem Doku-Commit; Web `a656a28`, iOS `e8eb8ac`, Backend `7f21b78`, Colibra `84282b5` gelesen. Keine uncommitteten Änderungen.
+- **Erledigt:** Acht Ziele gegen Code/API abgeglichen; [Umsetzungsplan WI-V2-P0 bis P6](docs/UMSETZUNGSPLAN-V2.md), konkrete Lücken (u. a. Wortkorrektur ruft takeHit, Boss ohne Lernbuchung, ungekoppelte Namensauswahl, Neuwortbudget-Reservierung), [Backend #29](https://github.com/chris79az/Learning-Backend/issues/29#issuecomment-8221848544) und [Colibra #15](https://github.com/chris79az/Colibra/issues/15) informiert.
+- **Offen / wartet auf Christoph:** API-Rückmeldungen und Entscheidungen: Colibra Start 2/max 4 für Carlos, keine Tagesgrenze für bekannte Wörter, Boss-Ausweg bei kleinem/leeren Vorrat, optionaler Funkcheck. Keine Umsetzung, kein Merge ohne Freigabe.
+- **Zuletzt getestet:** Keine Tests, Builds oder Deployments. Ausschließlich Markdown und GitHub-Abstimmung. V1/iOS/Codemagic/TestFlight/Walldorf unangetastet.

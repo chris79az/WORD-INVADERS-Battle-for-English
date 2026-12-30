@@ -24,6 +24,8 @@ Der Endlosflug führt durch Sternorbit und Trümmerfeld. Andocken zählt innerha
 
 **Status:** Entwicklungsauftrag / Soll-Zustand, noch nicht implementiert oder getestet. Die Regeln der aktuellen V25/LB11-Demo oben beschreiben weiterhin den Ist-Stand. Bei der künftigen v2-Umstellung gelten die folgenden Ziele; frühere Lernregeln (insbesondere v1-XP und öffentliche Profilauswahl) sind dafür keine Vorgabe. Verbindlicher technischer Vertrag: [Learning-Backend API v2](https://github.com/chris79az/Learning-Backend/blob/main/docs/api/README.md).
 
+**Quellcode-Abgleich und Umsetzungspakete:** [Umsetzungsplan v2](UMSETZUNGSPLAN-V2.md). Neuere Colibra-Produktregel: für Carlos (11/Klasse 6) Start 2, Minimum 0, Maximum 4 neue Bedeutungen pro Tag; Abweichung vom bisherigen Vorschlag Start 4 unten ist zur Entscheidung ausdrücklich vermerkt. Bekannte Bedeutungen unbegrenzt. Backend-/Colibra-Abstimmung läuft, keine Implementierung.
+
 Word Invaders bleibt ein eigenständiges, schnelles Actionspiel. Der pädagogische Lernstand wird gemeinsam mit Colibra geführt; Educador verwaltet Kinderprofile und Elternvorgaben. Keine Migration alter Demo-Profile, Lern-XP oder Fortschritte; vorhandene Altdaten nicht verändern. Die 3.000 Vokabeln, 77 Lernpakete und 2.107 Wortbeziehungen einschließlich Klassenstufen und Themen bleiben als gemeinsamer Bestand erhalten.
 
 | Bereich | Ziel für die nächste Lernsystem-Generation |

@@ -71,3 +71,7 @@
 - **claude-gmail (2026-12-29T11:01+01:00):** keine uncommitteten Änderungen (kein Stash); keine eigene Aufgabe offen.
 - **codex-martha (2026-12-29T11:00+01:00):** nur `AGENTS.md` lokal vorgemerkt; keine Tests ausgeführt; keine weitere Aufgabe.
 - **codex-autec (2026-12-29T10:02:51Z):** Abschlussstand bestätigt; keine neuen Tests/Deployments.
+
+## Übergabe codex-icloud – Lernkonzept v2 (2026-12-30T13:03:35.034Z)
+- **Aktiv durch:** codex-icloud | `codex/wi-lernkonzept-v2-20261230` | Pädagogische Empfehlungen als Soll-Konzept dokumentieren.
+- **Basis:** `main @ a656a28`; keine Änderungen an Spielcode, Backend, iOS oder Live-Version.

@@ -72,6 +72,9 @@
 - **codex-martha (2026-12-29T11:00+01:00):** nur `AGENTS.md` lokal vorgemerkt; keine Tests ausgeführt; keine weitere Aufgabe.
 - **codex-autec (2026-12-29T10:02:51Z):** Abschlussstand bestätigt; keine neuen Tests/Deployments.
 
-## Übergabe codex-icloud – Lernkonzept v2 (2026-12-30T13:03:35.034Z)
-- **Aktiv durch:** codex-icloud | `codex/wi-lernkonzept-v2-20261230` | Pädagogische Empfehlungen als Soll-Konzept dokumentieren.
-- **Basis:** `main @ a656a28`; keine Änderungen an Spielcode, Backend, iOS oder Live-Version.
+## Übergabe codex-icloud – Lernkonzept v2 (2026-12-30T13:04:29.610Z)
+- **Aktiv durch:** niemand (Doku-Auftrag abgeschlossen).
+- **Basis / Branch:** `main @ a656a28`; `codex/wi-lernkonzept-v2-20261230`; Konzept-Commit `67dd11c`.
+- **Erledigt:** Acht pädagogische Verbesserungen in `docs/SPIELKONZEPT.md` als v2-Soll-Konzept dokumentiert, inkl. Neuwortbudget (Startwert 4 appübergreifend, bekannte Wörter ohne Tagesobergrenze), API-Richtungs-/Hilfen-Abgleich, Offline/Datenschutz und Abnahmekriterien.
+- **Prüfstatus:** reine Doku; keine Tests, Builds, Deployments oder produktiven Änderungen gestartet.
+- **Offen:** WI-Entwickler erarbeitet Umsetzungsplan; Backend/Colibra klären adaptive Formel, Zählzeitpunkt, Eltern-/Prüfungslisten, Offline-Zuteilung und WI-Auswahlrichtung. Übernahme in main erst nach Freigabe. Keine Änderung der Live-Version oder iOS-Branches.

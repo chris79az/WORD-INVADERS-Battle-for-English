@@ -1,4 +1,7 @@
 # Changelog
+## 31.12.2026 – Draft.13 (Entwicklungsbranch, nicht live)
+Das verbindliche Colibra-Lernkonzept ersetzt für diese neue Fassung die historischen v1-Lernregeln weiter unten. Server plant neue/alte Bedeutungen, unbegrenzte Practice-Wiederholung, 1/3 Lern-XP, Pakete und Mi Tiempo ausschließlich serverseitig. Fehler führen zu freiwilliger Korrektur, kein Lernzwang; der Boss ist durch Treffer besiegbar, optionaler Schildcode. Gastflug ohne gemeinsame Lern-XP. Details, Test und Grenzen: [Draft.13-Integration](docs/DRAFT13-INTEGRATION.md).
+
 
 **Aktueller Stand (28.12.2026):** Verbindliche Schreibweise: **Word Invaders – Battle for English**. App Store Connect (persönliches Team) gespeichert: Name „Word Invaders“, Untertitel „Battle for English“, Apple-ID 6852725085. Kein TestFlight-Upload. Technische Kennungen, Bundle-ID, API-Pfade und Repo-URL bleiben unverändert.
 

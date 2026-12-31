@@ -1,5 +1,10 @@
 # Roadmap und Freigaben
 
+## 31.12.2026: Draft.13 (in Entwicklung, nicht live)
+- [x] Vertrag, gemeinsamer Plan, Anzeige XP/Pakete/Mi Tiempo, freie Action und optionaler Schildcode, Mock-Integrationstest.
+- [ ] Sichere Wiederanmeldung/Offline-Neustartcache, redaktionelle Kontextdaten und dauerhafte Paketfreischaltung im Backend; vollständige Web-/iOS-Spielabnahme.
+- [ ] Abgleich PR #30 und main; Produktion erst nach gesonderter Freigabe. [Stand und Abnahme](DRAFT13-INTEGRATION.md).
+
 LB6 produktiv bestätigt, native Neustart-/Sync-Abnahme noch offen. Name: Word Invaders – Battle for English. Siehe Übergabe/Changelog.
 Stand 28.12.2026: Demo_V25 zuletzt dokumentiert live; Web-V26 in PR #22, iOS in PR #23. Die Tabelle gibt den Rahmen für den späteren modularen Engine-Build vor.
 

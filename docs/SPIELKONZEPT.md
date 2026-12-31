@@ -1,4 +1,7 @@
 # Spiel- und Lernkonzept
+
+## Verbindlicher Draft.13-Stand – 31.12.2026
+Die historische v1-Mechanik in diesem Dokument gilt für veröffentlichte Altversionen. Für den neuen Entwicklungsbranch gelten Colibra Kapitel 8 und [die Draft.13-Integrationsdokumentation](DRAFT13-INTEGRATION.md) verbindlich. Endlosflug, Schiffsteuerung und Actionbelohnungen bleiben; neue Bedeutungen nur per Serverreservierung, bekannte unbegrenzt, Lern-XP 1/3 serverseitig, Korrekturen ohne XP, Boss ohne Lernzwang, optionale Hörmission. Keine eigenständige pädagogische Entscheidungslogik. Kontext- und Produktionsgates siehe Integrationsdoku.
 **Word Invaders – Battle for English**
 
 ## Aktuelle HTML-Demo

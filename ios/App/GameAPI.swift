@@ -13,6 +13,13 @@ final class GameAPI: NSObject, WKScriptMessageHandlerWithReply, URLSessionTaskDe
         "/api/answers": ["POST"],
         "/api/sync": ["POST"]
     ]
+    private let draft13: [String: Set<String>] = [
+        "/api/v2/devices/pair": ["POST"], "/api/v2/devices/children": ["GET"],
+        "/api/v2/sessions": ["POST"], "/api/v2/sessions/current": ["DELETE"],
+        "/api/v2/me/snapshot": ["GET"], "/api/v2/me/next": ["GET"],
+        "/api/v2/me/events": ["POST"], "/api/v2/me/packages": ["GET"],
+        "/api/v2/me/reward": ["GET"]
+    ]
     private lazy var store = SessionStore(origin: origin)
     private lazy var session: URLSession = {
         let config = URLSessionConfiguration.ephemeral
@@ -26,7 +33,8 @@ final class GameAPI: NSObject, WKScriptMessageHandlerWithReply, URLSessionTaskDe
     window.fetch = async (path, options = {}) => {
       if (typeof path !== "string" || !path.startsWith("/api/")) return originalFetch(path, options);
       const result = await window.webkit.messageHandlers.gameAPI.postMessage({
-        path, method: options.method || "GET", body: options.body || ""
+        path, method: options.method || "GET", body: options.body || "",
+        authorization: new Headers(options.headers || {}).get("Authorization") || ""
       });
       return new Response(result.body || null, {
         status: result.status, headers: {"Content-Type": "application/json"}
@@ -44,8 +52,11 @@ final class GameAPI: NSObject, WKScriptMessageHandlerWithReply, URLSessionTaskDe
                                                            subdirectory: "Game")?.standardizedFileURL,
               let input = message.body as? [String: String],
               let path = input["path"], let method = input["method"],
-              allowed[path]?.contains(method) == true,
-              let body = input["body"], body.utf8.count <= (path == "/api/sync" ? 24000 : 2000),
+              let components = URLComponents(string: path),
+              (allowed[path]?.contains(method) == true ||
+                (components.host == nil && components.scheme == nil && components.fragment == nil &&
+                 draft13[components.path]?.contains(method) == true)),
+              let body = input["body"], body.utf8.count <= (components.path == "/api/v2/me/events" ? 40000 : path == "/api/sync" ? 24000 : 2000),
               let url = URL(string: origin + path) else {
             replyHandler(nil, "Invalid request")
             return
@@ -56,6 +67,25 @@ final class GameAPI: NSObject, WKScriptMessageHandlerWithReply, URLSessionTaskDe
         if method == "POST" {
             request.httpBody = Data(body.utf8)
             request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        }
+        let isDraft13 = draft13[components.path] != nil
+        if isDraft13 {
+            if let auth = input["authorization"], !auth.isEmpty {
+                guard auth.range(of: "^Bearer [A-Za-z0-9._~-]{1,512}$", options: .regularExpression) != nil else {
+                    replyHandler(nil, "Invalid authorization")
+                    return
+                }
+                request.setValue(auth, forHTTPHeaderField: "Authorization")
+            }
+            session.dataTask(with: request) { data, response, error in
+                guard error == nil, let http = response as? HTTPURLResponse,
+                      let data, let text = String(data: data, encoding: .utf8) else {
+                    replyHandler(nil, "Network error")
+                    return
+                }
+                replyHandler(["status": http.statusCode, "body": text], nil)
+            }.resume()
+            return
         }
         let credentials = store
         let sent: SessionCookie?

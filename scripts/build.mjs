@@ -1,5 +1,6 @@
 // Stellt genau das zusammen, was Cloudflare ausliefert: die aktuelle Demo und ihre Grafiken.
-import {cpSync,rmSync,mkdirSync} from 'node:fs';
+import {cpSync,rmSync,mkdirSync,readdirSync,readFileSync,writeFileSync,statSync} from 'node:fs';
+import {createHash} from 'node:crypto';
 import {resolve} from 'node:path';
 rmSync('dist',{recursive:true,force:true});
 mkdirSync('dist');
@@ -21,3 +22,9 @@ for(const file of [
 cpSync('assets/pickups','dist/assets/pickups',{recursive:true});
 cpSync('assets/entwuerfe/demo-v22','dist/assets/v22',{recursive:true});
 cpSync('assets/entwuerfe/demo-v26','dist/assets/v26',{recursive:true});
+// Change cache version automatically when the shipped shell or any public asset changes.
+const hash=createHash('sha256');
+for(const file of readdirSync('dist',{recursive:true}).sort()){
+  const path='dist/'+file;if(statSync(path).isFile())hash.update(file).update(readFileSync(path));
+}
+writeFileSync('dist/sw.js',readFileSync('demo/sw.js','utf8').replace('wi-draft13-shell-1','wi-draft13-shell-'+hash.digest('hex').slice(0,16)));

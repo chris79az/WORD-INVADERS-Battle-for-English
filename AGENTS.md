@@ -62,3 +62,7 @@ Jede neue Iteration baut auf der aktuellen HTML-Demo auf. Das Archiv dokumentier
 
 ## Draft.13-Entwicklungsbranch (31.12.2026)
 Abweichende historische v1-Spiel-/XP-Regeln oben werden in diesem Branch durch das verbindliche Colibra-Lernkonzept und [docs/DRAFT13-INTEGRATION.md](docs/DRAFT13-INTEGRATION.md) ersetzt. Freigaberegeln und Zuständigkeit Antigravity bleiben vollständig bestehen.
+
+
+## WI1/WI2 – lokale Abnahme
+Mock- und Browser-Testaufbau in docs/DRAFT13-INTEGRATION.md. API v2 bleibt deaktiviert bis Freigabe; keine echten Kinderprofile in Tests. Browser-Abnahme ersetzt keinen iOS-Build. Native Keychain- und Simulatorprüfung durch Antigravity.

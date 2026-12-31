@@ -1,4 +1,9 @@
 # Technische Architektur und Schnittstellen
+
+## WI1/WI2 – 31.12.2026 (PR #31)
+Sichere Wiederanmeldung und Offline-Neustart im Entwicklungsbranch: getrennte HttpOnly/Secure/SameSite=Strict-Geräte-/Kind-Cookies, im iOS-Quellcode getrennte Keychain-Einträge (ThisDeviceOnly); keine Tokens, PIN oder Kopplungscodes im JS-Speicher. Lokale, profil-/generations-/versionsgebundene Aufgaben und einzeln persistierte Ereignisse mit stabilen IDs; Abmeldung auch offline, Abgleich beim Reconnect, Reset-Schutz, keine lokalen Lern-XP. Maximal 24 h Offline-Fortsetzung der zuletzt online bestätigten Sitzung auf einem vertrauenswürdigen Gerät; kein neuer Offline-Login, keine neue Wortreservierung. Statische öffentliche Web-Assets offline via Service Worker (Cache-Version aus Build-Inhalt, API nie gecacht).
+**Entwicklungsstand, nicht live:** [Details, Tests und Freigabegates](DRAFT13-INTEGRATION.md). iOS-Keychain-Quellcode nicht kompiliert; TestFlight/Simulator bei Gemini. Historische v1-Angaben unten gelten nur für Altversionen.
+
 Die [aktuelle HTML-Demo V25](SPIELKONZEPT.md#aktuelle-html-demo) läuft mit Phaser 4. Ihr Worker liefert das Spiel aus und verbindet es über das Service Binding `LEARNING_BACKEND` mit der Lern-API. Die folgenden Engine- und V3-Abschnitte dokumentieren Entwürfe. Der [implementierte API-Vertrag](https://github.com/chris79az/Learning-Backend/blob/main/docs/LB5.md) gilt für die laufende Demo.
 
 ## Aktueller iOS-Aufbau (PR #23, V26)

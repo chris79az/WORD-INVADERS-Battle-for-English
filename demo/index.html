@@ -221,7 +221,7 @@
     const random=n=>Math.random()*n;
     const exampleWords=[['Fenster','window','wall','door'],['Haus','house','room','building'],['Tasche','bag','notebook','book'],['Apfel','apple','orange','lemon'],['Bleistift','pencil','pen','ruler'],['Küche','kitchen','bathroom','bedroom'],['Vogel','bird','duck','chicken'],['Schlüssel','key','wallet','phone'],['Wasser','water','milk','juice'],['Sonne','sun','moon','star'],['Stuhl','chair','table','bed'],['Bruder','brother','sister','mother']];
     let profile=null,changingProfile=false,profileReady=false,selectedProfile='',profileOptions=[];
-    let activeTask=null,loadingTask=false,nextRequestAt=0,syncPending=false;
+    let activeTask=null,loadingTask=false,nextRequestAt=0,syncPending=false,learningEnded=false;
     const directions={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};
     const stars=Array.from({length:85},(_,i)=>({x:random(W),y:random(1),r:.45+(i%3)*.52,speed:9+(i%3)*23}));
     // Bildschlüssel → Datei; Phaser lädt alle vor dem ersten Start.
@@ -280,45 +280,183 @@
     // DRAFT13_CLIENT_BEGIN
     class LearningV2 {
       constructor(request, storage, now=()=>Date.now(), uuid=()=>crypto.randomUUID()){
-        Object.assign(this,{request,storage,now,uuid,device:null,token:null,snapshot:null,buffer:[],recent:[],corrections:[],answered:0,outbox:[],busy:null,packages:null,reward:null,budget:null});
+        Object.assign(this,{request,storage,now,uuid,device:false,token:false,snapshot:null,buffer:[],recent:[],corrections:[],answered:0,outbox:[],busy:null,packages:null,reward:null,budget:null,known:[],flightTask:null,verifiedAt:0,expiresAt:0,offset:0,profile:null,offline:false,sessionId:null,lastSavedAt:0});
       }
-      day(){return new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Berlin',year:'numeric',month:'2-digit',day:'2-digit'}).format(this.now())}
-      async pair(code){const v=await this.request('devices/pair','POST',{code,app:'word-invaders'});const children=await this.request('devices/children','GET',undefined,v.token);this.device=v.token;return children}
-      key(){return 'wi:draft13:outbox:'+this.snapshot.childId}
-      save(){this.storage.setItem(this.key(),JSON.stringify(this.outbox))}
-      clearPlan(){this.buffer=[];this.recent=[];this.corrections=[];this.answered=0;this.budget=null;this.packages=null;this.reward=null}
-      async fullSnapshot(token){
-        let snapshot=await this.request('me/snapshot','GET',undefined,token);
+      static ACTIVE='wi:draft13:active:v2';
+      static ACTIVE_ID='wi:draft13:active-id';
+      static LOGOUT='wi:draft13:logout-pending';
+      static LEASE=24*60*60*1000;
+      day(){return new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Berlin',year:'numeric',month:'2-digit',day:'2-digit'}).format(this.now()+this.offset)}
+      async pair(code){
+        if(this.snapshot)throw Error('logout first');
+        await this.finishLogout();
+        await this.request('devices/pair','POST',{code,app:'word-invaders'});
+        this.storage.removeItem(LearningV2.ACTIVE);this.storage.removeItem(LearningV2.ACTIVE_ID);
+        const children=await this.request('devices/children');
+        this.device=true;return children;
+      }
+      prefix(id=this.snapshot?.childId){return 'wi:draft13:event:'+encodeURIComponent(id)+':'}
+      loadEvents(){
+        if(!this.snapshot)return [];
+        const prefix=this.prefix(),events=[];
+        for(let i=0;i<this.storage.length;i++){
+          const key=this.storage.key(i);if(!key?.startsWith(prefix))continue;
+          try{const e=JSON.parse(this.storage.getItem(key));if(e.eventId===key.slice(prefix.length)&&e.generation===this.snapshot.generation)events.push(e)}catch{}
+        }
+        // Import only the previous development branch's pending v2 events, never v1 learning records.
+        try{
+          const key='wi:draft13:outbox:'+this.snapshot.childId;
+          const old=JSON.parse(this.storage.getItem(key)||'[]');
+          for(const e of old)if(e.generation===this.snapshot.generation&&typeof e.eventId==='string'){
+            this.storage.setItem(prefix+e.eventId,JSON.stringify(e));
+            if(!events.some(x=>x.eventId===e.eventId))events.push(e);
+          }
+          this.storage.removeItem(key);
+        }catch{}
+        return events.sort((a,b)=>a.occurredAt.localeCompare(b.occurredAt)||(a.mode==='introduce'?-1:b.mode==='introduce'?1:0));
+      }
+      dropStaleEvents(){
+        if(!this.snapshot)return;
+        const prefix=this.prefix(),keys=[];
+        for(let i=0;i<this.storage.length;i++){
+          const key=this.storage.key(i);if(!key?.startsWith(prefix))continue;
+          try{const e=JSON.parse(this.storage.getItem(key));if(e.generation!==this.snapshot.generation)keys.push(key)}catch{}
+        }
+        for(const key of keys)this.storage.removeItem(key);
+        if(keys.length)this.lastRejected=(this.lastRejected??0)+keys.length;
+      }
+      clearPlan(){this.buffer=[];this.recent=[];this.corrections=[];this.answered=0;this.budget=null;this.packages=null;this.reward=null;this.known=[];this.flightTask=null}
+      save(){
+        if(!this.snapshot||!this.profile||!this.token)return;
+        if(this.storage.getItem(LearningV2.LOGOUT)||this.storage.getItem(LearningV2.ACTIVE_ID)!==this.sessionId)throw Object.assign(Error('profile changed'),{status:401});
+        this.lastSavedAt=this.now();
+        // Never persist bearer/PIN/pairing code or the complete vocabulary catalog.
+        const {childId,generation,catalogVersion,ruleVersion,xp}=this.snapshot;
+        this.storage.setItem(LearningV2.ACTIVE,JSON.stringify({
+          snapshot:{childId,generation,catalogVersion,ruleVersion,xp,senses:[]},profile:this.profile,
+          verifiedAt:this.verifiedAt,expiresAt:this.expiresAt,offset:this.offset,savedAt:this.lastSavedAt,sessionId:this.sessionId,
+          buffer:this.buffer,known:this.known,recent:this.recent,corrections:this.corrections,answered:this.answered,
+          flightTask:this.flightTask,packages:this.packages,reward:this.reward,budget:this.budget
+        }));
+      }
+      readCache(){
+        try{
+          const c=JSON.parse(this.storage.getItem(LearningV2.ACTIVE)||'null');
+          if(c&&c.snapshot?.childId===c.profile?.childId&&typeof c.profile?.displayName==='string'&&
+             Number.isInteger(c.snapshot.generation)&&Array.isArray(c.buffer)&&Array.isArray(c.known)&&Array.isArray(c.corrections)&&Array.isArray(c.recent)&&
+             Number.isFinite(c.verifiedAt)&&Number.isFinite(c.expiresAt)&&Number.isFinite(c.savedAt)&&Number.isFinite(c.offset)&&typeof c.sessionId==='string'&&c.sessionId===this.storage.getItem(LearningV2.ACTIVE_ID))return c;
+        }catch{}
+        return null;
+      }
+      lease(c){const now=this.now();return now>=c.verifiedAt&&now>=c.savedAt-60000&&now<Math.min(c.expiresAt,c.verifiedAt+LearningV2.LEASE)}
+      hydrate(c){
+        Object.assign(this,{snapshot:c.snapshot,profile:c.profile,verifiedAt:c.verifiedAt,expiresAt:c.expiresAt,offset:c.offset,sessionId:c.sessionId,lastSavedAt:c.savedAt,buffer:c.buffer,known:c.known,recent:c.recent,corrections:c.corrections,answered:c.answered,flightTask:c.flightTask,packages:c.packages,reward:c.reward,budget:c.budget,token:true});
+        this.outbox=this.loadEvents();
+      }
+      activate(){
+        this.sessionId=this.uuid();this.storage.setItem(LearningV2.ACTIVE_ID,this.sessionId);
+      }
+      forget(){
+        const owned=!this.sessionId||this.storage.getItem(LearningV2.ACTIVE_ID)===this.sessionId;
+        this.token=false;this.snapshot=null;this.profile=null;this.outbox=[];this.clearPlan();this.sessionId=null;
+        if(owned){this.storage.removeItem(LearningV2.ACTIVE);this.storage.removeItem(LearningV2.ACTIVE_ID)}
+      }
+      async finishLogout(){
+        if(!this.storage.getItem(LearningV2.LOGOUT))return;
+        await this.request('sessions/current','DELETE');
+        this.storage.removeItem(LearningV2.LOGOUT);
+      }
+      async restore(){
+        if(this.storage.getItem(LearningV2.LOGOUT)){
+          this.forget();
+          try{await this.finishLogout()}catch{return {items:[],profile:null}}
+        }
+        const cache=this.readCache();
+        let children={items:[]};
+        try{
+          children=await this.request('devices/children');this.device=true;
+        }catch(e){
+          if(e.status===401){this.device=false;this.forget();return {items:[],profile:null}}
+          if(!e.status||e.status>=500){
+            if(cache&&this.lease(cache)){this.hydrate(cache);this.offline=true;return {items:[],profile:this.profile}}
+            this.forget();return {items:[],profile:null};
+          }
+          this.forget();return {items:[],profile:null};
+        }
+        try{
+          const snap=await this.fullSnapshot();
+          const child=children.items.find(c=>c.childId===snap.childId);
+          if(!child)throw Object.assign(Error('unknown profile'),{status:401});
+          if(cache&&cache.snapshot.childId===snap.childId&&cache.snapshot.generation===snap.generation&&cache.snapshot.catalogVersion===snap.catalogVersion&&cache.snapshot.ruleVersion===snap.ruleVersion)this.hydrate(cache);
+          else {this.clearPlan();this.activate()}
+          this.token=true;this.profile=child;this.snapshot=snap;this.offline=false;
+          this.verifiedAt=this.now();this.offset=Date.parse(snap.serverTime)-this.now()||0;
+          this.expiresAt=cache?.snapshot.childId===snap.childId&&cache.expiresAt>this.now()?cache.expiresAt:this.now()+LearningV2.LEASE;
+          this.dropStaleEvents();this.outbox=this.loadEvents();this.save();
+          try{await this.flush();await this.metrics()}catch(e){if(e.status===401)throw e;this.offline=true}
+          return {...children,profile:this.profile};
+        }catch(e){
+          if((!e.status||e.status>=500)&&cache&&this.lease(cache)){
+            this.hydrate(cache);this.offline=true;return {...children,profile:this.profile};
+          }
+          this.forget();return {...children,profile:null};
+        }
+      }
+      async fullSnapshot(){
+        let snapshot=await this.request('me/snapshot');
         const seen=new Set();
         for(let i=0;snapshot.hasMore;i++){
           if(i>=100||seen.has(snapshot.cursor))throw Error('snapshot cursor');
           seen.add(snapshot.cursor);
-          const page=await this.request('me/snapshot?'+new URLSearchParams({cursor:snapshot.cursor}),'GET',undefined,token);
+          const page=await this.request('me/snapshot?'+new URLSearchParams({cursor:snapshot.cursor}));
           if(page.childId!==snapshot.childId||page.generation!==snapshot.generation||page.catalogVersion!==snapshot.catalogVersion||page.ruleVersion!==snapshot.ruleVersion)throw Error('snapshot changed');
           snapshot={...snapshot,...page,senses:[...new Map([...(snapshot.senses??[]),...(page.senses??[])].map(s=>[s.senseId,s])).values()]};
         }
         if(!Array.isArray(snapshot.senses))throw Error('snapshot missing senses');
         return snapshot;
       }
-      async login(childId,pin){
-        const {token}=await this.request('sessions','POST',{childId,pin},this.device);
-        const snapshot=await this.fullSnapshot(token);
-        if(snapshot.childId!==childId||snapshot.hasMore)throw Error('snapshot incomplete');
-        this.token=token;this.snapshot=snapshot;this.clearPlan();
-        let data=[];try{data=JSON.parse(this.storage.getItem(this.key())||'[]')}catch{}
-        this.outbox=Array.isArray(data)?data.filter(e=>e.generation===snapshot.generation&&typeof e.eventId==='string'):[];
-        this.save();await this.flush();await this.metrics();
+      async login(childId,pin,profile){
+        if(this.snapshot)throw Error('logout first');
+        await this.finishLogout();
+        const issued=await this.request('sessions','POST',{childId,pin});
+        try{
+          const snapshot=await this.fullSnapshot();
+          if(snapshot.childId!==childId||snapshot.hasMore)throw Error('snapshot incomplete');
+          this.token=true;this.snapshot=snapshot;this.profile=profile??{childId,displayName:'Spieler'};
+          this.verifiedAt=this.now();this.expiresAt=Date.parse(issued.expiresAt);
+          if(!Number.isFinite(this.expiresAt)||this.expiresAt<=this.now())throw Error('session expiry');
+          this.offset=Date.parse(snapshot.serverTime)-this.now()||0;this.offline=false;this.clearPlan();this.activate();
+          this.dropStaleEvents();this.outbox=this.loadEvents();this.save();
+          try{await this.flush();await this.metrics()}catch(e){if(e.status===401)throw e;this.offline=true}
+        }catch(e){this.storage.setItem(LearningV2.LOGOUT,'1');this.forget();try{await this.finishLogout()}catch{}throw e}
       }
       async logout(){
-        if(this.busy)await this.busy;
-        if(this.token)await this.request('sessions/current','DELETE',undefined,this.token);
-        this.token=null;this.snapshot=null;this.outbox=[];this.clearPlan();
+        // Persist the tombstone before removing local identity; offline logout cannot resurrect the child cookie.
+        if(this.sessionId&&this.storage.getItem(LearningV2.ACTIVE_ID)!==this.sessionId){this.forget();return}
+        this.storage.setItem(LearningV2.LOGOUT,'1');
+        if(this.busy)try{await this.busy}catch{}
+        this.forget();
+        try{await this.finishLogout()}catch{}
       }
-      async get(path){return this.request(path,'GET',undefined,this.token)}
+      async get(path){
+        if(!this.token||this.storage.getItem(LearningV2.LOGOUT))throw Object.assign(Error('session required'),{status:401});
+        if(this.storage.getItem(LearningV2.ACTIVE_ID)!==this.sessionId)throw Object.assign(Error('profile changed'),{status:401});
+        return this.request(path);
+      }
+      async verify(){
+        if(this.storage.getItem(LearningV2.ACTIVE_ID)!==this.sessionId||this.storage.getItem(LearningV2.LOGOUT))throw Object.assign(Error('profile changed'),{status:401});
+        const snap=await this.fullSnapshot(),old=this.snapshot;
+        if(!old||snap.childId!==old.childId)throw Object.assign(Error('profile changed'),{status:401});
+        if(snap.generation!==old.generation||snap.catalogVersion!==old.catalogVersion||snap.ruleVersion!==old.ruleVersion)this.clearPlan();
+        this.snapshot=snap;this.verifiedAt=this.now();this.offset=Date.parse(snap.serverTime)-this.now()||0;this.offline=false;
+        this.dropStaleEvents();this.outbox=this.loadEvents();this.save();
+      }
       async metrics(){
         const [p,r]=await Promise.allSettled([this.get('me/packages'),this.get('me/reward')]);
+        if([p,r].some(x=>x.status==='rejected'&&x.reason.status===401))throw Object.assign(Error('session expired'),{status:401});
         if(p.status==='fulfilled'&&p.value.generation===this.snapshot.generation)this.packages=p.value;
         if(r.status==='fulfilled'&&r.value.childId===this.snapshot.childId)this.reward=r.value;
+        this.save();
       }
       safe(item,free=false){
         if(!item||item.taskVersion!=='3')return null;
@@ -341,21 +479,30 @@
         if(correct.length!==1||new Set(choices.map(norm)).size!==choices.length)return null;
         return {...item,answer:correct[0],choices,generation:this.snapshot.generation,catalogVersion:this.snapshot.catalogVersion,ruleVersion:this.snapshot.ruleVersion};
       }
-      valid(q){return q&&q.generation===this.snapshot?.generation&&q.catalogVersion===this.snapshot.catalogVersion&&q.ruleVersion===this.snapshot.ruleVersion&&(q.reason!=='new'||q.reservedDay===this.day())}
+      valid(q){
+        if(!q||!this.snapshot||!this.token||this.storage.getItem(LearningV2.LOGOUT))return false;
+        if(this.storage.getItem(LearningV2.ACTIVE_ID)!==this.sessionId||!this.lease({verifiedAt:this.verifiedAt,expiresAt:this.expiresAt,savedAt:this.lastSavedAt}))return false;
+        return q.generation===this.snapshot.generation&&q.catalogVersion===this.snapshot.catalogVersion&&q.ruleVersion===this.snapshot.ruleVersion&&(q.reason!=='new'||q.reservedDay===this.day());
+      }
       async mission(tasks,limit=1){
-        await this.flush();if(this.outbox.length)return [];
-        const reply=await this.get('me/next?'+new URLSearchParams({language:'en',limit:String(limit),tasks,mode:'practice'}));
+        await this.verify();await this.flush();if(this.outbox.length)return [];
+        const reply=await this.get('me/next?'+new URLSearchParams({language:'en',limit:'10',tasks,mode:'practice'}));
         const free=tasks!=='choose_target,choose_meaning';
-        return reply.items.map(i=>this.safe(i,free)).filter(q=>this.valid(q)&&q.reason!=='new');
+        const planned=[...new Map(reply.items.map(i=>this.safe(i,free)).filter(q=>this.valid(q)&&q.reason!=='new').map(q=>[q.senseId,q])).values()];
+        if(!free){
+          // Draft.13 may select a different skill for a known sense before filtering task types.
+          // Reuse only previously received, still-valid choice tasks; never invent words or contexts.
+          for(const q of planned){this.known=this.known.filter(x=>x.taskId!==q.taskId);this.known.push(q)}
+          this.known=this.known.slice(-24);
+          for(const q of this.known)if(this.valid(q)&&q.reason!=='new'&&!planned.some(x=>x.senseId===q.senseId))planned.push(q);
+          this.save();
+        }
+        return planned.slice(0,limit);
       }
       async refill(){
         if(!this.token)return;
         // Never create a new reservation while there are unconfirmed contacts from this device.
-        await this.flush();if(this.outbox.length)return;
-        const old=this.snapshot;const snap=await this.fullSnapshot(this.token);
-        if(snap.childId!==old.childId||snap.hasMore)throw Error('snapshot incomplete');
-        if(snap.generation!==old.generation||snap.catalogVersion!==old.catalogVersion||snap.ruleVersion!==old.ruleVersion)this.clearPlan();
-        this.snapshot=snap;
+        await this.verify();await this.flush();if(this.outbox.length)return;
         const query=(mode,exclude)=>'me/next?'+new URLSearchParams({language:'en',limit:'3',tasks:'choose_target,choose_meaning',mode,...(exclude.length?{exclude:exclude.join(',')}:{})});
         let response=await this.get(query('learn',this.recent));
         this.budget=response.newToday;
@@ -369,17 +516,34 @@
             this.buffer=response.items.map(i=>this.safe(i)).filter(q=>this.valid(q)&&q.reason!=='new');
           }
         }
+        this.rememberPlan();
+      }
+      rememberPlan(){
+        for(const q of this.buffer)if(q.reason!=='new'&&this.valid(q)){
+          this.known=this.known.filter(x=>x.taskId!==q.taskId);this.known.push(q);
+        }
+        this.known=this.known.slice(-24);this.save();
       }
       take(){
-        const ix=this.corrections.findIndex(q=>q.after<=this.answered&&this.valid(q));
-        if(ix>=0)return this.corrections.splice(ix,1)[0];
-        while(this.buffer.length){const q=this.buffer.shift();if(this.valid(q))return q}
-        return null;
+        if(this.valid(this.flightTask))return this.flightTask;
+        this.flightTask=null;
+        const ix=this.corrections.findIndex(q=>q.remaining<=0&&this.valid(q));
+        if(ix>=0)this.flightTask=this.corrections.splice(ix,1)[0];
+        while(!this.flightTask&&this.buffer.length){const q=this.buffer.shift();if(this.valid(q))this.flightTask=q}
+        this.save();return this.flightTask;
+      }
+      replay(){
+        const eligible=this.known.filter(q=>this.valid(q)&&q.reason!=='new');
+        const q=eligible.find(q=>!this.recent.includes(q.senseId))??eligible[0];
+        if(!q)return null;
+        this.known=this.known.filter(x=>x.taskId!==q.taskId);this.known.push(q);
+        this.flightTask={...q};this.save();return this.flightTask;
       }
       event(q,mode,answer,firstAttemptEventId){
         if(!this.valid(q))return null;
-        const e={eventId:this.uuid(),generation:q.generation,catalogVersion:q.catalogVersion,ruleVersion:q.ruleVersion,senseId:q.senseId,language:'en',taskId:q.taskId,taskVersion:q.taskVersion,skill:q.skill,mode,help:mode==='introduce'?'solution':q.free?'none':'choices',occurredAt:new Date(this.now()).toISOString(),...(answer===undefined?{}:{answer}),...(firstAttemptEventId?{firstAttemptEventId}:{})};
-        this.outbox.push(e);try{this.save()}catch(err){this.outbox.pop();throw err}return e;
+        const e={eventId:this.uuid(),generation:q.generation,catalogVersion:q.catalogVersion,ruleVersion:q.ruleVersion,senseId:q.senseId,language:'en',taskId:q.taskId,taskVersion:q.taskVersion,skill:q.skill,mode,help:mode==='introduce'?'solution':q.free?'none':'choices',occurredAt:new Date(this.now()+this.offset).toISOString(),...(answer===undefined?{}:{answer}),...(firstAttemptEventId?{firstAttemptEventId}:{})};
+        // Every event has an independent key: overlapping tabs cannot overwrite another event's outbox.
+        this.storage.setItem(this.prefix()+e.eventId,JSON.stringify(e));this.outbox.push(e);return e;
       }
       show(q){
         if(!this.valid(q))return false;
@@ -388,28 +552,38 @@
           q.introduced=true;
         }
         this.recent=[q.senseId,...this.recent.filter(x=>x!==q.senseId)].slice(0,3);
-        return true;
+        this.save();return true;
       }
       answer(q,answer){
         if(!this.valid(q)||typeof answer!=='string'||!answer.trim()||answer.length>120||(!q.free&&!q.choices.includes(answer)))return null;
         const e=this.event(q,q.firstAttemptEventId?'correction':'game',answer,q.firstAttemptEventId);
         if(!e)return null;
-        if(!q.firstAttemptEventId){this.answered++;if(!q.free&&answer!==q.answer)this.corrections.push({...q,after:this.answered+2,firstAttemptEventId:e.eventId})}
-        return e;
+        if(q===this.flightTask)this.flightTask=null;
+        if(!q.firstAttemptEventId){
+          this.answered++;
+          for(const correction of this.corrections)if(correction.senseId!==q.senseId&&!correction.seen.includes(q.senseId)){
+            correction.seen.push(q.senseId);correction.remaining--;
+          }
+          if(!q.free&&answer!==q.answer)this.corrections.push({...q,remaining:2,seen:[],firstAttemptEventId:e.eventId});
+        }
+        this.save();return e;
       }
       async flush(){
         if(this.busy)return this.busy;
-        if(!this.token||!this.outbox.length)return;
+        if(!this.token||this.storage.getItem(LearningV2.LOGOUT))return;
+        this.outbox=this.loadEvents();if(!this.outbox.length)return;
         const run=async()=>{
           while(this.outbox.length){
             const batch=this.outbox.slice(0,20);
-            const result=await this.request('me/events','POST',{childId:this.snapshot.childId,sentAt:new Date(this.now()).toISOString(),events:batch},this.token);
+            if(this.storage.getItem(LearningV2.LOGOUT)||this.storage.getItem(LearningV2.ACTIVE_ID)!==this.sessionId)throw Object.assign(Error('profile changed'),{status:401});
+            const result=await this.request('me/events','POST',{childId:this.snapshot.childId,sentAt:new Date(this.now()+this.offset).toISOString(),events:batch});
             const receipts=new Map(result.results.map(r=>[r.eventId,r]));
             if(receipts.size!==batch.length||!batch.every(e=>receipts.has(e.eventId)))throw Error('invalid receipts');
             const completed=new Set(batch.filter(e=>['accepted','duplicate','stale_generation','stale_catalog','rejected'].includes(receipts.get(e.eventId).status)).map(e=>e.eventId));
             if(result.generation!==this.snapshot.generation||result.catalogVersion!==this.snapshot.catalogVersion||result.ruleVersion!==this.snapshot.ruleVersion)this.clearPlan();
             this.snapshot={...this.snapshot,xp:result.xp,generation:result.generation,catalogVersion:result.catalogVersion,ruleVersion:result.ruleVersion};
-            this.outbox=this.outbox.filter(e=>!completed.has(e.eventId));this.save();
+            for(const id of completed)this.storage.removeItem(this.prefix()+id);
+            this.dropStaleEvents();this.outbox=this.loadEvents();this.save();
             this.lastReceipts=receipts;
             this.lastRejected=batch.filter(e=>completed.has(e.eventId)&&!['accepted','duplicate'].includes(receipts.get(e.eventId).status)).length;
             if(completed.size!==batch.length)throw Error('unconfirmed events');
@@ -420,21 +594,24 @@
     }
     // DRAFT13_CLIENT_END
 
-    const requestV2=async(path,method='GET',body,token)=>{
-      const response=await fetch('/api/v2/'+path,{method,cache:'no-store',signal:AbortSignal.timeout(6000),
-        headers:{...(token?{Authorization:'Bearer '+token}:{}),...(body===undefined?{}:{'Content-Type':'application/json'})},
+    const requestV2=async(path,method='GET',body)=>{
+      const response=await fetch('/api/v2/'+path,{method,credentials:'same-origin',cache:'no-store',signal:AbortSignal.timeout(6000),
+        headers:body===undefined?{}:{'Content-Type':'application/json'},
         ...(body===undefined?{}:{body:JSON.stringify(body)})});
-      if(!response.ok)throw Error('API '+response.status);
+      if(!response.ok)throw Object.assign(Error('API '+response.status),{status:response.status});
       return response.status===204?null:response.json();
     };
     const learning=new LearningV2(requestV2,localStorage);
+    if((location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')&&'serviceWorker' in navigator){
+      navigator.serviceWorker.register('/sw.js').catch(()=>{});
+    }
     function profileStatus(note=''){
       const snap=learning.snapshot;
       el('profile-status').textContent=(profile?profile.displayName+' · '+(snap?.xp??0)+' Lern-XP':'Gastflug · keine gemeinsamen Lern-XP')+(note?' · '+note:'');
       const pack=learning.packages?.items;
       const reward=learning.reward;
       const parts=[];
-      if(learning.budget)parts.push('Neue Wörter heute: '+learning.budget.used+'/'+learning.budget.limit);
+      if(learning.budget&&(!learning.offline||learning.budget.day===learning.day()))parts.push('Neue Wörter heute: '+learning.budget.used+'/'+learning.budget.limit);
       if(pack)parts.push(pack.filter(p=>p.unlocked).length+'/'+pack.length+' Pakete offen');
       if(reward?.enabled&&reward.day===learning.day())parts.push('Mi Tiempo: '+reward.doneTasks+'/'+reward.dailyGoalTasks);
       if(learning.outbox.length)parts.push(learning.outbox.length+' Kontakte ausstehend');
@@ -442,7 +619,7 @@
       if(!el('parents').hidden)renderParents();
     }
     function showProfileOptions(){
-      el('pair').hidden=!!profile;
+      el('pair').hidden=!!profile||(learning.device&&profileOptions.length>0);
       const buttons=profileOptions.map(p=>{
         const b=document.createElement('button');b.type='button';b.textContent=p.displayName;
         b.setAttribute('aria-pressed',String(p.childId===selectedProfile));
@@ -468,16 +645,21 @@
     };
     el('login').onsubmit=e=>{
       e.preventDefault();const pin=new FormData(el('login')).get('pin');el('login').reset();
-      void changeProfile(async()=>{await learning.login(selectedProfile,pin);
-        profile=profileOptions.find(p=>p.childId===selectedProfile);xp=learning.snapshot.xp;hud();
+      void changeProfile(async()=>{await learning.login(selectedProfile,pin,profileOptions.find(p=>p.childId===selectedProfile));
+        profile=learning.profile;xp=learning.snapshot.xp;hud();
       });
     };
     el('logout').onclick=()=>void changeProfile(async()=>{await learning.logout();profile=null;selectedProfile='';xp=0;activeTask=null;current=null;pickup=null;hud()});
-    async function syncV2(){
-      if(syncPending||!profile)return;
+    let nextSyncAt=0;
+    async function syncV2(force=false){
+      if(syncPending||!profile||changingProfile||missionRun?.answering||(!force&&!learning.outbox.length)||(!force&&learning.offline&&performance.now()<nextSyncAt))return;
+      nextSyncAt=performance.now()+15000;
       syncPending=true;
-      try{await learning.flush();await learning.metrics();xp=learning.snapshot.xp;hud();profileStatus(learning.lastRejected?'Nicht übernommene Kontakte prüfen.':'');}
-      catch{profileStatus('Offline – Abgleich ausstehend.')}
+      try{if(force||learning.offline||learning.now()-learning.verifiedAt>30000)await learning.verify();await learning.flush();await learning.metrics();xp=learning.snapshot.xp;hud();profileStatus(learning.lastRejected?'Nicht übernommene Kontakte prüfen.':'');}
+      catch(e){
+        if(e.status===401){learning.forget();learningEnded=true;profile=null;profileOptions=[];activeTask=null;current=null;pickup=null;xp=0;hud();showProfileOptions();profileStatus('Sitzung beendet – bitte neu anmelden.');}
+        else {learning.offline=true;profileStatus('Offline – Abgleich ausstehend.');}
+      }
       finally{syncPending=false;}
     }
     let missionRun=null;
@@ -546,21 +728,34 @@
     el('listen-mission').onclick=()=>void openMission('listen_type');
     el('boss-mission').onclick=()=>void openMission('choose_target,choose_meaning',true);
     setInterval(()=>{if(profile&&learning.outbox.length&&!changingProfile)void syncV2()},15000);
-    window.addEventListener('online',()=>void syncV2());
-    document.addEventListener('visibilitychange',()=>{if(!document.hidden)void syncV2()});
+    window.addEventListener('storage',e=>{
+      if(!profile||![LearningV2.ACTIVE_ID,LearningV2.LOGOUT,null].includes(e.key))return;
+      if(learning.storage.getItem(LearningV2.LOGOUT)||learning.storage.getItem(LearningV2.ACTIVE_ID)!==learning.sessionId){
+        learning.token=false;learning.snapshot=null;learning.profile=null;learning.clearPlan();learning.outbox=[];
+        learningEnded=true;profile=null;profileOptions=[];activeTask=null;current=null;pickup=null;xp=0;hud();showProfileOptions();profileStatus('Profil gewechselt – bitte neu laden.');
+      }
+    });
+    window.addEventListener('online',()=>void syncV2(true));
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden)void syncV2(true)});
     async function prepareNext(){
       if(!profile||loadingTask||current||state!=='play'||boss)return;
-      if(!learning.buffer.length&&!learning.corrections.some(q=>q.after<=learning.answered)&&performance.now()<nextRequestAt)return;
+      if(!learning.buffer.length&&!learning.flightTask&&!learning.corrections.some(q=>q.remaining<=0)&&!learning.offline&&!learning.known.length&&performance.now()<nextRequestAt)return;
       loadingTask=true;
       try{
         let task=learning.take();
-        if(!task){if(performance.now()<nextRequestAt)return;nextRequestAt=performance.now()+8000;await learning.refill();task=learning.take();}
+        if(!task){
+          if(performance.now()>=nextRequestAt){
+            nextRequestAt=performance.now()+8000;
+            try{await learning.refill();task=learning.take()}catch(e){if(e.status===401)throw e;learning.offline=true;}
+          }
+          if(!task)task=learning.replay();
+        }
         if(state==='play'&&!boss&&!current&&task&&learning.show(task)){
           activeTask=task;current=[task.stimulus.text,task.answer,...task.choices.filter(x=>x!==task.answer)];
           candidates=shuffle(current.slice(1));showCurrentWord();void syncV2();
         }
         profileStatus();
-      }catch{profileStatus('Keine Lernfrage verfügbar – freier Flug.');}
+      }catch(e){if(e.status===401){learning.forget();learningEnded=true;profile=null;activeTask=null;current=null;pickup=null;xp=0;hud();showProfileOptions()}profileStatus('Keine Lernfrage verfügbar – freier Flug.');}
       finally{loadingTask=false}
     }
 
@@ -639,7 +834,7 @@
     }
     function nextQuestion(){
       current=null;activeTask=null;candidates=[];
-      if(profile){showCurrentWord();void prepareNext();return}
+      if(profile||learningEnded){showCurrentWord();void prepareNext();return}
       if(!queue.length)queue=shuffle(exampleWords);
       current=queue.shift();candidates=shuffle(current.slice(1));showCurrentWord();
     }
@@ -678,7 +873,7 @@
     }
     function resetInput(){drag=null;keys.clear()}
     function start(){
-      state='play';clock=0;score=correct=wrong=invul=0;xp=learning.snapshot?.xp??0;life=3;
+      state='play';learningEnded=false;clock=0;score=correct=wrong=invul=0;xp=learning.snapshot?.xp??0;life=3;
       queue=[];
       challenge=null;radioOffered=false;radioArrival=Infinity;
       boss=null;bossQuiz=null;nextBossAt=bossSystem?bossSystem.RULES.firstAt:Infinity;
@@ -1398,7 +1593,11 @@
             return;
           }
           scene=this;view=createView();fitField();
-          profileReady=true;el('start').disabled=false;showProfileOptions();profileStatus();
+          void (async()=>{
+            try{const restored=await learning.restore();profileOptions=restored.items;profile=restored.profile;xp=learning.snapshot?.xp??0;hud()}
+            catch{profileStatus('Anmeldung nicht verfügbar.')}
+            finally{profileReady=true;el('start').disabled=false;showProfileOptions();profileStatus(learning.offline?'Offline – gespeicherte Aufgaben':'')}
+          })();
         },
         update(time,delta){
           const dt=Math.min(.05,Math.max(0,delta/1000));

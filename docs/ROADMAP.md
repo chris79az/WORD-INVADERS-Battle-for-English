@@ -1,5 +1,12 @@
 # Roadmap und Freigaben
 
+## WI1/WI2 – 31.12.2026 (PR #31)
+Sichere Wiederanmeldung und Offline-Neustart im Entwicklungsbranch: getrennte HttpOnly/Secure/SameSite=Strict-Geräte-/Kind-Cookies, im iOS-Quellcode getrennte Keychain-Einträge (ThisDeviceOnly); keine Tokens, PIN oder Kopplungscodes im JS-Speicher. Lokale, profil-/generations-/versionsgebundene Aufgaben und einzeln persistierte Ereignisse mit stabilen IDs; Abmeldung auch offline, Abgleich beim Reconnect, Reset-Schutz, keine lokalen Lern-XP. Maximal 24 h Offline-Fortsetzung der zuletzt online bestätigten Sitzung auf einem vertrauenswürdigen Gerät; kein neuer Offline-Login, keine neue Wortreservierung. Statische öffentliche Web-Assets offline via Service Worker (Cache-Version aus Build-Inhalt, API nie gecacht).
+**Entwicklungsstand, nicht live:** [Details, Tests und Freigabegates](DRAFT13-INTEGRATION.md). iOS-Keychain-Quellcode nicht kompiliert; TestFlight/Simulator bei Gemini. Historische v1-Angaben unten gelten nur für Altversionen.
+
+WI1 und WI2 lokal umgesetzt; WI3 Gesamtintegration/Backend-Gates, WI4 produktive Freigabe und iOS-Abnahme offen.
+
+
 ## 31.12.2026: Draft.13 (in Entwicklung, nicht live)
 - [x] Vertrag, gemeinsamer Plan, Anzeige XP/Pakete/Mi Tiempo, freie Action und optionaler Schildcode, Mock-Integrationstest.
 - [ ] Sichere Wiederanmeldung/Offline-Neustartcache, redaktionelle Kontextdaten und dauerhafte Paketfreischaltung im Backend; vollständige Web-/iOS-Spielabnahme.

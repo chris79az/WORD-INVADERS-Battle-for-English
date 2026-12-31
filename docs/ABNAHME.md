@@ -1,4 +1,12 @@
 # Prüf- und Abnahmeplan
+
+## WI1/WI2 – 31.12.2026 (PR #31)
+
+**Abnahme WI2:** 5/5 Mock-Vertragstests + 1/1 zusammenhängender Chromium/Phaser-Spieltest grün. Darin: Kopplung, Hörmission (Signal zweimal, Text verborgen), freie Mission überspringen, richtig/falsch andocken ohne Lernschaden, bestätigte XP, Pause/Weiter, Web-Shell offline neu laden und wieder anmelden, Boss ohne Fragen mit 12 Schild-/24 Rumpftreffern und Zerstörungsphase, Schildcode überspringen/Fehler/3× richtig, Korrektur nach zwei verschiedenen Aufgaben. Grafiktexturen synthetisch; Audio-Aufruf geprüft, keine Sound-/Optik- oder native Abnahme.
+
+Sichere Wiederanmeldung und Offline-Neustart im Entwicklungsbranch: getrennte HttpOnly/Secure/SameSite=Strict-Geräte-/Kind-Cookies, im iOS-Quellcode getrennte Keychain-Einträge (ThisDeviceOnly); keine Tokens, PIN oder Kopplungscodes im JS-Speicher. Lokale, profil-/generations-/versionsgebundene Aufgaben und einzeln persistierte Ereignisse mit stabilen IDs; Abmeldung auch offline, Abgleich beim Reconnect, Reset-Schutz, keine lokalen Lern-XP. Maximal 24 h Offline-Fortsetzung der zuletzt online bestätigten Sitzung auf einem vertrauenswürdigen Gerät; kein neuer Offline-Login, keine neue Wortreservierung. Statische öffentliche Web-Assets offline via Service Worker (Cache-Version aus Build-Inhalt, API nie gecacht).
+**Entwicklungsstand, nicht live:** [Details, Tests und Freigabegates](DRAFT13-INTEGRATION.md). iOS-Keychain-Quellcode nicht kompiliert; TestFlight/Simulator bei Gemini. Historische v1-Angaben unten gelten nur für Altversionen.
+
 ## Kurztest für die aktuelle HTML-Demo
 
 [Demo_V25](../demo/index.html) ist für die Veröffentlichung ohne Tests freigegeben. Tests starten ausschließlich nach ausdrücklicher Freigabe durch Christoph, auch nach einem Update oder Deployment. Ein simulierter Touch-Test und eine echte iPhone-Safari-Abnahme werden getrennt im [Changelog](../CHANGELOG.md) ausgewiesen. Für V24 wurde kein Spieltest gestartet.

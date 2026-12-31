@@ -1,12 +1,12 @@
-# HANDOVER – neuer Draft.13-Entwicklungsstand
-- **Agent / Zeit:** codex-autec | 2026-12-31T17:46:00+01:00
-- **Aktiv durch:** niemand (Arbeitspaket gesichert)
-- **Branch:** `codex/wi-draft13-mock`; Basis `codex/ios-testflight @ e8eb8ac`; Commit: HEAD dieses Branches. main und Live nicht verändert.
-- **Uncommittete Änderungen:** keine im gelieferten Arbeitspaket (lokal nur Testkopien und synthetische Daten).
-- **Erledigt (3 Meilensteine):** Colibra-Review/Vertrag abgeglichen; v2-Client + abgeschalteter Proxy + native Bridge-Quellcode mit freiem Boss/Practice/XP/Paketen/Mi Tiempo; echter Mock-Vertragstest grün und Doku aktualisiert.
-- **Zuletzt getestet:** Node-Integrationstest 1/1 sowie JS-Syntax grün; kein vollständiger Spiel-, Browser-, iOS- oder Live-Test.
-- **Offen:** redaktionelle Kontextkennzeichen, dauerhafte Paketfreischaltung, echte Parallelität, sichere persistente Gerätekopplung und Offline-Neustartcache, Web-/iOS-Abnahme und späterer Abgleich mit PR #30/main. 
-- **Wartet auf Christophs Ja / Do-Not-Touch:** kein Merge, keine Aktivierung des v2-Proxy, kein Deployment; keine iOS-Workflows, Codemagic, TestFlight, Signatur/Trigger durch Codex. Siehe [Integrationsdoku](docs/DRAFT13-INTEGRATION.md).
+# HANDOVER – Draft.13 WI1/WI2
+- **Agent / Zeit:** codex-autec | 2026-12-31T18:40:37+01:00
+- **Aktiv durch:** niemand (Paket gesichert)
+- **Branch:** `codex/wi-draft13-mock` (PR #31), Basis `codex/ios-testflight @ e8eb8ac`, letzter Stand vor WI1/WI2 `6e4be15`, aktueller Commit siehe Branch-HEAD. main `a656a28`; keine Live-/TestFlight-Änderung.
+- **Uncommittete Änderungen:** keine im gelieferten Paket; lokale Mock-/Browser-Testkopien nicht Teil des Commits.
+- **Erledigt (letzte 3):** Draft.13-Lernsystem; WI1 Cookie-/Keychain-Quelle, profilgebundener Neustart-Cache/Outbox/Reset; WI2 tatsächlicher Mock und Browser-Prüfpfad.
+- **Zuletzt getestet:** 5/5 Mock-Vertragstests + 1/1 Chromium/Phaser-Spieltest, JS-Syntax grün; Grafik-/Audio-Fixtures, keine visuelle/physische Geräteabnahme. Kein iOS-Build/-Simulator oder Produktivtest.
+- **Offen:** WI3 Backend-Kontexte, dauerhafte Freischaltung, echte appübergreifende Integration/Familienisolation; WI4 native Keychain-/Geräte-/optische Abnahme durch Gemini und gesonderte Produktionsfreigabe. Browser-Speicher nicht zusätzlich verschlüsselt, Offline-Vertrauensgrenze 24h.
+- **Wartet auf Christophs Ja / Do-Not-Touch:** kein Merge, keine v2-Proxy-Aktivierung, kein Deployment; keine iOS-Workflows, Codemagic, TestFlight, Signatur oder Upload-Trigger durch Codex. [Doku](docs/DRAFT13-INTEGRATION.md).
 
 ---
 ## Übernommene frühere Übergaben aus main (historisch, nicht als heutiger Stand lesen)

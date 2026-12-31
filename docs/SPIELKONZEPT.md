@@ -1,5 +1,10 @@
 # Spiel- und Lernkonzept
 
+## WI1/WI2 – 31.12.2026 (PR #31)
+Sichere Wiederanmeldung und Offline-Neustart im Entwicklungsbranch: getrennte HttpOnly/Secure/SameSite=Strict-Geräte-/Kind-Cookies, im iOS-Quellcode getrennte Keychain-Einträge (ThisDeviceOnly); keine Tokens, PIN oder Kopplungscodes im JS-Speicher. Lokale, profil-/generations-/versionsgebundene Aufgaben und einzeln persistierte Ereignisse mit stabilen IDs; Abmeldung auch offline, Abgleich beim Reconnect, Reset-Schutz, keine lokalen Lern-XP. Maximal 24 h Offline-Fortsetzung der zuletzt online bestätigten Sitzung auf einem vertrauenswürdigen Gerät; kein neuer Offline-Login, keine neue Wortreservierung. Statische öffentliche Web-Assets offline via Service Worker (Cache-Version aus Build-Inhalt, API nie gecacht).
+**Entwicklungsstand, nicht live:** [Details, Tests und Freigabegates](DRAFT13-INTEGRATION.md). iOS-Keychain-Quellcode nicht kompiliert; TestFlight/Simulator bei Gemini. Historische v1-Angaben unten gelten nur für Altversionen.
+
+
 ## Verbindlicher Draft.13-Stand – 31.12.2026
 Die historische v1-Mechanik in diesem Dokument gilt für veröffentlichte Altversionen. Für den neuen Entwicklungsbranch gelten Colibra Kapitel 8 und [die Draft.13-Integrationsdokumentation](DRAFT13-INTEGRATION.md) verbindlich. Endlosflug, Schiffsteuerung und Actionbelohnungen bleiben; neue Bedeutungen nur per Serverreservierung, bekannte unbegrenzt, Lern-XP 1/3 serverseitig, Korrekturen ohne XP, Boss ohne Lernzwang, optionale Hörmission. Keine eigenständige pädagogische Entscheidungslogik. Kontext- und Produktionsgates siehe Integrationsdoku.
 **Word Invaders – Battle for English**

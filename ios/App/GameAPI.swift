@@ -21,6 +21,7 @@ final class GameAPI: NSObject, WKScriptMessageHandlerWithReply, URLSessionTaskDe
         "/api/v2/me/reward": ["GET"]
     ]
     private lazy var store = SessionStore(origin: origin)
+    private lazy var draftStore = Draft13Store(origin: origin)
     private lazy var session: URLSession = {
         let config = URLSessionConfiguration.ephemeral
         config.httpShouldSetCookies = false
@@ -33,8 +34,7 @@ final class GameAPI: NSObject, WKScriptMessageHandlerWithReply, URLSessionTaskDe
     window.fetch = async (path, options = {}) => {
       if (typeof path !== "string" || !path.startsWith("/api/")) return originalFetch(path, options);
       const result = await window.webkit.messageHandlers.gameAPI.postMessage({
-        path, method: options.method || "GET", body: options.body || "",
-        authorization: new Headers(options.headers || {}).get("Authorization") || ""
+        path, method: options.method || "GET", body: options.body || ""
       });
       return new Response(result.body || null, {
         status: result.status, headers: {"Content-Type": "application/json"}
@@ -70,12 +70,15 @@ final class GameAPI: NSObject, WKScriptMessageHandlerWithReply, URLSessionTaskDe
         }
         let isDraft13 = draft13[components.path] != nil
         if isDraft13 {
-            if let auth = input["authorization"], !auth.isEmpty {
-                guard auth.range(of: "^Bearer [A-Za-z0-9._~-]{1,512}$", options: .regularExpression) != nil else {
-                    replyHandler(nil, "Invalid authorization")
-                    return
-                }
-                request.setValue(auth, forHTTPHeaderField: "Authorization")
+            let credentials = draftStore
+            let sent: [String: Draft13Store.Entry]
+            do {
+                sent = try credentials.read()
+                let header = credentials.cookieHeader(sent)
+                if !header.isEmpty { request.setValue(header, forHTTPHeaderField: "Cookie") }
+            } catch {
+                replyHandler(nil, "Session unavailable")
+                return
             }
             session.dataTask(with: request) { data, response, error in
                 guard error == nil, let http = response as? HTTPURLResponse,
@@ -83,7 +86,12 @@ final class GameAPI: NSObject, WKScriptMessageHandlerWithReply, URLSessionTaskDe
                     replyHandler(nil, "Network error")
                     return
                 }
-                replyHandler(["status": http.statusCode, "body": text], nil)
+                do {
+                    try credentials.receive(http, url: url, path: components.path, method: method, sent: sent)
+                    replyHandler(["status": http.statusCode, "body": text], nil)
+                } catch {
+                    replyHandler(nil, "Session unavailable")
+                }
             }.resume()
             return
         }

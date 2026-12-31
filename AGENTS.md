@@ -65,4 +65,4 @@ Abweichende historische v1-Spiel-/XP-Regeln oben werden in diesem Branch durch d
 
 
 ## WI1/WI2 – lokale Abnahme
-Mock- und Browser-Testaufbau in docs/DRAFT13-INTEGRATION.md. API v2 bleibt deaktiviert bis Freigabe; keine echten Kinderprofile in Tests. Browser-Abnahme ersetzt keinen iOS-Build. Native Keychain- und Simulatorprüfung durch Antigravity.
+Mock- und Browser-Testaufbau in docs/DRAFT13-INTEGRATION.md. [CODE_REVIEW.md](docs/CODE_REVIEW.md) enthält die aktuellen Review-Gates und den Prüfauftrag. API v2 bleibt deaktiviert bis Freigabe; keine echten Kinderprofile in Tests. Browser-Abnahme ersetzt keinen iOS-Build. Native Keychain- und Simulatorprüfung durch Antigravity.

@@ -220,7 +220,7 @@
     const clamp=(n,min,max)=>Math.max(min,Math.min(max,n));
     const random=n=>Math.random()*n;
     const exampleWords=[['Fenster','window','wall','door'],['Haus','house','room','building'],['Tasche','bag','notebook','book'],['Apfel','apple','orange','lemon'],['Bleistift','pencil','pen','ruler'],['Küche','kitchen','bathroom','bedroom'],['Vogel','bird','duck','chicken'],['Schlüssel','key','wallet','phone'],['Wasser','water','milk','juice'],['Sonne','sun','moon','star'],['Stuhl','chair','table','bed'],['Bruder','brother','sister','mother']];
-    let profile=null,changingProfile=false,profileReady=false,selectedProfile='',profileOptions=[];
+    let profile=null,changingProfile=false,selectedProfile='',profileOptions=[];
     let activeTask=null,loadingTask=false,nextRequestAt=0,syncPending=false,learningEnded=false;
     const directions={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};
     const stars=Array.from({length:85},(_,i)=>({x:random(W),y:random(1),r:.45+(i%3)*.52,speed:9+(i%3)*23}));
@@ -261,14 +261,6 @@
     let ship={x:180,y:420},drag=null,keys=new Set(),enemyDelay=.4,fireDelay=0,attackDelay=2.8;
     let enemies=[],shots=[],hazards=[],particles=[],queue=[],current=null,candidates=[],pickup=null,pickupDelay=0;
     let challenge=null,radioOffered=false,radioArrival=Infinity;
-    const translations=new Map([
-      ...exampleWords.map(word=>[word[1],word[0]]),
-      ...Object.entries({wall:'Wand',door:'Tür',room:'Zimmer',building:'Gebäude',notebook:'Notizbuch',book:'Buch',
-        orange:'Orange',lemon:'Zitrone',pen:'Stift',ruler:'Lineal',bathroom:'Badezimmer',bedroom:'Schlafzimmer',
-        duck:'Ente',chicken:'Huhn',wallet:'Geldbörse',phone:'Telefon',milk:'Milch',juice:'Saft',
-        moon:'Mond',star:'Stern',table:'Tisch',bed:'Bett',sister:'Schwester',mother:'Mutter'})
-    ]);
-
     function shuffle(list){
       const result=[...list];
       for(let i=result.length-1;i>0;i--){
@@ -1596,7 +1588,7 @@
           void (async()=>{
             try{const restored=await learning.restore();profileOptions=restored.items;profile=restored.profile;xp=learning.snapshot?.xp??0;hud()}
             catch{profileStatus('Anmeldung nicht verfügbar.')}
-            finally{profileReady=true;el('start').disabled=false;showProfileOptions();profileStatus(learning.offline?'Offline – gespeicherte Aufgaben':'')}
+            finally{el('start').disabled=false;showProfileOptions();profileStatus(learning.offline?'Offline – gespeicherte Aufgaben':'')}
           })();
         },
         update(time,delta){

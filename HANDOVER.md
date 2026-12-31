@@ -1,12 +1,12 @@
-# HANDOVER – Draft.13 WI1/WI2
-- **Agent / Zeit:** codex-autec | 2026-12-31T18:40:37+01:00
-- **Aktiv durch:** niemand (Paket gesichert)
-- **Branch:** `codex/wi-draft13-mock` (PR #31), Basis `codex/ios-testflight @ e8eb8ac`, letzter Stand vor WI1/WI2 `6e4be15`, aktueller Commit siehe Branch-HEAD. main `a656a28`; keine Live-/TestFlight-Änderung.
-- **Uncommittete Änderungen:** keine im gelieferten Paket; lokale Mock-/Browser-Testkopien nicht Teil des Commits.
-- **Erledigt (letzte 3):** Draft.13-Lernsystem; WI1 Cookie-/Keychain-Quelle, profilgebundener Neustart-Cache/Outbox/Reset; WI2 tatsächlicher Mock und Browser-Prüfpfad.
-- **Zuletzt getestet:** 5/5 Mock-Vertragstests + 1/1 Chromium/Phaser-Spieltest, JS-Syntax grün; Grafik-/Audio-Fixtures, keine visuelle/physische Geräteabnahme. Kein iOS-Build/-Simulator oder Produktivtest.
-- **Offen:** WI3 Backend-Kontexte, dauerhafte Freischaltung, echte appübergreifende Integration/Familienisolation; WI4 native Keychain-/Geräte-/optische Abnahme durch Gemini und gesonderte Produktionsfreigabe. Browser-Speicher nicht zusätzlich verschlüsselt, Offline-Vertrauensgrenze 24h.
-- **Wartet auf Christophs Ja / Do-Not-Touch:** kein Merge, keine v2-Proxy-Aktivierung, kein Deployment; keine iOS-Workflows, Codemagic, TestFlight, Signatur oder Upload-Trigger durch Codex. [Doku](docs/DRAFT13-INTEGRATION.md).
+# HANDOVER – Draft.13 Review-Vorbereitung
+- **Agent / Zeit:** codex-autec | 2026-12-31T19:55:50+01:00
+- **Aktiv durch:** niemand (Review-Paket gesichert)
+- **Branch:** `codex/wi-draft13-mock` (PR #31, Draft); Basis `codex/ios-testflight @ e8eb8ac`; untersuchter WI1/WI2-Stand `0320307`, Review-Aufräumcommit siehe Branch-HEAD. main `a656a28`; keine Live-/TestFlight-Änderung.
+- **Uncommittete Änderungen:** keine im gelieferten Paket. Lokale frühere Arbeits-/Mockkopien wi und wi2 ohne eigenes Git-Repo bleiben unangetastet, nicht Teil des Review-Commits.
+- **Erledigt (letzte 3):** Draft.13-Lernsystem; WI1/WI2 (Cookie-/Keychain-Quelle, Neustart-Cache/Outbox und Mock-/Browser-Nachweis); Review-Vorbereitung (11 Befunde, Doku konsolidiert, zwei ungenutzte Variablen entfernt).
+- **Zuletzt getestet:** Stand `0320307` 5/5 Mock + 1/1 Chromium/Phaser, JS-Syntax grün; Grafik-/Audio-Fixtures. Aufräumcommit **nicht erneut getestet**; keine optische/physische iOS-/Live-Abnahme.
+- **Offen / nächste Schritte:** [CODE_REVIEW.md](docs/CODE_REVIEW.md) unabhängig prüfen. R01/R02 Freigabeblocker (Profilwechsel/Sync-/Reset-Rennen); R03–R11 bewerten. WI3 Backend-Kontexte, dauerhafte Freischaltung, echte App-Integration/Familienisolation; WI4 native Abnahme durch Gemini und Produktionsfreigabe. Offline-Cache nicht zusätzlich verschlüsselt, Lease kein Widerrufsnachweis.
+- **Wartet auf Christophs Ja / Do-Not-Touch:** keine neuen Tests ohne ausdrückliche Freigabe; kein Merge, keine v2-Proxy-Aktivierung, kein Deployment; keine iOS-Workflows, Codemagic, TestFlight, Signatur oder Upload-Trigger durch Codex. [Integrationsdoku](docs/DRAFT13-INTEGRATION.md).
 
 ---
 ## Übernommene frühere Übergaben aus main (historisch, nicht als heutiger Stand lesen)

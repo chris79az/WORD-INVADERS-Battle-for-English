@@ -1,15 +1,15 @@
 # Roadmap und Freigaben
 
-## WI1/WI2 – 31.12.2026 (PR #31)
-Sichere Wiederanmeldung und Offline-Neustart im Entwicklungsbranch: getrennte HttpOnly/Secure/SameSite=Strict-Geräte-/Kind-Cookies, im iOS-Quellcode getrennte Keychain-Einträge (ThisDeviceOnly); keine Tokens, PIN oder Kopplungscodes im JS-Speicher. Lokale, profil-/generations-/versionsgebundene Aufgaben und einzeln persistierte Ereignisse mit stabilen IDs; Abmeldung auch offline, Abgleich beim Reconnect, Reset-Schutz, keine lokalen Lern-XP. Maximal 24 h Offline-Fortsetzung der zuletzt online bestätigten Sitzung auf einem vertrauenswürdigen Gerät; kein neuer Offline-Login, keine neue Wortreservierung. Statische öffentliche Web-Assets offline via Service Worker (Cache-Version aus Build-Inhalt, API nie gecacht).
-**Entwicklungsstand, nicht live:** [Details, Tests und Freigabegates](DRAFT13-INTEGRATION.md). iOS-Keychain-Quellcode nicht kompiliert; TestFlight/Simulator bei Gemini. Historische v1-Angaben unten gelten nur für Altversionen.
+## Aktueller Entwicklungsstand – PR #31 (31.12.2026)
+WI1/WI2 sind im Draft.13-Entwicklungsbranch umgesetzt und zuletzt mit Mock/Chromium geprüft; Review und Freigabe stehen aus. Maßgeblich: [Integration und Nachweise](DRAFT13-INTEGRATION.md) · [Code Review mit offenen Befunden](CODE_REVIEW.md). Keine Live-/iOS-Veröffentlichung dieser Fassung. Die folgenden älteren Versionsangaben sind historisch, nicht der aktuelle Draft.13-Stand.
 
-WI1 und WI2 lokal umgesetzt; WI3 Gesamtintegration/Backend-Gates, WI4 produktive Freigabe und iOS-Abnahme offen.
+WI1/WI2 umgesetzt; vor WI3/WI4 liegen die Review-Gates R01–R11. WI3: Backend-/Gesamtintegration. WI4: produktive Freigabe und iOS-Abnahme.
 
 
 ## 31.12.2026: Draft.13 (in Entwicklung, nicht live)
 - [x] Vertrag, gemeinsamer Plan, Anzeige XP/Pakete/Mi Tiempo, freie Action und optionaler Schildcode, Mock-Integrationstest.
-- [ ] Sichere Wiederanmeldung/Offline-Neustartcache, redaktionelle Kontextdaten und dauerhafte Paketfreischaltung im Backend; vollständige Web-/iOS-Spielabnahme.
+- [x] Sichere Wiederanmeldung/Offline-Neustartcache im Entwicklungsbranch (historischer Mock-/Browser-Nachweis; Review offen).
+- [ ] R01/R02 (Sitzungs- und Sync-Rennen) prüfen und beheben, R03–R11 bewerten; redaktionelle Kontexte/dauerhafte Freischaltung im Backend, reale Web-/iOS-Abnahme.
 - [ ] Abgleich PR #30 und main; Produktion erst nach gesonderter Freigabe. [Stand und Abnahme](DRAFT13-INTEGRATION.md).
 
 LB6 produktiv bestätigt, native Neustart-/Sync-Abnahme noch offen. Name: Word Invaders – Battle for English. Siehe Übergabe/Changelog.

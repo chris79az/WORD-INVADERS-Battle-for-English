@@ -26,7 +26,7 @@ workflows:
           [[ "${CM_BRANCH:-}" == "codex/ios-testflight" || "${CM_BRANCH:-}" == "codex/wi-draft13-mock" || "${CM_BRANCH:-}" == antigravity/* ]]
           cd "$CM_BUILD_DIR"
           unset WORD_INVADERS_SNAPSHOT
-          if ! command -v xcodegen >/dev/null 2>&1; then curl -sSL https://github.com/yonaskolb/XcodeGen/releases/latest/download/xcodegen.zip -o /tmp/xg.zip && unzip -qo /tmp/xg.zip -d /tmp/xg && sudo cp /tmp/xg/xcodegen/bin/xcodegen /usr/local/bin/xcodegen && sudo chmod +x /usr/local/bin/xcodegen; fi
+          if ! command -v xcodegen >/dev/null 2>&1; then curl -sSL https://github.com/yonaskolb/XcodeGen/releases/latest/download/xcodegen.zip -o /tmp/xg.zip && unzip -qo /tmp/xg.zip -d /tmp/xg && sudo sh /tmp/xg/xcodegen/install.sh; fi
           node scripts/build.mjs
           node ios/package-game.mjs
           latest=$(app-store-connect get-latest-testflight-build-number "$APP_STORE_APPLE_ID")

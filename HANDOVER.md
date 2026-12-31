@@ -1,10 +1,10 @@
-# HANDOVER – Draft.13 Review-Vorbereitung
-- **Agent / Zeit:** codex-autec | 2026-12-31T19:55:50+01:00
-- **Aktiv durch:** niemand (Review-Paket gesichert)
-- **Branch:** `codex/wi-draft13-mock` (PR #31, Draft); Basis `codex/ios-testflight @ e8eb8ac`; untersuchter WI1/WI2-Stand `0320307`, Review-Aufräumcommit siehe Branch-HEAD. main `a656a28`; keine Live-/TestFlight-Änderung.
+# HANDOVER – Draft.13 Review-Vorbereitung & TestFlight 1.0 (8)
+- **Agent / Zeit:** antigravity-googlemail | 2026-12-31T21:43:00+01:00 (Übergabe von codex-autec ergänzt)
+- **Aktiv durch:** niemand (TestFlight-Build `1.0 (8)` aus `b83353c` live in Gruppe `Word Invaders Intern`)
+- **Branch:** `codex/wi-draft13-mock` (PR #31, Draft); Basis `codex/ios-testflight @ e8eb8ac`; untersuchter WI1/WI2-Stand `0320307`, Review-Aufräumcommit `b83353c`. `main @ a656a28` unverändert; Web-Live unverändert (`7f41bdbb`). **iOS TestFlight `1.0 (8)`** (`635ecb62-6275-4467-8ee2-a9b46c1a1ae7`, Codemagic `6b36bd363a80841b9b370da0`, Status `VALID`, Gruppe `Word Invaders Intern` aktiv).
 - **Uncommittete Änderungen:** keine im gelieferten Paket. Lokale frühere Arbeits-/Mockkopien wi und wi2 ohne eigenes Git-Repo bleiben unangetastet, nicht Teil des Review-Commits.
-- **Erledigt (letzte 3):** Draft.13-Lernsystem; WI1/WI2 (Cookie-/Keychain-Quelle, Neustart-Cache/Outbox und Mock-/Browser-Nachweis); Review-Vorbereitung (11 Befunde, Doku konsolidiert, zwei ungenutzte Variablen entfernt).
-- **Zuletzt getestet:** Stand `0320307` 5/5 Mock + 1/1 Chromium/Phaser, JS-Syntax grün; Grafik-/Audio-Fixtures. Aufräumcommit **nicht erneut getestet**; keine optische/physische iOS-/Live-Abnahme.
+- **Erledigt (letzte 3):** Interner TestFlight-Release `Word Invaders 1.0 (8)` vom Stand `b83353c` gebaut, signiert und in App Store Connect freigegeben (`antigravity-googlemail`); WI1/WI2 (Cookie-/Keychain-Quelle, Neustart-Cache/Outbox und Mock-/Browser-Nachweis, `codex-autec`); Review-Vorbereitung (11 Befunde, Doku konsolidiert, zwei ungenutzte Variablen entfernt, `codex-autec`).
+- **Zuletzt getestet:** 31.12.2026, 21:42 MEZ (`antigravity-googlemail`): `node scripts/build.mjs` + `node ios/package-game.mjs` lokal grün; Codemagic-Build `6b36bd363a80841b9b370da0` (`word-invaders-testflight`, Xcode 27.2, `WordInvaders.ipa` 20,37 MB, `TeamIdentifier=F2CT427XHH`, `codesign --verify --deep --strict` grün) -> App Store Connect `1.0 (8)` (`635ecb62-6275-4467-8ee2-a9b46c1a1ae7`) `state=VALID`, `usesNonExemptEncryption=false`, automatisch verteilt an `Word Invaders Intern`. Zuvor Stand `0320307` 5/5 Mock + 1/1 Chromium/Phaser, JS-Syntax grün (`codex-autec`). Physische iPhone-Abnahme jetzt über TestFlight `1.0 (8)` möglich.
 - **Offen / nächste Schritte:** [CODE_REVIEW.md](docs/CODE_REVIEW.md) unabhängig prüfen. R01/R02 Freigabeblocker (Profilwechsel/Sync-/Reset-Rennen); R03–R11 bewerten. WI3 Backend-Kontexte, dauerhafte Freischaltung, echte App-Integration/Familienisolation; WI4 native Abnahme durch Gemini und Produktionsfreigabe. Offline-Cache nicht zusätzlich verschlüsselt, Lease kein Widerrufsnachweis.
 - **Wartet auf Christophs Ja / Do-Not-Touch:** keine neuen Tests ohne ausdrückliche Freigabe; kein Merge, keine v2-Proxy-Aktivierung, kein Deployment; keine iOS-Workflows, Codemagic, TestFlight, Signatur oder Upload-Trigger durch Codex. [Integrationsdoku](docs/DRAFT13-INTEGRATION.md).
 

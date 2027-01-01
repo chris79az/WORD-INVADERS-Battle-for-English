@@ -10,6 +10,9 @@ Eigenständiges Action-Lernspiel für Kinder von 11–14 Jahren. Du fliegst frei
 
 Die aktuelle HTML-Datei liegt unter [`demo/index.html`](demo/index.html). Bearbeite diese Datei für die nächste Iteration und halte die Änderung im [Changelog](CHANGELOG.md) fest. Cloudflare liefert die jeweils neueste freigegebene Fassung unter derselben Adresse aus. Für neue Aufgaben zuerst [die aktuellen Spielregeln](docs/SPIELKONZEPT.md#aktuelle-html-demo) und den obersten Changelog-Eintrag lesen.
 
+
+**Eingefrorener Web-Snapshot (01.01.2027):** [Spiel öffnen](https://word-invaders-snapshot-20270101.sjczg55sg8.workers.dev/) · Git-Quellstand `4324d8d960d24b54796782efbd51ff5346183699` · Cloudflare-Version `bd27886c` (100 % Ready). Einmaliger statischer Upload der 38 mit dem vorhandenen Build-Skript erzeugten Dateien; keine Git-Anbindung, keine Backend-Bindings, Gastmodus, keine automatischen Updates. Die reguläre Live-Version und TestFlight blieben unverändert. Kein neuer Spieltest. **Do not touch:** Diesen Worker einschließlich Deployment, Settings, Bindings und Adresse weder ändern noch löschen oder an Git anbinden. Folgeversionen nur separat.
+
 ## Veröffentlichung
 
 Cloudflare Workers Builds baut aus diesem Repo (`wrangler.jsonc`, `scripts/build.mjs`): Ein Merge nach `main` kann live gehen und benötigt deshalb Christophs ausdrückliche Freigabe. Entwicklungsbranch und neue v2-API bleiben bis dahin getrennt. Die Verbindung ist seit dem 26.12.2026 eingerichtet.

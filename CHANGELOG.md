@@ -1,5 +1,8 @@
 # Changelog
 
+## 01.01.2027 – eingefrorener Vergleichsstand
+**Eingefrorener Web-Snapshot (01.01.2027):** [Spiel öffnen](https://word-invaders-snapshot-20270101.sjczg55sg8.workers.dev/) · Git-Quellstand `4324d8d960d24b54796782efbd51ff5346183699` · Cloudflare-Version `bd27886c` (100 % Ready). Einmaliger statischer Upload der 38 mit dem vorhandenen Build-Skript erzeugten Dateien; keine Git-Anbindung, keine Backend-Bindings, Gastmodus, keine automatischen Updates. Die reguläre Live-Version und TestFlight blieben unverändert. Kein neuer Spieltest. **Do not touch:** Diesen Worker einschließlich Deployment, Settings, Bindings und Adresse weder ändern noch löschen oder an Git anbinden. Folgeversionen nur separat.
+
 ## 31.12.2026 – Review-Vorbereitung und Aufräumen
 - Zwei ungenutzte Variablen aus der HTML-Demo entfernt (statische Referenzprüfung), keine Funktionsänderung beabsichtigt.
 - Doku konsolidiert; [11 Review-Punkte und Abnahmeplan](docs/CODE_REVIEW.md), davon R01/R02 Freigabeblocker.

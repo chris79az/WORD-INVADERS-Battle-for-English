@@ -8,6 +8,10 @@
 - **Offen / nächste Schritte:** [CODE_REVIEW.md](docs/CODE_REVIEW.md) unabhängig prüfen. R01/R02 Freigabeblocker (Profilwechsel/Sync-/Reset-Rennen); R03–R11 bewerten. WI3 Backend-Kontexte, dauerhafte Freischaltung, echte App-Integration/Familienisolation; WI4 native Abnahme durch Gemini und Produktionsfreigabe. Offline-Cache nicht zusätzlich verschlüsselt, Lease kein Widerrufsnachweis.
 - **Wartet auf Christophs Ja / Do-Not-Touch:** keine neuen Tests ohne ausdrückliche Freigabe; kein Merge, keine v2-Proxy-Aktivierung, kein Deployment; keine iOS-Workflows, Codemagic, TestFlight, Signatur oder Upload-Trigger durch Codex. [Integrationsdoku](docs/DRAFT13-INTEGRATION.md).
 
+
+## Snapshot · codex-autec · 2027-01-01T11:32:00+01:00
+**Eingefrorener Web-Snapshot (01.01.2027):** [Spiel öffnen](https://word-invaders-snapshot-20270101.sjczg55sg8.workers.dev/) · Git-Quellstand `4324d8d960d24b54796782efbd51ff5346183699` · Cloudflare-Version `bd27886c` (100 % Ready). Einmaliger statischer Upload der 38 mit dem vorhandenen Build-Skript erzeugten Dateien; keine Git-Anbindung, keine Backend-Bindings, Gastmodus, keine automatischen Updates. Die reguläre Live-Version und TestFlight blieben unverändert. Kein neuer Spieltest. **Do not touch:** Diesen Worker einschließlich Deployment, Settings, Bindings und Adresse weder ändern noch löschen oder an Git anbinden. Folgeversionen nur separat.
+
 ---
 ## Übernommene frühere Übergaben aus main (historisch, nicht als heutiger Stand lesen)
 # HANDOVER · Word Invaders – Battle for English

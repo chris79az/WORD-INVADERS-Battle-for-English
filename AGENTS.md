@@ -66,3 +66,7 @@ Abweichende historische v1-Spiel-/XP-Regeln oben werden in diesem Branch durch d
 
 ## WI1/WI2 – lokale Abnahme
 Mock- und Browser-Testaufbau in docs/DRAFT13-INTEGRATION.md. [CODE_REVIEW.md](docs/CODE_REVIEW.md) enthält die aktuellen Review-Gates und den Prüfauftrag. API v2 bleibt deaktiviert bis Freigabe; keine echten Kinderprofile in Tests. Browser-Abnahme ersetzt keinen iOS-Build. Native Keychain- und Simulatorprüfung durch Antigravity.
+
+
+## Unveränderlicher Cloudflare-Snapshot (Christoph, 01.01.2027)
+`https://word-invaders-snapshot-20270101.sjczg55sg8.workers.dev/` ist dauerhaft eingefroren. Keine Änderungen, Redeployments, automatische Builds, Bindings, Umbenennung oder Löschung. Neue Versionen ausschließlich getrennt veröffentlichen. Stand: `4324d8d`, Cloudflare `bd27886c`.

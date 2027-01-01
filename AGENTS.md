@@ -10,7 +10,7 @@ Diese Regeln gelten für alle Agenten und Mitwirkenden im Repository chris79az/W
 - Für Arbeit an der Demo gelten die ausdrücklichen Nutzerentscheidungen und der Abschnitt [Aktuelle HTML-Demo](docs/SPIELKONZEPT.md#aktuelle-html-demo). Architektur, Abnahmeplan und Roadmap unterscheiden den Prototyp vom späteren Engine-Build. Frühere Spielvarianten stehen im Changelog und im Archiv.
 
 ## 2. Arbeitsablauf
-- **Tests brauchen jedes Mal Christophs ausdrückliche Erlaubnis.** Das gilt auch für Browser-, Geräte-, Live- und kurze Funktionschecks nach Änderungen oder Deployments. Eine Freigabe zur Umsetzung oder Veröffentlichung ist keine Testfreigabe. Simulator: höchstens ein Lauf je ausdrücklicher Einzellauf-Freigabe; kein automatischer Wiederholungslauf bei Fehlern. Prüfungen bündeln, Artefakte auch bei Fehlern sichern und nur betroffene Dateien bearbeiten. Keine weiteren kosmetischen Einzeliterationen ohne Abnahme.
+- **Tests brauchen jedes Mal Christophs ausdrückliche Erlaubnis.** Das gilt auch für Browser-, Geräte-, Live- und kurze Funktionschecks nach Änderungen oder Deployments. Eine Freigabe zur Umsetzung oder Veröffentlichung ist keine Testfreigabe.
 - Die HTML-Demo in kleinen, nachvollziehbaren Schritten weiterentwickeln. Den späteren Engine-Build getrennt planen.
 - Vor Änderungen: aktuellen Branch, Arbeitsstand und betroffene Anforderungen lesen; bestehendes nicht blind überschreiben. AGENTS.md und die unmittelbar relevanten Dokumente lesen, keine unnötigen Vollscans.
 - Pro Demo genau einen gemeinsamen Arbeitsbranch und einen Pull Request verwenden. Dort bleiben Demo-Code, Grafiken und Changelog zusammen. Claude und Codex arbeiten für dieselbe Demo auf diesem Branch und stimmen Änderungen an denselben Dateien ab. Für den späteren Engine-Build wird die Arbeit weiterhin über GitHub-Issues koordiniert.
@@ -37,3 +37,36 @@ Diese Regeln gelten für alle Agenten und Mitwirkenden im Repository chris79az/W
 
 ## 5. Aktuelle Grenze
 Jede neue Iteration baut auf der aktuellen HTML-Demo auf. Das Archiv dokumentiert frühere Mechaniken. Claude und Codex verwenden die beschriebenen PR-, Dokumentations- und Freigaberegeln gemeinsam.
+
+## Zuständigkeit iOS-Builds, Codemagic und TestFlight (Nutzerentscheidung 28.12.2026)
+- **Codemagic, iOS-Builds (inkl. Simulator-Läufe) und TestFlight-Uploads** liegen ausschließlich bei **Antigravity (Gemini)**.
+- **ChatGPT/Codex** bearbeitet nur Spielentwicklung und Backend-Anbindung. Codex startet **keine** Codemagic-Builds, keine GitHub-Actions-Läufe für iOS und keine TestFlight-Uploads und ändert codemagic.yaml, ios/submit-testflight.txt und .github/workflows/ios-*.yml nicht.
+- Braucht eine Änderung einen iOS-Test oder neuen TestFlight-Build, wird das in der Übergabe notiert; Antigravity übernimmt den Lauf.
+
+
+## Übergabe & Agenten-IDs (/HANDOVER.md)
+- **Einstieg:** Zu Beginn nur /AGENTS.md und /HANDOVER.md lesen; weitere Fachdateien erst bei Bedarf öffnen. Bei Widerspruch zwischen /HANDOVER.md und Git gilt **immer Git**.
+- **Agenten-IDs (keine echten E-Mail-Adressen ins Repo!):** Bekannte IDs im Schema <ki>-<konto>: codex-martha, codex-autec, codex-icloud, codex-gmail, codex-googlemail, claude-<konto>, gemini-<konto>, `antigravity-googlemail.
+- **Nachfrage-Regel:** Kennst du deine eigene Agenten-ID bereits, nutze sie direkt **ohne nachzufragen**. Frage Christoph **nur**, wenn du deine ID vergessen hast oder nicht eindeutig weißt.
+- **Aktualisierung:** Zu Beginn einer Aufgabe Aktiv durch (ID, Branch, Thema) in /HANDOVER.md eintragen. Nach Teilschritten, vor Unterbrechungen und am Ende /HANDOVER.md mit ISO-8601-Zeitstempel aktualisieren – **niemals** fremde Einträge blind überschreiben. Beim Merge auf main den Stand konsolidieren.
+- **Kurz & vollständig:** Kein festes Zeilenlimit, aber kein Tagebuch. Unter Erledigt stehen nur die letzten **3 Meilensteine**; ältere Historie liegt in Git / CHANGELOG.md bzw. Archivdateien.
+- **Reine Doku-Commits:** Mit [skip ci] committen, damit keine unnötigen Builds/Deployments starten.
+
+## Verbindlicher Aufgabenabschluss (Definition of Done)
+- **Start:** Auf `main` zuerst `/AGENTS.md` und `/HANDOVER.md` lesen, aktuellen Git-Stand prüfen; erst danach gezielt weitere Dateien öffnen.
+- **Auftrag & Aufwand:** Vor größeren Arbeiten Umfang, Zeit und geschätzten Token-Verbrauch mit Christoph absprechen. Bei Mehrbedarf stoppen und erneut Freigabe einholen; keine eigenmächtigen Zusatzentwicklungen.
+- **Abschluss:** Vereinbarten Umfang umsetzen und prüfen, betroffene MD-Dateien sofort mitpflegen (inkl. vorhandener Skill-Anleitungen, wenn sich deren Ablauf ändert), `/HANDOVER.md` mit Agenten-ID, ISO-8601-Zeitstempel, Stand, offenen Punkten und tatsächlichem Prüfergebnis aktualisieren. Fremde Einträge bewahren. Keine Tests, Builds oder Deployments außerhalb der jeweiligen Freigabe.
+- **GitHub:** Doku mit dem Arbeitspaket committen und pushen (reine Doku: `[skip ci]`). Commit und Branch auf GitHub prüfen. Nach freigegebenem Merge auch `main` verifizieren; sonst offen gebliebenen Merge ausdrücklich melden.
+- **Fertigmeldung:** Erst nach dieser Checkliste; kurz Ergebnis, Doku, Commit/PR, Prüfstatus und offene Punkte nennen. Niemals unerledigte Arbeit oder einen nicht erfolgten Merge als abgeschlossen melden.
+
+
+## Draft.13-Entwicklungsbranch (31.12.2026)
+Abweichende historische v1-Spiel-/XP-Regeln oben werden in diesem Branch durch das verbindliche Colibra-Lernkonzept und [docs/DRAFT13-INTEGRATION.md](docs/DRAFT13-INTEGRATION.md) ersetzt. Freigaberegeln und Zuständigkeit Antigravity bleiben vollständig bestehen.
+
+
+## WI1/WI2 – lokale Abnahme
+Mock- und Browser-Testaufbau in docs/DRAFT13-INTEGRATION.md. [CODE_REVIEW.md](docs/CODE_REVIEW.md) enthält die aktuellen Review-Gates und den Prüfauftrag. API v2 bleibt deaktiviert bis Freigabe; keine echten Kinderprofile in Tests. Browser-Abnahme ersetzt keinen iOS-Build. Native Keychain- und Simulatorprüfung durch Antigravity.
+
+
+## Unveränderlicher Cloudflare-Snapshot (Christoph, 01.01.2027)
+`https://word-invaders-snapshot-20270101.sjczg55sg8.workers.dev/` ist dauerhaft eingefroren. Keine Änderungen, Redeployments, automatische Builds, Bindings, Umbenennung oder Löschung. Neue Versionen ausschließlich getrennt veröffentlichen. Stand: `4324d8d`, Cloudflare `bd27886c`.

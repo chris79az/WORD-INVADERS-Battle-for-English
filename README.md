@@ -1,14 +1,21 @@
 # Word Invaders – Battle for English
 
+## Aktueller Entwicklungsstand – PR #31 (31.12.2026)
+WI1/WI2 sind im Draft.13-Entwicklungsbranch umgesetzt und zuletzt mit Mock/Chromium geprüft; Review und Freigabe stehen aus. Maßgeblich: [Integration und Nachweise](docs/DRAFT13-INTEGRATION.md) · [Code Review mit offenen Befunden](docs/CODE_REVIEW.md). Keine Live-/iOS-Veröffentlichung dieser Fassung. Die folgenden älteren Versionsangaben sind historisch, nicht der aktuelle Draft.13-Stand.
+
+
 Eigenständiges Action-Lernspiel für Kinder von 11–14 Jahren. Du fliegst frei durch das Spielfeld, weichst Gegnern aus und sammelst die richtige englische Übersetzung ein. Der Endlosflug dauert, bis alle Leben verloren sind. Die Demo ist für iPhone/Safari und Laptop gedacht.
 
-**[Demo_V25 spielen](https://word-invaders-battle-for-english.sjczg55sg8.workers.dev/)**
+**[Veröffentlichte Web-Demo spielen](https://word-invaders-battle-for-english.sjczg55sg8.workers.dev/)**
 
 Die aktuelle HTML-Datei liegt unter [`demo/index.html`](demo/index.html). Bearbeite diese Datei für die nächste Iteration und halte die Änderung im [Changelog](CHANGELOG.md) fest. Cloudflare liefert die jeweils neueste freigegebene Fassung unter derselben Adresse aus. Für neue Aufgaben zuerst [die aktuellen Spielregeln](docs/SPIELKONZEPT.md#aktuelle-html-demo) und den obersten Changelog-Eintrag lesen.
 
+
+**Eingefrorener Web-Snapshot (01.01.2027):** [Spiel öffnen](https://word-invaders-snapshot-20270101.sjczg55sg8.workers.dev/) · Git-Quellstand `4324d8d960d24b54796782efbd51ff5346183699` · Cloudflare-Version `bd27886c` (100 % Ready). Einmaliger statischer Upload der 38 mit dem vorhandenen Build-Skript erzeugten Dateien; keine Git-Anbindung, keine Backend-Bindings, Gastmodus, keine automatischen Updates. Die reguläre Live-Version und TestFlight blieben unverändert. Kein neuer Spieltest. **Do not touch:** Diesen Worker einschließlich Deployment, Settings, Bindings und Adresse weder ändern noch löschen oder an Git anbinden. Folgeversionen nur separat.
+
 ## Veröffentlichung
 
-Cloudflare Workers Builds baut aus diesem Repo (`wrangler.jsonc`, `scripts/build.mjs`): Ein Merge nach `main` geht live, andere Branches erhalten nur eine Vorschau-Version. Die Verbindung ist seit dem 26.12.2026 eingerichtet.
+Cloudflare Workers Builds baut aus diesem Repo (`wrangler.jsonc`, `scripts/build.mjs`): Ein Merge nach `main` kann live gehen und benötigt deshalb Christophs ausdrückliche Freigabe. Entwicklungsbranch und neue v2-API bleiben bis dahin getrennt. Die Verbindung ist seit dem 26.12.2026 eingerichtet.
 
 ## Repo-Übersicht
 

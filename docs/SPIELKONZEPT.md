@@ -1,4 +1,11 @@
 # Spiel- und Lernkonzept
+
+## Aktueller Entwicklungsstand – PR #31 (31.12.2026)
+WI1/WI2 sind im Draft.13-Entwicklungsbranch umgesetzt und zuletzt mit Mock/Chromium geprüft; Review und Freigabe stehen aus. Maßgeblich: [Integration und Nachweise](DRAFT13-INTEGRATION.md) · [Code Review mit offenen Befunden](CODE_REVIEW.md). Keine Live-/iOS-Veröffentlichung dieser Fassung. Die folgenden älteren Versionsangaben sind historisch, nicht der aktuelle Draft.13-Stand.
+
+
+## Verbindlicher Draft.13-Stand – 31.12.2026
+Die historische v1-Mechanik in diesem Dokument gilt für veröffentlichte Altversionen. Für den neuen Entwicklungsbranch gelten Colibra Kapitel 8 und [die Draft.13-Integrationsdokumentation](DRAFT13-INTEGRATION.md) verbindlich. Endlosflug, Schiffsteuerung und Actionbelohnungen bleiben; neue Bedeutungen nur per Serverreservierung, bekannte unbegrenzt, Lern-XP 1/3 serverseitig, Korrekturen ohne XP, Boss ohne Lernzwang, optionale Hörmission. Keine eigenständige pädagogische Entscheidungslogik. Kontext- und Produktionsgates siehe Integrationsdoku.
 **Word Invaders – Battle for English**
 
 ## Aktuelle HTML-Demo

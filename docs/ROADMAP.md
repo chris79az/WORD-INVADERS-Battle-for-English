@@ -1,5 +1,17 @@
 # Roadmap und Freigaben
 
+## Aktueller Entwicklungsstand – PR #31 (31.12.2026)
+WI1/WI2 sind im Draft.13-Entwicklungsbranch umgesetzt und zuletzt mit Mock/Chromium geprüft; Review und Freigabe stehen aus. Maßgeblich: [Integration und Nachweise](DRAFT13-INTEGRATION.md) · [Code Review mit offenen Befunden](CODE_REVIEW.md). Keine Live-/iOS-Veröffentlichung dieser Fassung. Die folgenden älteren Versionsangaben sind historisch, nicht der aktuelle Draft.13-Stand.
+
+WI1/WI2 umgesetzt; vor WI3/WI4 liegen die Review-Gates R01–R11. WI3: Backend-/Gesamtintegration. WI4: produktive Freigabe und iOS-Abnahme.
+
+
+## 31.12.2026: Draft.13 (in Entwicklung, nicht live)
+- [x] Vertrag, gemeinsamer Plan, Anzeige XP/Pakete/Mi Tiempo, freie Action und optionaler Schildcode, Mock-Integrationstest.
+- [x] Sichere Wiederanmeldung/Offline-Neustartcache im Entwicklungsbranch (historischer Mock-/Browser-Nachweis; Review offen).
+- [ ] R01/R02 (Sitzungs- und Sync-Rennen) prüfen und beheben, R03–R11 bewerten; redaktionelle Kontexte/dauerhafte Freischaltung im Backend, reale Web-/iOS-Abnahme.
+- [ ] Abgleich PR #30 und main; Produktion erst nach gesonderter Freigabe. [Stand und Abnahme](DRAFT13-INTEGRATION.md).
+
 LB6 produktiv bestätigt, native Neustart-/Sync-Abnahme noch offen. Name: Word Invaders – Battle for English. Siehe Übergabe/Changelog.
 Stand 28.12.2026: Demo_V25 zuletzt dokumentiert live; Web-V26 in PR #22, iOS in PR #23. Die Tabelle gibt den Rahmen für den späteren modularen Engine-Build vor.
 

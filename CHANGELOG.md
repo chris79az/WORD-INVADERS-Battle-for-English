@@ -1,6 +1,21 @@
 # Changelog
 
-**Aktueller Stand (28.12.2026):** Verbindliche Schreibweise: **Word Invaders – Battle for English**. App Store Connect (persönliches Team) gespeichert: Name „Word Invaders“, Untertitel „Battle for English“, Apple-ID 6852725085. Kein TestFlight-Upload. Technische Kennungen, Bundle-ID, API-Pfade und Repo-URL bleiben unverändert.
+## 01.01.2027 – eingefrorener Vergleichsstand
+**Eingefrorener Web-Snapshot (01.01.2027):** [Spiel öffnen](https://word-invaders-snapshot-20270101.sjczg55sg8.workers.dev/) · Git-Quellstand `4324d8d960d24b54796782efbd51ff5346183699` · Cloudflare-Version `bd27886c` (100 % Ready). Einmaliger statischer Upload der 38 mit dem vorhandenen Build-Skript erzeugten Dateien; keine Git-Anbindung, keine Backend-Bindings, Gastmodus, keine automatischen Updates. Die reguläre Live-Version und TestFlight blieben unverändert. Kein neuer Spieltest. **Do not touch:** Diesen Worker einschließlich Deployment, Settings, Bindings und Adresse weder ändern noch löschen oder an Git anbinden. Folgeversionen nur separat.
+
+## 31.12.2026 – Review-Vorbereitung und Aufräumen
+- Zwei ungenutzte Variablen aus der HTML-Demo entfernt (statische Referenzprüfung), keine Funktionsänderung beabsichtigt.
+- Doku konsolidiert; [11 Review-Punkte und Abnahmeplan](docs/CODE_REVIEW.md), davon R01/R02 Freigabeblocker.
+- Keine erneuten Tests, kein Build, kein Merge/Deployment. Letzter Teststand `0320307`.
+
+## Aktueller Entwicklungsstand – PR #31 (31.12.2026)
+WI1/WI2 sind im Draft.13-Entwicklungsbranch umgesetzt und zuletzt mit Mock/Chromium geprüft; Review und Freigabe stehen aus. Maßgeblich: [Integration und Nachweise](docs/DRAFT13-INTEGRATION.md) · [Code Review mit offenen Befunden](docs/CODE_REVIEW.md). Keine Live-/iOS-Veröffentlichung dieser Fassung. Die folgenden älteren Versionsangaben sind historisch, nicht der aktuelle Draft.13-Stand.
+
+## 31.12.2026 – Draft.13 (Entwicklungsbranch, nicht live)
+Das verbindliche Colibra-Lernkonzept ersetzt für diese neue Fassung die historischen v1-Lernregeln weiter unten. Server plant neue/alte Bedeutungen, unbegrenzte Practice-Wiederholung, 1/3 Lern-XP, Pakete und Mi Tiempo ausschließlich serverseitig. Fehler führen zu freiwilliger Korrektur, kein Lernzwang; der Boss ist durch Treffer besiegbar, optionaler Schildcode. Gastflug ohne gemeinsame Lern-XP. Details, Test und Grenzen: [Draft.13-Integration](docs/DRAFT13-INTEGRATION.md).
+
+
+**Historischer Stand (28.12.2026):** Verbindliche Schreibweise: **Word Invaders – Battle for English**. App Store Connect (persönliches Team) gespeichert: Name „Word Invaders“, Untertitel „Battle for English“, Apple-ID 6852725085. Kein TestFlight-Upload. Technische Kennungen, Bundle-ID, API-Pfade und Repo-URL bleiben unverändert.
 
 **LB6 produktiv bestätigt:** Cloudflare am 28.12.2026: `learning-backend` Version `b689d1a0` (LB6 0762f8b), `learning-elternbereich` `fe64b8dc` (LB6 0762f8b) und `word-invaders-battle-for-english` `a190d4e4` (LB6 API 74632d5 auf V25 ed9ca6a), jeweils 100 % Ready. Der bereits veröffentlichte Sync-API-Code aus `69a0e29` ist inhaltlich identisch mit dem iOS-Branch und wird nun ebenfalls in main/V26 gesichert, damit spätere Web-Builds ihn nicht zurücksetzen. Keine Änderungen an D1, Bindings oder Walldorf. Codemagic 28/28 und isolierter Rückfall-/API-Test bestanden (historische Nachweise). Native End-to-End-Abnahme nach Neustart fehlt: bisheriger LB6-Simulatorlauf endete mit HTTP 401 beim lokalen Testcookie; abgesicherter Schlüsselbund-SessionStore aus `a7bd1e48` liegt bereits in PR #23. Kein neuer Test, kein Simulator, kein TestFlight. Nächste Abnahme nach gesonderter Freigabe: Anmeldung, Offline-Antworten, Neustart ohne erneute Anmeldung, einmalige XP-Buchung und Reset-Schutz.
 

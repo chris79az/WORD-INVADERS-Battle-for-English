@@ -1,7 +1,11 @@
 # Technische Architektur und Schnittstellen
-Die [aktuelle HTML-Demo V25](SPIELKONZEPT.md#aktuelle-html-demo) läuft mit Phaser 4. Ihr Worker liefert das Spiel aus und verbindet es über das Service Binding `LEARNING_BACKEND` mit der Lern-API. Die folgenden Engine- und V3-Abschnitte dokumentieren Entwürfe. Der [implementierte API-Vertrag](https://github.com/chris79az/Learning-Backend/blob/main/docs/LB5.md) gilt für die laufende Demo.
 
-## Aktueller iOS-Aufbau (PR #23, V26)
+## Aktueller Entwicklungsstand – PR #31 (31.12.2026)
+WI1/WI2 sind im Draft.13-Entwicklungsbranch umgesetzt und zuletzt mit Mock/Chromium geprüft; Review und Freigabe stehen aus. Maßgeblich: [Integration und Nachweise](DRAFT13-INTEGRATION.md) · [Code Review mit offenen Befunden](CODE_REVIEW.md). Keine Live-/iOS-Veröffentlichung dieser Fassung. Die folgenden älteren Versionsangaben sind historisch, nicht der aktuelle Draft.13-Stand.
+
+Die historische [HTML-Demo V25](SPIELKONZEPT.md#aktuelle-html-demo) läuft mit Phaser 4. Ihr Worker liefert das Spiel aus und verbindet es über das Service Binding `LEARNING_BACKEND` mit der Lern-API. Die folgenden Engine- und V3-Abschnitte dokumentieren Entwürfe. Der [implementierte API-Vertrag](https://github.com/chris79az/Learning-Backend/blob/main/docs/LB5.md) gilt für die laufende Demo.
+
+## Historischer iOS-Aufbau (PR #23, V26)
 
 - SwiftUI/WKWebView lädt das lokal gepackte Phaser-Spiel, keine reine Online-Webhülle. [Paket](../ios/package-game.mjs), [native Ansicht](../ios/App/WordInvaders.swift).
 - iOS-CSS überlagert die vollflächige Kamera mit freigestelltem HUD, Radar und dynamischen Anzeigen; native Safe Areas und Strebenbegrenzung. Web-Demo bleibt von iOS-Layout getrennt.

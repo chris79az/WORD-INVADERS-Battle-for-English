@@ -1,4 +1,11 @@
 # Prüf- und Abnahmeplan
+
+## Aktueller Entwicklungsstand – PR #31 (31.12.2026)
+WI1/WI2 sind im Draft.13-Entwicklungsbranch umgesetzt und zuletzt mit Mock/Chromium geprüft; Review und Freigabe stehen aus. Maßgeblich: [Integration und Nachweise](DRAFT13-INTEGRATION.md) · [Code Review mit offenen Befunden](CODE_REVIEW.md). Keine Live-/iOS-Veröffentlichung dieser Fassung. Die folgenden älteren Versionsangaben sind historisch, nicht der aktuelle Draft.13-Stand.
+
+
+Die zuletzt dokumentierten 5/5 Mock- und 1/1 Browser-Tests beziehen sich auf den vorherigen Commit `0320307`, nicht den Aufräumcommit. Neue zielgerichtete Prüfungen R01–R11 sowie vollständige Abnahmematrix stehen in [CODE_REVIEW.md](CODE_REVIEW.md); noch nicht ausgeführt. Optische/akustische und native Prüfung fehlen.
+
 ## Kurztest für die aktuelle HTML-Demo
 
 [Demo_V25](../demo/index.html) ist für die Veröffentlichung ohne Tests freigegeben. Tests starten ausschließlich nach ausdrücklicher Freigabe durch Christoph, auch nach einem Update oder Deployment. Ein simulierter Touch-Test und eine echte iPhone-Safari-Abnahme werden getrennt im [Changelog](../CHANGELOG.md) ausgewiesen. Für V24 wurde kein Spieltest gestartet.
